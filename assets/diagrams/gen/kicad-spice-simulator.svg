@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="kicad/spice-simulator">
+<title>kicad/spice-simulator</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">SPICE-симулятор</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">аналоговая схема как модель ngspice</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<circle cx="56" cy="150" r="11" fill="none" stroke="#8fb6d6" stroke-width="1.8"/>
+<path d="M51,146 q5,8 10,0" fill="none" stroke="#8fb6d6" stroke-width="1.4"/>
+<line x1="67" y1="150" x2="150" y2="150" stroke="#dbe6f2" stroke-width="1.8"/>
+<polyline points="150,150 162,136 174,164 186,136 198,164 210,136 222,164 234,150" fill="none" stroke="#dbe6f2" stroke-width="1.8"/>
+<line x1="234" y1="150" x2="320" y2="150" stroke="#dbe6f2" stroke-width="1.8"/>
+<circle cx="150" cy="150" r="4" fill="#ffb71b"/>
+<circle cx="320" cy="150" r="4" fill="#ffb71b"/>
+<line x1="320" y1="150" x2="320" y2="188" stroke="#dbe6f2" stroke-width="1.8"/>
+<line x1="292" y1="188" x2="348" y2="188" stroke="#dbe6f2" stroke-width="2.4"/>
+<line x1="292" y1="204" x2="348" y2="204" stroke="#dbe6f2" stroke-width="2.4"/>
+<line x1="320" y1="204" x2="320" y2="228" stroke="#dbe6f2" stroke-width="1.8"/>
+<line x1="307" y1="228" x2="333" y2="228" stroke="#dbe6f2" stroke-width="1.8"/>
+<line x1="312" y1="234" x2="328" y2="234" stroke="#dbe6f2" stroke-width="1.8"/>
+<line x1="316" y1="240" x2="324" y2="240" stroke="#dbe6f2" stroke-width="1.8"/>
+<line x1="320" y1="150" x2="520" y2="150" stroke="#dbe6f2" stroke-width="1.8"/>
+<polygon points="470,150 458,145 458,155" fill="#dbe6f2"/>
+<text x="300" y="132" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">R1</text>
+<text x="356" y="200" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">C1</text>
+<text x="52" y="124" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-weight="600">Uвх</text>
+<text x="540" y="144" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Uвых</text>
+<text x="150" y="180" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">узел A</text>
+<text x="320" y="256" font-size="12" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">0</text>
+<text x="520" y="116" font-size="12" fill="#ffd79a" font-family="Segoe UI, Arial, sans-serif" text-anchor="end" font-weight="600">995 Гц</text>
+<text x="24" y="284" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Цепь включения: узлы, элементы, земля — то, что уходит в netlist и на плату</text>
+</svg>

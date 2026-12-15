@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>Атлас инструментов: ANSYS, KiCad, KNIME</title>
+<meta name="description" content="Атлас инструментов: ANSYS, KiCad, KNIME. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="Атлас инструментов: ANSYS, KiCad, KNIME">
+<meta property="og:description" content="Атлас инструментов: ANSYS, KiCad, KNIME. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="assets/content.css?v=r11-40ea6cf0">
+
+
+<link rel="stylesheet" href="assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm crm-cur"><span>Атлас</span></span></nav>
+ 
+ <div class="top-actions">
+  <a class="badge" href="compare.html">Сравнить</a>
+  <a class="badge" href="faq.html">Вопросы</a>
+  <a class="badge" href="glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout" style="grid-template-columns:1fr">
+<main id="main" tabindex="-1" style="max-width:1240px;margin:0 auto">
+ <section class="hero">
+  <div>
+   <div class="eyebrow">Инженерный атлас · ANSYS 2024 R1 · KiCad 9.0.3 · KNIME 5.12.1</div>
+   <h1>Что чем считать и в чём рисовать</h1>
+   <p class="lead">Разбор установленных на этой машине <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">инструментов</span>: зачем каждый <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуль</span>, когда он врёт, что взять вместо него. Иконки и панели взяты из самих программ.</p>
+   <div class="start-here" id="start-here">
+    <div class="sh-head">Начни здесь: 20 минут</div>
+    <ol class="sh-list">
+     <li><a href="start/ansys.html"><b>Первые шаги</b></a> <span class="sh-t">6 мин</span> — где в Workbench <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">материалы</span>, <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">геометрия</span> и <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сетка</span></li>
+     <li><a href="course/ansys.html"><b>Мини-курс</b></a> <span class="sh-t">9 мин</span> — кронштейн от эскиза до запаса <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">прочности</span></li>
+     <li><a href="glossary.html"><b>Словарь</b></a> <span class="sh-t">5 мин</span> — 93 термина, без которых <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчёт</span> читается как шифр</li>
+    </ol>
+   </div>
+   <div class="hero-stats">
+    <div class="hero-stat"><div class="n">145</div><div class="l">страниц модулей</div></div>
+    <div class="hero-stat"><div class="n">12 662</div><div class="l">иконок из бинарников</div></div>
+    <div class="hero-stat"><div class="n">3</div><div class="l">основных пакета</div></div>
+   </div>
+  </div>
+  <div class="card">
+   <div class="card-title">Как читать</div>
+   <ol class="steps" style="margin-bottom:0">
+    <li>Выберите продукт карточкой ниже или поиском.</li>
+    <li>На <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">странице</span> <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуля</span> смотрите «Когда брать» и «Когда нельзя»: этого хватает для 80 % решений.</li>
+    <li>Пример показывает порядок действий на задаче, похожей на вашу.</li>
+    <li>Поиск по Ctrl K ищет по названиям, тегам и описаниям.</li>
+   </ol>
+  </div>
+ </section>
+
+ <div id="recent" class="recent" hidden></div>
+
+ <section class="tk-panel" id="tracker"><style>
+.tk-bar{margin:14px 0 6px;padding:12px 14px;border:1px solid var(--line);
+border-radius:var(--radius,10px);background:var(--panel,#161c24);
+display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.tk-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tk-btn{font:inherit;font-size:13px;line-height:1.2;padding:7px 12px;
+border:1px solid var(--line);border-radius:8px;background:var(--panel-2,#1b222c);
+color:var(--text);cursor:pointer}
+.tk-btn:hover{border-color:var(--accent)}
+.tk-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tk-btn[aria-pressed="true"]{border-color:var(--accent);
+background:var(--accent-soft,rgba(255,165,61,.13));color:var(--text);font-weight:600}
+.tk-hint{margin:0;font-size:12px;color:var(--muted)}
+.tk-panel{margin:18px 0 4px;padding:16px 18px 14px;border:1px solid var(--line);
+border-left:3px solid var(--accent);border-radius:var(--radius,10px);
+background:var(--panel,#161c24)}
+.tk-h{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.tk-h-gap{margin-top:16px}
+.tk-prog{margin:0 0 10px}
+.tk-prog-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;
+color:var(--text);margin-bottom:5px}
+.tk-prog-name{color:var(--muted)}
+.tk-count{font-variant-numeric:tabular-nums}
+.tk-bar-track{height:7px;border-radius:999px;background:var(--panel-2,#1b222c);overflow:hidden}
+.tk-fill{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
+.tk-marks{font-size:14px;line-height:1.5;color:var(--text)}
+.tk-marks ul{margin:0;padding-left:18px}
+.tk-marks li{margin:3px 0}
+.tk-marks a{color:var(--accent)}
+.tk-io{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.tk-msg{margin:8px 0 0;font-size:13px;color:var(--muted);min-height:1.2em}
+.tk-link{color:var(--accent);font-size:13px;text-decoration:none}
+.tk-link:hover{text-decoration:underline}
+@media (max-width:560px){.tk-bar{padding:10px 12px}.tk-panel{padding:14px 12px 12px}}
+</style><h2 class="tk-h">Прогресс изучения</h2><div class="tk-prog" data-tk-progress="ansys" data-tk-total="80"><div class="tk-prog-head"><span class="tk-prog-name">ANSYS</span><span class="tk-count" data-tk-count>Изучено 0 из 80</span></div><div class="tk-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="80" aria-valuenow="0" aria-label="Прогресс изучения: ANSYS"><span class="tk-fill"></span></div></div><div class="tk-prog" data-tk-progress="kicad" data-tk-total="15"><div class="tk-prog-head"><span class="tk-prog-name">KiCad</span><span class="tk-count" data-tk-count>Изучено 0 из 15</span></div><div class="tk-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-label="Прогресс изучения: KiCad"><span class="tk-fill"></span></div></div><div class="tk-prog" data-tk-progress="knime" data-tk-total="50"><div class="tk-prog-head"><span class="tk-prog-name">KNIME</span><span class="tk-count" data-tk-count>Изучено 0 из 50</span></div><div class="tk-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" aria-label="Прогресс изучения: KNIME"><span class="tk-fill"></span></div></div><div class="tk-prog" data-tk-progress="all" data-tk-total="145"><div class="tk-prog-head"><span class="tk-prog-name">Всего</span><span class="tk-count" data-tk-count>Изучено 0 из 145</span></div><div class="tk-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="145" aria-valuenow="0" aria-label="Прогресс изучения: Всего"><span class="tk-fill"></span></div></div><h2 class="tk-h tk-h-gap">Мои закладки</h2><div class="tk-marks" data-tk-marks>Пока пусто: отметьте модуль кнопкой на его странице</div><div class="tk-io" data-tk-io><a class="tk-link" data-tk-conspect href="conspect.html">Конспект по закладкам</a><button type="button" class="tk-btn" data-tk-export>Экспорт прогресса</button><button type="button" class="tk-btn" data-tk-import>Импорт</button><input type="file" class="tk-file" accept=".json" data-tk-file hidden><button type="button" class="tk-btn" data-tk-reset>Сбросить</button><p class="tk-msg" data-tk-msg aria-live="polite"></p></div></section>
+
+ <h2 id="podbor">Подбор модуля по задаче</h2>
+ <p class="muted">Выберите программу — вопросы и <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модули</span> у каждой свои.</p>
+ <div class="pk-tabs" role="tablist" aria-label="Программа для подбора">
+  <button type="button" class="pk-tab on" data-pk="ansys" role="tab" aria-selected="true">ANSYS</button>
+  <button type="button" class="pk-tab" data-pk="kicad" role="tab" aria-selected="false">KiCad</button>
+  <button type="button" class="pk-tab" data-pk="knime" role="tab" aria-selected="false">KNIME</button>
+  <button type="button" class="pk-tab" data-pk="task" role="tab" aria-selected="false">Или: типовая задача</button>
+ </div>
+ <div class="pk-panes">
+  <div class="pk-pane" data-pk="ansys"><section class="picker" id="picker-ansys" aria-labelledby="pk-title-ansys">
+<style>
+.picker{margin:22px 0;padding:18px 20px 20px;border:1px solid var(--line);
+border-radius:var(--radius,10px);background:var(--panel,#161c24)}
+.picker h2{margin:0 0 6px;font-size:17px;font-weight:600;color:var(--text)}
+.picker .pk-lead{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:var(--muted)}.picker .pk-cases{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line-soft,#2a323d);border-radius:8px;background:var(--panel-2,#1a212b)}.picker .pk-cases ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--muted)}.picker .pk-cases li{margin:0 0 4px}.picker .pk-cases-title{margin:0;font-size:13px;color:var(--text)}
+.pk-form{display:grid;gap:14px}
+.pk-q{margin:0;padding:0;border:0;min-width:0}
+.pk-q legend{padding:0;margin:0 0 7px;font-size:13px;font-weight:600;color:var(--text)}
+.pk-q .pk-hint{margin-left:6px;font-weight:400;color:var(--muted)}
+.pk-opts{display:flex;flex-wrap:wrap;gap:7px}
+.pk-opt{font:inherit;font-size:13px;line-height:1.3;padding:7px 12px;cursor:pointer;
+color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;
+transition:border-color .15s,background .15s,color .15s}
+.pk-opt:hover{border-color:var(--accent)}
+.pk-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-opt[aria-pressed="true"]{border-color:var(--accent);
+background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--text)}
+.pk-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:2px}
+.pk-btn{font:inherit;font-size:13.5px;font-weight:600;padding:8px 16px;cursor:pointer;
+border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent,#0b0f14)}
+.pk-btn:hover{filter:brightness(1.08)}
+.pk-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.pk-progress{font-size:12.5px;color:var(--muted)}
+.pk-result{display:grid;gap:10px;margin-top:14px}
+.pk-result:empty{margin-top:0}
+.pk-card{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:9px;
+border-left:3px solid var(--accent);background:color-mix(in srgb,var(--panel,#161c24) 92%,#000)}
+.pk-card-title{margin:0 0 4px;font-size:14px;font-weight:600;line-height:1.3}
+.pk-card-title a{color:var(--accent);text-decoration:none}
+.pk-card-title a:hover{text-decoration:underline}
+.pk-card-title a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-card-why{margin:0;font-size:13px;line-height:1.5;color:var(--text)}
+.pk-card-meta{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+.pk-note{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.pk-note-empty{color:var(--text)}
+@media (max-width:560px){.picker{padding:15px 14px 16px}.pk-opt{font-size:12.5px}}
+</style>
+<h3 id="pk-title-ansys">ANSYS: подбор модуля</h3>
+<p class="pk-lead">Ответьте на два вопроса — покажем все подходящие <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">инструменты</span> и по одной фразе, почему каждый подходит. Третий — про допущения, его можно пропустить.</p>
+<form class="pk-form" onsubmit="return false">
+<fieldset class="pk-q">
+<legend>1. Какая нагрузка?</legend>
+<div class="pk-opts">
+<button type="button" class="pk-opt" data-group="load" data-tags="static" aria-pressed="false">Постоянная</button>
+<button type="button" class="pk-opt" data-group="load" data-tags="cyclic" aria-pressed="false">Вибрация / циклы</button>
+<button type="button" class="pk-opt" data-group="load" data-tags="impact" aria-pressed="false">Удар / взрыв</button>
+<button type="button" class="pk-opt" data-group="load" data-tags="thermal" aria-pressed="false">Нагрев</button>
+<button type="button" class="pk-opt" data-group="load" data-tags="flow" aria-pressed="false">Поток жидкости или газа</button>
+<button type="button" class="pk-opt" data-group="load" data-tags="em" aria-pressed="false">Электромагнитное поле</button>
+</div>
+</fieldset>
+<fieldset class="pk-q">
+<legend>2. Что нужно получить?</legend>
+<div class="pk-opts">
+<button type="button" class="pk-opt" data-group="out" data-tags="strength" aria-pressed="false">Напряжения / запас</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="frequencies" aria-pressed="false">Частоты и формы</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="temps" aria-pressed="false">Температуры</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="flowrate" aria-pressed="false">Расход / напор / КПД</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="fields" aria-pressed="false">Распределение по модели</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="life" aria-pressed="false">Ресурс / надёжность</button>
+</div>
+</fieldset>
+<fieldset class="pk-q">
+<legend>3. Допущения</legend>
+<div class="pk-opts">
+<button type="button" class="pk-opt" data-group="limit" data-tags="linear" aria-pressed="false">Только линейная модель</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="contact" aria-pressed="false">Есть контакт</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="large" aria-pressed="false">Нелинейность / пластичность</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="mesh,geometry" aria-pressed="false">Нужна подготовка сетки</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="" aria-pressed="false">Без ограничений</button>
+</div>
+</fieldset>
+<div class="pk-actions">
+<button type="button" class="pk-btn pk-go" aria-disabled="true" disabled>Подобрать</button>
+<button type="button" class="pk-btn pk-btn-ghost pk-reset" aria-disabled="true" disabled>Сбросить</button>
+<span class="pk-progress" aria-hidden="true">отвечено 0 из 3</span>
+</div>
+</form>
+<div class="pk-result" role="region" aria-label="Результат подбора" aria-live="polite" aria-atomic="true"><p class="pk-note">Например: Удар / взрыв + <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">Напряжения</span> → Explicit Dynamics, «волна доходит за микросекунды».</p><p class="pk-note">Обычный путь: Engineering Data → Geometry → Model → Setup → Solution → Results</p><div class="pk-cases"><p class="pk-cases-title">Как это обычно делают:</p><ul><li><b>Опора мягкой посадки</b> — Static Structural → Explicit Dynamics</li><li><b>Тепловой режим CubeSat</b> — Steady-State Thermal → Transient Thermal → Thermal-Electric → Icepak</li><li><b>Вал и корпус редуктора</b> — Static Structural → Modal → Harmonic Response</li></ul></div></div>
+<script type="application/json" class="picker-data" data-pick="ansys" id="picker-data-ansys">{"questions": [{"id": "load", "q": "Какая нагрузка?", "options": [{"id": "static", "label": "Постоянная", "tags": ["static"]}, {"id": "cyclic", "label": "Вибрация / циклы", "tags": ["cyclic"]}, {"id": "impact", "label": "Удар / взрыв", "tags": ["impact"]}, {"id": "thermal", "label": "Нагрев", "tags": ["thermal"]}, {"id": "flow", "label": "Поток жидкости или газа", "tags": ["flow"]}, {"id": "em", "label": "Электромагнитное поле", "tags": ["em"]}]}, {"id": "out", "q": "Что нужно получить?", "options": [{"id": "strength", "label": "Напряжения / запас", "tags": ["strength"]}, {"id": "frequencies", "label": "Частоты и формы", "tags": ["frequencies"]}, {"id": "temps", "label": "Температуры", "tags": ["temps"]}, {"id": "flowrate", "label": "Расход / напор / КПД", "tags": ["flowrate"]}, {"id": "fields", "label": "Распределение по модели", "tags": ["fields"]}, {"id": "life", "label": "Ресурс / надёжность", "tags": ["life"]}]}, {"id": "limit", "q": "Допущения", "options": [{"id": "linear", "label": "Только линейная модель", "tags": ["linear"]}, {"id": "contact", "label": "Есть контакт", "tags": ["contact"]}, {"id": "large", "label": "Нелинейность / пластичность", "tags": ["large"]}, {"id": "geometry", "label": "Нужна подготовка сетки", "tags": ["mesh", "geometry"]}, {"id": "none", "label": "Без ограничений", "tags": []}]}], "modules": {"ansys/static-structural": {"title": "Static Structural", "tags": ["static", "strength", "contact", "large", "linear"], "why": "напряжения и перемещения при постоянной нагрузке; держит контакт и большие деформации"}, "ansys/modal": {"title": "Modal", "tags": ["frequencies", "linear"], "why": "собственные частоты и формы колебаний — паспорт динамики детали"}, "ansys/transient-structural": {"title": "Transient Structural", "tags": ["impact", "strength", "contact", "large"], "why": "неявная динамика во времени: удар без разрушения, контакт меняется по ходу движения"}, "ansys/harmonic-response": {"title": "Harmonic Response", "tags": ["cyclic", "frequencies"], "why": "установившийся отклик на синусоидальную нагрузку: амплитуды, фазы, резонансные пики"}, "ansys/steady-state-thermal": {"title": "Steady-State Thermal", "tags": ["thermal", "temps", "linear"], "why": "установившееся поле температуры, тепловые потоки и градиенты"}, "ansys/transient-thermal": {"title": "Transient Thermal", "tags": ["thermal", "temps"], "why": "температура как функция времени: прогрев, остывание, термоцикл"}, "ansys/thermal-electric": {"title": "Thermal-Electric", "tags": ["thermal", "em", "temps"], "why": "джоулев нагрев: ток, сопротивление и температура решаются совместно"}, "ansys/electric": {"title": "Electric", "tags": ["em", "fields", "linear"], "why": "электростатическое поле, ёмкости и запас по пробою изоляции"}, "ansys/fluent": {"title": "Fluent", "tags": ["flow", "flowrate", "fields", "thermal"], "why": "универсальное течение: расход, перепад давления, поля и сопряжённый теплообмен"}, "ansys/cfx": {"title": "CFX", "tags": ["flow", "flowrate", "fields"], "why": "стационарное течение с закруткой и интерфейсами ротор-статор: напор и КПД"}, "ansys/polyflow": {"title": "Polyflow", "tags": ["flow", "fields"], "why": "реология расплава и стекла: экструзия, раздув, вязкоупругое течение"}, "ansys/forte": {"title": "Forte", "tags": ["flow", "thermal", "fields"], "why": "рабочий цикл поршневого двигателя: впрыск, сгорание, давление по углу"}, "ansys/fensap-ice": {"title": "FENSAP-ICE", "tags": ["flow", "thermal", "fields"], "why": "обледенение в потоке: форма льда по времени и тепловой баланс поверхности"}, "ansys/aqwa": {"title": "Aqwa", "tags": ["flow", "fields"], "why": "качка и волны: гидродинамика плавучих объектов и нагрузки на связи"}, "ansys/acoustics": {"title": "Acoustics", "tags": ["frequencies", "fields"], "why": "распространение звука: звуковое давление, резонансы объёма, звукоизоляция"}, "ansys/injection-molding": {"title": "Injection Molding Data", "tags": ["strength"], "why": "перенос полей литья в прочностной расчёт: коробление и анизотропия волокон"}, "ansys/polyflow-blow": {"title": "Polyflow: Blow Molding и Extrusion", "tags": ["flow", "fields"], "why": "раздув и экструзия со свободной поверхностью: толщина стенки и напряжения"}, "ansys/turbogrid": {"title": "TurboGrid", "tags": ["mesh"], "why": "гексаэдрическая сетка межлопаточного канала по геометрии лопатки"}, "ansys/icem-cfd": {"title": "ICEM CFD", "tags": ["mesh"], "why": "ручная блочная сетка там, где автоматика не справляется: сопла, каналы, венцы"}, "ansys/meshing": {"title": "Ansys Meshing", "tags": ["mesh"], "why": "стандартная сетка Workbench для Fluent и Mechanical из одной схемы"}, "ansys/fluent-meshing": {"title": "Fluent Meshing", "tags": ["mesh"], "why": "полиэдральная сетка из грязного CAD: обёртка щелей, size field, пристеночные слои"}, "ansys/cfd-post": {"title": "CFD-Post", "tags": ["flow", "flowrate", "fields"], "why": "расход, перепад и картинки из уже посчитанного течения"}, "ansys/ensight": {"title": "EnSight", "tags": ["fields"], "why": "визуализация больших наборов: поля, частицы, анимация для отчёта"}, "ansys/speos": {"title": "Speos", "tags": ["fields"], "why": "трассировка лучей: освещённость, яркость и паразитные засветки"}, "ansys/lumerical-fdtd": {"title": "Lumerical FDTD", "tags": ["em", "fields"], "why": "волновая оптика: решение уравнений Максвелла во времени, потоки и S-параметры"}, "ansys/lumerical-mode": {"title": "Lumerical MODE", "tags": ["em", "fields", "frequencies"], "why": "моды волновода: профиль поля, neff, число мод и потери на изгибе"}, "ansys/lumerical-device": {"title": "Lumerical DEVICE", "tags": ["em", "thermal", "temps", "fields"], "why": "дрейф-диффузия и нагрев прибора: токи, вольт-амперные кривые, температура кристалла"}, "ansys/lumerical-interconnect": {"title": "Lumerical INTERCONNECT", "tags": ["em", "fields"], "why": "прохождение сигнала в фотонной схеме: глазковая диаграмма, BER, бюджет мощности"}, "ansys/designmodeler": {"title": "DesignModeler", "tags": ["geometry"], "why": "параметрическая геометрия с деревом операций и средней поверхностью"}, "ansys/spaceclaim": {"title": "SpaceClaim", "tags": ["geometry"], "why": "подготовка импорта под сетку: щели, фаски, средняя поверхность, общие границы"}, "ansys/discovery": {"title": "Ansys Discovery", "tags": ["geometry", "static", "frequencies", "thermal"], "why": "живой расчёт на упрощённой модели: сравнить варианты и выбрать направление"}, "ansys/system-coupling": {"title": "System Coupling", "tags": ["flow", "static", "fields"], "why": "FSI: обмен давлением и перемещениями между Fluent и Mechanical по шагам"}, "ansys/cad-interop": {"title": "CAD Configuration Manager", "tags": ["geometry"], "why": "мосты к CAD и параметры импорта геометрии"}, "ansys/mechanical-apdl": {"title": "Mechanical APDL", "tags": ["static", "strength", "frequencies", "thermal"], "why": "тот же решатель текстом команд: параметрические серии и нестандартные элементы"}, "ansys/external-data": {"title": "External Data", "tags": ["thermal", "static"], "why": "поле из файла как граничное условие: температура из CFD, давление, карта толщин"}, "ansys/external-model": {"title": "External Model", "tags": ["mesh"], "why": "передача готовой сетки между системами без повторного импорта геометрии"}, "ansys/coupled-field": {"title": "Coupled Field", "tags": ["thermal", "em", "static", "strength", "temps"], "why": "две физики на одной сетке: температура, напряжения, потенциал и плотность тока"}, "ansys/custom-systems": {"title": "Custom Systems", "tags": ["flow", "static", "thermal"], "why": "готовые цепочки FSI и thermal-stress из GlobalTemplates"}, "ansys/acoustics-systems": {"title": "Acoustic systems", "tags": ["frequencies", "fields", "static"], "why": "акустика в Mechanical: собственные частоты полости, SPL, передача через стенку"}, "ansys/aqwa-diffraction": {"title": "Hydrodynamic Diffraction", "tags": ["flow", "fields", "frequencies"], "why": "RAO и матрицы дифракции на регулярных волнах"}, "ansys/aqwa-response": {"title": "Hydrodynamic Response", "tags": ["flow", "fields", "impact"], "why": "движения и натяжения швартова по спектру волн во времени"}, "ansys/magnetostatic": {"title": "Magnetostatic", "tags": ["em", "fields"], "why": "магнитное поле постоянного тока: поток в сердечнике и сила на якорь"}, "ansys/structural-optimization": {"title": "Structural Optimization", "tags": ["static", "strength", "frequencies"], "why": "топология и форма: минимум массы при ограничении по напряжению или частоте"}, "ansys/explicit-dynamics": {"title": "Explicit Dynamics", "tags": ["impact", "large", "strength"], "why": "удар и смятие явной схемой: пик усилия, ход деформации, разрушение"}, "ansys/ls-dyna": {"title": "LS-DYNA", "tags": ["impact", "large", "strength"], "why": "краш-тест и разрыв связей: большие деформации и материалы Johnson-Cook"}, "ansys/autodyn": {"title": "Autodyn", "tags": ["impact", "large", "flow", "fields"], "why": "взрыв и проникание: ALE и SPH, давление, импульс, осколки"}, "ansys/motion": {"title": "Ansys Motion", "tags": ["cyclic", "impact", "strength"], "why": "динамика машины с податливыми телами: движение и напряжения в звеньях"}, "ansys/random-vibration": {"title": "Random Vibration", "tags": ["cyclic", "frequencies"], "why": "случайная вибрация по PSD: 1σ напряжения и вероятность превышения предела"}, "ansys/response-spectrum": {"title": "Response Spectrum", "tags": ["impact", "cyclic", "frequencies"], "why": "сейсмика и удар по спектру отклика: пиковые значения без истории времени"}, "ansys/eigenvalue-buckling": {"title": "Eigenvalue Buckling", "tags": ["static", "strength", "linear"], "why": "критическая сила и форма выпучивания стойки или оболочки"}, "ansys/substructure": {"title": "Substructure Generation", "tags": ["frequencies"], "why": "суперэлемент Craig-Bampton для повторных модальных и гармонических расчётов"}, "ansys/shape-optimization": {"title": "Shape Optimization", "tags": ["static", "strength", "frequencies"], "why": "снижение концентрации напряжений и уход от резонанса морфингом формы"}, "ansys/acp": {"title": "ACP", "tags": ["static", "strength"], "why": "слоистые композиты: выкладка, ориентации и критерии разрушения по слою"}, "ansys/additive": {"title": "Additive", "tags": ["thermal", "large", "strength", "temps"], "why": "печать металлом: температурная история, остаточные напряжения, коробление"}, "ansys/sherlock": {"title": "Sherlock", "tags": ["life", "thermal", "cyclic"], "why": "ресурс электронных сборок: термоциклы, вибрация, удар"}, "ansys/maxwell": {"title": "Maxwell", "tags": ["em", "fields", "thermal"], "why": "поле, сила и момент машины: индуктивность, потери, противо-ЭДС"}, "ansys/hfss": {"title": "HFSS", "tags": ["em", "fields", "frequencies"], "why": "СВЧ в частотной области: S-параметры, диаграмма направленности, экранирование"}, "ansys/siwave": {"title": "SIwave", "tags": ["em", "fields", "frequencies"], "why": "целостность питания и сигнала платы: импеданс PDN, резонансы плоскостей"}, "ansys/q3d": {"title": "Q3D Extractor", "tags": ["em", "fields"], "why": "паразитные R, L, C проводников и шин с готовой SPICE-моделью"}, "ansys/icepak": {"title": "Icepak", "tags": ["thermal", "flow", "temps", "fields"], "why": "тепло электронного блока: температуры кристаллов, расход воздуха, вентилятор"}, "ansys/electronics-reliability": {"title": "Electronics Reliability", "tags": ["life", "thermal", "cyclic"], "why": "ресурс паяных соединений при термоциклах, вибрации и ударе"}, "ansys/turbomachinery": {"title": "Turbomachinery Fluid Flow", "tags": ["flow", "flowrate", "fields"], "why": "3D расчёт колеса: поле течения, напор и КПД на режиме"}, "ansys/throughflow": {"title": "Throughflow (Vista TF)", "tags": ["flow", "flowrate"], "why": "осесимметричная ступень за секунды: распределение по высоте и КПД"}, "ansys/bladegen": {"title": "BladeGen", "tags": ["geometry"], "why": "поверхность лопатки по сечениям: углы, толщина, закон крутки"}, "ansys/performance-map": {"title": "Performance Map", "tags": ["flowrate"], "why": "карта характеристик по уже посчитанным режимам с выгрузкой в CSV"}, "ansys/vista-tf": {"title": "Vista TF", "tags": ["flow", "flowrate"], "why": "быстрая оценка колеса по корреляциям потерь, погрешность КПД 2–3 пункта"}, "ansys/vista-cpd": {"title": "Vista CPD", "tags": ["flow", "flowrate"], "why": "обратный расчёт насоса: диаметр, число лопаток и углы по расходу и напору"}, "ansys/vista-rtd": {"title": "Vista RTD", "tags": ["flow", "flowrate"], "why": "одномерное проектирование радиальной турбины по расходу и степени расширения"}, "ansys/vista-suite": {"title": "Vista CCD и Vista AFD", "tags": ["flow", "flowrate"], "why": "1D оценка центробежного компрессора и осевого вентилятора до 3D"}}, "rule": "По одному варианту в каждом вопросе. Третий вопрос — про допущения, его можно пропустить.", "example": "Например: Удар / взрыв + Напряжения → Explicit Dynamics, «волна доходит за микросекунды»."}</script>
+<script data-pick="ansys">
+(function () {
+  // На главной три пикера в одной странице: id различаются суффиксом
+  // программы, иначе второй и третий читают данные первого.
+  var ID = document.currentScript && document.currentScript.getAttribute('data-pick') || '';
+  var root = document.getElementById('picker' + (ID ? '-' + ID : ''));
+  if (!root) return;
+  var dataEl = document.getElementById('picker-data' + (ID ? '-' + ID : ''));
+  if (!dataEl) return;
+  var data;
+  try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+  if (!data || !data.questions || !data.modules) return;
+
+  var groups = data.questions.map(function (q) { return q.id; });
+  var state = {};
+  var out = root.querySelector('.pk-result');
+  var progress = root.querySelector('.pk-progress');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c];
+    });
+  }
+
+  function answeredGroups() {
+    return groups.filter(function (g) { return state[g] && state[g].length; });
+  }
+
+  function updateProgress() {
+    var n = answeredGroups().length;
+    if (progress) progress.textContent = 'отвечено ' + n + ' из ' + groups.length;
+    // Правило видно на кнопке, а не только в мелком счётчике: два первых
+    // вопроса обязательны, третий (допущения) можно пропустить.
+    var ready = !!state[groups[0]] && !!state[groups[1]];
+    var go = root.querySelector('.pk-go');
+    if (go) {
+      go.disabled = !ready;
+      go.setAttribute('aria-disabled', ready ? 'false' : 'true');
+      go.title = ready ? '' : 'Выберите нагрузку и результат';
+    }
+    var rs = root.querySelector('.pk-reset');
+    if (rs) {
+      rs.disabled = n === 0;
+      rs.setAttribute('aria-disabled', n === 0 ? 'true' : 'false');
+    }
+  }
+
+  var PRODUCT_NAMES = {ansys: 'ANSYS', kicad: 'KiCad', knime: 'KNIME'};
+
+  function card(row, label) {
+    var href = 'modules/' + row.key + '.html';
+    var meta = label;
+    if (row.matched && row.matched.length) meta += ' · совпало: ' + row.matched.join(', ');
+    if (row.extra && row.extra.length) meta += ' · ещё: ' + row.extra.join(', ');
+    var product = String(row.key).split('/')[0];
+    meta += ' · ' + (PRODUCT_NAMES[product] || product);
+    return '<article class="pk-card">' +
+      '<h3 class="pk-card-title"><a href="' + esc(href) + '">' + esc(row.title) + '</a></h3>' +
+      '<p class="pk-card-why">' + esc(row.why) + '</p>' +
+      '<p class="pk-card-meta">' + esc(meta) + '</p>' +
+      '</article>';
+  }
+
+  // Задачу решает цепочка узлов, а не один модуль: для каждого ответа берём
+  // модуль с наибольшим числом совпавших тегов этой группы.
+  function chain() {
+    var parts = [];
+    groups.forEach(function (g) {
+      var want = state[g] || [];
+      if (!want.length) return;
+      var best = null, bestScore = 0;
+      Object.keys(data.modules).forEach(function (key) {
+        var m = data.modules[key] || {}, tags = m.tags || [];
+        var hit = want.filter(function (t) { return tags.indexOf(t) >= 0; }).length;
+        if (hit > bestScore) { bestScore = hit; best = {key: key, title: m.title || key}; }
+      });
+      if (best && bestScore) parts.push(best.title);
+    });
+    if (parts.length < 2) return '';
+    return '<p class="pk-note pk-chain">Собрать цепочкой: ' + parts.join(' → ') + '.</p>';
+  }
+
+  // Список результатов — своя прокрутка высотой в блок из четырёх модулей
+  // (добавки владельца 22:25, п.5). Без ограничения на задачу с сотней
+  // совпадений страница уезжала на несколько экранов.
+  var CLAMP_N = 4;
+  function clampResults(box) {
+    box.removeAttribute('data-clamp');
+    box.style.maxHeight = '';
+    box.style.overflowY = '';
+    var cards = box.querySelectorAll('.pk-card');
+    if (cards.length <= CLAMP_N) return;
+    var r0 = cards[0].getBoundingClientRect();
+    var rN = cards[CLAMP_N - 1].getBoundingClientRect();
+    var block = Math.round(rN.bottom - r0.top);   // высота блока из четырёх карточек с зазорами
+    var pad = Math.round(r0.top - box.getBoundingClientRect().top);
+    box.style.maxHeight = (block + pad) + 'px';
+    box.style.overflowY = 'auto';
+    box.style.overscrollBehavior = 'contain';
+    box.setAttribute('data-clamp', String(block));
+  }
+
+  function pick() {
+    // Третий вопрос — про допущения: без него подбор идёт по двум первым.
+    var required = groups.slice(0, 2);
+    var missing = required.filter(function (g) { return !state[g] || !state[g].length; });
+    if (missing.length) {
+      out.innerHTML = '<p class="pk-note">Ответьте на вопросы выше — не хватает ' +
+        missing.length + '.</p>';
+      return;
+    }
+    var rows = Object.keys(data.modules).map(function (key, i) {
+      var m = data.modules[key] || {};
+      var tags = m.tags || [];
+      var score = 0, groupsHit = 0, matched = [];
+      groups.forEach(function (g) {
+        var want = state[g] || [];
+        var hitTags = want.filter(function (t) {
+          return tags.indexOf(t) >= 0 && matched.indexOf(t) < 0;
+        });
+        if (hitTags.length) groupsHit += 1;
+        score += hitTags.length;
+        matched = matched.concat(hitTags);
+      });
+      return {key: key, title: m.title || key, why: m.why || '',
+              score: score, groupsHit: groupsHit, matched: matched,
+              extra: tags.filter(function (t) { return matched.indexOf(t) < 0; }).slice(0, 3),
+              order: i};
+    });
+    rows.sort(function (a, b) {
+      return b.groupsHit - a.groupsHit || b.score - a.score || a.order - b.order;
+    });
+    var answered = answeredGroups().length;
+    var full = rows.filter(function (r) { return r.groupsHit === answered; });
+    if (!full.length) {
+      out.innerHTML = '<p class="pk-note pk-note-empty">Точного попадания нет. Ниже — модули, которые закрывают больше всего ваших ответов.</p>' +
+        rows.slice(0, 3).map(function (r) { return card(r, 'закрывает ' + r.groupsHit + ' из ' + answered + ' ответов'); }).join('') +
+        chain();
+      clampResults(out);
+      return;
+    }
+    out.innerHTML = '<p class="pk-note">Подошло ' + full.length + ' — показаны все ' +
+      full.length + '.</p>' +
+      full.map(function (r) {
+        var label = 'закрывает ' + r.groupsHit + ' из ' + answered + ' ответов';
+        return card(r, label);
+      }).join('');
+    clampResults(out);
+  }
+
+  Array.prototype.forEach.call(root.querySelectorAll('.pk-opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var g = btn.getAttribute('data-group');
+      Array.prototype.forEach.call(root.querySelectorAll('.pk-opt[data-group="' + g + '"]'), function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      state[g] = (btn.getAttribute('data-tags') || '').split(',').filter(Boolean);
+      updateProgress();
+    });
+  });
+
+  var go = root.querySelector('.pk-go');
+  if (go) go.addEventListener('click', pick);
+
+  var reset = root.querySelector('.pk-reset');
+  if (reset) reset.addEventListener('click', function () {
+    state = {};
+    Array.prototype.forEach.call(root.querySelectorAll('.pk-opt'), function (b) {
+      b.setAttribute('aria-pressed', 'false');
+    });
+    out.innerHTML = data.example ? '<p class="pk-note">' + esc(data.example) + '</p>' : '';
+    updateProgress();
+  });
+
+  updateProgress();
+})();
+</script>
+</section></div>
+  <div class="pk-pane" data-pk="kicad" hidden><section class="picker" id="picker-kicad" aria-labelledby="pk-title-kicad">
+<style>
+.picker{margin:22px 0;padding:18px 20px 20px;border:1px solid var(--line);
+border-radius:var(--radius,10px);background:var(--panel,#161c24)}
+.picker h2{margin:0 0 6px;font-size:17px;font-weight:600;color:var(--text)}
+.picker .pk-lead{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:var(--muted)}.picker .pk-cases{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line-soft,#2a323d);border-radius:8px;background:var(--panel-2,#1a212b)}.picker .pk-cases ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--muted)}.picker .pk-cases li{margin:0 0 4px}.picker .pk-cases-title{margin:0;font-size:13px;color:var(--text)}
+.pk-form{display:grid;gap:14px}
+.pk-q{margin:0;padding:0;border:0;min-width:0}
+.pk-q legend{padding:0;margin:0 0 7px;font-size:13px;font-weight:600;color:var(--text)}
+.pk-q .pk-hint{margin-left:6px;font-weight:400;color:var(--muted)}
+.pk-opts{display:flex;flex-wrap:wrap;gap:7px}
+.pk-opt{font:inherit;font-size:13px;line-height:1.3;padding:7px 12px;cursor:pointer;
+color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;
+transition:border-color .15s,background .15s,color .15s}
+.pk-opt:hover{border-color:var(--accent)}
+.pk-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-opt[aria-pressed="true"]{border-color:var(--accent);
+background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--text)}
+.pk-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:2px}
+.pk-btn{font:inherit;font-size:13.5px;font-weight:600;padding:8px 16px;cursor:pointer;
+border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent,#0b0f14)}
+.pk-btn:hover{filter:brightness(1.08)}
+.pk-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.pk-progress{font-size:12.5px;color:var(--muted)}
+.pk-result{display:grid;gap:10px;margin-top:14px}
+.pk-result:empty{margin-top:0}
+.pk-card{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:9px;
+border-left:3px solid var(--accent);background:color-mix(in srgb,var(--panel,#161c24) 92%,#000)}
+.pk-card-title{margin:0 0 4px;font-size:14px;font-weight:600;line-height:1.3}
+.pk-card-title a{color:var(--accent);text-decoration:none}
+.pk-card-title a:hover{text-decoration:underline}
+.pk-card-title a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-card-why{margin:0;font-size:13px;line-height:1.5;color:var(--text)}
+.pk-card-meta{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+.pk-note{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.pk-note-empty{color:var(--text)}
+@media (max-width:560px){.picker{padding:15px 14px 16px}.pk-opt{font-size:12.5px}}
+</style>
+<h3 id="pk-title-kicad">KiCad: подбор редактора</h3>
+<p class="pk-lead">Ответьте на два вопроса — покажем все подходящие <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">инструменты</span> и по одной фразе, почему каждый подходит. Третий — про допущения, его можно пропустить.</p>
+<form class="pk-form" onsubmit="return false">
+<fieldset class="pk-q">
+<legend>1. Что делаете?</legend>
+<div class="pk-opts">
+<button type="button" class="pk-opt" data-group="job" data-tags="трассировка,медь" aria-pressed="false">Развожу плату</button>
+<button type="button" class="pk-opt" data-group="job" data-tags="схема,netlist" aria-pressed="false">Рисую схему</button>
+<button type="button" class="pk-opt" data-group="job" data-tags="3d,корпус,step" aria-pressed="false">Готовлю корпус и 3D</button>
+<button type="button" class="pk-opt" data-group="job" data-tags="drc,erc" aria-pressed="false">Проверяю правила</button>
+<button type="button" class="pk-opt" data-group="job" data-tags="gerber,сверление,производство" aria-pressed="false">Выпускаю на производство</button>
+<button type="button" class="pk-opt" data-group="job" data-tags="python,cli,автоматизация" aria-pressed="false">Строю автоматизацию</button>
+</div>
+</fieldset>
+<fieldset class="pk-q">
+<legend>2. Что на выходе?</legend>
+<div class="pk-opts">
+<button type="button" class="pk-opt" data-group="out" data-tags="gerber,сверление" aria-pressed="false">Gerber и сверловка</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="3d,step,корпус" aria-pressed="false">3D-модель</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="netlist,выводы" aria-pressed="false">Список соединений</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="библиотека,символ,посадочное место" aria-pressed="false">Библиотека компонентов</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="drc,erc,проверка" aria-pressed="false">Отчёт проверки</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="spice,ачх,аналог" aria-pressed="false">Кривая АЧХ</button>
+</div>
+</fieldset>
+<fieldset class="pk-q">
+<legend>3. Где узкое место?</legend>
+<div class="pk-opts">
+<button type="button" class="pk-opt" data-group="limit" data-tags="трассировка,медь" aria-pressed="false">Ручная трассировка</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="библиотеки,пути,fp-lib-table" aria-pressed="false">Порядок в библиотеках</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="drc,erc,проверка" aria-pressed="false">Ошибки ловятся поздно</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="проект,архив" aria-pressed="false">Передача проекта</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="расчёт,ширина,импеданс" aria-pressed="false">Параметры считаю вручную</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="cli,ci,экспорт" aria-pressed="false">Сборка без человека</button>
+</div>
+</fieldset>
+<div class="pk-actions">
+<button type="button" class="pk-btn pk-go" aria-disabled="true" disabled>Подобрать</button>
+<button type="button" class="pk-btn pk-btn-ghost pk-reset" aria-disabled="true" disabled>Сбросить</button>
+<span class="pk-progress" aria-hidden="true">отвечено 0 из 3</span>
+</div>
+</form>
+<div class="pk-result" role="region" aria-label="Результат подбора" aria-live="polite" aria-atomic="true"><p class="pk-note">Например: развожу плату + Gerber и сверловка + ручная трассировка → Pcbnew, «медь и DRC в одном окне».</p><p class="pk-note">Обычный путь: Схема → ERC → Посадочные места → Трассировка → DRC → Выпуск</p><div class="pk-cases"><p class="pk-cases-title">Как это обычно делают:</p><ul><li><b>Плата на STM32</b> — Eeschema → Footprint Editor → Pcbnew → Plot / Export</li></ul></div></div>
+<script type="application/json" class="picker-data" data-pick="kicad" id="picker-data-kicad">{"questions": [{"id": "job", "q": "Что делаете?", "options": [{"id": "route", "label": "Развожу плату", "tags": ["трассировка", "медь"]}, {"id": "scheme", "label": "Рисую схему", "tags": ["схема", "netlist"]}, {"id": "mech", "label": "Готовлю корпус и 3D", "tags": ["3d", "корпус", "step"]}, {"id": "check", "label": "Проверяю правила", "tags": ["drc", "erc"]}, {"id": "fab", "label": "Выпускаю на производство", "tags": ["gerber", "сверление", "производство"]}, {"id": "auto", "label": "Строю автоматизацию", "tags": ["python", "cli", "автоматизация"]}]}, {"id": "out", "q": "Что на выходе?", "options": [{"id": "gerber", "label": "Gerber и сверловка", "tags": ["gerber", "сверление"]}, {"id": "model3d", "label": "3D-модель", "tags": ["3d", "step", "корпус"]}, {"id": "netlist", "label": "Список соединений", "tags": ["netlist", "выводы"]}, {"id": "lib", "label": "Библиотека компонентов", "tags": ["библиотека", "символ", "посадочное место"]}, {"id": "report", "label": "Отчёт проверки", "tags": ["drc", "erc", "проверка"]}, {"id": "curve", "label": "Кривая АЧХ", "tags": ["spice", "ачх", "аналог"]}]}, {"id": "limit", "q": "Где узкое место?", "options": [{"id": "manual", "label": "Ручная трассировка", "tags": ["трассировка", "медь"]}, {"id": "libs", "label": "Порядок в библиотеках", "tags": ["библиотеки", "пути", "fp-lib-table"]}, {"id": "late", "label": "Ошибки ловятся поздно", "tags": ["drc", "erc", "проверка"]}, {"id": "handover", "label": "Передача проекта", "tags": ["проект", "архив"]}, {"id": "math", "label": "Параметры считаю вручную", "tags": ["расчёт", "ширина", "импеданс"]}, {"id": "ci", "label": "Сборка без человека", "tags": ["cli", "ci", "экспорт"]}]}], "modules": {"kicad/eeschema": {"title": "Eeschema", "tags": ["схема", "netlist", "erc", "символы", "аналог", "библиотека", "библиотеки", "выводы", "проверка", "символ"], "why": "рисует схему и отдаёт netlist, по которому плата получает связи"}, "kicad/symeditor": {"title": "Symbol Editor", "tags": ["символ", "библиотека", "выводы", "уго", "erc", "библиотеки", "посадочное место", "схема"], "why": "символ и его выводы для библиотеки — то УГО, что ставится на схему"}, "kicad/pcbnew": {"title": "Pcbnew", "tags": ["плата", "трассировка", "медь", "drc", "3d", "gerber", "netlist", "step", "посадочное место", "проверка", "проект", "сверление", "схема", "ширина", "экспорт"], "why": "раскладка и трассировка платы: медь, слои, переходные, DRC по ходу"}, "kicad/fpeditor": {"title": "Footprint Editor", "tags": ["посадочное место", "площадки", "courtyard", "3d", "step", "библиотека", "библиотеки", "выводы", "корпус"], "why": "посадочное место под корпус детали: площадки, courtyard, привязка 3D"}, "kicad/3dviewer": {"title": "3D Viewer", "tags": ["3d", "компоновка", "step", "корпус", "библиотека", "библиотеки", "посадочное место"], "why": "плата в 3D: проверить компоновку и посадку в корпус по STEP"}, "kicad/gerbview": {"title": "GerbView", "tags": ["gerber", "сверление", "фабрика", "проверка", "архив", "проект", "производство"], "why": "просмотр Gerber и сверловки перед отправкой — что реально уйдёт на фабрику"}, "kicad/calculator": {"title": "PCB Calculator", "tags": ["расчёт", "ширина", "импеданс", "зазор", "медь"], "why": "ширина дорожки по току, зазор, импеданс линии — стартовые числа для правил"}, "kicad/plugin-manager": {"title": "Plugin and Content Manager", "tags": ["плагины", "pcm", "библиотеки", "темы", "библиотека", "посадочное место", "проект", "символ"], "why": "ставит плагины, темы и библиотеки из PCM в одном месте"}, "kicad/kicad-cli": {"title": "kicad-cli", "tags": ["cli", "ci", "экспорт", "drc", "erc", "gerber", "netlist", "step", "архив", "проверка", "проект", "производство", "сверление", "схема"], "why": "экспорт и DRC из командной строки — сборка в CI без открытия окон"}, "kicad/python-api": {"title": "Python API", "tags": ["python", "api", "автоматизация", "pcbnew", "схема"], "why": "скрипты на pcbnew: массовые правки платы и своя автоматизация"}, "kicad/board-setup": {"title": "Board Setup", "tags": ["правила", "стек", "net class", "drc", "импеданс", "медь", "производство", "пути", "расчёт", "ширина"], "why": "правила платы: стек слоёв, net class, зазоры — то, чем живёт DRC"}, "kicad/plot-export": {"title": "Plot / Export", "tags": ["gerber", "сверление", "экспорт", "производство", "step", "архив"], "why": "Gerber, сверловка и файлы для производства одним диалогом"}, "kicad/library-tables": {"title": "Library Tables", "tags": ["библиотеки", "пути", "fp-lib-table", "sym-lib-table", "библиотека", "посадочное место", "проект", "символ"], "why": "fp-lib-table и sym-lib-table: какие библиотеки видит проект и откуда"}, "kicad/project-manager": {"title": "Project Manager", "tags": ["проект", "erc", "drc", "архив", "библиотека", "библиотеки", "схема"], "why": "проект целиком: файлы, ERC и DRC, архив для передачи"}, "kicad/spice-simulator": {"title": "SPICE-симулятор", "tags": ["spice", "схема", "ачх", "аналог"], "why": "аналоговая симуляция: АЧХ и рабочая точка до пайки"}}, "rule": "По одному варианту в каждом вопросе. Третий вопрос — про узкое место, если его нет, берите то, что ближе к вашей работе.", "example": "Например: развожу плату + Gerber и сверловка + ручная трассировка → Pcbnew, «медь и DRC в одном окне»."}</script>
+<script data-pick="kicad">
+(function () {
+  // На главной три пикера в одной странице: id различаются суффиксом
+  // программы, иначе второй и третий читают данные первого.
+  var ID = document.currentScript && document.currentScript.getAttribute('data-pick') || '';
+  var root = document.getElementById('picker' + (ID ? '-' + ID : ''));
+  if (!root) return;
+  var dataEl = document.getElementById('picker-data' + (ID ? '-' + ID : ''));
+  if (!dataEl) return;
+  var data;
+  try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+  if (!data || !data.questions || !data.modules) return;
+
+  var groups = data.questions.map(function (q) { return q.id; });
+  var state = {};
+  var out = root.querySelector('.pk-result');
+  var progress = root.querySelector('.pk-progress');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c];
+    });
+  }
+
+  function answeredGroups() {
+    return groups.filter(function (g) { return state[g] && state[g].length; });
+  }
+
+  function updateProgress() {
+    var n = answeredGroups().length;
+    if (progress) progress.textContent = 'отвечено ' + n + ' из ' + groups.length;
+    // Правило видно на кнопке, а не только в мелком счётчике: два первых
+    // вопроса обязательны, третий (допущения) можно пропустить.
+    var ready = !!state[groups[0]] && !!state[groups[1]];
+    var go = root.querySelector('.pk-go');
+    if (go) {
+      go.disabled = !ready;
+      go.setAttribute('aria-disabled', ready ? 'false' : 'true');
+      go.title = ready ? '' : 'Выберите нагрузку и результат';
+    }
+    var rs = root.querySelector('.pk-reset');
+    if (rs) {
+      rs.disabled = n === 0;
+      rs.setAttribute('aria-disabled', n === 0 ? 'true' : 'false');
+    }
+  }
+
+  var PRODUCT_NAMES = {ansys: 'ANSYS', kicad: 'KiCad', knime: 'KNIME'};
+
+  function card(row, label) {
+    var href = 'modules/' + row.key + '.html';
+    var meta = label;
+    if (row.matched && row.matched.length) meta += ' · совпало: ' + row.matched.join(', ');
+    if (row.extra && row.extra.length) meta += ' · ещё: ' + row.extra.join(', ');
+    var product = String(row.key).split('/')[0];
+    meta += ' · ' + (PRODUCT_NAMES[product] || product);
+    return '<article class="pk-card">' +
+      '<h3 class="pk-card-title"><a href="' + esc(href) + '">' + esc(row.title) + '</a></h3>' +
+      '<p class="pk-card-why">' + esc(row.why) + '</p>' +
+      '<p class="pk-card-meta">' + esc(meta) + '</p>' +
+      '</article>';
+  }
+
+  // Задачу решает цепочка узлов, а не один модуль: для каждого ответа берём
+  // модуль с наибольшим числом совпавших тегов этой группы.
+  function chain() {
+    var parts = [];
+    groups.forEach(function (g) {
+      var want = state[g] || [];
+      if (!want.length) return;
+      var best = null, bestScore = 0;
+      Object.keys(data.modules).forEach(function (key) {
+        var m = data.modules[key] || {}, tags = m.tags || [];
+        var hit = want.filter(function (t) { return tags.indexOf(t) >= 0; }).length;
+        if (hit > bestScore) { bestScore = hit; best = {key: key, title: m.title || key}; }
+      });
+      if (best && bestScore) parts.push(best.title);
+    });
+    if (parts.length < 2) return '';
+    return '<p class="pk-note pk-chain">Собрать цепочкой: ' + parts.join(' → ') + '.</p>';
+  }
+
+  // Список результатов — своя прокрутка высотой в блок из четырёх модулей
+  // (добавки владельца 22:25, п.5). Без ограничения на задачу с сотней
+  // совпадений страница уезжала на несколько экранов.
+  var CLAMP_N = 4;
+  function clampResults(box) {
+    box.removeAttribute('data-clamp');
+    box.style.maxHeight = '';
+    box.style.overflowY = '';
+    var cards = box.querySelectorAll('.pk-card');
+    if (cards.length <= CLAMP_N) return;
+    var r0 = cards[0].getBoundingClientRect();
+    var rN = cards[CLAMP_N - 1].getBoundingClientRect();
+    var block = Math.round(rN.bottom - r0.top);   // высота блока из четырёх карточек с зазорами
+    var pad = Math.round(r0.top - box.getBoundingClientRect().top);
+    box.style.maxHeight = (block + pad) + 'px';
+    box.style.overflowY = 'auto';
+    box.style.overscrollBehavior = 'contain';
+    box.setAttribute('data-clamp', String(block));
+  }
+
+  function pick() {
+    // Третий вопрос — про допущения: без него подбор идёт по двум первым.
+    var required = groups.slice(0, 2);
+    var missing = required.filter(function (g) { return !state[g] || !state[g].length; });
+    if (missing.length) {
+      out.innerHTML = '<p class="pk-note">Ответьте на вопросы выше — не хватает ' +
+        missing.length + '.</p>';
+      return;
+    }
+    var rows = Object.keys(data.modules).map(function (key, i) {
+      var m = data.modules[key] || {};
+      var tags = m.tags || [];
+      var score = 0, groupsHit = 0, matched = [];
+      groups.forEach(function (g) {
+        var want = state[g] || [];
+        var hitTags = want.filter(function (t) {
+          return tags.indexOf(t) >= 0 && matched.indexOf(t) < 0;
+        });
+        if (hitTags.length) groupsHit += 1;
+        score += hitTags.length;
+        matched = matched.concat(hitTags);
+      });
+      return {key: key, title: m.title || key, why: m.why || '',
+              score: score, groupsHit: groupsHit, matched: matched,
+              extra: tags.filter(function (t) { return matched.indexOf(t) < 0; }).slice(0, 3),
+              order: i};
+    });
+    rows.sort(function (a, b) {
+      return b.groupsHit - a.groupsHit || b.score - a.score || a.order - b.order;
+    });
+    var answered = answeredGroups().length;
+    var full = rows.filter(function (r) { return r.groupsHit === answered; });
+    if (!full.length) {
+      out.innerHTML = '<p class="pk-note pk-note-empty">Точного попадания нет. Ниже — модули, которые закрывают больше всего ваших ответов.</p>' +
+        rows.slice(0, 3).map(function (r) { return card(r, 'закрывает ' + r.groupsHit + ' из ' + answered + ' ответов'); }).join('') +
+        chain();
+      clampResults(out);
+      return;
+    }
+    out.innerHTML = '<p class="pk-note">Подошло ' + full.length + ' — показаны все ' +
+      full.length + '.</p>' +
+      full.map(function (r) {
+        var label = 'закрывает ' + r.groupsHit + ' из ' + answered + ' ответов';
+        return card(r, label);
+      }).join('');
+    clampResults(out);
+  }
+
+  Array.prototype.forEach.call(root.querySelectorAll('.pk-opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var g = btn.getAttribute('data-group');
+      Array.prototype.forEach.call(root.querySelectorAll('.pk-opt[data-group="' + g + '"]'), function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      state[g] = (btn.getAttribute('data-tags') || '').split(',').filter(Boolean);
+      updateProgress();
+    });
+  });
+
+  var go = root.querySelector('.pk-go');
+  if (go) go.addEventListener('click', pick);
+
+  var reset = root.querySelector('.pk-reset');
+  if (reset) reset.addEventListener('click', function () {
+    state = {};
+    Array.prototype.forEach.call(root.querySelectorAll('.pk-opt'), function (b) {
+      b.setAttribute('aria-pressed', 'false');
+    });
+    out.innerHTML = data.example ? '<p class="pk-note">' + esc(data.example) + '</p>' : '';
+    updateProgress();
+  });
+
+  updateProgress();
+})();
+</script>
+</section></div>
+  <div class="pk-pane" data-pk="knime" hidden><section class="picker" id="picker-knime" aria-labelledby="pk-title-knime">
+<style>
+.picker{margin:22px 0;padding:18px 20px 20px;border:1px solid var(--line);
+border-radius:var(--radius,10px);background:var(--panel,#161c24)}
+.picker h2{margin:0 0 6px;font-size:17px;font-weight:600;color:var(--text)}
+.picker .pk-lead{margin:0 0 14px;font-size:13.5px;line-height:1.5;color:var(--muted)}.picker .pk-cases{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line-soft,#2a323d);border-radius:8px;background:var(--panel-2,#1a212b)}.picker .pk-cases ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--muted)}.picker .pk-cases li{margin:0 0 4px}.picker .pk-cases-title{margin:0;font-size:13px;color:var(--text)}
+.pk-form{display:grid;gap:14px}
+.pk-q{margin:0;padding:0;border:0;min-width:0}
+.pk-q legend{padding:0;margin:0 0 7px;font-size:13px;font-weight:600;color:var(--text)}
+.pk-q .pk-hint{margin-left:6px;font-weight:400;color:var(--muted)}
+.pk-opts{display:flex;flex-wrap:wrap;gap:7px}
+.pk-opt{font:inherit;font-size:13px;line-height:1.3;padding:7px 12px;cursor:pointer;
+color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;
+transition:border-color .15s,background .15s,color .15s}
+.pk-opt:hover{border-color:var(--accent)}
+.pk-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-opt[aria-pressed="true"]{border-color:var(--accent);
+background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--text)}
+.pk-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:2px}
+.pk-btn{font:inherit;font-size:13.5px;font-weight:600;padding:8px 16px;cursor:pointer;
+border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent,#0b0f14)}
+.pk-btn:hover{filter:brightness(1.08)}
+.pk-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.pk-progress{font-size:12.5px;color:var(--muted)}
+.pk-result{display:grid;gap:10px;margin-top:14px}
+.pk-result:empty{margin-top:0}
+.pk-card{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:9px;
+border-left:3px solid var(--accent);background:color-mix(in srgb,var(--panel,#161c24) 92%,#000)}
+.pk-card-title{margin:0 0 4px;font-size:14px;font-weight:600;line-height:1.3}
+.pk-card-title a{color:var(--accent);text-decoration:none}
+.pk-card-title a:hover{text-decoration:underline}
+.pk-card-title a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pk-card-why{margin:0;font-size:13px;line-height:1.5;color:var(--text)}
+.pk-card-meta{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+.pk-note{margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.pk-note-empty{color:var(--text)}
+@media (max-width:560px){.picker{padding:15px 14px 16px}.pk-opt{font-size:12.5px}}
+</style>
+<h3 id="pk-title-knime">KNIME: подбор узла</h3>
+<p class="pk-lead">Ответьте на два вопроса — покажем все подходящие <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">инструменты</span> и по одной фразе, почему каждый подходит. Третий — про допущения, его можно пропустить.</p>
+<form class="pk-form" onsubmit="return false">
+<fieldset class="pk-q">
+<legend>1. С чего начинаете?</legend>
+<div class="pk-opts">
+<button type="button" class="pk-opt" data-group="source" data-tags="excel,csv" aria-pressed="false">Таблица Excel или CSV</button>
+<button type="button" class="pk-opt" data-group="source" data-tags="sql,база данных" aria-pressed="false">База данных</button>
+<button type="button" class="pk-opt" data-group="source" data-tags="текст,токенизация" aria-pressed="false">Текст</button>
+<button type="button" class="pk-opt" data-group="source" data-tags="изображения,сегментация" aria-pressed="false">Картинки</button>
+<button type="button" class="pk-opt" data-group="source" data-tags="поток,mqtt" aria-pressed="false">Датчики и поток</button>
+<button type="button" class="pk-opt" data-group="source" data-tags="таблица,справочник" aria-pressed="false">Пустая таблица руками</button>
+<button type="button" class="pk-opt" data-group="source" data-tags="workflow,проект" aria-pressed="false">Готовый workflow уже есть</button>
+</div>
+</fieldset>
+<fieldset class="pk-q">
+<legend>2. Что нужно получить?</legend>
+<div class="pk-opts">
+<button type="button" class="pk-opt" data-group="out" data-tags="модели,кластеризация,кросс-валидация" aria-pressed="false">Обученная модель</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="графики,отчёт,box plot" aria-pressed="false">Отчёт и графики</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="пропуски,фильтр,отбор,заполнение,подготовка" aria-pressed="false">Очищенная таблица</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="hub,расписание,публикация" aria-pressed="false">Автоматический запуск</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="поиск,эмбеддинги,векторный поиск,llm" aria-pressed="false">Поиск по тексту</button>
+<button type="button" class="pk-opt" data-group="out" data-tags="ряды,прогноз,сглаживание" aria-pressed="false">Прогноз на будущее</button>
+</div>
+</fieldset>
+<fieldset class="pk-q">
+<legend>3. Что важно учесть?</legend>
+<div class="pk-opts">
+<button type="button" class="pk-opt" data-group="limit" data-tags="python,скрипт,java" aria-pressed="false">Свой код</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="узлы,конфигурация,метаузел" aria-pressed="false">Без программирования</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="поток,реальное время" aria-pressed="false">Данные идут непрерывно</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="график,визуализация,scatter" aria-pressed="false">Надо увидеть глазами</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="тесты,эталон" aria-pressed="false">Нужна воспроизводимость</button>
+<button type="button" class="pk-opt" data-group="limit" data-tags="hub,расписание,развёртывание" aria-pressed="false">Работа по расписанию</button>
+</div>
+</fieldset>
+<div class="pk-actions">
+<button type="button" class="pk-btn pk-go" aria-disabled="true" disabled>Подобрать</button>
+<button type="button" class="pk-btn pk-btn-ghost pk-reset" aria-disabled="true" disabled>Сбросить</button>
+<span class="pk-progress" aria-hidden="true">отвечено 0 из 3</span>
+</div>
+</form>
+<div class="pk-result" role="region" aria-label="Результат подбора" aria-live="polite" aria-atomic="true"><p class="pk-note">Например: <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблица</span> Excel + очищенная <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблица</span> + без программирования → Missing Value, «пропуски закрываются узлом, а не руками».</p><p class="pk-note">Обычный путь: Импорт → Очистка → Соединение → <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Модель</span> → Оценка → Вывод</p><div class="pk-cases"><p class="pk-cases-title">Как это обычно делают:</p><ul><li><b>Протоколы испытаний</b> — Узлы ввода-вывода → Преобразование <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблиц</span> → Пропуски → Обучение <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">моделей</span> → <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Визуализация</span></li></ul></div></div>
+<script type="application/json" class="picker-data" data-pick="knime" id="picker-data-knime">{"questions": [{"id": "source", "q": "С чего начинаете?", "options": [{"id": "table", "label": "Таблица Excel или CSV", "tags": ["excel", "csv"]}, {"id": "db", "label": "База данных", "tags": ["sql", "база данных"]}, {"id": "text", "label": "Текст", "tags": ["текст", "токенизация"]}, {"id": "images", "label": "Картинки", "tags": ["изображения", "сегментация"]}, {"id": "stream", "label": "Датчики и поток", "tags": ["поток", "mqtt"]}, {"id": "blank", "label": "Пустая таблица руками", "tags": ["таблица", "справочник"]}, {"id": "existing", "label": "Готовый workflow уже есть", "tags": ["workflow", "проект"]}]}, {"id": "out", "q": "Что нужно получить?", "options": [{"id": "model", "label": "Обученная модель", "tags": ["модели", "кластеризация", "кросс-валидация"]}, {"id": "report", "label": "Отчёт и графики", "tags": ["графики", "отчёт", "box plot"]}, {"id": "clean", "label": "Очищенная таблица", "tags": ["пропуски", "фильтр", "отбор", "заполнение", "подготовка"]}, {"id": "scheduled", "label": "Автоматический запуск", "tags": ["hub", "расписание", "публикация"]}, {"id": "find", "label": "Поиск по тексту", "tags": ["поиск", "эмбеддинги", "векторный поиск", "llm"]}, {"id": "forecast", "label": "Прогноз на будущее", "tags": ["ряды", "прогноз", "сглаживание"]}]}, {"id": "limit", "q": "Что важно учесть?", "options": [{"id": "code", "label": "Свой код", "tags": ["python", "скрипт", "java"]}, {"id": "nocode", "label": "Без программирования", "tags": ["узлы", "конфигурация", "метаузел"]}, {"id": "live", "label": "Данные идут непрерывно", "tags": ["поток", "реальное время"]}, {"id": "eyes", "label": "Надо увидеть глазами", "tags": ["график", "визуализация", "scatter"]}, {"id": "repeat", "label": "Нужна воспроизводимость", "tags": ["тесты", "эталон"]}, {"id": "schedule", "label": "Работа по расписанию", "tags": ["hub", "расписание", "развёртывание"]}]}], "modules": {"knime/workbench": {"title": "Workbench", "tags": ["workspace", "проект", "workflow", "knwf", "конфигурация", "поток", "узлы"], "why": "каталог проектов и workflow на диске: где лежит всё и как переносится .knwf"}, "knime/modern-ui": {"title": "Modern UI", "tags": ["интерфейс", "панели", "поиск", "вкладки", "workflow", "таблица", "узлы"], "why": "панели, вкладки и поиск в современном интерфейсе"}, "knime/workflow-editor": {"title": "Workflow Editor", "tags": ["полотно", "узлы", "порты", "связи", "workflow", "график", "графики", "поток", "таблица"], "why": "полотно, где узлы соединяются портами в поток"}, "knime/node-dialog": {"title": "Node Dialog", "tags": ["конфигурация", "предпросмотр", "переменные", "диалог", "csv", "поток", "таблица", "узлы", "фильтр"], "why": "настройка узла с предпросмотром результата до запуска"}, "knime/node-repository": {"title": "Node Repository", "tags": ["репозиторий", "категории", "поиск", "расширения", "график", "графики", "поток", "таблица", "узлы"], "why": "каталог узлов по категориям: найти и перетащить на полотно"}, "knime/metanodes-components": {"title": "Метаузлы и компоненты", "tags": ["метаузел", "компонент", "свёртка", "версии", "workflow", "поток", "проект", "узлы"], "why": "свернуть часть потока в метаузел или версионный компонент"}, "knime/io-nodes": {"title": "Узлы ввода-вывода", "tags": ["csv", "excel", "чтение", "запись", "файлы", "таблица", "узлы"], "why": "чтение и запись CSV, Excel и файлов — вход и выход потока"}, "knime/manipulation-nodes": {"title": "Преобразование таблиц", "tags": ["фильтр", "join", "groupby", "pivot", "сортировка", "box plot", "график", "графики", "отбор", "таблица"], "why": "фильтр, join, groupby, pivot — преобразование таблиц"}, "knime/string-nodes": {"title": "Строки и колонки", "tags": ["строки", "regex", "переименование", "разбиение", "типы", "java", "график", "графики", "таблица", "текст"], "why": "строки и колонки: regex, разбиение, переименование, типы"}, "knime/missing-values": {"title": "Пропуски", "tags": ["пропуски", "интерполяция", "качество данных", "заполнение", "таблица", "фильтр"], "why": "пропуски: найти, заполнить, интерполировать"}, "knime/datetime-nodes": {"title": "Время и даты", "tags": ["время", "даты", "окна", "парсинг"], "why": "даты и время: парсинг, окна, разница"}, "knime/database": {"title": "Database", "tags": ["база данных", "jdbc", "sql", "запрос", "поток", "таблица"], "why": "подключение к базе по JDBC и SQL вместо выгрузки в файл"}, "knime/python-r": {"title": "Python и R", "tags": ["python", "r", "скрипт", "окружение", "java", "график", "графики", "изображения", "отчёт", "поток", "таблица", "узлы", "фильтр"], "why": "свой код на Python или R в узле, окружение под задачу"}, "knime/ml-nodes": {"title": "Обучение моделей", "tags": ["модели", "дерево", "кластеризация", "регрессия", "кросс-валидация", "таблица"], "why": "обучение моделей, кросс-валидация и оценка в одном потоке"}, "knime/visualization": {"title": "Визуализация", "tags": ["графики", "box plot", "scatter", "отчёт", "визуализация", "график", "изображения", "таблица", "фильтр"], "why": "графики и отчёт по таблице без выгрузки в Excel"}, "knime/hub-deploy": {"title": "KNIME Hub и развёртывание", "tags": ["hub", "публикация", "расписание", "развёртывание", "workflow", "поток"], "why": "публикация на Hub и запуск по расписанию"}, "knime/knime-ai": {"title": "KNIME AI", "tags": ["llm", "эмбеддинги", "векторный поиск", "отчёты", "модели", "отчёт", "поиск", "проект", "таблица", "текст", "узлы"], "why": "LLM и эмбеддинги из колонки таблицы, векторный поиск по корпусу"}, "knime/text-processing": {"title": "Text Processing", "tags": ["текст", "токенизация", "tf-idf", "поиск", "модели", "отчёт", "подготовка", "фильтр"], "why": "текст в признаки: токенизация, tf-idf, поиск"}, "knime/image-processing": {"title": "Image Processing", "tags": ["изображения", "сегментация", "дефекты", "микроскопия", "таблица", "фильтр"], "why": "изображения в таблицу: сегментация и поиск дефектов"}, "knime/time-series": {"title": "Time Series", "tags": ["ряды", "окна", "сглаживание", "прогноз", "автокорреляция", "модели", "таблица"], "why": "ряды: окна, сглаживание, автокорреляция, прогноз"}, "knime/streaming": {"title": "Streaming", "tags": ["поток", "датчики", "mqtt", "реальное время", "узлы"], "why": "поток с датчиков через MQTT в реальном времени"}, "knime/rest-api": {"title": "REST и веб-сервисы", "tags": ["rest", "api", "json", "http", "таблица", "узлы"], "why": "запросы к HTTP и JSON-сервисам из потока"}, "knime/java-snippet": {"title": "Java Snippet", "tags": ["java", "snippet", "выражения", "логика", "python", "заполнение", "таблица", "узлы"], "why": "кусок Java для логики, которой нет готовым узлом"}, "knime/workflow-testing": {"title": "Workflow Testing", "tags": ["тесты", "проверка", "эталон", "качество данных", "workflow", "отчёт", "поток", "расписание", "таблица", "узлы", "фильтр"], "why": "тесты потока против эталона — поймать регрессию данных"}, "knime/extensions-manager": {"title": "Менеджер расширений", "tags": ["расширения", "установка", "версии", "совместимость", "java", "поток", "узлы"], "why": "установка расширений и проверка совместимости версий"}, "knime/knime-hub": {"title": "KNIME Hub", "tags": ["hub", "workflow", "публикация", "версии", "поиск", "поток"], "why": "поиск и публикация workflow на Hub с версиями"}, "knime/csv-reader": {"title": "CSV Reader", "tags": ["чтение", "csv", "импорт", "датчики", "конфигурация", "таблица", "текст"], "why": "текстовый файл с разделителем в таблицу: кодировка, типы"}, "knime/excel-reader": {"title": "Excel Reader", "tags": ["excel", "чтение", "листы", "протокол", "таблица"], "why": "листы Excel в таблицу с выбором листа и заголовка"}, "knime/table-creator": {"title": "Table Creator", "tags": ["таблица", "справочник", "константы", "поток"], "why": "небольшая таблица руками: справочник или константы"}, "knime/row-filter": {"title": "Row Filter", "tags": ["фильтр", "строки", "отбор", "условие", "график", "графики", "поток", "таблица"], "why": "отбор строк по условию"}, "knime/column-filter": {"title": "Column Filter", "tags": ["колонки", "отбор", "подготовка", "таблица", "текст"], "why": "оставить нужные колонки до анализа"}, "knime/joiner": {"title": "Joiner", "tags": ["соединение", "ключ", "таблицы", "справочник", "таблица"], "why": "соединить две таблицы по ключу"}, "knime/groupby": {"title": "GroupBy", "tags": ["группировка", "агрегаты", "сводка", "таблица"], "why": "сводка и агрегаты по группам"}, "knime/pivot": {"title": "Pivot", "tags": ["pivot", "широкая таблица", "разворот", "scatter", "подготовка", "таблица"], "why": "развернуть длинную таблицу в широкую"}, "knime/unpivot": {"title": "Unpivot", "tags": ["unpivot", "длинная таблица", "признаки", "box plot", "график", "графики", "подготовка", "таблица"], "why": "свернуть широкую таблицу в длинную — признаки в строки"}, "knime/missing-value": {"title": "Missing Value", "tags": ["пропуски", "заполнение", "подготовка", "таблица"], "why": "заполнить пропуски значением или моделью"}, "knime/number-normalizer": {"title": "Normalizer", "tags": ["масштаб", "нормализация", "признаки", "подготовка", "таблица"], "why": "привести числа к одному масштабу перед моделью"}, "knime/binner": {"title": "Numeric Binner", "tags": ["интервалы", "бинаризация", "диапазоны", "таблица"], "why": "разбить число на интервалы"}, "knime/partition": {"title": "Partitioning", "tags": ["выборка", "обучение", "проверка", "модели", "таблица"], "why": "разделить строки на обучение и проверку"}, "knime/decision-tree-learner": {"title": "Decision Tree Learner", "tags": ["дерево", "классификация", "правила", "модели", "прогноз", "таблица", "узлы"], "why": "дерево решений: правила, которые можно прочитать"}, "knime/random-forest-learner": {"title": "Random Forest Learner", "tags": ["ансамбль", "классификация", "лес", "модели", "прогноз", "таблица"], "why": "случайный лес — ансамбль деревьев для классификации"}, "knime/kmeans": {"title": "k-Means", "tags": ["кластеризация", "kmeans", "режимы", "модели", "таблица"], "why": "k-Means: разбить записи на режимы без разметки"}, "knime/knn": {"title": "k-Nearest Neighbor", "tags": ["соседи", "классификация", "похожие", "модели", "поиск", "прогноз", "таблица"], "why": "k-NN: отнести запись к похожим соседям"}, "knime/pca": {"title": "PCA", "tags": ["pca", "компоненты", "размерность", "график", "графики", "таблица"], "why": "PCA: сжать признаки и увидеть главные компоненты"}, "knime/scorer": {"title": "Scorer", "tags": ["метрики", "оценка", "матрица ошибок", "модели", "прогноз", "таблица", "эталон"], "why": "метрики и матрица ошибок по предсказаниям"}, "knime/scatter-plot": {"title": "Scatter Plot", "tags": ["график", "рассеяние", "визуализация", "scatter", "графики", "отбор", "поиск", "таблица"], "why": "рассеяние двух величин"}, "knime/bar-chart": {"title": "Bar Chart", "tags": ["график", "столбцы", "сравнение", "графики", "модели", "таблица"], "why": "столбцы для сравнения категорий"}, "knime/python-script": {"title": "Python Script", "tags": ["python", "скрипт", "обработка", "конфигурация", "поток", "таблица", "узлы", "фильтр"], "why": "Python в потоке: своя обработка таблицы"}, "knime/db-query": {"title": "DB Query", "tags": ["sql", "база", "запрос", "график", "графики", "справочник", "таблица", "текст"], "why": "SQL-запрос к базе прямо из узла"}, "knime/excel-writer": {"title": "Excel Writer", "tags": ["excel", "запись", "отчёт", "таблица"], "why": "выгрузка в Excel как отчёт"}}, "rule": "По одному варианту в каждом вопросе. Третий вопрос — про ограничение, если его нет, берите «без программирования».", "example": "Например: таблица Excel + очищенная таблица + без программирования → Missing Value, «пропуски закрываются узлом, а не руками»."}</script>
+<script data-pick="knime">
+(function () {
+  // На главной три пикера в одной странице: id различаются суффиксом
+  // программы, иначе второй и третий читают данные первого.
+  var ID = document.currentScript && document.currentScript.getAttribute('data-pick') || '';
+  var root = document.getElementById('picker' + (ID ? '-' + ID : ''));
+  if (!root) return;
+  var dataEl = document.getElementById('picker-data' + (ID ? '-' + ID : ''));
+  if (!dataEl) return;
+  var data;
+  try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+  if (!data || !data.questions || !data.modules) return;
+
+  var groups = data.questions.map(function (q) { return q.id; });
+  var state = {};
+  var out = root.querySelector('.pk-result');
+  var progress = root.querySelector('.pk-progress');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c];
+    });
+  }
+
+  function answeredGroups() {
+    return groups.filter(function (g) { return state[g] && state[g].length; });
+  }
+
+  function updateProgress() {
+    var n = answeredGroups().length;
+    if (progress) progress.textContent = 'отвечено ' + n + ' из ' + groups.length;
+    // Правило видно на кнопке, а не только в мелком счётчике: два первых
+    // вопроса обязательны, третий (допущения) можно пропустить.
+    var ready = !!state[groups[0]] && !!state[groups[1]];
+    var go = root.querySelector('.pk-go');
+    if (go) {
+      go.disabled = !ready;
+      go.setAttribute('aria-disabled', ready ? 'false' : 'true');
+      go.title = ready ? '' : 'Выберите нагрузку и результат';
+    }
+    var rs = root.querySelector('.pk-reset');
+    if (rs) {
+      rs.disabled = n === 0;
+      rs.setAttribute('aria-disabled', n === 0 ? 'true' : 'false');
+    }
+  }
+
+  var PRODUCT_NAMES = {ansys: 'ANSYS', kicad: 'KiCad', knime: 'KNIME'};
+
+  function card(row, label) {
+    var href = 'modules/' + row.key + '.html';
+    var meta = label;
+    if (row.matched && row.matched.length) meta += ' · совпало: ' + row.matched.join(', ');
+    if (row.extra && row.extra.length) meta += ' · ещё: ' + row.extra.join(', ');
+    var product = String(row.key).split('/')[0];
+    meta += ' · ' + (PRODUCT_NAMES[product] || product);
+    return '<article class="pk-card">' +
+      '<h3 class="pk-card-title"><a href="' + esc(href) + '">' + esc(row.title) + '</a></h3>' +
+      '<p class="pk-card-why">' + esc(row.why) + '</p>' +
+      '<p class="pk-card-meta">' + esc(meta) + '</p>' +
+      '</article>';
+  }
+
+  // Задачу решает цепочка узлов, а не один модуль: для каждого ответа берём
+  // модуль с наибольшим числом совпавших тегов этой группы.
+  function chain() {
+    var parts = [];
+    groups.forEach(function (g) {
+      var want = state[g] || [];
+      if (!want.length) return;
+      var best = null, bestScore = 0;
+      Object.keys(data.modules).forEach(function (key) {
+        var m = data.modules[key] || {}, tags = m.tags || [];
+        var hit = want.filter(function (t) { return tags.indexOf(t) >= 0; }).length;
+        if (hit > bestScore) { bestScore = hit; best = {key: key, title: m.title || key}; }
+      });
+      if (best && bestScore) parts.push(best.title);
+    });
+    if (parts.length < 2) return '';
+    return '<p class="pk-note pk-chain">Собрать цепочкой: ' + parts.join(' → ') + '.</p>';
+  }
+
+  // Список результатов — своя прокрутка высотой в блок из четырёх модулей
+  // (добавки владельца 22:25, п.5). Без ограничения на задачу с сотней
+  // совпадений страница уезжала на несколько экранов.
+  var CLAMP_N = 4;
+  function clampResults(box) {
+    box.removeAttribute('data-clamp');
+    box.style.maxHeight = '';
+    box.style.overflowY = '';
+    var cards = box.querySelectorAll('.pk-card');
+    if (cards.length <= CLAMP_N) return;
+    var r0 = cards[0].getBoundingClientRect();
+    var rN = cards[CLAMP_N - 1].getBoundingClientRect();
+    var block = Math.round(rN.bottom - r0.top);   // высота блока из четырёх карточек с зазорами
+    var pad = Math.round(r0.top - box.getBoundingClientRect().top);
+    box.style.maxHeight = (block + pad) + 'px';
+    box.style.overflowY = 'auto';
+    box.style.overscrollBehavior = 'contain';
+    box.setAttribute('data-clamp', String(block));
+  }
+
+  function pick() {
+    // Третий вопрос — про допущения: без него подбор идёт по двум первым.
+    var required = groups.slice(0, 2);
+    var missing = required.filter(function (g) { return !state[g] || !state[g].length; });
+    if (missing.length) {
+      out.innerHTML = '<p class="pk-note">Ответьте на вопросы выше — не хватает ' +
+        missing.length + '.</p>';
+      return;
+    }
+    var rows = Object.keys(data.modules).map(function (key, i) {
+      var m = data.modules[key] || {};
+      var tags = m.tags || [];
+      var score = 0, groupsHit = 0, matched = [];
+      groups.forEach(function (g) {
+        var want = state[g] || [];
+        var hitTags = want.filter(function (t) {
+          return tags.indexOf(t) >= 0 && matched.indexOf(t) < 0;
+        });
+        if (hitTags.length) groupsHit += 1;
+        score += hitTags.length;
+        matched = matched.concat(hitTags);
+      });
+      return {key: key, title: m.title || key, why: m.why || '',
+              score: score, groupsHit: groupsHit, matched: matched,
+              extra: tags.filter(function (t) { return matched.indexOf(t) < 0; }).slice(0, 3),
+              order: i};
+    });
+    rows.sort(function (a, b) {
+      return b.groupsHit - a.groupsHit || b.score - a.score || a.order - b.order;
+    });
+    var answered = answeredGroups().length;
+    var full = rows.filter(function (r) { return r.groupsHit === answered; });
+    if (!full.length) {
+      out.innerHTML = '<p class="pk-note pk-note-empty">Точного попадания нет. Ниже — модули, которые закрывают больше всего ваших ответов.</p>' +
+        rows.slice(0, 3).map(function (r) { return card(r, 'закрывает ' + r.groupsHit + ' из ' + answered + ' ответов'); }).join('') +
+        chain();
+      clampResults(out);
+      return;
+    }
+    out.innerHTML = '<p class="pk-note">Подошло ' + full.length + ' — показаны все ' +
+      full.length + '.</p>' +
+      full.map(function (r) {
+        var label = 'закрывает ' + r.groupsHit + ' из ' + answered + ' ответов';
+        return card(r, label);
+      }).join('');
+    clampResults(out);
+  }
+
+  Array.prototype.forEach.call(root.querySelectorAll('.pk-opt'), function (btn) {
+    btn.addEventListener('click', function () {
+      var g = btn.getAttribute('data-group');
+      Array.prototype.forEach.call(root.querySelectorAll('.pk-opt[data-group="' + g + '"]'), function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      state[g] = (btn.getAttribute('data-tags') || '').split(',').filter(Boolean);
+      updateProgress();
+    });
+  });
+
+  var go = root.querySelector('.pk-go');
+  if (go) go.addEventListener('click', pick);
+
+  var reset = root.querySelector('.pk-reset');
+  if (reset) reset.addEventListener('click', function () {
+    state = {};
+    Array.prototype.forEach.call(root.querySelectorAll('.pk-opt'), function (b) {
+      b.setAttribute('aria-pressed', 'false');
+    });
+    out.innerHTML = data.example ? '<p class="pk-note">' + esc(data.example) + '</p>' : '';
+    updateProgress();
+  });
+
+  updateProgress();
+})();
+</script>
+</section></div>
+  <div class="pk-pane" data-pk="task" hidden><div class="wizard" id="wizard"><p class="muted">Выберите, что нужно получить. Список собран из <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">страниц</span> атласа, порядок — от самого прямого <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">инструмента</span> к обходному.</p><div class="wizard-q"><button data-k="bolted-joint">Болтовое соединение</button><button data-k="vibration">Вибрация и резонанс</button><button data-k="data">Данные испытаний</button><button data-k="strain-data">Данные тензометрии</button><button data-k="cable-sizing">Кабель по току</button><button data-k="aoi-quality">Контроль по снимкам</button><button data-k="em">Магнитное поле и антенны</button><button data-k="optimize">Оптимизация и варианты</button><button data-k="portability">Перенос проекта</button><button data-k="board">Плата</button><button data-k="press-fit">Прессовая посадка</button><button data-k="strength">Прочность и запас</button><button data-k="psu-heatsink">Радиатор блока питания</button><button data-k="pcb-resonance">Резонанс платы</button><button data-k="weld">Сварной шов</button><button data-k="optics">Свет и оптика</button><button data-k="thermal">Тепло и нагрев</button><button data-k="flow">Течение и газ</button><button data-k="mass-thickness">Толщина по массе</button><button data-k="impact">Удар и смятие</button></div><div class="wizard-out"><div class="wizard-pane" data-k="bolted-joint"><p class="muted">Затяжка, <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">контакт</span> фланцев, смятие резьбы и потеря предварительного натяга.</p><a class="card pad-sm" href="modules/ansys/static-structural.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewStaticStructural_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Static Structural</div><div class="card-sub">нелинейный <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">контакт</span> фланцев и болта, <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжения</span> в стержне</div></div></div></a><a class="card pad-sm" href="modules/ansys/engineering-data.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_display_style_material_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Engineering Data</div><div class="card-sub"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуль</span> и <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">предел</span> текучести болта, коэффициент трения в стыке</div></div></div></a><a class="card pad-sm" href="modules/ansys/mechanical-apdl.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_command_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Mechanical APDL</div><div class="card-sub">преднатяг через PRETS179 и разбивка <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шагов</span> на затяжку и рабочую <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">нагрузку</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/spaceclaim.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_repair_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">SpaceClaim</div><div class="card-sub">убрать фаски и резьбу, оставить гладкий стержень эквивалентного диаметра</div></div></div></a></div><div class="wizard-pane" data-k="vibration" hidden><p class="muted">Возбуждение синусоидальное, случайное или сейсмическое.</p><a class="card pad-sm" href="modules/ansys/modal.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewModal_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Modal</div><div class="card-sub">сначала частоты и формы</div></div></div></a><a class="card pad-sm" href="modules/ansys/harmonic-response.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewHarmonicResponse_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Harmonic Response</div><div class="card-sub">отклик на синус от двигателя или ротора</div></div></div></a><a class="card pad-sm" href="modules/ansys/random-vibration.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewRandomVibration_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Random Vibration</div><div class="card-sub">вибростенд и случайный спектр</div></div></div></a><a class="card pad-sm" href="modules/ansys/response-spectrum.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewResponseSpectrum_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Response Spectrum</div><div class="card-sub">сейсмика по спектру отклика</div></div></div></a></div><div class="wizard-pane" data-k="data" hidden><p class="muted">Протоколы, датчики, сравнение серий, графики.</p><a class="card pad-sm" href="modules/knime/io-nodes.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/knime/org_knime_ext_poi3_node_io_filehandling_excel_reader_excel_reader_png.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Узлы ввода-вывода</div><div class="card-sub">импорт CSV и Excel</div></div></div></a><a class="card pad-sm" href="modules/knime/manipulation-nodes.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/knime/org_knime_base_node_preproc_join_joiner_png.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Преобразование <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблиц</span></div><div class="card-sub">фильтры, join, группировка</div></div></div></a><a class="card pad-sm" href="modules/knime/ml-nodes.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/knime/org_knime_base_node_mine_decisiontree2_learner_dectree_png.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Обучение <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">моделей</span></div><div class="card-sub"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модель</span> по режимам испытаний</div></div></div></a><a class="card pad-sm" href="modules/knime/visualization.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/knime/org_knime_ext_svg_node_radarplot_radarplot_png.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Визуализация</span></div><div class="card-sub">графики и сравнение серий</div></div></div></a></div><div class="wizard-pane" data-k="strain-data" hidden><p class="muted">Записи тензодатчиков: дрейф нуля, шум, приведение к <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжениям</span>.</p><a class="card pad-sm" href="modules/knime/io-nodes.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/knime/org_knime_ext_poi3_node_io_filehandling_excel_reader_excel_reader_png.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Узлы ввода-вывода</div><div class="card-sub">загрузка выгрузок АЦП и паспортов датчиков</div></div></div></a><a class="card pad-sm" href="modules/knime/manipulation-nodes.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/knime/org_knime_base_node_preproc_join_joiner_png.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Преобразование <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблиц</span></div><div class="card-sub">привязка каналов к датчикам, пересчёт <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">деформации</span> в <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжение</span></div></div></div></a><a class="card pad-sm" href="modules/knime/time-series.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/knime/org_knime_timeseries_node_movavg_moving_avg_png.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Time Series</div><div class="card-sub">скользящее среднее, фильтр и поиск пиков по времени</div></div></div></a><a class="card pad-sm" href="modules/knime/visualization.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/knime/org_knime_ext_svg_node_radarplot_radarplot_png.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Визуализация</span></div><div class="card-sub">графики каналов и сравнение с <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчётом</span></div></div></div></a></div><div class="wizard-pane" data-k="cable-sizing" hidden><p class="muted">Сечение жилы, <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">нагрев</span> в пучке, падение <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжения</span> на длине.</p><a class="card pad-sm" href="modules/ansys/thermal-electric.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewThermalElectric_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Thermal-Electric</div><div class="card-sub"><span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">нагрев</span> жилы <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">током</span> и теплоотвод через изоляцию</div></div></div></a><a class="card pad-sm" href="modules/ansys/steady-state-thermal.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewSteadyStateThermal_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Steady-State Thermal</div><div class="card-sub"><span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">температура</span> кабеля в жгуте при длительной <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">нагрузке</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/transient-thermal.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewTransientThermal_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Transient Thermal</div><div class="card-sub">перегрузка и короткое время до предельной <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">температуры</span> изоляции</div></div></div></a><a class="card pad-sm" href="modules/ansys/engineering-data.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_display_style_material_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Engineering Data</div><div class="card-sub">удельное <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">сопротивление</span> меди, <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойства</span> изоляции, допустимая <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">температура</span></div></div></div></a></div><div class="wizard-pane" data-k="aoi-quality" hidden><p class="muted">Снимки <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">деталей</span> с камеры: дефекты, разброс, отбраковка.</p><a class="card pad-sm" href="modules/knime/image-processing.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/knime/org_knime_base_node_image_readimage_readimage_png.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Image Processing</div><div class="card-sub">сегментация дефекта, морфология, размеры в пикселях и мм</div></div></div></a><a class="card pad-sm" href="modules/knime/ml-nodes.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/knime/org_knime_base_node_mine_decisiontree2_learner_dectree_png.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Обучение <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">моделей</span></div><div class="card-sub">классификатор годен/брак по размеченной <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">выборке</span></div></div></div></a><a class="card pad-sm" href="modules/knime/python-r.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/knime/org_knime_ext_sun_nodes_script_javascripting_png.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Python и R</div><div class="card-sub">нестандартная предобработка и метрики качества <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модели</span></div></div></div></a><a class="card pad-sm" href="modules/knime/visualization.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/knime/org_knime_ext_svg_node_radarplot_radarplot_png.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Визуализация</span></div><div class="card-sub">карта дефектов и распределение по партиям</div></div></div></a></div><div class="wizard-pane" data-k="em" hidden><p class="muted">Двигатели, магниты, СВЧ, целостность плат.</p><a class="card pad-sm" href="modules/ansys/maxwell.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewMagnetostatic_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Maxwell</div><div class="card-sub">низкие частоты: магнит, двигатель, индуктивность</div></div></div></a><a class="card pad-sm" href="modules/ansys/hfss.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_solution_results_electromagnetic_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">HFSS</div><div class="card-sub">СВЧ: антенна, S-<span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">параметры</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/q3d.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_solution_results_inductance_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Q3D Extractor</div><div class="card-sub">паразитные RLC шин и проводников</div></div></div></a><a class="card pad-sm" href="modules/ansys/siwave.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_imported_trace_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">SIwave</div><div class="card-sub">целостность сигнала и питания платы</div></div></div></a></div><div class="wizard-pane" data-k="optimize" hidden><p class="muted">Нужно перебрать <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">параметры</span> и найти лучшее сочетание.</p><a class="card pad-sm" href="modules/ansys/designxplorer.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_comands_options_search_parameters_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Design Exploration (DesignXplorer)</div><div class="card-sub">параметрическое исследование внутри Workbench</div></div></div></a><a class="card pad-sm" href="modules/ansys/optislang.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_environment_optimization_objective_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">optiSLang</div><div class="card-sub">много дисциплин, чувствительность, метамодели</div></div></div></a><a class="card pad-sm" href="modules/ansys/shape-optimization.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewShapeOptimization_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Shape Optimization</div><div class="card-sub">оптимизация формы по <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжениям</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/additive.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_AM_process_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Additive</div><div class="card-sub">учёт печати: <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">опоры</span>, <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">деформации</span>, ориентация</div></div></div></a></div><div class="wizard-pane" data-k="portability" hidden><p class="muted"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Модель</span> должна открыться на другой машине или в другой версии без потерь.</p><a class="card pad-sm" href="modules/ansys/mechanical-apdl.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_command_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Mechanical APDL</div><div class="card-sub">входной deck воспроизводит <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модель</span> на любой машине без GUI</div></div></div></a><a class="card pad-sm" href="modules/ansys/cad-interop.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/cad_parasolid.bmp" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">CAD Configuration Manager</div><div class="card-sub">согласовать версии CAD и формат обмена при переносе <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">геометрии</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/rsm.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_distributed_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Remote Solve Manager</div><div class="card-sub">пересчёт на удалённом узле с той же версией <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">решателя</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/ansys-viewer.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_create_view_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Ansys Viewer</div><div class="card-sub">проверить <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">результат</span> на машине без лицензии</div></div></div></a></div><div class="wizard-pane" data-k="board" hidden><p class="muted">Схема, посадочные места, трассировка, выпуск.</p><a class="card pad-sm" href="modules/kicad/eeschema.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/kicad/icon_eeschema_48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Eeschema</div><div class="card-sub">схема и связи</div></div></div></a><a class="card pad-sm" href="modules/kicad/fpeditor.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/kicad/icon_modedit_48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Footprint Editor</div><div class="card-sub">посадочные места под компоненты</div></div></div></a><a class="card pad-sm" href="modules/kicad/pcbnew.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/kicad/icon_pcbnew_48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Pcbnew</div><div class="card-sub">трассировка и DRC</div></div></div></a><a class="card pad-sm" href="modules/kicad/plot-export.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/kicad/plot_48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Plot / Export</div><div class="card-sub">Gerber, drill, STEP для производства</div></div></div></a></div><div class="wizard-pane" data-k="press-fit" hidden><p class="muted">Натяг, <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">контактное</span> <span class="fx aw grad-word fx-flow" data-fx="flow" title="поток" aria-label="поток">давление</span>, усилие запрессовки и <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">прочность</span> ступицы.</p><a class="card pad-sm" href="modules/ansys/static-structural.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewStaticStructural_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Static Structural</div><div class="card-sub"><span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">контакт</span> с натягом, <span class="fx aw grad-word fx-flow" data-fx="flow" title="поток" aria-label="поток">давление</span> на посадочной поверхности, <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжение</span> в ступице</div></div></div></a><a class="card pad-sm" href="modules/ansys/spaceclaim.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_repair_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">SpaceClaim</div><div class="card-sub">задать номинальный размер и допуск, получить <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">геометрию</span> с натягом</div></div></div></a><a class="card pad-sm" href="modules/ansys/mechanical-apdl.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_command_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Mechanical APDL</div><div class="card-sub">нелинейный <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">контакт</span> и пошаговое приложение натяга без расходимости</div></div></div></a><a class="card pad-sm" href="modules/ansys/engineering-data.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_display_style_material_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Engineering Data</div><div class="card-sub">упругие <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойства</span> вала и ступицы для <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчёта</span> натяга</div></div></div></a></div><div class="wizard-pane" data-k="strength" hidden><p class="muted">Постоянная <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">нагрузка</span>, нужен запас по текучести или <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">прочности</span>.</p><a class="card pad-sm" href="modules/ansys/static-structural.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewStaticStructural_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Static Structural</div><div class="card-sub">основной <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчёт</span>: <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжения</span>, <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">перемещения</span>, реакции</div></div></div></a><a class="card pad-sm" href="modules/ansys/modal.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewModal_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Modal</div><div class="card-sub">если рядом вибрация: проверить частоты до статики</div></div></div></a><a class="card pad-sm" href="modules/ansys/eigenvalue-buckling.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewEigenvalueBuckling_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Eigenvalue Buckling</div><div class="card-sub">сжатая тонкая стенка или стержень: потеря устойчивости</div></div></div></a><a class="card pad-sm" href="modules/ansys/shape-optimization.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewShapeOptimization_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Shape Optimization</div><div class="card-sub">когда запас есть и нужно убрать <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">материал</span></div></div></div></a></div><div class="wizard-pane" data-k="psu-heatsink" hidden><p class="muted">Тепло ключей и диодов, выбор радиатора и проверка <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">температуры</span> кристалла.</p><a class="card pad-sm" href="modules/ansys/icepak.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icepak/icepak_heatsink.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Icepak</div><div class="card-sub">корпус блока целиком: плата, радиатор, поток от вентилятора</div></div></div></a><a class="card pad-sm" href="modules/ansys/thermal-electric.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewThermalElectric_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Thermal-Electric</div><div class="card-sub">джоулевы потери в проводниках и переходные <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">сопротивления</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/steady-state-thermal.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewSteadyStateThermal_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Steady-State Thermal</div><div class="card-sub">поле <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">температур</span> в радиаторе при постоянной мощности</div></div></div></a><a class="card pad-sm" href="modules/ansys/fluent.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_fluent_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Fluent</div><div class="card-sub">внешнее обдувание, если штатной <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модели</span> вентилятора в Icepak не хватает</div></div></div></a></div><div class="wizard-pane" data-k="pcb-resonance" hidden><p class="muted">Плата в корпусе под вибрацией: собственные частоты и <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">усталость</span> выводов.</p><a class="card pad-sm" href="modules/ansys/modal.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewModal_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Modal</div><div class="card-sub">частоты и формы изгиба платы с компонентами</div></div></div></a><a class="card pad-sm" href="modules/ansys/harmonic-response.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewHarmonicResponse_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Harmonic Response</div><div class="card-sub">отклик на гармонику двигателя или вентилятора</div></div></div></a><a class="card pad-sm" href="modules/ansys/random-vibration.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewRandomVibration_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Random Vibration</div><div class="card-sub">вибростенд по спектральной плотности ускорения</div></div></div></a><a class="card pad-sm" href="modules/ansys/sherlock.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_designLife_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Sherlock</div><div class="card-sub"><span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">усталость</span> паяных соединений и выводов по <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">результатам</span> вибрации</div></div></div></a></div><div class="wizard-pane" data-k="weld" hidden><p class="muted"><span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">Напряжения</span> в шве и околошовной зоне, остаточные <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">деформации</span> после остывания.</p><a class="card pad-sm" href="modules/ansys/static-structural.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewStaticStructural_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Static Structural</div><div class="card-sub">рабочие <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжения</span> в шве при эксплуатационной <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">нагрузке</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/transient-thermal.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewTransientThermal_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Transient Thermal</div><div class="card-sub">остывание валика: <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">температурная</span> история для остаточных <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжений</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/mechanical-apdl.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_command_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Mechanical APDL</div><div class="card-sub">субмоделирование галтели шва и линеаризация по <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщине</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/meshing.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_mesh_workflow_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Ansys Meshing</div><div class="card-sub"><span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сгущение</span> <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сетки</span> по галтели, иначе концентратор не разрешается</div></div></div></a></div><div class="wizard-pane" data-k="optics" hidden><p class="muted">Освещённость, линзы, волноводы, фотоника.</p><a class="card pad-sm" href="modules/ansys/speos.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_environment_thermal_radiation_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Speos</div><div class="card-sub">светотехника и камеры: лучевая оптика</div></div></div></a><a class="card pad-sm" href="modules/ansys/lumerical-fdtd.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_solution_results_total_electric_field_intensity_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Lumerical FDTD</div><div class="card-sub">волновая оптика на масштабе длины волны</div></div></div></a><a class="card pad-sm" href="modules/ansys/lumerical-mode.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_fiber_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Lumerical MODE</div><div class="card-sub">волноводы и моды</div></div></div></a><a class="card pad-sm" href="modules/ansys/lumerical-interconnect.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_chart_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Lumerical INTERCONNECT</div><div class="card-sub">фотонная интегральная схема во времени</div></div></div></a></div><div class="wizard-pane" data-k="thermal" hidden><p class="muted"><span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">Температуры</span>, потоки, <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">нагрев</span> от <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">тока</span>.</p><a class="card pad-sm" href="modules/ansys/steady-state-thermal.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewSteadyStateThermal_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Steady-State Thermal</div><div class="card-sub">равновесное поле <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">температур</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/transient-thermal.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewTransientThermal_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Transient Thermal</div><div class="card-sub"><span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">нагрев</span> и остывание во времени</div></div></div></a><a class="card pad-sm" href="modules/ansys/thermal-electric.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewThermalElectric_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Thermal-Electric</div><div class="card-sub">джоулев <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">нагрев</span> от <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">тока</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/icepak.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icepak/icepak_heatsink.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Icepak</div><div class="card-sub">блок электроники: плата, радиатор, вентилятор</div></div></div></a></div><div class="wizard-pane" data-k="flow" hidden><p class="muted">Жидкость или газ, <span class="fx aw grad-word fx-flow" data-fx="flow" title="поток" aria-label="поток">давление</span>, <span class="fx aw grad-word fx-flow" data-fx="flow" title="поток" aria-label="поток">расход</span>, теплоотдача.</p><a class="card pad-sm" href="modules/ansys/fluent.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_fluent_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Fluent</div><div class="card-sub">универсальный CFD</div></div></div></a><a class="card pad-sm" href="modules/ansys/cfx.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_solution_results_total_velocity_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">CFX</div><div class="card-sub">турбомашины и сильная закрутка</div></div></div></a><a class="card pad-sm" href="modules/ansys/cfd-post.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_create_contour_from_result_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">CFD-Post</div><div class="card-sub">разбор полей и интегралов после <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчёта</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/meshing.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_mesh_workflow_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Ansys Meshing</div><div class="card-sub"><span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сетка</span> под CFD в Workbench</div></div></div></a></div><div class="wizard-pane" data-k="mass-thickness" hidden><p class="muted">Есть запас <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">прочности</span>, нужно убрать <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">материал</span> до заданной массы.</p><a class="card pad-sm" href="modules/ansys/shape-optimization.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewShapeOptimization_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Shape Optimization</div><div class="card-sub">топологическая и <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщинная</span> оптимизация при ограничении по <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжению</span></div></div></div></a><a class="card pad-sm" href="modules/ansys/designxplorer.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_comands_options_search_parameters_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Design Exploration (DesignXplorer)</div><div class="card-sub">параметрический перебор <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщин</span> и кривая масса-запас</div></div></div></a><a class="card pad-sm" href="modules/ansys/optislang.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_environment_optimization_objective_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">optiSLang</div><div class="card-sub">многокритериальный поиск: масса, первая частота, технологичность</div></div></div></a><a class="card pad-sm" href="modules/ansys/spaceclaim.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_repair_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">SpaceClaim</div><div class="card-sub">сделать <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщины</span> и рёбра <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">параметрами</span> <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модели</span></div></div></div></a></div><div class="wizard-pane" data-k="impact" hidden><p class="muted"><span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">Нагрузка</span> за доли секунды, работает инерция.</p><a class="card pad-sm" href="modules/ansys/explicit-dynamics.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewExplicitDynamics_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Explicit Dynamics</div><div class="card-sub">штатный <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">инструмент</span> Workbench для удара и смятия</div></div></div></a><a class="card pad-sm" href="modules/ansys/ls-dyna.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_dynasection_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">LS-DYNA</div><div class="card-sub">нужны <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">материалы</span> и <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">контакты</span> шире штатных</div></div></div></a><a class="card pad-sm" href="modules/ansys/autodyn.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_solution_results_damage_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Autodyn</div><div class="card-sub">взрыв, ударная волна, пробитие</div></div></div></a><a class="card pad-sm" href="modules/ansys/transient-structural.html"><div style="display:flex;gap:12px;align-items:center"><img src="assets/icons/ansys/icon_NewTransientStructural_48x48.png" width="26" height="26" style="object-fit:contain" alt=""><div><div class="card-title">Transient Structural</div><div class="card-sub">удар без разрушения и за большее время</div></div></div></a></div></div></div></div>
+ </div>
+
+
+ <h2>Продукты</h2>
+ <div class="grid cols-3"><a class="card" href="products/ansys.html" style="border-top:3px solid #ffb71b">
+ <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+  <img src="assets/logos/ansys.png" width="30" height="30" alt="">
+  <div><div class="card-title">ANSYS 2024 R1</div><div class="card-sub">80 <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">страниц</span> <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модулей</span></div></div>
+ </div>
+ <p class="small muted" style="margin:0"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Расчётная</span> платформа: <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">прочность</span>, тепло, <span class="fx aw grad-word fx-flow" data-fx="flow" title="поток" aria-label="поток">течение</span>, электромагнетизм, оптика. <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Модули</span> собраны под одной оболочкой Workbench.</p>
+</a><a class="card" href="products/kicad.html" style="border-top:3px solid #2a9df4">
+ <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+  <img src="assets/logos/kicad.png" width="30" height="30" alt="">
+  <div><div class="card-title">KiCad 9.0.3</div><div class="card-sub">15 <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">страниц</span> <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модулей</span></div></div>
+ </div>
+ <p class="small muted" style="margin:0">Проектирование печатных плат: схема, посадочные места, трассировка, 3D, выпуск Gerber и STEP. Открытый код, бесплатно, без ограничений на слои.</p>
+</a><a class="card" href="products/knime.html" style="border-top:3px solid #f5d000">
+ <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+  <img src="assets/logos/knime.png" width="30" height="30" alt="">
+  <div><div class="card-title">KNIME 5.12.1</div><div class="card-sub">50 <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">страниц</span> <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модулей</span></div></div>
+ </div>
+ <p class="small muted" style="margin:0">Обработка <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">данных</span> узлами вместо кода: импорт, очистка, <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модели</span>, графики, отчёты. Поток собирается мышью и повторяется кнопкой.</p>
+</a></div>
+ <p class="small"><a href="toolbox.html">Полный состав Toolbox Workbench: 78 систем по четырём группам</a>
+  · <a href="practice.html">Практика: 20 производственных примеров от гибки до сборки</a>
+  · <a href="protocols.html">Протоколы испытаний: что это и как читать</a></p>
+
+ <script>window.ATLAS_MOCK_CELLS = {"kicad:project-manager": {"name": "Project Manager", "state": "дерево проекта", "what": "Главное окно KiCad: дерево файлов .kicad_pro, .kicad_sch и .kicad_pcb, запуск редакторов, ERC и DRC, обновление платы из схемы. Само ничего не рисует — связывает инструменты и хранит настройки проекта.", "check": ["В дереве один проект и оба файла: схема и плата", "Плата обновлена из схемы после последней правки", "Отчёты ERC и DRC лежат рядом с проектом"]}, "kicad:eeschema": {"name": "Eeschema", "state": "лист схемы", "what": "Схемный редактор: символы, цепи, шины, иерархические листы. На выходе .kicad_sch, netlist для платы и BOM из полей символов; ERC проверяет электрические правила до трассировки.", "check": ["Все цепи замкнуты, ERC без ошибок", "У каждого символа заполнены Value, Footprint, Datasheet", "Netlist совпадает с тем, что ждёт Pcbnew"]}, "kicad:pcbnew": {"name": "Pcbnew", "state": "медь и DRC", "what": "Редактор платы: расстановка посадочных мест, дорожки, переходные отверстия, полигоны. DRC сверяет медь с правилами зазоров, ширин и отверстий; на выходе .kicad_pcb, Gerber, сверление и STEP.", "check": ["DRC без нарушений зазоров и ширин", "Все цепи из netlist разведены", "Слои и стек совпадают с возможностями фабрики"]}, "kicad:3dviewer": {"name": "3D Viewer", "state": "объём платы", "what": "Собирает плату с 3D-моделями деталей: высоты, вылеты разъёмов, столкновения с корпусом. Отсюда берут STEP для механического CAD и картинки для отчёта; трассировка и правила сюда не входят.", "check": ["Нет столкновений деталей с корпусом", "Высокие детали не мешают сборке", "STEP открывается в КОМПАС или SolidWorks"]}, "kicad:gerbview": {"name": "GerbView", "state": "проверка перед фабрикой", "what": "Открывает Gerber X2 и сверление Excellon так, как их увидит фабрика: совмещение слоёв, апертуры, полярность, отверстия. Последняя проверка перед отправкой, когда правки в проекте уже не помогут.", "check": ["Все слои совмещены по контуру платы", "Сверление и карта отверстий на месте", "В производство не уходит лишний слой"]}, "kicad:board-setup": {"name": "Board Setup", "state": "слои и правила", "what": "Задаёт физику и правила платы: число слоёв и стек с толщинами и εr, минимальные зазоры и ширины, переходные отверстия, net classes, маску и пасту. Отсюда правила попадают в DRC.", "check": ["Стек и толщины совпадают с заказом фабрики", "Минимумы меди и зазора не ниже возможностей производства", "Net classes покрывают силовые и сигнальные цепи"]}, "kicad:library-tables": {"name": "Library Tables", "state": "sym-lib-table", "what": "Две таблицы связывают короткое имя библиотеки с путём на диске: fp-lib-table для посадочных мест и sym-lib-table для символов. От них зависит, найдёт ли проект свои детали на другой машине.", "check": ["Все библиотеки проекта разрешаются без ошибок", "Пути не ведут на личный диск автора", "Имена символов и посадочных мест совпадают"]}, "kicad:symeditor": {"name": "Symbol Editor", "state": "правка символа", "what": "Редактор символов библиотеки: контур, выводы с номерами и электрическими типами, поля. Символ задаёт, что схема знает о детали, но не её физические размеры; один символ может иметь несколько секций.", "check": ["Номера выводов совпадают с datasheet", "Поле Footprint ссылается на существующее посадочное место", "Обозначение и выводы по ГОСТ 2.710"]}, "knime:workbench": {"name": "Workbench", "state": "workspace", "what": "Рабочее пространство KNIME: каталог на диске, где лежат проекты, workflow и настройки. Workflow хранится каталогом с XML и данными, при передаче упаковывается в файл .knwf.", "check": ["Workspace на рабочем диске, а не в профиле пользователя", "Нужные workflow сохранены и открываются", "Для передачи собран .knwf"]}, "knime:modern-ui": {"name": "Modern UI", "state": "вкладки 5.x", "what": "Интерфейс версии 5.x: каждый workflow открывается во вкладке, слева панель узлов с поиском, справа описание узла и предпросмотр таблицы. Раскладка панелей запоминается в workspace.", "check": ["Панели на месте: репозиторий, полотно, описание", "Поиск находит узел по имени", "Предпросмотр таблицы включён"]}, "knime:node-repository": {"name": "Node Repository", "state": "каталог узлов", "what": "Каталог всех доступных узлов по назначению: ввод-вывод, преобразование, аналитика, графики. Описание узла показывает порты и параметры, расширения добавляют в каталог свои разделы.", "check": ["Нужные расширения установлены", "Узел находится поиском по имени", "Порты в описании совпадают с ожидаемыми"]}, "knime:workflow-editor": {"name": "Workflow Editor", "state": "поток данных", "what": "Полотно потока: узлы, порты и связи между ними. Табличные порты сверху, порты переменных снизу; данные идут слева направо, узел выполняется, когда готовы все обязательные входы.", "check": ["Нет узлов с красным статусом", "Все обязательные входы соединены", "Промежуточные таблицы не пустые"]}, "knime:csv-reader": {"name": "CSV Reader", "state": "файл в таблицу", "what": "Читает текстовый файл с разделителем и превращает его в таблицу. Разделитель, кодировка и типы колонок задаются в диалоге узла.", "check": ["Кодировка и разделитель определены верно", "Числа пришли числами, а не строками", "Строк столько же, сколько в файле"]}, "knime:row-filter": {"name": "Row Filter", "state": "отбор строк", "what": "Оставляет строки по условию на колонку: диапазон, набор значений, пропуски. Условие задаётся в диалоге узла и сразу видно в предпросмотре.", "check": ["Условие ссылается на существующую колонку", "После отбора осталось ожидаемое число строк", "Пропуски отфильтрованы осознанно"]}, "knime:decision-tree-learner": {"name": "Decision Tree Learner", "state": "обучение модели", "what": "Обучает решающее дерево на таблице: целевая колонка, признаки, глубина и критерий разбиения. На выходе модель для предсказателя и отчёт по узлам.", "check": ["Целевая колонка — категория, а не число", "Признаки не содержат утечки целевой переменной", "Глубина дерева не ведёт к переобучению"]}, "knime:node-dialog": {"name": "Node Dialog", "state": "настройка узла", "what": "Диалог настройки узла: параметры, выбор колонок, типы. Вкладка предпросмотра показывает результат на срезе данных, Flow Variables подставляет значение из предыдущего узла.", "check": ["Типы колонок совпадают с входной таблицей", "Предпросмотр не пустой", "Значения из переменных flow применены явно"]}};</script>
+ <h2 id="interface">Как выглядит интерфейс</h2>
+ <p class="muted">Выберите программу — макет окна собран из иконок установленной версии.
+ Нажмите на блок — справа откроется объяснение: что это и что проверять.</p>
+ <div class="pk-tabs" role="tablist" aria-label="Программа для макета">
+  <button type="button" class="pk-tab on" data-mk="ansys" role="tab" aria-selected="true">ANSYS</button>
+  <button type="button" class="pk-tab" data-mk="kicad" role="tab" aria-selected="false">KiCad</button>
+  <button type="button" class="pk-tab" data-mk="knime" role="tab" aria-selected="false">KNIME</button>
+ </div>
+ <div class="mk-panes">
+  <div class="mk-pane" data-mk="ansys"><p class="small muted mk-note">Схема окна Workbench, не снимок экрана: подписи и числа условные.</p>
+<div class="wb-mock" id="wb-mock" role="group" aria-label="Макет окна ANSYS Workbench">
+ <div class="wb-toolbox" role="group" aria-label="Toolbox: список систем, макет">
+  <div class="wb-head">Toolbox</div>
+  <div class="wb-group">Analysis Systems</div>
+  <div class="wb-item">Static Structural</div><div class="wb-item">Modal</div>
+  <div class="wb-item">Steady-State Thermal</div><div class="wb-item">Fluid Flow (Fluent)</div>
+  <div class="wb-group">Component Systems</div>
+  <div class="wb-item">Engineering Data</div><div class="wb-item">Geometry</div>
+  <div class="wb-item">Mesh</div><div class="wb-item">Results</div>
+ </div>
+ <div class="wb-schematic" role="group" aria-label="Project Schematic, макет">
+  <div class="wb-head">Project Schematic <span class="mock-badge" title="Схема интерфейса, не снимок экрана" style="margin-left:8px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);font-size:10px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap">макет</span></div>
+  <div class="wb-cells"><button class="wb-cell" data-cell="engineering-data" type="button"><span class="wb-cell-name">Engineering Data</span><span class="wb-cell-state">готово</span></button><button class="wb-cell" data-cell="geometry" type="button"><span class="wb-cell-name">Geometry</span><span class="wb-cell-state">готово</span></button><button class="wb-cell" data-cell="model" type="button"><span class="wb-cell-name">Model</span><span class="wb-cell-state">обновляется</span></button><button class="wb-cell" data-cell="setup" type="button"><span class="wb-cell-name">Setup</span><span class="wb-cell-state">ждёт</span></button><button class="wb-cell" data-cell="solution" type="button"><span class="wb-cell-name">Solution</span><span class="wb-cell-state">ждёт</span></button><button class="wb-cell" data-cell="results" type="button"><span class="wb-cell-name">Results</span><span class="wb-cell-state">ждёт</span></button><button class="wb-cell" data-cell="parameters" type="button"><span class="wb-cell-name">Parameters</span><span class="wb-cell-state">ждёт</span></button></div>
+  <div class="wb-messages" role="group" aria-label="Messages, макет">
+   <div class="wb-msg">Информация: система готова к обновлению.</div>
+  </div>
+ </div>
+ <aside class="wb-side" id="wb-side" hidden>
+  <div class="wb-side-title"></div><div class="wb-side-body"></div>
+  <button class="icon-btn wb-side-close" type="button" aria-label="Закрыть">×</button>
+ </aside>
+</div></div>
+  <div class="mk-pane" data-mk="kicad" hidden><p class="small muted mk-note">Схема окна KiCad, не снимок экрана: подписи и числа условные.</p>
+<div class="wb-mock mk2-mock mk2-kicad" id="kicad-mock" role="group" aria-label="Макет окна KiCad">
+<style>
+.mk2-mock{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;
+ padding:8px;align-items:start;font-size:12px}
+.mk2-mock:has(> .wb-side:not([hidden])){grid-template-columns:minmax(0,1fr) 264px}
+.mk2-main{min-width:0;display:flex;flex-direction:column;gap:6px}
+.mk2-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0;
+ background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.mk2-app{font-weight:650;color:var(--text);font-size:11.5px;white-space:nowrap}
+.mk2-menu{display:flex;gap:9px;flex-wrap:wrap;min-width:0;
+ color:var(--muted);font-size:11px}
+.mk2-menu span{white-space:nowrap}
+.mk2-tbtn{display:inline-flex;align-items:center;justify-content:center;
+ width:26px;height:26px;flex:none;border:1px solid var(--line-soft);
+ border-radius:5px;background:var(--panel-2)}
+.mk2-ico{width:16px;height:16px;object-fit:contain;flex:none}
+.mk2-body{display:grid;grid-template-columns:156px minmax(0,1fr) 152px;
+ gap:6px;min-width:0;align-items:start}
+.mk2-col{display:flex;flex-direction:column;gap:5px;min-width:0}
+.mk2-panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+ padding:6px 7px;min-width:0}
+.mk2-head{font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;
+ color:var(--dim);font-weight:600;margin-bottom:4px}
+.mk2-tree{list-style:none;margin:0;padding:0;font-size:11px;line-height:1.55;
+ color:var(--muted)}
+.mk2-tree li{padding-left:9px;overflow-wrap:anywhere}
+.mk2-tree li.lvl{padding-left:19px}
+.mk2-tree li.sel{color:var(--text)}
+.mk2-tree b{color:var(--text);font-weight:500}
+.mk2-row{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;
+ color:var(--muted);padding:2px 0;border-bottom:1px dashed var(--line-soft);
+ overflow-wrap:anywhere;line-height:1.4}
+.mk2-row:last-child{border-bottom:0}
+.mk2-row b{color:var(--text);font-weight:500;white-space:nowrap}
+.mk2-sw{display:inline-block;width:8px;height:8px;border-radius:2px;
+ margin-right:5px;vertical-align:baseline}
+.mk2-sheet{position:relative;min-height:166px;border:1px solid var(--line-soft);
+ border-radius:6px;overflow:hidden;background-color:var(--panel-2);
+ background-image:linear-gradient(to right,var(--line-soft) 1px,transparent 1px),
+  linear-gradient(to bottom,var(--line-soft) 1px,transparent 1px);
+ background-size:13px 13px}
+.mk2-part{position:absolute;width:34px;height:22px;border:1.5px solid var(--dim);
+ border-radius:3px;background:var(--panel)}
+.mk2-part::after{content:"";position:absolute;left:50%;top:-7px;width:1.5px;
+ height:6px;background:var(--dim);transform:translateX(-50%)}
+.mk2-part.ic{width:26px;height:26px;border-radius:2px}
+.mk2-wire{position:absolute;height:1.5px;background:var(--accent);opacity:.8}
+.mk2-dot{position:absolute;width:5px;height:5px;border-radius:50%;
+ background:var(--accent)}
+.mk2-status{font-size:10.5px;color:var(--muted);padding:4px 2px 0;
+ overflow-wrap:anywhere;line-height:1.45}
+.mk2-tabs{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.mk2-mock .wb-cell.mk2-tab{width:auto;flex-direction:column;align-items:flex-start;
+ gap:0;padding:3px 8px;border-left-width:1px;font-size:11px;line-height:1.3}
+.mk2-tab .wb-cell-state{font-size:9px}
+.mk2-mock .wb-cell.mk2-tb{width:auto;flex-direction:row;gap:5px;padding:4px 8px;
+ align-items:center;flex:none}
+.mk2-mock .wb-cell.mk2-chip{width:auto;gap:5px;padding:2px 8px;font-size:11px;
+ border-left-width:1px;border-radius:999px}
+.mk2-mock .wb-cell{flex-wrap:wrap;gap:4px}
+.mk2-mock .wb-cell:focus,
+.mk2-mock .wb-cell:focus-visible{background:var(--accent-soft);
+ border-left-color:var(--accent);outline:var(--focus-w) solid var(--accent);
+ outline-offset:-2px}
+.mk2-mock .wb-cell > span{min-width:0}
+.mk2-mock .wb-cell-name{min-width:0;overflow-wrap:anywhere}
+.mk2-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)
+ auto minmax(0,1fr);align-items:center;gap:8px;padding:12px 4px;min-height:104px;
+ min-width:0}
+.mk2-mock .wb-cell.mk2-node{width:auto;flex-direction:column;align-items:flex-start;
+ gap:2px;padding:6px 8px;font-size:11px;border-left-width:3px}
+.mk2-node .wb-cell-name{display:block;line-height:1.25}
+.mk2-node .wb-cell-state{font-size:9.5px;white-space:normal}
+.mk2-link{flex:none;width:14px;height:2px;background:var(--dim);position:relative}
+.mk2-link::after{content:"";position:absolute;right:0;top:-3px;
+ border:4px solid transparent;border-left-color:var(--dim)}
+.mk2-console{background:var(--panel-2);border:1px solid var(--line-soft);
+ border-radius:6px;padding:4px 7px;font-family:var(--mono);font-size:10px;
+ color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.mk2-search{border:1px solid var(--line-soft);border-radius:5px;padding:2px 6px;
+ font-size:10.5px;color:var(--dim);margin-bottom:5px;overflow-wrap:anywhere}
+@media (max-width:1040px){
+ .mk2-body{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+ .mk2-mock:has(> .wb-side:not([hidden])){grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<div class="mk2-main">
+ <div class="mk2-bar"><span class="mk2-app">KiCad 9.0.3</span><span class="mock-badge" title="Схема интерфейса, не снимок экрана" style="margin-left:8px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);font-size:10px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap">макет</span>
+  <span class="mk2-menu" role="group" aria-label="Строка меню, макет"><span>File</span><span>Edit</span><span>View</span><span>Place</span><span>Route</span><span>Inspect</span><span>Tools</span><span>Help</span></span></div>
+ <div class="mk2-bar" role="group" aria-label="Панель инструментов, макет"><button class="wb-cell mk2-tb" data-cell="kicad:symeditor" type="button"><span class="wb-cell-name">Symbol Editor</span><span class="wb-cell-state">правка символа</span></button><span class="mk2-tbtn" title="Undo"></span><span class="mk2-tbtn" title="Zoom Fit in Page"></span><span class="mk2-tbtn" title="Place Symbol"></span><span class="mk2-tbtn" title="Draw Wires"></span><span class="mk2-tbtn" title="Electrical Rules Checker"></span><span class="mk2-tbtn" title="Update PCB from Schematic"></span></div>
+ <div class="mk2-body">
+  <div class="mk2-col">
+   <button class="wb-cell " data-cell="kicad:project-manager" type="button"><span class="wb-cell-name">Project Manager</span><span class="wb-cell-state">дерево проекта</span></button>
+   <div class="mk2-panel" role="group" aria-label="Дерево проекта, макет"><div class="mk2-head">Проект</div>
+    <ul class="mk2-tree">
+     <li><b>robot-arm.kicad_pro</b></li>
+     <li class="lvl">robot-arm.kicad_sch</li>
+     <li class="lvl">robot-arm.kicad_pcb</li>
+     <li class="lvl">sym-lib-table</li>
+     <li class="lvl">fp-lib-table</li>
+     <li class="lvl">production/</li>
+    </ul></div>
+   <button class="wb-cell " data-cell="kicad:library-tables" type="button"><span class="wb-cell-name">Library Tables</span><span class="wb-cell-state">sym-lib-table</span></button>
+  </div>
+  <div class="mk2-col">
+   <div class="mk2-tabs" role="group" aria-label="Вкладки редакторов, макет"><button class="wb-cell mk2-tab" data-cell="kicad:eeschema" type="button"><span class="wb-cell-name">Eeschema</span><span class="wb-cell-state">лист схемы</span></button><button class="wb-cell mk2-tab" data-cell="kicad:pcbnew" type="button"><span class="wb-cell-name">Pcbnew</span><span class="wb-cell-state">медь и DRC</span></button><button class="wb-cell mk2-tab" data-cell="kicad:3dviewer" type="button"><span class="wb-cell-name">3D Viewer</span><span class="wb-cell-state">объём платы</span></button><button class="wb-cell mk2-tab" data-cell="kicad:gerbview" type="button"><span class="wb-cell-name">GerbView</span><span class="wb-cell-state">проверка перед фабрикой</span></button></div>
+   <div class="mk2-panel" role="group" aria-label="Холст, макет">
+    <div class="mk2-head">Холст: схема или плата · A3</div>
+    <div class="mk2-sheet" role="img" aria-label="Лист схемы (макет): символы, цепи и шина">
+     <span class="mk2-part" style="left:12%;top:24%"></span>
+     <span class="mk2-wire" style="left:24%;top:34%;width:22%"></span>
+     <span class="mk2-part ic" style="left:46%;top:28%"></span>
+     <span class="mk2-dot" style="left:26%;top:33%"></span>
+     <span class="mk2-wire" style="left:58%;top:38%;width:18%"></span>
+     <span class="mk2-part" style="left:76%;top:28%"></span>
+     <span class="mk2-part" style="left:12%;top:62%"></span>
+     <span class="mk2-wire" style="left:24%;top:72%;width:26%"></span>
+     <span class="mk2-dot" style="left:50%;top:71%"></span>
+     <span class="mk2-wire" style="left:50%;top:61%;width:1.5px;height:11%"></span>
+    </div>
+    <div class="mk2-status" role="group" aria-label="Строка состояния, макет">ERC пройден · DRC пройден · netlist выгружен в плату</div>
+   </div>
+  </div>
+  <div class="mk2-col">
+   <button class="wb-cell " data-cell="kicad:board-setup" type="button"><span class="wb-cell-name">Board Setup</span><span class="wb-cell-state">слои и правила</span></button>
+   <div class="mk2-panel" role="group" aria-label="Слои и стек, макет"><div class="mk2-head">Слои и стек</div>
+    <div class="mk2-row"><span><span class="mk2-sw" style="background:#c8543a"></span>F.Cu</span><b>35 мкм</b></div><div class="mk2-row"><span><span class="mk2-sw" style="background:#4c78c8"></span>B.Cu</span><b>35 мкм</b></div><div class="mk2-row"><span><span class="mk2-sw" style="background:#d0c04a"></span>F.SilkS</span><b>шелк</b></div><div class="mk2-row"><span><span class="mk2-sw" style="background:#8a8a8a"></span>F.Mask</span><b>маска</b></div><div class="mk2-row"><span><span class="mk2-sw" style="background:#b8b8b8"></span>Edge.Cuts</span><b>контур</b></div>
+    <div class="mk2-row"><span>FR-4</span><b>1,6 мм</b></div>
+    <div class="mk2-row"><span>Слоёв</span><b>2</b></div>
+   </div>
+  </div>
+ </div>
+</div>
+<aside class="wb-side" id="kicad-side" hidden><div class="wb-side-title"></div><div class="wb-side-body"></div><button class="icon-btn wb-side-close" type="button" aria-label="Закрыть">×</button></aside>
+</div></div>
+  <div class="mk-pane" data-mk="knime" hidden><p class="small muted mk-note">Схема окна KNIME, не снимок экрана: подписи и числа условные.</p>
+<div class="wb-mock mk2-mock mk2-knime" id="knime-mock" role="group" aria-label="Макет окна KNIME">
+<style>
+.mk2-mock{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;
+ padding:8px;align-items:start;font-size:12px}
+.mk2-mock:has(> .wb-side:not([hidden])){grid-template-columns:minmax(0,1fr) 264px}
+.mk2-main{min-width:0;display:flex;flex-direction:column;gap:6px}
+.mk2-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0;
+ background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.mk2-app{font-weight:650;color:var(--text);font-size:11.5px;white-space:nowrap}
+.mk2-menu{display:flex;gap:9px;flex-wrap:wrap;min-width:0;
+ color:var(--muted);font-size:11px}
+.mk2-menu span{white-space:nowrap}
+.mk2-tbtn{display:inline-flex;align-items:center;justify-content:center;
+ width:26px;height:26px;flex:none;border:1px solid var(--line-soft);
+ border-radius:5px;background:var(--panel-2)}
+.mk2-ico{width:16px;height:16px;object-fit:contain;flex:none}
+.mk2-body{display:grid;grid-template-columns:156px minmax(0,1fr) 152px;
+ gap:6px;min-width:0;align-items:start}
+.mk2-col{display:flex;flex-direction:column;gap:5px;min-width:0}
+.mk2-panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+ padding:6px 7px;min-width:0}
+.mk2-head{font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;
+ color:var(--dim);font-weight:600;margin-bottom:4px}
+.mk2-tree{list-style:none;margin:0;padding:0;font-size:11px;line-height:1.55;
+ color:var(--muted)}
+.mk2-tree li{padding-left:9px;overflow-wrap:anywhere}
+.mk2-tree li.lvl{padding-left:19px}
+.mk2-tree li.sel{color:var(--text)}
+.mk2-tree b{color:var(--text);font-weight:500}
+.mk2-row{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;
+ color:var(--muted);padding:2px 0;border-bottom:1px dashed var(--line-soft);
+ overflow-wrap:anywhere;line-height:1.4}
+.mk2-row:last-child{border-bottom:0}
+.mk2-row b{color:var(--text);font-weight:500;white-space:nowrap}
+.mk2-sw{display:inline-block;width:8px;height:8px;border-radius:2px;
+ margin-right:5px;vertical-align:baseline}
+.mk2-sheet{position:relative;min-height:166px;border:1px solid var(--line-soft);
+ border-radius:6px;overflow:hidden;background-color:var(--panel-2);
+ background-image:linear-gradient(to right,var(--line-soft) 1px,transparent 1px),
+  linear-gradient(to bottom,var(--line-soft) 1px,transparent 1px);
+ background-size:13px 13px}
+.mk2-part{position:absolute;width:34px;height:22px;border:1.5px solid var(--dim);
+ border-radius:3px;background:var(--panel)}
+.mk2-part::after{content:"";position:absolute;left:50%;top:-7px;width:1.5px;
+ height:6px;background:var(--dim);transform:translateX(-50%)}
+.mk2-part.ic{width:26px;height:26px;border-radius:2px}
+.mk2-wire{position:absolute;height:1.5px;background:var(--accent);opacity:.8}
+.mk2-dot{position:absolute;width:5px;height:5px;border-radius:50%;
+ background:var(--accent)}
+.mk2-status{font-size:10.5px;color:var(--muted);padding:4px 2px 0;
+ overflow-wrap:anywhere;line-height:1.45}
+.mk2-tabs{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.mk2-mock .wb-cell.mk2-tab{width:auto;flex-direction:column;align-items:flex-start;
+ gap:0;padding:3px 8px;border-left-width:1px;font-size:11px;line-height:1.3}
+.mk2-tab .wb-cell-state{font-size:9px}
+.mk2-mock .wb-cell.mk2-tb{width:auto;flex-direction:row;gap:5px;padding:4px 8px;
+ align-items:center;flex:none}
+.mk2-mock .wb-cell.mk2-chip{width:auto;gap:5px;padding:2px 8px;font-size:11px;
+ border-left-width:1px;border-radius:999px}
+.mk2-mock .wb-cell{flex-wrap:wrap;gap:4px}
+.mk2-mock .wb-cell:focus,
+.mk2-mock .wb-cell:focus-visible{background:var(--accent-soft);
+ border-left-color:var(--accent);outline:var(--focus-w) solid var(--accent);
+ outline-offset:-2px}
+.mk2-mock .wb-cell > span{min-width:0}
+.mk2-mock .wb-cell-name{min-width:0;overflow-wrap:anywhere}
+.mk2-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)
+ auto minmax(0,1fr);align-items:center;gap:8px;padding:12px 4px;min-height:104px;
+ min-width:0}
+.mk2-mock .wb-cell.mk2-node{width:auto;flex-direction:column;align-items:flex-start;
+ gap:2px;padding:6px 8px;font-size:11px;border-left-width:3px}
+.mk2-node .wb-cell-name{display:block;line-height:1.25}
+.mk2-node .wb-cell-state{font-size:9.5px;white-space:normal}
+.mk2-link{flex:none;width:14px;height:2px;background:var(--dim);position:relative}
+.mk2-link::after{content:"";position:absolute;right:0;top:-3px;
+ border:4px solid transparent;border-left-color:var(--dim)}
+.mk2-console{background:var(--panel-2);border:1px solid var(--line-soft);
+ border-radius:6px;padding:4px 7px;font-family:var(--mono);font-size:10px;
+ color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.mk2-search{border:1px solid var(--line-soft);border-radius:5px;padding:2px 6px;
+ font-size:10.5px;color:var(--dim);margin-bottom:5px;overflow-wrap:anywhere}
+@media (max-width:1040px){
+ .mk2-body{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+ .mk2-mock:has(> .wb-side:not([hidden])){grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<div class="mk2-main">
+ <div class="mk2-bar"><span class="mk2-app">KNIME Analytics Platform 5.12.1</span><span class="mock-badge" title="Схема интерфейса, не снимок экрана" style="margin-left:8px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);font-size:10px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap">макет</span>
+  <button class="wb-cell mk2-chip" data-cell="knime:workbench" type="button"><span class="wb-cell-name">Workbench</span><span class="wb-cell-state">workspace</span></button><button class="wb-cell mk2-chip" data-cell="knime:modern-ui" type="button"><span class="wb-cell-name">Modern UI</span><span class="wb-cell-state">вкладки 5.x</span></button></div>
+ <div class="mk2-bar"><span class="mk2-menu" role="group" aria-label="Строка вкладок, макет"><span class="mk2-tbtn" style="width:auto;padding:0 8px;font-size:10.5px;color:var(--muted)">Nodes</span><span class="mk2-tbtn" style="width:auto;padding:0 8px;font-size:10.5px;color:var(--muted)">IO</span><span class="mk2-tbtn" style="width:auto;padding:0 8px;font-size:10.5px;color:var(--muted)">Manipulation</span><span class="mk2-tbtn" style="width:auto;padding:0 8px;font-size:10.5px;color:var(--muted)">Analytics</span><span class="mk2-tbtn" style="width:auto;padding:0 8px;font-size:10.5px;color:var(--muted)">Views</span><span class="mk2-tbtn" style="width:auto;padding:0 8px;font-size:10.5px;color:var(--muted)">Scripting</span></span></div>
+ <div class="mk2-body">
+  <div class="mk2-col">
+   <button class="wb-cell " data-cell="knime:node-repository" type="button"><span class="wb-cell-name">Node Repository</span><span class="wb-cell-state">каталог узлов</span></button>
+   <div class="mk2-panel" role="group" aria-label="Репозиторий узлов, макет"><div class="mk2-head">Узлы</div>
+    <div class="mk2-search">Поиск узла…</div>
+    <ul class="mk2-tree"><li><b>Ввод-вывод</b></li><li class="lvl">CSV Reader</li><li class="lvl">Excel Reader</li><li><b>Преобразование</b></li><li class="lvl">Row Filter</li><li class="lvl">Column Filter</li><li class="lvl">Joiner</li><li><b>Аналитика</b></li><li class="lvl">Decision Tree Learner</li><li class="lvl">k-Means</li><li><b>Графики</b></li><li class="lvl">Scatter Plot</li><li class="lvl">Bar Chart</li></ul></div>
+  </div>
+  <div class="mk2-col">
+   <button class="wb-cell " data-cell="knime:workflow-editor" type="button"><span class="wb-cell-name">Workflow Editor</span><span class="wb-cell-state">поток данных</span></button>
+   <div class="mk2-panel" role="group" aria-label="Поток данных, макет">
+    <div class="mk2-head">Поток · sensors.csv</div>
+    <div class="mk2-flow"><button class="wb-cell mk2-node" data-cell="knime:csv-reader" type="button" title="Читает текстовый файл с разделителем и превращает его в таблицу. Разделитель, кодировка и типы колонок задаются в диалоге узла."><span class="wb-cell-name">CSV Reader</span><span class="wb-cell-state">файл в таблицу</span></button><span class="mk2-link"></span><button class="wb-cell mk2-node" data-cell="knime:row-filter" type="button" title="Оставляет строки по условию на колонку: диапазон, набор значений, пропуски. Условие задаётся в диалоге узла и сразу видно в предпросмотре."><span class="wb-cell-name">Row Filter</span><span class="wb-cell-state">отбор строк</span></button><span class="mk2-link"></span><button class="wb-cell mk2-node" data-cell="knime:decision-tree-learner" type="button" title="Обучает решающее дерево на таблице: целевая колонка, признаки, глубина и критерий разбиения. На выходе модель для предсказателя и отчёт по узлам."><span class="wb-cell-name">Decision Tree Learner</span><span class="wb-cell-state">обучение модели</span></button></div>
+   </div>
+   <div class="mk2-console" role="group" aria-label="Консоль сообщений, макет">INFO · поток выполнен без ошибок<br>
+    WARN · в колонке Torque есть пропуски<br>
+    INFO · модель обучена, листьев 12</div>
+  </div>
+  <div class="mk2-col">
+   <button class="wb-cell " data-cell="knime:node-dialog" type="button"><span class="wb-cell-name">Node Dialog</span><span class="wb-cell-state">настройка узла</span></button>
+   <div class="mk2-panel" role="group" aria-label="Параметры узла, макет"><div class="mk2-head">Параметры узла</div><div class="mk2-row"><span>Целевая колонка</span><b>quality</b></div><div class="mk2-row"><span>Критерий</span><b>Gini</b></div><div class="mk2-row"><span>Глубина</span><b>5</b></div><div class="mk2-row"><span>Мин. в листе</span><b>2 %</b></div><div class="mk2-row"><span>Предпросмотр</span><b>на срезе</b></div></div>
+  </div>
+ </div>
+</div>
+<aside class="wb-side" id="knime-side" hidden><div class="wb-side-title"></div><div class="wb-side-body"></div><button class="icon-btn wb-side-close" type="button" aria-label="Закрыть">×</button></aside>
+</div></div>
+ </div>
+ <script>
+(function () {
+  "use strict";
+  var data = window.ATLAS_MOCK_CELLS || {};
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".mk2-mock"), function (mock) {
+    if (mock.getAttribute("data-bound")) return;
+    mock.setAttribute("data-bound", "1");
+    var side = mock.querySelector(".wb-side");
+    if (!side) return;
+    var titleEl = side.querySelector(".wb-side-title");
+    var bodyEl = side.querySelector(".wb-side-body");
+    var closeEl = side.querySelector(".wb-side-close");
+    var lastBtn = null;
+    // панель — именованный регион, ячейки сообщают состояние и управляют панелью
+    side.setAttribute("role", "region");
+    if (titleEl) {
+      if (!titleEl.id) titleEl.id = (side.id || "wb-side") + "-title";
+      side.setAttribute("aria-labelledby", titleEl.id);
+    }
+    Array.prototype.forEach.call(mock.querySelectorAll(".wb-cell"), function (b) {
+      b.setAttribute("aria-expanded", "false");
+      if (side.id) b.setAttribute("aria-controls", side.id);
+    });
+    function syncExpanded(activeId) {
+      Array.prototype.forEach.call(mock.querySelectorAll(".wb-cell"), function (b) {
+        b.setAttribute("aria-expanded", String(b.getAttribute("data-cell") === activeId));
+      });
+    }
+    function open(cid) {
+      var c = data[cid];
+      if (!c) return;
+      titleEl.textContent = c.name + (c.state ? " · " + c.state : "");
+      var checks = (c.check || []).map(function (x) {
+        return "<li>" + esc(x) + "</li>";
+      }).join("");
+      bodyEl.innerHTML = '<p class="small">' + esc(c.what) + "</p>" +
+        (checks ? '<div class="small muted" style="margin-top:8px">На что смотреть</div>' +
+          '<ul class="clean ok small">' + checks + "</ul>" : "");
+      side.hidden = false;
+      Array.prototype.forEach.call(mock.querySelectorAll(".wb-cell"), function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-cell") === cid);
+      });
+      syncExpanded(cid);
+      if (closeEl) { try { closeEl.focus(); } catch (e) {} }
+    }
+    function close() {
+      side.hidden = true;
+      Array.prototype.forEach.call(mock.querySelectorAll(".wb-cell"), function (b) {
+        b.classList.remove("is-active");
+      });
+      syncExpanded(null);
+      if (lastBtn) { try { lastBtn.focus(); } catch (e) {} }
+    }
+    Array.prototype.forEach.call(mock.querySelectorAll(".wb-cell"), function (btn) {
+      btn.addEventListener("click", function () {
+        var cid = btn.getAttribute("data-cell");
+        lastBtn = btn;
+        if (side.hidden || !btn.classList.contains("is-active")) open(cid); else close();
+      });
+    });
+    if (closeEl) closeEl.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !side.hidden) close();
+    });
+  });
+})();
+</script>
+
+ <h2 id="cases">Применения</h2><div class="grid cols-4"><a class="card" href="cases/landing-leg.html"><div class="card-title"><span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">Опора</span> мягкой посадки</div><div class="card-sub">Смятие сотового энергопоглотителя при ударе и проверка штока.</div><div class="small muted" style="margin-top:8px">3 <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шага</span></div></a><a class="card" href="cases/cubesat-heat.html"><div class="card-title">Тепловой режим CubeSat</div><div class="card-sub">Печь и приборный отсек на орбите: <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">нагрев</span>, остывание, излучение в космос.</div><div class="small muted" style="margin-top:8px">4 <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шага</span></div></a><a class="card" href="cases/gearbox.html"><div class="card-title">Вал и корпус редуктора</div><div class="card-sub"><span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">Прочность</span>, частоты и отклик на вращение.</div><div class="small muted" style="margin-top:8px">3 <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шага</span></div></a><a class="card" href="cases/board.html"><div class="card-title">Плата на STM32</div><div class="card-sub">Схема, посадочные места, трассировка, выпуск и тепловая проверка.</div><div class="small muted" style="margin-top:8px">5 <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шагов</span></div></a><a class="card" href="cases/tests.html"><div class="card-title">Протоколы испытаний</div><div class="card-sub">Свести опыты, сравнить серии, найти зависимость.</div><div class="small muted" style="margin-top:8px">5 <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шагов</span></div></a><a class="card" href="cases/composite.html"><div class="card-title">Композитная панель</div><div class="card-sub">Выкладка слоёв и проверка под <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">нагрузкой</span>.</div><div class="small muted" style="margin-top:8px">3 <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шага</span></div></a><a class="card" href="cases/antenna.html"><div class="card-title">Антенна и плата связи</div><div class="card-sub">СВЧ-тракт, согласование, паразиты платы.</div><div class="small muted" style="margin-top:8px">3 <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шага</span></div></a><a class="card" href="cases/filter-rig.html"><div class="card-title">Фильтрационный стенд</div><div class="card-sub"><span class="fx aw grad-word fx-flow" data-fx="flow" title="поток" aria-label="поток">Течение</span> через образец породы и перепад <span class="fx aw grad-word fx-flow" data-fx="flow" title="поток" aria-label="поток">давления</span>.</div><div class="small muted" style="margin-top:8px">3 <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шага</span></div></a></div>
+
+ <h2>Что чем решается</h2>
+ <div class="table-wrap"><table style="min-width:560px">
+  <thead><tr><th>Задача</th><th>Инструмент</th><th>Почему он</th></tr></thead>
+  <tbody>
+   <tr><td><span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">Прочность</span>, тепло, <span class="fx aw grad-word fx-flow" data-fx="flow" title="поток" aria-label="поток">течение</span>, поле</td><td><b>ANSYS</b></td><td><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">решатели</span> на конечных <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">элементах</span> и объёмах, лицензия на этой машине</td></tr>
+   <tr><td>Печатная плата от схемы до Gerber</td><td><b>KiCad</b></td><td>полный цикл, без ограничений на слои и размер</td></tr>
+   <tr><td>Обработка протоколов и датчиков</td><td><b>KNIME</b></td><td>поток узлов повторяется, не нужно писать скрипт заново</td></tr>
+   <tr><td><span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">Геометрия</span> под <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчёт</span></td><td><b>КОМПАС, SpaceClaim</b></td><td>правка <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модели</span> до <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сетки</span>: снятие фасок, заполнение щелей (КОМПАС вне атласа)</td></tr>
+  </tbody>
+ </table></div>
+
+ <h2>Ещё в атласе</h2><div class="grid cols-4" style="gap:8px"><a class="card pad-sm" href="start/ansys.html"><div class="card-title" style="font-size:14px">Первые <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шаги</span></div><div class="card-sub">короткий вход в каждый продукт</div></a><a class="card pad-sm" href="course/ansys.html"><div class="card-title" style="font-size:14px">Мини-курсы</div><div class="card-sub">кронштейн, плата, протоколы</div></a><a class="card pad-sm" href="labels/ansys.html"><div class="card-title" style="font-size:14px">Подписи интерфейса</div><div class="card-sub">английские кнопки по-русски</div></a><a class="card pad-sm" href="glossary.html"><div class="card-title" style="font-size:14px">Словарь</div><div class="card-sub">термины с определениями</div></a><a class="card pad-sm" href="compare.html"><div class="card-title" style="font-size:14px">Сравнение</div><div class="card-sub">до трёх <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модулей</span> рядом</div></a><a class="card pad-sm" href="faq.html"><div class="card-title" style="font-size:14px">Вопросы</div><div class="card-sub">частые вопросы</div></a><a class="card pad-sm" href="materials.html"><div class="card-title" style="font-size:14px"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Материалы</span></div><div class="card-sub"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойства</span> марок</div></a><a class="card pad-sm" href="mesh.html"><div class="card-title" style="font-size:14px"><span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">Сетки</span></div><div class="card-sub">типы и качество</div></a><a class="card pad-sm" href="exercises.html"><div class="card-title" style="font-size:14px">Задачи</div><div class="card-sub">проверить себя</div></a><a class="card pad-sm" href="alternatives.html"><div class="card-title" style="font-size:14px">Альтернативы</div><div class="card-sub">когда хватает SolidWorks</div></a><a class="card pad-sm" href="abbr.html"><div class="card-title" style="font-size:14px">Аббревиатуры</div><div class="card-sub">CFD, y+, DRC</div></a><a class="card pad-sm" href="solvers.html"><div class="card-title" style="font-size:14px"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Решатели</span></div><div class="card-sub">метод и цена</div></a><a class="card pad-sm" href="pcb-rules.html"><div class="card-title" style="font-size:14px">Правила платы</div><div class="card-sub"><span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">ток</span>, зазоры, <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">импеданс</span></div></a><a class="card pad-sm" href="heat.html"><div class="card-title" style="font-size:14px">Тепло</div><div class="card-sub">h и излучение</div></a><a class="card pad-sm" href="changelog.html"><div class="card-title" style="font-size:14px">Версии</div><div class="card-sub">что меняется</div></a><a class="card pad-sm" href="units.html"><div class="card-title" style="font-size:14px">Единицы</div><div class="card-sub">СИ и мм-Н-с рядом</div></a><a class="card pad-sm" href="formulas.html"><div class="card-title" style="font-size:14px">Формулы</div><div class="card-sub">шпаргалка с единицами</div></a><a class="card pad-sm" href="transfers.html"><div class="card-title" style="font-size:14px">Связки <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">инструментов</span></div><div class="card-sub">перенос <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">данных</span> между программами</div></a><a class="card pad-sm" href="conspect.html"><div class="card-title" style="font-size:14px">Конспект по закладкам</div><div class="card-sub">избранные <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модули</span> на печать</div></a><a class="card pad-sm" href="path.html"><div class="card-title" style="font-size:14px">План на месяц</div><div class="card-sub">четыре недели до <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">результата</span></div></a><a class="card pad-sm" href="icons/ansys.html"><div class="card-title" style="font-size:14px">Каталог иконок</div><div class="card-sub">все иконки из программ</div></a><a class="card pad-sm" href="credits.html"><div class="card-title" style="font-size:14px">Источники</div><div class="card-sub">лицензии скриншотов</div></a></div>
+
+ <h2>О данных</h2>
+ <p class="small muted">Версии и пути взяты с этой машины: ANSYS 2024 R1 в <span class="mono">D:\ANSYS Inc\v241</span>,
+ KiCad 9.0.3 в <span class="mono">D:\KiCad</span>, KNIME 5.12.1 в <span class="mono">C:\Program Files\KNIME</span>.
+ Иконки извлечены из <span class="mono">images.tar.gz</span> KiCad, jar-файлов KNIME и каталога Ribbon Workbench.
+ Ссылки ведут в официальную документацию. <a href="credits.html">Источники скриншотов</a>.</p>
+</main>
+</div>
+<script>window.ATLAS_TASKS = [{"key": "bolted-joint", "title": "Болтовое соединение", "note": "Затяжка, контакт фланцев, смятие резьбы и потеря предварительного натяга.", "picks": [{"id": "static-structural", "why": "нелинейный контакт фланцев и болта, напряжения в стержне"}, {"id": "engineering-data", "why": "модуль и предел текучести болта, коэффициент трения в стыке"}, {"id": "mechanical-apdl", "why": "преднатяг через PRETS179 и разбивка шагов на затяжку и рабочую нагрузку"}, {"id": "spaceclaim", "why": "убрать фаски и резьбу, оставить гладкий стержень эквивалентного диаметра"}]}, {"key": "vibration", "title": "Вибрация и резонанс", "note": "Возбуждение синусоидальное, случайное или сейсмическое.", "picks": [{"id": "modal", "why": "сначала частоты и формы"}, {"id": "harmonic-response", "why": "отклик на синус от двигателя или ротора"}, {"id": "random-vibration", "why": "вибростенд и случайный спектр"}, {"id": "response-spectrum", "why": "сейсмика по спектру отклика"}]}, {"key": "data", "title": "Данные испытаний", "note": "Протоколы, датчики, сравнение серий, графики.", "picks": [{"id": "io-nodes", "why": "импорт CSV и Excel"}, {"id": "manipulation-nodes", "why": "фильтры, join, группировка"}, {"id": "ml-nodes", "why": "модель по режимам испытаний"}, {"id": "visualization", "why": "графики и сравнение серий"}]}, {"key": "strain-data", "title": "Данные тензометрии", "note": "Записи тензодатчиков: дрейф нуля, шум, приведение к напряжениям.", "picks": [{"id": "io-nodes", "why": "загрузка выгрузок АЦП и паспортов датчиков"}, {"id": "manipulation-nodes", "why": "привязка каналов к датчикам, пересчёт деформации в напряжение"}, {"id": "time-series", "why": "скользящее среднее, фильтр и поиск пиков по времени"}, {"id": "visualization", "why": "графики каналов и сравнение с расчётом"}]}, {"key": "cable-sizing", "title": "Кабель по току", "note": "Сечение жилы, нагрев в пучке, падение напряжения на длине.", "picks": [{"id": "thermal-electric", "why": "нагрев жилы током и теплоотвод через изоляцию"}, {"id": "steady-state-thermal", "why": "температура кабеля в жгуте при длительной нагрузке"}, {"id": "transient-thermal", "why": "перегрузка и короткое время до предельной температуры изоляции"}, {"id": "engineering-data", "why": "удельное сопротивление меди, свойства изоляции, допустимая температура"}]}, {"key": "aoi-quality", "title": "Контроль по снимкам", "note": "Снимки деталей с камеры: дефекты, разброс, отбраковка.", "picks": [{"id": "image-processing", "why": "сегментация дефекта, морфология, размеры в пикселях и мм"}, {"id": "ml-nodes", "why": "классификатор годен/брак по размеченной выборке"}, {"id": "python-r", "why": "нестандартная предобработка и метрики качества модели"}, {"id": "visualization", "why": "карта дефектов и распределение по партиям"}]}, {"key": "em", "title": "Магнитное поле и антенны", "note": "Двигатели, магниты, СВЧ, целостность плат.", "picks": [{"id": "maxwell", "why": "низкие частоты: магнит, двигатель, индуктивность"}, {"id": "hfss", "why": "СВЧ: антенна, S-параметры"}, {"id": "q3d", "why": "паразитные RLC шин и проводников"}, {"id": "siwave", "why": "целостность сигнала и питания платы"}]}, {"key": "optimize", "title": "Оптимизация и варианты", "note": "Нужно перебрать параметры и найти лучшее сочетание.", "picks": [{"id": "designxplorer", "why": "параметрическое исследование внутри Workbench"}, {"id": "optislang", "why": "много дисциплин, чувствительность, метамодели"}, {"id": "shape-optimization", "why": "оптимизация формы по напряжениям"}, {"id": "additive", "why": "учёт печати: опоры, деформации, ориентация"}]}, {"key": "portability", "title": "Перенос проекта", "note": "Модель должна открыться на другой машине или в другой версии без потерь.", "picks": [{"id": "mechanical-apdl", "why": "входной deck воспроизводит модель на любой машине без GUI"}, {"id": "cad-interop", "why": "согласовать версии CAD и формат обмена при переносе геометрии"}, {"id": "rsm", "why": "пересчёт на удалённом узле с той же версией решателя"}, {"id": "ansys-viewer", "why": "проверить результат на машине без лицензии"}]}, {"key": "board", "title": "Плата", "note": "Схема, посадочные места, трассировка, выпуск.", "picks": [{"id": "eeschema", "why": "схема и связи"}, {"id": "fpeditor", "why": "посадочные места под компоненты"}, {"id": "pcbnew", "why": "трассировка и DRC"}, {"id": "plot-export", "why": "Gerber, drill, STEP для производства"}]}, {"key": "press-fit", "title": "Прессовая посадка", "note": "Натяг, контактное давление, усилие запрессовки и прочность ступицы.", "picks": [{"id": "static-structural", "why": "контакт с натягом, давление на посадочной поверхности, напряжение в ступице"}, {"id": "spaceclaim", "why": "задать номинальный размер и допуск, получить геометрию с натягом"}, {"id": "mechanical-apdl", "why": "нелинейный контакт и пошаговое приложение натяга без расходимости"}, {"id": "engineering-data", "why": "упругие свойства вала и ступицы для расчёта натяга"}]}, {"key": "strength", "title": "Прочность и запас", "note": "Постоянная нагрузка, нужен запас по текучести или прочности.", "picks": [{"id": "static-structural", "why": "основной расчёт: напряжения, перемещения, реакции"}, {"id": "modal", "why": "если рядом вибрация: проверить частоты до статики"}, {"id": "eigenvalue-buckling", "why": "сжатая тонкая стенка или стержень: потеря устойчивости"}, {"id": "shape-optimization", "why": "когда запас есть и нужно убрать материал"}]}, {"key": "psu-heatsink", "title": "Радиатор блока питания", "note": "Тепло ключей и диодов, выбор радиатора и проверка температуры кристалла.", "picks": [{"id": "icepak", "why": "корпус блока целиком: плата, радиатор, поток от вентилятора"}, {"id": "thermal-electric", "why": "джоулевы потери в проводниках и переходные сопротивления"}, {"id": "steady-state-thermal", "why": "поле температур в радиаторе при постоянной мощности"}, {"id": "fluent", "why": "внешнее обдувание, если штатной модели вентилятора в Icepak не хватает"}]}, {"key": "pcb-resonance", "title": "Резонанс платы", "note": "Плата в корпусе под вибрацией: собственные частоты и усталость выводов.", "picks": [{"id": "modal", "why": "частоты и формы изгиба платы с компонентами"}, {"id": "harmonic-response", "why": "отклик на гармонику двигателя или вентилятора"}, {"id": "random-vibration", "why": "вибростенд по спектральной плотности ускорения"}, {"id": "sherlock", "why": "усталость паяных соединений и выводов по результатам вибрации"}]}, {"key": "weld", "title": "Сварной шов", "note": "Напряжения в шве и околошовной зоне, остаточные деформации после остывания.", "picks": [{"id": "static-structural", "why": "рабочие напряжения в шве при эксплуатационной нагрузке"}, {"id": "transient-thermal", "why": "остывание валика: температурная история для остаточных напряжений"}, {"id": "mechanical-apdl", "why": "субмоделирование галтели шва и линеаризация по толщине"}, {"id": "meshing", "why": "сгущение сетки по галтели, иначе концентратор не разрешается"}]}, {"key": "optics", "title": "Свет и оптика", "note": "Освещённость, линзы, волноводы, фотоника.", "picks": [{"id": "speos", "why": "светотехника и камеры: лучевая оптика"}, {"id": "lumerical-fdtd", "why": "волновая оптика на масштабе длины волны"}, {"id": "lumerical-mode", "why": "волноводы и моды"}, {"id": "lumerical-interconnect", "why": "фотонная интегральная схема во времени"}]}, {"key": "thermal", "title": "Тепло и нагрев", "note": "Температуры, потоки, нагрев от тока.", "picks": [{"id": "steady-state-thermal", "why": "равновесное поле температур"}, {"id": "transient-thermal", "why": "нагрев и остывание во времени"}, {"id": "thermal-electric", "why": "джоулев нагрев от тока"}, {"id": "icepak", "why": "блок электроники: плата, радиатор, вентилятор"}]}, {"key": "flow", "title": "Течение и газ", "note": "Жидкость или газ, давление, расход, теплоотдача.", "picks": [{"id": "fluent", "why": "универсальный CFD"}, {"id": "cfx", "why": "турбомашины и сильная закрутка"}, {"id": "cfd-post", "why": "разбор полей и интегралов после расчёта"}, {"id": "meshing", "why": "сетка под CFD в Workbench"}]}, {"key": "mass-thickness", "title": "Толщина по массе", "note": "Есть запас прочности, нужно убрать материал до заданной массы.", "picks": [{"id": "shape-optimization", "why": "топологическая и толщинная оптимизация при ограничении по напряжению"}, {"id": "designxplorer", "why": "параметрический перебор толщин и кривая масса-запас"}, {"id": "optislang", "why": "многокритериальный поиск: масса, первая частота, технологичность"}, {"id": "spaceclaim", "why": "сделать толщины и рёбра параметрами модели"}]}, {"key": "impact", "title": "Удар и смятие", "note": "Нагрузка за доли секунды, работает инерция.", "picks": [{"id": "explicit-dynamics", "why": "штатный инструмент Workbench для удара и смятия"}, {"id": "ls-dyna", "why": "нужны материалы и контакты шире штатных"}, {"id": "autodyn", "why": "взрыв, ударная волна, пробитие"}, {"id": "transient-structural", "why": "удар без разрушения и за большее время"}]}];</script>
+<script>window.ATLAS_WB_CELLS = {"engineering-data": {"name": "Engineering Data", "state": "готово", "what": "Библиотека материалов и их свойств: плотность, модуль упругости, коэффициент Пуассона, теплопроводность, кривые упрочнения.", "check": ["выбран ли материал из библиотеки, а не «Material» по умолчанию", "единицы: Па против МПа, кг/м³ против г/см³", "хватает ли свойств для типа расчёта: для модального нужна плотность, для тепла — теплопроводность"]}, "geometry": {"name": "Geometry", "state": "готово", "what": "Твёрдотельная модель или поверхность, импортированная из CAD или построенная в SpaceClaim/DesignModeler.", "check": ["единицы импорта: миллиметры против метров", "одно тело или сборка, нет ли лишних деталей", "зазоры и нахлёсты: сетка на них рвётся"]}, "model": {"name": "Model", "state": "обновляется", "what": "Сетка, контакты, граничные условия, материал тел — всё, что видно в Mechanical.", "check": ["качество сетки: косоугольность, якобиан, число элементов", "контакты: bonded там, где должно быть скольжение", "закрепления: не перекрывают ли они ожидаемую деформацию"]}, "setup": {"name": "Setup", "state": "ждёт", "what": "Настройки решателя: шаг, количество подшагов, критерии сходимости, модель турбулентности.", "check": ["тип анализа совпадает с физикой: статика против динамики", "нелинейности включены, если материал или контакт нелинейны", "выход по времени достаточен для переходного процесса"]}, "solution": {"name": "Solution", "state": "ждёт", "what": "Решатель: собирает матрицу, итерирует, пишет поля в файл результата.", "check": ["сходимость по невязкам и по контролируемой величине", "предупреждения о больших деформациях или об отрицательном якобиане", "время и память: не упёрлись ли в лицензию или диск"]}, "results": {"name": "Results", "state": "ждёт", "what": "Поля напряжений, деформаций, температур, частот; графики, таблицы, отчёты.", "check": ["масштаб деформации не выдаётся за реальную величину", "единицы на легенде совпадают с ожидаемыми", "пик напряжения не в точке концентрации от идеализации"]}, "parameters": {"name": "Parameters", "state": "ждёт", "what": "Сводная таблица параметров проекта: входные величины (размер, сила, материал) и выходные (масса, напряжение, частота) для расчётов и оптимизации.", "check": ["входные параметры заданы в модели, а не в таблице вручную", "выходные параметры выбраны из результатов, а не вписаны числом", "единицы параметров совпадают с системой единиц проекта"]}};</script>
+
+<script src="assets/app.js?v=r11-40ea6cf0" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>

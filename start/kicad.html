@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>Первая плата в KiCad</title>
+<meta name="description" content="Первая плата в KiCad. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="Первая плата в KiCad">
+<meta property="og:description" content="Первая плата в KiCad. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../assets/content.css?v=r11-40ea6cf0">
+
+
+<link rel="stylesheet" href="../assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="../index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm"><a href="../index.html">Атлас</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm"><a href="../products/kicad.html">KiCad</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-cur"><span>Первые шаги</span></span></nav>
+ <div class="fid-strip" data-fid-strip data-fid="kicad" role="group" aria-label="Сетка дорожек: проведи по ячейкам"><div class="fidget fidget-kicad" data-fid="kicad" title="Проведи по ячейкам"><canvas width="128" height="64" aria-label="Сетка дорожек: проведи по ячейкам"></canvas></div></div>
+ <div class="top-actions">
+  <a class="badge" href="../compare.html">Сравнить</a>
+  <a class="badge" href="../faq.html">Вопросы</a>
+  <a class="badge" href="../glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout" style="grid-template-columns:1fr">
+<main id="main" tabindex="-1" style="max-width:860px;margin:0 auto">
+ <div class="eyebrow">KiCad 9.0.3</div>
+ <h1>Первая плата в KiCad</h1>
+ <p class="lead">От пустого проекта до файлов для завода. Схема и плата связаны netlist.</p>
+ <h2>Порядок</h2>
+ <div class="grid" style="gap:8px"><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/kicad/add_component_48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Создать проект</div><div class="card-sub">KiCad, File, New Project. Проект — это папка с .kicad_pro, .kicad_sch и .kicad_pcb.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/kicad/add_component_48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Нарисовать схему</div><div class="card-sub">Eeschema: клавиша A — добавить символ, W — провод, P — питание. Номиналы и обозначения задаются двойным щелчком.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/kicad/erc_48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Проверить ERC</div><div class="card-sub">Inspect, Electrical Rules Checker. Неподключённые выводы и конфликты выходов исправляются до перехода на плату.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/kicad/module_48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Назначить посадочные места</div><div class="card-sub">Tools, Assign Footprints. Каждому символу — корпус: 0402, SOIC-8, разъём. Без footprint плата не соберётся.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/kicad/export_to_pcbnew_48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Перенести в плату</div><div class="card-sub">Update PCB from Schematic. На плате появятся рамка связей и все компоненты.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/kicad/add_tracks_48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Развести</div><div class="card-sub">Pcbnew: X — трассировка, V — переходное отверстие. Ширина питания от <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">тока</span>: 1 А при <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">35 мкм</span> меди — около <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">0.5 мм</span> с запасом.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/kicad/drc_48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Проверить DRC</div><div class="card-sub">Inspect, Design Rules Checker. Зазоры и ширины сверяются с board setup; нарушения исправляются до выпуска.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/kicad/plot_48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Выпустить файлы</div><div class="card-sub">File, Fabrication Outputs: Gerber и drill. Для 3D и механики — Export STEP из pcbnew.</div></div></div></div>
+ <h2>Где обычно спотыкаются</h2>
+ <div class="panel bad"><ul class="clean bad"><li>Правка связей прямо на плате теряется при следующем Update PCB.</li><li>DRC не проверяет <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">импеданс</span> <span class="fx aw grad-word fx-current fx-num" data-fx="current" title="ток и поле" aria-label="ток и поле">50 Ом</span>: для ВЧ нужны правила и <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчёт</span> ширины.</li><li>Полигон земли без тепловых зазоров мешает пайке.</li><li>Gerber без drill-файла не принимают на производстве.</li></ul></div>
+ <div class="pager"><a href="../products/kicad.html"><div class="p-dir">Назад</div><div class="p-name">Все модули KiCad</div></a></div>
+</main>
+</div>
+<script src="../assets/app.js?v=r11-40ea6cf0" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="../assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="../assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="../assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>

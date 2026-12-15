@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>Первый поток в KNIME</title>
+<meta name="description" content="Первый поток в KNIME. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="Первый поток в KNIME">
+<meta property="og:description" content="Первый поток в KNIME. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../assets/content.css?v=r11-40ea6cf0">
+
+
+<link rel="stylesheet" href="../assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="../index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm"><a href="../index.html">Атлас</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm"><a href="../products/knime.html">KNIME</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-cur"><span>Первые шаги</span></span></nav>
+ <div class="fid-strip" data-fid-strip data-fid="knime" role="group" aria-label="Пазл: собери детали"><div class="fidget fidget-knime" data-fid="knime" title="Собери пазл"><canvas width="128" height="64" aria-label="Пазл: собери детали"></canvas></div></div>
+ <div class="top-actions">
+  <a class="badge" href="../compare.html">Сравнить</a>
+  <a class="badge" href="../faq.html">Вопросы</a>
+  <a class="badge" href="../glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout" style="grid-template-columns:1fr">
+<main id="main" tabindex="-1" style="max-width:860px;margin:0 auto">
+ <div class="eyebrow">KNIME 5.12.1</div>
+ <h1>Первый поток в KNIME</h1>
+ <p class="lead">От <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблицы</span> Excel до графика. Поток повторяется кнопкой, без переписывания кода.</p>
+ <h2>Порядок</h2>
+ <div class="grid" style="gap:8px"><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/knime/org_knime_ext_poi_node_readsheets_xlssheetreader_png.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Открыть workspace</div><div class="card-sub">При первом запуске выбрать папку workspace. Workflow хранятся в ней папками, переносятся копированием.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/knime/org_knime_base_node_preproc_pivot_pivot_png.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Создать workflow</div><div class="card-sub">File, New, New KNIME Workflow. Имя латиницей без пробелов удобнее для экспорта.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/knime/org_knime_base_node_preproc_join_joiner_png.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Найти узлы</div><div class="card-sub">Поиск в панели узлов по названию: Excel Reader, Missing Value, Joiner. <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">Узел</span> перетаскивается на холст.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/knime/org_knime_base_node_preproc_missingval_missing_png.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Соединить порты</div><div class="card-sub">Выход одного узла соединяется со входом другого. Красный значок после запуска означает <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">ошибку</span> конфигурации или <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">данных</span>.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/knime/org_knime_base_node_preproc_joiner_joiner_neu_png.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Настроить <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">узел</span></div><div class="card-sub">Двойной щелчок: выбор файла, колонок, типа операции. Предпросмотр показывает первые строки до запуска.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/knime/org_knime_base_node_mine_scorer_scorer_png.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Запустить</div><div class="card-sub">Выполнить все узлы (Ctrl+F7). Узлы подсвечиваются по мере выполнения, внизу время и число строк.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/knime/org_knime_base_node_mine_decisiontree2_learner_dectree_png.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Добавить <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модель</span></div><div class="card-sub">Decision Tree Learner и Predictor: обучение на части строк, проверка на остальных через Partitioning.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/knime/org_knime_ext_poi_node_read2_xlswriter_png.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Сохранить и передать</div><div class="card-sub">Workflow сохраняется автоматически; экспорт — .knwf. На KNIME Hub публикуется правым щелчком.</div></div></div></div>
+ <h2>Где обычно спотыкаются</h2>
+ <div class="panel bad"><ul class="clean bad"><li>Путь к файлу в узле абсолютный: при переносе на другую машину чтение сломается.</li><li>Joiner без проверки дублей ключа размножает строки.</li><li><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Модель</span> обучать и проверять на одних <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">данных</span> бессмысленно: нужен Partitioning.</li><li>Расширения ставятся под версию KNIME; после обновления проверить совместимость.</li></ul></div>
+ <div class="pager"><a href="../products/knime.html"><div class="p-dir">Назад</div><div class="p-name">Все модули KNIME</div></a></div>
+</main>
+</div>
+<script src="../assets/app.js?v=r11-40ea6cf0" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="../assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="../assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="../assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>

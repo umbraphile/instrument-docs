@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>Конспект по закладкам</title>
+<meta name="description" content="Конспект по закладкам. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="Конспект по закладкам">
+<meta property="og:description" content="Конспект по закладкам. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="assets/content.css?v=r11-40ea6cf0">
+
+
+<link rel="stylesheet" href="assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm"><a href="index.html">Атлас</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-cur"><span>Конспект по закладкам</span></span></nav>
+ 
+ <div class="top-actions">
+  <a class="badge" href="compare.html">Сравнить</a>
+  <a class="badge" href="faq.html">Вопросы</a>
+  <a class="badge" href="glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout" style="grid-template-columns:1fr"><main id="main" tabindex="-1" style="max-width:1080px;margin:0 auto">
+<h1>Конспект по закладкам</h1>
+<p class="lead"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Страница</span> собирает <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модули</span>, отмеченные закладкой на их <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">страницах</span>. Отмечайте <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуль</span> кнопкой «В закладки», здесь он появится с назначением, когда его брать и когда нельзя.</p>
+<div class="cp-actions"><button id="conspect-print" type="button">Печатать</button> <button id="conspect-download" type="button">Скачать HTML</button></div>
+<div id="conspect-out" aria-live="polite"><p class="muted cp-empty">Пока нет закладок. Откройте <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">страницу</span> <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуля</span> и нажмите «В закладки». <a href="index.html">Перейти к модулям</a>.</p></div>
+<style>
+.cp-mod{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 18px;background:var(--panel)}
+.cp-mod h2{margin:0 0 4px;font-size:20px}
+.cp-mod h2 a{color:inherit}
+.cp-prod{color:var(--dim);font-size:12px;margin:0 0 10px}
+.cp-mod h3{font-size:14px;margin:14px 0 4px}
+.cp-mod ul{margin:4px 0 0 18px}
+.cp-count{color:var(--dim);margin:0 0 14px}
+.cp-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.cp-actions button{cursor:pointer;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit}
+@media print{ .topbar, .search-overlay, footer, .cp-actions { display:none !important; } .cp-mod { page-break-inside:avoid; break-inside:avoid; } }
+</style>
+</main></div>
+<script src="assets/modules-data.js"></script>
+<script src="assets/conspect.js" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>

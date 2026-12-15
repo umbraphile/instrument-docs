@@ -1,0 +1,68 @@
+/* Блок «Что обычно идёт не так» (tools/blocks_errors.py).
+   Раскрывающиеся строки: признак виден всегда, причина и правка — по клику.
+   Правила: без JS, перенос вместо обрезки, кегль не ниже 13 px. */
+
+.errbox { margin: 26px 0 8px; }
+.errbox > h2 { margin-bottom: 4px; }
+
+.errbox .err {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin: 8px 0;
+  background: var(--panel);
+}
+.errbox .err[open] { background: var(--panel-2); }
+
+.errbox .err > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.errbox .err > summary::-webkit-details-marker { display: none; }
+.errbox .err > summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 600;
+}
+.errbox .err[open] > summary::after { content: "−"; }
+.errbox .err > summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+  border-radius: var(--radius);
+}
+
+.errbox .err-n {
+  flex: 0 0 auto;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+.errbox .err-s { flex: 1 1 auto; }
+
+.errbox .err-b { padding: 0 14px 12px 44px; }
+.errbox .err-b p { margin: 6px 0; font-size: 14px; line-height: 1.5; }
+
+.errbox .err-result {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+  .errbox .err-b { padding-left: 14px; }
+}

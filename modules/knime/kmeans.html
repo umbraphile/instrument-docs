@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>k-Means — KNIME 5.12.1 · KNIME 5.12.1 — атлас инструментов</title>
+<meta name="description" content="k-Means — KNIME 5.12.1 · KNIME 5.12.1 — атлас инструментов. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="k-Means — KNIME 5.12.1 · KNIME 5.12.1 — атлас инструментов">
+<meta property="og:description" content="k-Means — KNIME 5.12.1 · KNIME 5.12.1 — атлас инструментов. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../../assets/content.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../../assets/taskmock.css?v=r11-40ea6cf0"><link rel="stylesheet" href="../../assets/uimock.css?v=r11-40ea6cf0"><link rel="stylesheet" href="../../assets/errors.css?v=r11-40ea6cf0">
+<script src="../../assets/fidget-knime.js" defer></script>
+<link rel="stylesheet" href="../../assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="../../index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm"><a href="../../index.html">Атлас</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm"><a href="../../products/knime.html">KNIME</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-mid"><a href="../../products/knime.html">Узлы по одному</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-cur"><span>k-Means</span><a class="to-mock" href="#mock" aria-label="Перейти к макету"><span aria-hidden="true">↓</span>К макету</a></span></nav>
+ <div class="fid-strip" data-fid-strip data-fid="knime" role="group" aria-label="Пазл: собери детали"><div class="fidget fidget-knime" data-fid="knime" title="Собери пазл"><canvas width="128" height="64" aria-label="Пазл: собери детали"></canvas></div></div>
+ <div class="top-actions">
+  <a class="badge" href="../../compare.html">Сравнить</a>
+  <a class="badge" href="../../faq.html">Вопросы</a>
+  <a class="badge" href="../../glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-group"><div class="side-title">Продукты</div><a class="side-link side-prod" href="../../products/ansys.html">ANSYS 2024 R1</a><a class="side-link side-prod" href="../../products/kicad.html">KiCad 9.0.3</a><a class="side-link side-prod active" href="../../products/knime.html">KNIME 5.12.1</a></div><div class="side-group"><div class="side-title">Основы работы</div><a class="side-link" href="../../modules/knime/workbench.html"><img src="../../assets/icons/knime/icons_knime_32_png.png" width="18" height="18" alt="" loading="lazy"><span>Workbench</span></a><a class="side-link" href="../../modules/knime/modern-ui.html"><img src="../../assets/icons/knime/icons_layout_png.png" width="18" height="18" alt="" loading="lazy"><span>Modern UI</span></a><a class="side-link" href="../../modules/knime/workflow-editor.html"><img src="../../assets/icons/knime/icons_node_png.png" width="18" height="18" alt="" loading="lazy"><span>Workflow Editor</span></a><a class="side-link" href="../../modules/knime/node-dialog.html"><img src="../../assets/icons/knime/icons_preview_png.png" width="18" height="18" alt="" loading="lazy"><span>Node Dialog</span></a><a class="side-link" href="../../modules/knime/node-repository.html"><img src="../../assets/icons/knime/icons_folder_png.png" width="18" height="18" alt="" loading="lazy"><span>Node Repository</span></a><a class="side-link" href="../../modules/knime/metanodes-components.html"><img src="../../assets/icons/knime/icons_metanode_png.png" width="18" height="18" alt="" loading="lazy"><span>Метаузлы и компоненты</span></a><a class="side-link" href="../../modules/knime/io-nodes.html"><img src="../../assets/icons/knime/org_knime_ext_poi3_node_io_filehandling_excel_reader_excel_reader_png.png" width="18" height="18" alt="" loading="lazy"><span>Узлы ввода-вывода</span></a><a class="side-link" href="../../modules/knime/manipulation-nodes.html"><img src="../../assets/icons/knime/org_knime_base_node_preproc_join_joiner_png.png" width="18" height="18" alt="" loading="lazy"><span>Преобразование таблиц</span></a><a class="side-link" href="../../modules/knime/string-nodes.html"><img src="../../assets/icons/knime/icons_rename_png.png" width="18" height="18" alt="" loading="lazy"><span>Строки и колонки</span></a><a class="side-link" href="../../modules/knime/missing-values.html"><img src="../../assets/icons/knime/org_knime_base_node_preproc_missingval_missing_png.png" width="18" height="18" alt="" loading="lazy"><span>Пропуски</span></a><a class="side-link" href="../../modules/knime/datetime-nodes.html"><img src="../../assets/icons/knime/org_knime_time_node_extract_datetime_extractdatetime_png.png" width="18" height="18" alt="" loading="lazy"><span>Время и даты</span></a><a class="side-link" href="../../modules/knime/database.html"><img src="../../assets/icons/knime/org_knime_database_extension_oracle_node_connector_oracle_connector_png.png" width="18" height="18" alt="" loading="lazy"><span>Database</span></a><a class="side-link" href="../../modules/knime/python-r.html"><img src="../../assets/icons/knime/org_knime_ext_sun_nodes_script_javascripting_png.png" width="18" height="18" alt="" loading="lazy"><span>Python и R</span></a><a class="side-link" href="../../modules/knime/ml-nodes.html"><img src="../../assets/icons/knime/org_knime_base_node_mine_decisiontree2_learner_dectree_png.png" width="18" height="18" alt="" loading="lazy"><span>Обучение моделей</span></a><a class="side-link" href="../../modules/knime/visualization.html"><img src="../../assets/icons/knime/org_knime_ext_svg_node_radarplot_radarplot_png.png" width="18" height="18" alt="" loading="lazy"><span>Визуализация</span></a><a class="side-link" href="../../modules/knime/hub-deploy.html"><img src="../../assets/icons/knime/icons_server_space_workflow_hub_png.png" width="18" height="18" alt="" loading="lazy"><span>KNIME Hub и развёртывание</span></a></div><div class="side-group"><div class="side-title">Расширения и практика</div><a class="side-link" href="../../modules/knime/knime-ai.html"><img src="../../assets/icons/knime/icons_bioml_group_logo_png.png" width="18" height="18" alt="" loading="lazy"><span>KNIME AI</span></a><a class="side-link" href="../../modules/knime/text-processing.html"><img src="../../assets/icons/knime/org_knime_base_node_preproc_split_splitter_png.png" width="18" height="18" alt="" loading="lazy"><span>Text Processing</span></a><a class="side-link" href="../../modules/knime/image-processing.html"><img src="../../assets/icons/knime/org_knime_base_node_image_readimage_readimage_png.png" width="18" height="18" alt="" loading="lazy"><span>Image Processing</span></a><a class="side-link" href="../../modules/knime/time-series.html"><img src="../../assets/icons/knime/org_knime_timeseries_node_movavg_moving_avg_png.png" width="18" height="18" alt="" loading="lazy"><span>Time Series</span></a><a class="side-link" href="../../modules/knime/streaming.html"><img src="../../assets/icons/knime/icons_sync_png.png" width="18" height="18" alt="" loading="lazy"><span>Streaming</span></a><a class="side-link" href="../../modules/knime/rest-api.html"><img src="../../assets/icons/knime/icons_rest_png.png" width="18" height="18" alt="" loading="lazy"><span>REST и веб-сервисы</span></a><a class="side-link" href="../../modules/knime/java-snippet.html"><img src="../../assets/icons/knime/org_knime_ext_sun_nodes_script_javascripting_png.png" width="18" height="18" alt="" loading="lazy"><span>Java Snippet</span></a><a class="side-link" href="../../modules/knime/workflow-testing.html"><img src="../../assets/icons/knime/icons_workflow_coach_png.png" width="18" height="18" alt="" loading="lazy"><span>Workflow Testing</span></a><a class="side-link" href="../../modules/knime/extensions-manager.html"><img src="../../assets/icons/knime/icons_new_knime55_png.png" width="18" height="18" alt="" loading="lazy"><span>Менеджер расширений</span></a><a class="side-link" href="../../modules/knime/knime-hub.html"><img src="../../assets/icons/knime/icons_server_space_public_space_png.png" width="18" height="18" alt="" loading="lazy"><span>KNIME Hub</span></a></div><div class="side-group"><div class="side-title">Узлы по одному</div><a class="side-link" href="../../modules/knime/csv-reader.html"><img src="../../assets/icons/knime/icons_any_file_png.png" width="18" height="18" alt="" loading="lazy"><span>CSV Reader</span></a><a class="side-link" href="../../modules/knime/excel-reader.html"><img src="../../assets/icons/knime/org_knime_ext_poi3_node_io_filehandling_excel_reader_excel_reader_png.png" width="18" height="18" alt="" loading="lazy"><span>Excel Reader</span></a><a class="side-link" href="../../modules/knime/table-creator.html"><img src="../../assets/icons/knime/icons_empty_png.png" width="18" height="18" alt="" loading="lazy"><span>Table Creator</span></a><a class="side-link" href="../../modules/knime/row-filter.html"><img src="../../assets/icons/knime/icons_filter_png.png" width="18" height="18" alt="" loading="lazy"><span>Row Filter</span></a><a class="side-link" href="../../modules/knime/column-filter.html"><img src="../../assets/icons/knime/org_knime_base_node_preproc_filter_column_columnfilter_png.png" width="18" height="18" alt="" loading="lazy"><span>Column Filter</span></a><a class="side-link" href="../../modules/knime/joiner.html"><img src="../../assets/icons/knime/org_knime_base_node_preproc_join_joiner_png.png" width="18" height="18" alt="" loading="lazy"><span>Joiner</span></a><a class="side-link" href="../../modules/knime/groupby.html"><img src="../../assets/icons/knime/org_knime_base_node_viz_statistics_statistics_png.png" width="18" height="18" alt="" loading="lazy"><span>GroupBy</span></a><a class="side-link" href="../../modules/knime/pivot.html"><img src="../../assets/icons/knime/org_knime_base_node_preproc_pivot_pivot_png.png" width="18" height="18" alt="" loading="lazy"><span>Pivot</span></a><a class="side-link" href="../../modules/knime/unpivot.html"><img src="../../assets/icons/knime/org_knime_base_node_preproc_unpivot_unpivot_png.png" width="18" height="18" alt="" loading="lazy"><span>Unpivot</span></a><a class="side-link" href="../../modules/knime/missing-value.html"><img src="../../assets/icons/knime/org_knime_base_node_preproc_missingval_missing_png.png" width="18" height="18" alt="" loading="lazy"><span>Missing Value</span></a><a class="side-link" href="../../modules/knime/number-normalizer.html"><img src="../../assets/icons/knime/icons_node_png.png" width="18" height="18" alt="" loading="lazy"><span>Normalizer</span></a><a class="side-link" href="../../modules/knime/binner.html"><img src="../../assets/icons/knime/org_knime_base_node_preproc_discretization_caim_modelcreator_classbinner_png.png" width="18" height="18" alt="" loading="lazy"><span>Numeric Binner</span></a><a class="side-link" href="../../modules/knime/partition.html"><img src="../../assets/icons/knime/org_knime_base_node_preproc_split_splitter_png.png" width="18" height="18" alt="" loading="lazy"><span>Partitioning</span></a><a class="side-link" href="../../modules/knime/decision-tree-learner.html"><img src="../../assets/icons/knime/org_knime_base_node_mine_decisiontree2_learner_dectree_png.png" width="18" height="18" alt="" loading="lazy"><span>Decision Tree Learner</span></a><a class="side-link" href="../../modules/knime/random-forest-learner.html"><img src="../../assets/icons/knime/org_knime_base_node_mine_treeensemble2_node_learner_treeensemble_png.png" width="18" height="18" alt="" loading="lazy"><span>Random Forest Learner</span></a><a class="side-link active" href="../../modules/knime/kmeans.html"><img src="../../assets/icons/knime/icons_node_png.png" width="18" height="18" alt="" loading="lazy"><span>k-Means</span></a><a class="side-link" href="../../modules/knime/knn.html"><img src="../../assets/icons/knime/icons_node_png.png" width="18" height="18" alt="" loading="lazy"><span>k-Nearest Neighbor</span></a><a class="side-link" href="../../modules/knime/pca.html"><img src="../../assets/icons/knime/org_knime_base_node_mine_mds_mds_png.png" width="18" height="18" alt="" loading="lazy"><span>PCA</span></a><a class="side-link" href="../../modules/knime/scorer.html"><img src="../../assets/icons/knime/org_knime_base_node_mine_scorer_scorer_png.png" width="18" height="18" alt="" loading="lazy"><span>Scorer</span></a><a class="side-link" href="../../modules/knime/scatter-plot.html"><img src="../../assets/icons/knime/org_knime_base_node_viz_scatterplot_scatter_gif.gif" width="18" height="18" alt="" loading="lazy"><span>Scatter Plot</span></a><a class="side-link" href="../../modules/knime/bar-chart.html"><img src="../../assets/icons/knime/icons_node_png.png" width="18" height="18" alt="" loading="lazy"><span>Bar Chart</span></a><a class="side-link" href="../../modules/knime/python-script.html"><img src="../../assets/icons/knime/org_knime_ext_sun_nodes_script_javascripting_png.png" width="18" height="18" alt="" loading="lazy"><span>Python Script</span></a><a class="side-link" href="../../modules/knime/db-query.html"><img src="../../assets/icons/knime/icons_cconnections_png.png" width="18" height="18" alt="" loading="lazy"><span>DB Query</span></a><a class="side-link" href="../../modules/knime/excel-writer.html"><img src="../../assets/icons/knime/org_knime_ext_poi3_node_io_filehandling_excel_writer_excel_writer_png.png" width="18" height="18" alt="" loading="lazy"><span>Excel Writer</span></a></div></aside>
+<main id="main" tabindex="-1">
+ <div style="display:flex;gap:16px;align-items:flex-start">
+  <div class="icon-block" style="width:64px;height:64px"><img src="../../assets/icons/knime/icons_node_png.png" width="40" height="40" alt="" loading="lazy"></div>
+  <div>
+   <div class="chips" style="margin-bottom:8px"><span class="badge accent">KNIME</span><a class="badge" style="text-decoration:none" href="../../products/knime.html#nodes">Узлы по одному</a><span class="badge"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">кластеризация</span></span><span class="badge">kmeans</span><span class="badge">режимы</span></div>
+   <h1>k-Means</h1>
+   <div class="muted">разбиение на k кластеров</div>
+  </div>
+ </div>
+ <section class="tk-bar" data-tk-module="knime/kmeans" data-tk-title="k-Means"><style>
+.tk-bar{margin:14px 0 6px;padding:12px 14px;border:1px solid var(--line);
+border-radius:var(--radius,10px);background:var(--panel,#161c24);
+display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.tk-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tk-btn{font:inherit;font-size:13px;line-height:1.2;padding:7px 12px;
+border:1px solid var(--line);border-radius:8px;background:var(--panel-2,#1b222c);
+color:var(--text);cursor:pointer}
+.tk-btn:hover{border-color:var(--accent)}
+.tk-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tk-btn[aria-pressed="true"]{border-color:var(--accent);
+background:var(--accent-soft,rgba(255,165,61,.13));color:var(--text);font-weight:600}
+.tk-hint{margin:0;font-size:12px;color:var(--muted)}
+.tk-panel{margin:18px 0 4px;padding:16px 18px 14px;border:1px solid var(--line);
+border-left:3px solid var(--accent);border-radius:var(--radius,10px);
+background:var(--panel,#161c24)}
+.tk-h{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.tk-h-gap{margin-top:16px}
+.tk-prog{margin:0 0 10px}
+.tk-prog-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;
+color:var(--text);margin-bottom:5px}
+.tk-prog-name{color:var(--muted)}
+.tk-count{font-variant-numeric:tabular-nums}
+.tk-bar-track{height:7px;border-radius:999px;background:var(--panel-2,#1b222c);overflow:hidden}
+.tk-fill{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
+.tk-marks{font-size:14px;line-height:1.5;color:var(--text)}
+.tk-marks ul{margin:0;padding-left:18px}
+.tk-marks li{margin:3px 0}
+.tk-marks a{color:var(--accent)}
+.tk-io{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.tk-msg{margin:8px 0 0;font-size:13px;color:var(--muted);min-height:1.2em}
+.tk-link{color:var(--accent);font-size:13px;text-decoration:none}
+.tk-link:hover{text-decoration:underline}
+@media (max-width:560px){.tk-bar{padding:10px 12px}.tk-panel{padding:14px 12px 12px}}
+</style><div class="tk-actions"><button type="button" class="tk-btn" data-tk-done aria-pressed="false">Изучено</button><button type="button" class="tk-btn" data-tk-mark aria-pressed="false">В закладки</button></div><p class="tk-hint">Отметка живёт в этом браузере</p><a class="tk-link" data-tk-conspect href="../../conspect.html">Конспект по закладкам</a></section>
+ <section class="fit" id="fit"><style>
+.fit{margin:18px 0 4px;padding:16px 18px 14px;border:1px solid var(--line);
+border-left:3px solid var(--accent);border-radius:var(--radius,10px);
+background:var(--panel,#161c24)}
+.fit-title{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.fit-list{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.fit-line{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5;
+color:var(--text)}
+.fit-ico{flex:0 0 18px;width:18px;height:18px;margin-top:2px;border-radius:5px;
+display:inline-flex;align-items:center;justify-content:center;font-size:11px;
+font-weight:700;line-height:1;border:1px solid currentColor}
+.fit-fit{color:var(--text)}
+.fit-fit .fit-ico{color:var(--ok,#3fb950);background:color-mix(in srgb,var(--ok,#3fb950) 14%,transparent)}
+.fit-no{color:var(--text)}
+.fit-no .fit-ico{color:var(--bad,#f85149);background:color-mix(in srgb,var(--bad,#f85149) 14%,transparent)}
+.fit-check{color:var(--text)}
+.fit-check .fit-ico{color:var(--warn,#d29922);background:color-mix(in srgb,var(--warn,#d29922) 14%,transparent)}
+.fit-body{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:baseline}
+.fit-word{font-weight:600;white-space:nowrap}
+.fit-text{min-width:0}
+.fit-fit .fit-word{color:var(--ok,#3fb950)}
+.fit-no .fit-word{color:var(--bad,#f85149)}
+.fit-check .fit-word{color:var(--warn,#d29922)}
+.fit-note{margin:11px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+@media (max-width:560px){.fit-line{font-size:13.5px}.fit-word{white-space:normal}.fit-body{grid-template-columns:1fr;gap:1px}}
+</style><h2 class="fit-title">Подходит ли мне</h2><ul class="fit-list"><li class="fit-line fit-fit"><span class="fit-ico fit-ico-fit" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fit-body"><span class="fit-word">подходит</span><span class="fit-text">найти режимы в длинной записи стенда без разметки</span></span></li><li class="fit-line fit-no"><span class="fit-ico fit-ico-no" aria-hidden="true">✗</span><span class="fit-body"><span class="fit-word">не подходит</span><span class="fit-text">признаки разной размерности без нормализации: один признак задаёт всё расстояние</span></span></li><li class="fit-line fit-check"><span class="fit-ico fit-ico-check" aria-hidden="true">?</span><span class="fit-body"><span class="fit-word">проверить</span><span class="fit-text">k задаётся вручную, результат зависит от инициализации</span></span></li></ul><p class="fit-note">На выходе метка кластера и <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблица</span> центров.</p></section>
+ <p class="lead" style="margin-top:18px">Делит строки на k групп по близости к центроидам, итеративно уточняя центры. На выходе метка кластера для каждой строки и <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблица</span> центров.</p>
+ <div class="hero-stats" style="margin:6px 0 18px"><div class="hero-stat"><div class="n" style="font-size:15px">2 входа, 2 выхода</div><div class="l">Порты</div></div><div class="hero-stat"><div class="n" style="font-size:15px">k, максимум итераций, seed, инициализация</div><div class="l">Настройки</div></div><div class="hero-stat"><div class="n" style="font-size:15px">евклидово расстояние</div><div class="l">Метрика</div></div></div>
+ <figure class="diagram" data-kind="df_scatter" data-title="Точки в признаках — разбиение на k кластеров; кластеры и метки классов"><div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="knime/kmeans">
+<title>knime/kmeans</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">k-Means</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">разбиение на k кластеров</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<line x1="84" y1="240" x2="470" y2="240" stroke="#6b7c8f" stroke-width="1.4"/>
+<line x1="84" y1="240" x2="84" y2="88" stroke="#6b7c8f" stroke-width="1.4"/>
+<circle cx="150" cy="200" r="4.2" fill="#6fc3ff" opacity="0.9"/>
+<circle cx="168" cy="186" r="4.2" fill="#6fc3ff" opacity="0.9"/>
+<circle cx="186" cy="210" r="4.2" fill="#6fc3ff" opacity="0.9"/>
+<circle cx="160" cy="216" r="4.2" fill="#6fc3ff" opacity="0.9"/>
+<circle cx="204" cy="194" r="4.2" fill="#6fc3ff" opacity="0.9"/>
+<circle cx="300" cy="130" r="4.2" fill="#f5d000" opacity="0.9"/>
+<circle cx="318" cy="118" r="4.2" fill="#f5d000" opacity="0.9"/>
+<circle cx="334" cy="140" r="4.2" fill="#f5d000" opacity="0.9"/>
+<circle cx="312" cy="152" r="4.2" fill="#f5d000" opacity="0.9"/>
+<circle cx="290" cy="142" r="4.2" fill="#f5d000" opacity="0.9"/>
+<circle cx="420" cy="190" r="4.2" fill="#7ee0a8" opacity="0.9"/>
+<circle cx="440" cy="176" r="4.2" fill="#7ee0a8" opacity="0.9"/>
+<circle cx="458" cy="196" r="4.2" fill="#7ee0a8" opacity="0.9"/>
+<circle cx="430" cy="210" r="4.2" fill="#7ee0a8" opacity="0.9"/>
+<circle cx="412" cy="172" r="4.2" fill="#7ee0a8" opacity="0.9"/>
+<text x="84" y="100" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">признак 2</text>
+<text x="470" y="256" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">признак 1</text>
+<text x="492" y="116" font-size="12" fill="#cfe0f0" font-family="Segoe UI, Arial, sans-serif" font-weight="600">кластеры</text>
+<circle cx="498" cy="136" r="4" fill="#6fc3ff"/>
+<text x="510" y="140" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">группа 1</text>
+<circle cx="498" cy="158" r="4" fill="#f5d000"/>
+<text x="510" y="162" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">группа 2</text>
+<circle cx="498" cy="180" r="4" fill="#7ee0a8"/>
+<text x="510" y="184" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">группа 3</text>
+<text x="492" y="210" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">метки классов</text>
+<text x="492" y="226" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">на тех же точках</text>
+<text x="24" y="268" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Признаки — точки в пространстве: кластер или класс виден как группа, а не как строка таблицы</text>
+</svg></div><figcaption>Точки в <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признаках</span> — разбиение на k кластеров; кластеры и метки классов</figcaption><div class="diagram-hint">Нажмите, чтобы открыть схему целиком</div></figure><section class="dg-acc" aria-label="Пояснения к схеме"><div class="dg-item"><button type="button" class="dg-head" id="dg-b-knime-kmeans" aria-expanded="false" aria-controls="dg-a-knime-kmeans"><span class="dg-chev" aria-hidden="true"></span><span class="dg-ht">Что на схеме</span><span class="dg-n">11 подписей</span></button><div class="dg-panel" id="dg-a-knime-kmeans" role="region" aria-labelledby="dg-b-knime-kmeans"><div class="dg-body"><ol class="dg-list"><li>k-Means</li><li>разбиение на k кластеров</li><li><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признак</span> 2</li><li><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признак</span> 1</li><li>кластеры</li><li>группа 1</li><li>группа 2</li><li>группа 3</li><li>метки классов</li><li>на тех же точках</li><li><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Признаки</span> — точки в пространстве: кластер или класс виден как группа, а не как строка <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблицы</span></li></ol></div></div></div><div class="dg-item"><button type="button" class="dg-head" id="dg-b-knime-kmeans-read" aria-expanded="false" aria-controls="dg-a-knime-kmeans-read"><span class="dg-chev" aria-hidden="true"></span><span class="dg-ht">Как читать</span></button><div class="dg-panel" id="dg-a-knime-kmeans-read" role="region" aria-labelledby="dg-b-knime-kmeans-read"><div class="dg-body"><p class="dg-cap">Точки в <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признаках</span> — разбиение на k кластеров; кластеры и метки классов</p><p class="dg-note">Делит строки на k групп по близости к центроидам, итеративно уточняя центры. На выходе метка кластера для каждой строки и <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблица</span> центров.</p></div></div></div></section>
+ <div class="small muted" style="margin:14px 0 4px">Входы</div>
+ <div class="chips" style="margin-bottom:2px">
+  <span class="badge">→ <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблица</span> числовых <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признаков</span></span><span class="badge">→ необязательные начальные центроиды</span>
+ </div>
+ <div class="small muted" style="margin:10px 0 4px">Выходы</div>
+ <div class="chips" style="margin-bottom:6px">
+  <span class="badge accent">← <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблица</span> с меткой кластера</span><span class="badge accent">← центры кластеров</span>
+ </div>
+
+ <section class="explain">
+ <h2>Простыми словами</h2>
+ <p class="lead" style="margin-bottom:6px"><span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">Узел</span> делит строки на k групп по близости к центрам. Центры уточняются итеративно, на выходе метка кластера для каждой строки.</p>
+ <blockquote class="assoc">Как разбиение серии опытов на группы по характеру нагружения.</blockquote>
+ <div class="two-col">
+  <div><h3>По шагам</h3><ol class="steps"><li>Normalizer по трём <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признакам</span> силы, <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">перемещения</span>, <span class="fx aw grad-word fx-flow" data-fx="flow" title="поток" aria-label="поток">скорости</span>.</li><li>k-Means, k = 4, seed зафиксирован.</li><li>Подключить Scatter Plot с цветом по кластеру.</li><li>Сверить границы с отметками оператора.</li></ol></div>
+  <div><h3>На что смотреть</h3><ul class="clean ok"><li>Четыре режима: покой, нагружение, удар, отскок.</li><li>Размеры кластеров не один большой и три пустых.</li><li>Тот же seed даёт те же центры.</li></ul></div>
+ </div>
+ <div class="panel note" style="margin-top:14px"><h3>Частая ошибка</h3><p style="margin:0">Кластеризовать без нормализации. <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Признак</span>: все строки в одном кластере, расстояние задал <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признак</span> с разбросом в десятки.</p></div>
+</section>
+
+ 
+
+ 
+
+ <div class="two-col" style="margin-top:22px">
+  <div class="panel good"><h3>Когда брать</h3><ul class="clean ok"><li>найти режимы в длинной записи стенда без разметки</li><li>сгруппировать опыты по профилю <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">нагрузки</span></li><li>проверить, распадаются ли <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">данные</span> на группы до выбора <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модели</span></li></ul></div>
+  <div class="panel bad"><h3>Когда нельзя</h3><ul class="clean bad"><li><b>признаки разной размерности без нормализации</b><br><span class="muted"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признак</span> с разбросом в десятки единиц задаёт всё расстояние, остальные не влияют</span></li><li><b>кластеры вытянутой формы или разной плотности</b><br><span class="muted">метод режет по сферическим границам, вытянутая группа делится пополам</span></li></ul></div>
+ </div>
+
+ <h2>Пример</h2>
+ <div class="panel">
+  <p><b>Задача.</b> Запись стенда <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">опоры</span>: 60 тыс. строк, <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признаки</span> — сила, <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">перемещение</span>, <span class="fx aw grad-word fx-flow" data-fx="flow" title="поток" aria-label="поток">скорость</span>.</p>
+  <p class="small muted">Числа примера условные и показывают порядок величин.</p>
+  <ol class="steps"><li>Number Normalizer по трём <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признакам</span></li><li>k-Means, k = 4, инициализация random</li><li>Scatter Plot с цветом по кластеру</li></ol>
+  <div class="result-line"><b>Результат.</b> Четыре режима: покой, нагружение, удар, отскок. Границы совпали с отметками оператора на осциллограмме.</div>
+ </div>
+
+ <h2 id="window">Как выглядит окно модуля</h2><p class="muted">Раскладка повторяет окно программы: лента с вкладками и группами, дерево, поле, панель <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойств</span>, строка состояния. Подписи и иконки взяты из установленной версии, содержимое полей условное.</p><div id="mock" class="uw-anchor"></div><div class="uw uw-win-knime" role="group" aria-label="Макет окна KNIME Analytics Platform 5.12.1 · k-Means"><div class="uw-title"><img src="../../assets/icons/knime/icons_node_png.png" width="16" height="16" alt=""><b>KNIME Analytics Platform 5.12.1</b><span class="uw-app">· k-Means</span><span class="uw-mock">макет</span><span class="uw-win-btns" aria-hidden="true">— □ ×</span></div><div class="uw-menubar" role="menubar"><span role="menuitem">File</span><span role="menuitem">Edit</span><span role="menuitem">View</span><span role="menuitem">Node</span><span role="menuitem">Analytics</span><span role="menuitem">Help</span></div><div class="uw-ribbon uw-toolbar"><div class="uw-groups" style="height:62px" tabindex="0" role="toolbar" aria-label="Панель инструментов"><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="New Workflow — новый рабочий процесс" role="img" aria-label="New Workflow"><img src="../../assets/icons/knime/icons_new_knime16_png.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Open Workflow — открытие процесса" role="img" aria-label="Open Workflow"><img src="../../assets/icons/knime/icons_server_space_open_in_web_png.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Save Workflow — сохранение процесса" role="img" aria-label="Save Workflow"><span class="uw-ico-ph" aria-hidden="true" title="Save Workflow — иконка не извлечена из установленной версии" style="width:16px;height:16px">SW</span></span></div><div class="uw-glabel uw-sr">File</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Undo — отмена последнего действия" role="img" aria-label="Undo"><span class="uw-ico-ph" aria-hidden="true" title="Undo — иконка не извлечена из установленной версии" style="width:16px;height:16px">UN</span></span><span class="uw-btn uw-btn-ico" title="Redo — повтор отменённого действия" role="img" aria-label="Redo"><span class="uw-ico-ph" aria-hidden="true" title="Redo — иконка не извлечена из установленной версии" style="width:16px;height:16px">RE</span></span><span class="uw-btn uw-btn-ico" title="Copy — копирование узлов" role="img" aria-label="Copy"><img src="../../assets/icons/knime/icons_copymovefiles_png.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">Edit</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Node Repository — список доступных узлов" role="img" aria-label="Node Repository"><img src="../../assets/icons/knime/icons_meta_nodes_metanode_template_repository_png.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Description — описание выбранного узла" role="img" aria-label="Description"><img src="../../assets/icons/knime/description.gif" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Outline — структура процесса" role="img" aria-label="Outline"><img src="../../assets/icons/knime/icons_info_outline_png.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">View</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Execute All — запуск всего процесса" role="img" aria-label="Execute All"><img src="../../assets/icons/knime/icons_actions_execute_gif.gif" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Execute Selected — запуск выбранных узлов" role="img" aria-label="Execute Selected"><img src="../../assets/icons/knime/icons_execute_png.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Cancel Execution — остановка выполнения" role="img" aria-label="Cancel Execution"><img src="../../assets/icons/knime/icons_actions_cancel_gif.gif" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">Run</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Upload to KNIME Hub — публикация процесса на KNIME Hub" role="img" aria-label="Upload to KNIME Hub"><img src="../../assets/icons/knime/icons_upload_png.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Download from KNIME Hub — загрузка процесса с KNIME Hub" role="img" aria-label="Download from KNIME Hub"><img src="../../assets/icons/knime/icons_download_png.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">Deploy</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Documentation — открытие документации KNIME" role="img" aria-label="Documentation"><img src="../../assets/icons/knime/icons_help_png.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Report a Bug — сообщение об ошибке" role="img" aria-label="Report a Bug"><span class="uw-ico-ph" aria-hidden="true" title="Report a Bug — иконка не извлечена из установленной версии" style="width:16px;height:16px">RB</span></span><span class="uw-btn uw-btn-ico" title="About KNIME — версия платформы" role="img" aria-label="About KNIME"><span class="uw-ico-ph" aria-hidden="true" title="About KNIME — иконка не извлечена из установленной версии" style="width:16px;height:16px">AK</span></span></div><div class="uw-glabel uw-sr">Help</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico on" aria-current="true" title="k-Means" role="img" aria-label="k-Means"><span class="uw-ico-ph" aria-hidden="true" title="k-Means — иконка не извлечена из установленной версии" style="width:16px;height:16px">KM</span></span></div><div class="uw-glabel uw-sr">Clustering</div></div></div></div><div class="uw-loc"><span>Где узел:</span> Node Repository → Clustering → <b>k-Means</b></div><div class="uw-body"><div class="uw-repo"><div class="uw-pane-h">KNIME Explorer</div><div class="uw-repo-list" style="border-bottom:1px solid var(--uw-line);padding:4px 0 6px"><div class="uw-node sel"><i class="uw-st" aria-hidden="true"></i><span>LOCAL · испытания_опоры</span></div><div class="uw-node"><span style="padding-left:16px">Workflow</span></div><div class="uw-node"><span style="padding-left:16px">Data</span></div></div><div class="uw-pane-h">Node Repository</div><div class="uw-repo-search"><span class="uw-ph">Search starter nodes</span></div><div class="uw-repo-list"><div class="uw-repo-cat">I/O</div><div class="uw-node"><img src="../../assets/icons/knime/org_knime_ext_poi_node_readsheets_xlssheetreader_png.png" width="12" height="12" alt=""><span>Excel Reader</span></div><div class="uw-node"><span class="uw-ico-ph" aria-hidden="true" title="CSV Reader — иконка не извлечена из установленной версии" style="width:12px;height:12px">CR</span><span>CSV Reader</span></div><div class="uw-node"><span class="uw-ico-ph" aria-hidden="true" title="Table Writer — иконка не извлечена из установленной версии" style="width:12px;height:12px">TW</span><span>Table Writer</span></div><div class="uw-repo-cat">Manipulation</div><div class="uw-node"><span class="uw-ico-ph" aria-hidden="true" title="Joiner — иконка не извлечена из установленной версии" style="width:12px;height:12px">JO</span><span>Joiner</span></div><div class="uw-node"><img src="../../assets/icons/knime/org_knime_base_node_preproc_missingval_missing_png.png" width="12" height="12" alt=""><span>Missing Value</span></div><div class="uw-node"><img src="../../assets/icons/knime/org_knime_base_node_preproc_filter_column_columnfilter_png.png" width="12" height="12" alt=""><span>Column Filter</span></div><div class="uw-repo-cat">Analytics</div><div class="uw-node"><img src="../../assets/icons/knime/org_knime_base_node_mine_decisiontree2_learner_dectree_png.png" width="12" height="12" alt=""><span>Decision Tree Learner</span></div><div class="uw-node"><span class="uw-ico-ph" aria-hidden="true" title="k-Means — иконка не извлечена из установленной версии" style="width:12px;height:12px">KM</span><span>k-Means</span></div><div class="uw-node"><span class="uw-ico-ph" aria-hidden="true" title="PCA — иконка не извлечена из установленной версии" style="width:12px;height:12px">PC</span><span>PCA</span></div><div class="uw-repo-cat">Views</div><div class="uw-node"><span class="uw-ico-ph" aria-hidden="true" title="Scatter Plot — иконка не извлечена из установленной версии" style="width:12px;height:12px">SP</span><span>Scatter Plot</span></div><div class="uw-node"><span class="uw-ico-ph" aria-hidden="true" title="Bar Chart — иконка не извлечена из установленной версии" style="width:12px;height:12px">BC</span><span>Bar Chart</span></div></div></div><div class="uw-flow"><div style="position:relative;height:100%;min-height:204px"><svg style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><defs><marker id="uw-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#5f6b7a"/></marker></defs><path d="M115 56 H127" stroke="#5f6b7a" stroke-width="1.4" fill="none"/><path d="M235 56 H247" stroke="#5f6b7a" stroke-width="1.4" fill="none"/><path d="M120 112 H132" stroke="#5f6b7a" stroke-width="1.4" fill="none"/><path d="M277 112 H289" stroke="#5f6b7a" stroke-width="1.4" fill="none"/><path d="M287 67 V84 H66 V93" stroke="#5f6b7a" stroke-width="1.4" fill="none" marker-end="url(#uw-arr)"/><path d="M366 123 V140 H50 V149" stroke="#5f6b7a" stroke-width="1.4" fill="none" marker-end="url(#uw-arr)"/></svg><div class="uw-node-box st-ok" style="left:12px;top:45px;width:103px"><i class="uw-st" aria-hidden="true"></i><img src="../../assets/icons/knime/org_knime_ext_poi_node_readsheets_xlssheetreader_png.png" width="14" height="14" alt=""><span>Excel Reader</span></div><div class="uw-node-box st-ok" style="left:127px;top:45px;width:108px"><i class="uw-st" aria-hidden="true"></i><img src="../../assets/icons/knime/org_knime_base_node_preproc_missingval_missing_png.png" width="14" height="14" alt=""><span>Missing Value</span></div><div class="uw-node-box st-ok hi" style="left:247px;top:45px;width:80px"><i class="uw-st" aria-hidden="true"></i><span class="uw-ico-ph" aria-hidden="true" title="k-Means — иконка не извлечена из установленной версии" style="width:14px;height:14px">KM</span><span>k-Means</span></div><div class="uw-node-box st-ok" style="left:12px;top:101px;width:108px"><i class="uw-st" aria-hidden="true"></i><img src="../../assets/icons/knime/org_knime_base_node_preproc_filter_column_columnfilter_png.png" width="14" height="14" alt=""><span>Column Filter</span></div><div class="uw-node-box st-ok" style="left:132px;top:101px;width:145px"><i class="uw-st" aria-hidden="true"></i><img src="../../assets/icons/knime/org_knime_base_node_mine_decisiontree2_learner_dectree_png.png" width="14" height="14" alt=""><span>Decision Tree Learner</span></div><div class="uw-node-box st-ok" style="left:289px;top:101px;width:154px"><i class="uw-st" aria-hidden="true"></i><span class="uw-ico-ph" aria-hidden="true" title="Decision Tree Predictor — иконка не извлечена из установленной версии" style="width:14px;height:14px">DT</span><span>Decision Tree Predictor</span></div><div class="uw-node-box st-ok" style="left:12px;top:157px;width:76px"><i class="uw-st" aria-hidden="true"></i><img src="../../assets/icons/knime/org_knime_base_node_mine_scorer_scorer_png.png" width="14" height="14" alt=""><span>Scorer</span></div></div></div><div class="uw-pane" style="border-left:1px solid var(--uw-line);border-right:0"><div class="uw-tabsline"><b>Outline</b><span>Description</span><span>Console</span></div><div class="uw-tree" style="padding:4px 6px;border-bottom:1px solid var(--uw-line)"><div class="uw-trow" style="display:flex;gap:6px;align-items:center"><i class="uw-st" aria-hidden="true"></i><span>Excel Reader</span></div><div class="uw-trow" style="display:flex;gap:6px;align-items:center"><i class="uw-st" aria-hidden="true"></i><span>Missing Value</span></div><div class="uw-trow sel" style="display:flex;gap:6px;align-items:center"><i class="uw-st" aria-hidden="true"></i><span>k-Means</span></div><div class="uw-trow" style="display:flex;gap:6px;align-items:center"><i class="uw-st" aria-hidden="true"></i><span>Column Filter</span></div><div class="uw-trow" style="display:flex;gap:6px;align-items:center"><i class="uw-st" aria-hidden="true"></i><span>Decision Tree Learner</span></div><div class="uw-trow" style="display:flex;gap:6px;align-items:center"><i class="uw-st" aria-hidden="true"></i><span>Decision Tree Predictor</span></div><div class="uw-trow" style="display:flex;gap:6px;align-items:center"><i class="uw-st" aria-hidden="true"></i><span>Scorer</span></div></div><div class="uw-kv"><span>Узлов</span><b>7</b></div><div class="uw-kv"><span>Связей</span><b>6</b></div><div class="uw-kv"><span>Строк</span><b>1 284</b></div><div class="uw-kv"><span>Признаков</span><b>12</b></div><div class="uw-console" style="height:118px;border-top:1px solid var(--uw-line)"><div class="ok">INFO  Workflow loaded: испытания_опоры</div><div>INFO  Excel Reader: 1 284 rows × 12 columns</div><div class="ok">INFO  Column Filter: 12 → 9 columns</div><div class="warn">WARN  Missing Value: 14 cells imputed</div><div class="ok">INFO  Decision Tree: depth 6, 38 nodes</div></div></div></div><div class="uw-knime-bottom"><div class="uw-tabsline"><b>1: Column Filter — result</b><span>Console</span><span>Node Monitor</span><span class="uw-sp">Rows: 3 · Columns: 3</span></div><div class="uw-sheet" style="grid-template-columns:.6fr 1.6fr .8fr"><div class="uw-srow uw-shead"><span>RowID</span><span>Item</span><span>Amount</span></div><div class="uw-srow"><span>Row0</span><span>Подшипник 6204</span><span>1 240</span></div><div class="uw-srow"><span>Row1</span><span>Втулка</span><span>860</span></div><div class="uw-srow"><span>Row2</span><span>Опора</span><span>2 100</span></div></div></div><div class="uw-status"><span>Выполнено · 6 узлов</span><span class="uw-sp">1.8 с</span><span class="uw-sp">Workflow: испытания_опоры</span></div><p class="uw-note">Узкий экран: лента листается вбок, часть панелей скрыта. Полный вид — при ширине окна от 900 px.</p></div>
+
+ 
+
+ <h2 id="shots">Скриншоты программы</h2><figure class="shot" style="margin:0" data-title="KNIME 5.2: современный интерфейс"><img src="../../assets/shots/Knime_5.2_GUI.png" alt="KNIME 5.2: современный интерфейс" width="1920" height="1040" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="small muted" style="margin-top:6px">Окно программы, общий вид: KNIME 5.2: современный интерфейс. Не отдельный <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуль</span> — <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуль</span> показан макетом ниже. <a href="https://commons.wikimedia.org/wiki/File:Knime_5.2_GUI.png" target="_blank" rel="noopener">источник</a> · CC BY-SA 4.0</figcaption></figure>
+
+ <section class="guide" id="guide"><h2>k-Means — разбиение на k кластеров</h2><p class="guide-note"><small>Сценарий: Запись стенда опоры: 60 тыс. строк, признаки — сила, перемещение, скорость.</small></p><ol class="guide-steps"><li class="guide-step"><div class="guide-num">1</div><div class="guide-body"><div class="guide-action">Number Normalizer по трём признакам <button class="guide-btn" type="button" data-btn="Normalizer">Normalizer</button></div><div class="guide-input">вход: <code>таблица числовых признаков</code></div></div></li><li class="guide-step"><div class="guide-num">2</div><div class="guide-body"><div class="guide-action">K-Means, k = 4, инициализация random <button class="guide-btn" type="button" data-btn="k-Means">k-Means</button></div><div class="guide-input">вход: <code>таблица числовых признаков / необязательные начальные центроиды</code></div><div class="guide-tip"><small>результат зависит от инициализации, нужен фиксированный seed</small></div></div></li><li class="guide-step"><div class="guide-num">3</div><div class="guide-body"><div class="guide-action">Execute Selected: открыть второй выход — таблицу центров <button class="guide-btn" type="button" data-btn="Execute Selected">Execute Selected</button></div><div class="guide-input">вход: <code>таблица с меткой кластера</code></div><div class="guide-tip"><small>центры показывают средние признаки каждого режима</small></div></div></li><li class="guide-step"><div class="guide-num">4</div><div class="guide-body"><div class="guide-action">Scatter Plot с цветом по кластеру <button class="guide-btn" type="button" data-btn="Scatter Plot">Scatter Plot</button></div><div class="guide-input">вход: <code>таблица числовых признаков / необязательные начальные центроиды</code></div><div class="guide-result">→ Четыре режима: покой, нагружение, удар, отскок. Границы совпали с отметками оператора на осциллограмме.</div></div></li></ol><div class="guide-foot"><button class="guide-route" type="button">Показать весь маршрут</button></div><div class="guide-io"><div class="guide-io-col"><div class="guide-io-head">На входе</div><ul><li><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблица</span> числовых <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признаков</span></li><li>необязательные начальные центроиды</li></ul></div><div class="guide-io-col"><div class="guide-io-head">На выходе</div><ul><li><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблица</span> с меткой кластера</li><li>центры кластеров</li></ul></div></div><script>
+(function () {
+  var root = document.getElementById("guide");
+  if (!root || root.getAttribute("data-ready")) return;
+  root.setAttribute("data-ready", "1");
+
+  function norm(s) {
+    s = (s || "").replace(/Шаг\s*\d+\s*:\s*/, "");
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function pick(name) {
+    if (!name) return null;
+    var els = document.querySelectorAll(".rb-btn");
+    for (var i = 0; i < els.length; i++) {
+      // Подпись берём из .rb-cap: у кнопки-шага в textContent ещё номер-бейдж.
+      var capEl = els[i].querySelector(".rb-cap");
+      var cap = norm(capEl ? capEl.textContent : els[i].textContent);
+      var title = norm(els[i].getAttribute("title"));
+      if (cap === name) return els[i];
+      if (title.indexOf(name + " ·") === 0) return els[i];
+      if (title.indexOf(name + " —") === 0) return els[i];
+      if (title.indexOf(name) === 0 && title.charAt(name.length) === " ") return els[i];
+    }
+    return null;
+  }
+
+  function flash(el, ms) {
+    if (!el) return;
+    var had = el.classList.contains("is-step");
+    var outline = el.style.outline;
+    var offset = el.style.outlineOffset;
+    el.classList.add("is-step");
+    el.style.outline = "2px solid var(--accent)";
+    el.style.outlineOffset = "1px";
+    window.setTimeout(function () {
+      if (!had) el.classList.remove("is-step");
+      el.style.outline = outline;
+      el.style.outlineOffset = offset;
+    }, ms);
+  }
+
+  function route() {
+    var names = [];
+    var btns = root.querySelectorAll(".guide-btn");
+    for (var i = 0; i < btns.length; i++) {
+      names.push(btns[i].getAttribute("data-btn"));
+    }
+    var k = 0;
+    function next() {
+      if (k >= names.length) return;
+      var el = pick(names[k]);
+      k += 1;
+      if (el) {
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        flash(el, 600);
+      }
+      window.setTimeout(next, 600);
+    }
+    next();
+  }
+
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".guide-btn") : null;
+    if (b) {
+      flash(pick(b.getAttribute("data-btn")), 1500);
+      return;
+    }
+    var r = e.target.closest ? e.target.closest(".guide-route") : null;
+    if (r) route();
+  });
+})();
+</script></section>
+
+ <section class="errbox"><h2 id="errors">Что обычно идёт не так</h2><p class="muted"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Признаки</span> в окне, причина и правка — 3 разборов по <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шагам</span> этой задачи.</p><details class="err"><summary><span class="err-n">1</span><span class="err-s">Кластеры делятся по признаку с наибольшим разбросом, а сила и перемещение на метку почти не влияют.</span></summary><div class="err-b"><p><b>Причина.</b> Метрика евклидова расстояния, и <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признак</span> с разбросом в десятки единиц задаёт всё расстояние до центров.</p><p><b>Что сделать.</b> Поставить перед k-Means <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">узел</span> Number Normalizer по трём <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признакам</span>, затем повторить <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">кластеризацию</span> с тем же k и сверить метки.</p></div></details><details class="err"><summary><span class="err-n">2</span><span class="err-s">При двух запусках с одинаковым k метки кластеров и границы групп выходят разными.</span></summary><div class="err-b"><p><b>Причина.</b> <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Результат</span> зависит от начальных центроидов, а в настройках инициализация random без фиксированного seed.</p><p><b>Что сделать.</b> Задать в настройках seed и метод инициализации, увеличить максимум итераций при медленной сходимости и пересчитать <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">узел</span>.</p></div></details><details class="err"><summary><span class="err-n">3</span><span class="err-s">Один резкий выброс в записи стенда собрал вокруг себя отдельный кластер, остальные режимы сжались.</span></summary><div class="err-b"><p><b>Причина.</b> Центры притягиваются к выбросам, а k задаётся вручную, поэтому лишняя группа забирает часть точек у соседней.</p><p><b>Что сделать.</b> Убрать выбросы до <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">кластеризации</span> или уменьшить k на единицу, затем проверить центры и распределение строк по меткам.</p></div></details><div class="err-result"><b>Задача закрыта, когда.</b> Задача закрыта, когда k выбран, центры устойчивы при повторном запуске с тем же seed, а метка кластера проставлена каждой строке записи.</div></section>
+
+ <h2>Что выбрать вместо</h2>
+ <div class="grid cols-3"><a class="card pad-sm" href="../../modules/knime/knn.html"><div class="card-title">k-Nearest Neighbor</div><div class="card-sub">если есть разметка и нужна классификация новых строк</div></a><a class="card pad-sm" href="../../modules/knime/pca.html"><div class="card-title">PCA</div><div class="card-sub">если перед <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">кластеризацией</span> надо убрать корреляцию <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">признаков</span></div></a></div>
+
+ <h2>Связь с вашим опытом</h2>
+ <blockquote class="assoc">как разбиение серии опытов на группы по характеру нагружения</blockquote>
+
+ 
+
+ <h2>Ограничения</h2>
+ <ul class="clean"><li>k задаётся вручную, качество разбиения зависит от выбора</li><li><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">результат</span> зависит от инициализации, нужен фиксированный seed</li><li>выбросы притягивают центры</li></ul>
+
+ <p class="small" style="margin-top:18px"><a href="../../compare.html?a=kmeans">Открыть сравнение с соседними модулями</a></p>
+
+ <h2>Где применяется</h2>
+ <ul class="clean"><li class="muted">Отдельных сценариев с этим <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модулем</span> нет.</li></ul>
+
+ <h2>Документация</h2>
+ <ul class="clean"><li><a href="https://docs.knime.com/latest/analytics_platform_user_guide/index.html" target="_blank" rel="noopener">KNIME Docs: User Guide</a></li><li><a href="https://docs.knime.com/latest/analytics_platform_quickstart_guide/index.html" target="_blank" rel="noopener">KNIME Docs: Quickstart</a></li></ul>
+
+ <div class="pager"><a href="../../modules/knime/random-forest-learner.html"><div class="p-dir">Предыдущий</div><div class="p-name">Random Forest Learner</div></a><a href="../../modules/knime/knn.html" style="text-align:right"><div class="p-dir">Следующий</div><div class="p-name">k-Nearest Neighbor</div></a></div>
+</main>
+</div>
+
+<script src="../../assets/taskmock.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/app.js?v=r11-40ea6cf0" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="../../assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>

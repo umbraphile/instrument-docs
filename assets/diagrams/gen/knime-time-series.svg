@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="knime/time-series">
+<title>knime/time-series</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Time Series</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">окна, сглаживание, прогноз, автокорреляция</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<rect x="40" y="92" width="140" height="112" fill="#131b24" stroke="#3a4a5c"/>
+<rect x="40" y="92" width="140" height="20" fill="#263445"/>
+<line x1="86.7" y1="92" x2="86.7" y2="204" stroke="#2a3746"/>
+<line x1="133.3" y1="92" x2="133.3" y2="204" stroke="#2a3746"/>
+<line x1="40" y1="135.0" x2="180" y2="135.0" stroke="#2a3746"/>
+<line x1="40" y1="158.0" x2="180" y2="158.0" stroke="#2a3746"/>
+<line x1="40" y1="181.0" x2="180" y2="181.0" stroke="#2a3746"/>
+<text x="40" y="218" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">таблица с меткой времени</text>
+<line x1="186" y1="152" x2="214" y2="152" stroke="#8fb6d6" stroke-width="2"/>
+<polygon points="214,152 205,147 205,157" fill="#8fb6d6"/>
+<rect x="214" y="132" width="86" height="40" rx="5" fill="#1b2430" stroke="#4c86b8" stroke-width="1.2"/>
+<text x="257" y="148" font-size="11" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">Time Series</text>
+<line x1="322" y1="234" x2="596" y2="234" stroke="#6b7c8f" stroke-width="1.4"/>
+<line x1="322" y1="234" x2="322" y2="96" stroke="#6b7c8f" stroke-width="1.4"/>
+<rect x="336" y="190" width="32" height="44" fill="#f5d000" opacity="0.85"/>
+<line x1="336" y1="190" x2="368" y2="190" stroke="#ffe680"/>
+<rect x="388" y="158" width="32" height="76" fill="#f5d000" opacity="0.85"/>
+<line x1="388" y1="158" x2="420" y2="158" stroke="#ffe680"/>
+<rect x="440" y="200" width="32" height="34" fill="#f5d000" opacity="0.85"/>
+<line x1="440" y1="200" x2="472" y2="200" stroke="#ffe680"/>
+<rect x="492" y="142" width="32" height="92" fill="#f5d000" opacity="0.85"/>
+<line x1="492" y1="142" x2="524" y2="142" stroke="#ffe680"/>
+<rect x="544" y="174" width="32" height="60" fill="#f5d000" opacity="0.85"/>
+<line x1="544" y1="174" x2="576" y2="174" stroke="#ffe680"/>
+<text x="322" y="108" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">значение</text>
+<text x="596" y="252" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">категория</text>
+<text x="324" y="252" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">0</text>
+<text x="24" y="268" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Таблица на входе, диаграмма на выходе: данные не меняются, меняется представление — то, что видно в</text>
+<text x="24" y="284" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">отчёте</text>
+</svg>

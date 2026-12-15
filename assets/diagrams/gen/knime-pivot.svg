@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="knime/pivot">
+<title>knime/pivot</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Pivot</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">длинная таблица в широкую</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<rect x="48" y="104" width="110" height="52" rx="6" fill="#1b2430" stroke="#3a4a5c" stroke-width="1.4"/>
+<rect x="48" y="104" width="110" height="5" rx="2" fill="#f5d000"/>
+<rect x="43" y="120" width="9" height="9" fill="#f5d000"/>
+<rect x="154" y="120" width="9" height="9" fill="#f5d000"/>
+<rect x="43" y="140" width="9" height="9" fill="#7f8c99"/>
+<text x="103" y="136" font-size="11" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">данные</text>
+<rect x="178" y="104" width="110" height="52" rx="6" fill="#1b2430" stroke="#3a4a5c" stroke-width="1.4"/>
+<rect x="178" y="104" width="110" height="5" rx="2" fill="#f5d000"/>
+<rect x="173" y="120" width="9" height="9" fill="#f5d000"/>
+<rect x="284" y="120" width="9" height="9" fill="#f5d000"/>
+<rect x="173" y="140" width="9" height="9" fill="#7f8c99"/>
+<text x="233" y="136" font-size="11" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">Pivot</text>
+<rect x="308" y="104" width="110" height="52" rx="6" fill="#1b2430" stroke="#3a4a5c" stroke-width="1.4"/>
+<rect x="308" y="104" width="110" height="5" rx="2" fill="#f5d000"/>
+<rect x="303" y="120" width="9" height="9" fill="#f5d000"/>
+<rect x="414" y="120" width="9" height="9" fill="#f5d000"/>
+<rect x="303" y="140" width="9" height="9" fill="#7f8c99"/>
+<text x="363" y="136" font-size="11" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">результат</text>
+<line x1="163" y1="130" x2="170" y2="130" stroke="#8fb6d6" stroke-width="2"/>
+<polygon points="170,130 161,125 161,135" fill="#8fb6d6"/>
+<line x1="293" y1="130" x2="300" y2="130" stroke="#8fb6d6" stroke-width="2"/>
+<polygon points="300,130 291,125 291,135" fill="#8fb6d6"/>
+<rect x="452" y="88" width="156" height="132" fill="#131b24" stroke="#3a4a5c"/>
+<rect x="452" y="88" width="156" height="20" fill="#263445"/>
+<line x1="491" y1="88" x2="491" y2="220" stroke="#3a4a5c"/>
+<line x1="530" y1="88" x2="530" y2="220" stroke="#3a4a5c"/>
+<line x1="569" y1="88" x2="569" y2="220" stroke="#3a4a5c"/>
+<line x1="452" y1="110" x2="608" y2="110" stroke="#2a3746"/>
+<line x1="452" y1="132" x2="608" y2="132" stroke="#2a3746"/>
+<line x1="452" y1="154" x2="608" y2="154" stroke="#2a3746"/>
+<line x1="452" y1="176" x2="608" y2="176" stroke="#2a3746"/>
+<line x1="452" y1="198" x2="608" y2="198" stroke="#2a3746"/>
+<text x="471.5" y="103" font-size="11" fill="#9fd6ee" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">A</text>
+<text x="510.5" y="103" font-size="11" fill="#9fd6ee" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">B</text>
+<text x="549.5" y="103" font-size="11" fill="#9fd6ee" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">C</text>
+<text x="588.5" y="103" font-size="11" fill="#9fd6ee" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">D</text>
+<line x1="418" y1="130" x2="444" y2="130" stroke="#8fb6d6" stroke-width="2"/>
+<polygon points="444,130 435,125 435,135" fill="#8fb6d6"/>
+<text x="452" y="236" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">6 000 строк</text>
+<text x="24" y="268" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Поток данных: узлы, порты, связи; таблица на выходе — то, что видно в KNIME</text>
+</svg>

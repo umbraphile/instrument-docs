@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>Eeschema — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов</title>
+<meta name="description" content="Eeschema — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="Eeschema — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов">
+<meta property="og:description" content="Eeschema — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../../assets/content.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../../assets/taskmock.css?v=r11-40ea6cf0"><link rel="stylesheet" href="../../assets/uimock.css?v=r11-40ea6cf0"><link rel="stylesheet" href="../../assets/errors.css?v=r11-40ea6cf0">
+<script src="../../assets/fidget-kicad.js" defer></script>
+<link rel="stylesheet" href="../../assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="../../index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm"><a href="../../index.html">Атлас</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm"><a href="../../products/kicad.html">KiCad</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-mid"><a href="../../products/kicad.html">Редакторы</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-cur"><span>Eeschema</span><a class="to-mock" href="#mock" aria-label="Перейти к макету"><span aria-hidden="true">↓</span>К макету</a></span></nav>
+ <div class="fid-strip" data-fid-strip data-fid="kicad" role="group" aria-label="Сетка дорожек: проведи по ячейкам"><div class="fidget fidget-kicad" data-fid="kicad" title="Проведи по ячейкам"><canvas width="128" height="64" aria-label="Сетка дорожек: проведи по ячейкам"></canvas></div></div>
+ <div class="top-actions">
+  <a class="badge" href="../../compare.html">Сравнить</a>
+  <a class="badge" href="../../faq.html">Вопросы</a>
+  <a class="badge" href="../../glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-group"><div class="side-title">Продукты</div><a class="side-link side-prod" href="../../products/ansys.html">ANSYS 2024 R1</a><a class="side-link side-prod active" href="../../products/kicad.html">KiCad 9.0.3</a><a class="side-link side-prod" href="../../products/knime.html">KNIME 5.12.1</a></div><div class="side-group"><div class="side-title">Редакторы</div><a class="side-link active" href="../../modules/kicad/eeschema.html"><img src="../../assets/icons/kicad/icon_eeschema_48.png" width="18" height="18" alt="" loading="lazy"><span>Eeschema</span></a><a class="side-link" href="../../modules/kicad/symeditor.html"><img src="../../assets/icons/kicad/icon_libedit_48.png" width="18" height="18" alt="" loading="lazy"><span>Symbol Editor</span></a><a class="side-link" href="../../modules/kicad/pcbnew.html"><img src="../../assets/icons/kicad/icon_pcbnew_48.png" width="18" height="18" alt="" loading="lazy"><span>Pcbnew</span></a><a class="side-link" href="../../modules/kicad/fpeditor.html"><img src="../../assets/icons/kicad/icon_modedit_48.png" width="18" height="18" alt="" loading="lazy"><span>Footprint Editor</span></a><a class="side-link" href="../../modules/kicad/3dviewer.html"><img src="../../assets/icons/kicad/icon_3d_48.png" width="18" height="18" alt="" loading="lazy"><span>3D Viewer</span></a><a class="side-link" href="../../modules/kicad/gerbview.html"><img src="../../assets/icons/kicad/icon_gerbview_48.png" width="18" height="18" alt="" loading="lazy"><span>GerbView</span></a></div><div class="side-group"><div class="side-title">Утилиты</div><a class="side-link" href="../../modules/kicad/calculator.html"><img src="../../assets/icons/kicad/icon_pcbcalculator_48.png" width="18" height="18" alt="" loading="lazy"><span>PCB Calculator</span></a><a class="side-link" href="../../modules/kicad/plugin-manager.html"><img src="../../assets/icons/kicad/icon_pcm_48.png" width="18" height="18" alt="" loading="lazy"><span>Plugin and Content Manager</span></a><a class="side-link" href="../../modules/kicad/kicad-cli.html"><img src="../../assets/icons/kicad/config_48.png" width="18" height="18" alt="" loading="lazy"><span>kicad-cli</span></a><a class="side-link" href="../../modules/kicad/python-api.html"><img src="../../assets/icons/kicad/py_script_48.png" width="18" height="18" alt="" loading="lazy"><span>Python API</span></a><a class="side-link" href="../../modules/kicad/board-setup.html"><img src="../../assets/icons/kicad/layers_manager_48.png" width="18" height="18" alt="" loading="lazy"><span>Board Setup</span></a><a class="side-link" href="../../modules/kicad/plot-export.html"><img src="../../assets/icons/kicad/plot_48.png" width="18" height="18" alt="" loading="lazy"><span>Plot / Export</span></a><a class="side-link" href="../../modules/kicad/library-tables.html"><img src="../../assets/icons/kicad/library_table_48.png" width="18" height="18" alt="" loading="lazy"><span>Library Tables</span></a><a class="side-link" href="../../modules/kicad/project-manager.html"><img src="../../assets/icons/kicad/project_kicad_48.png" width="18" height="18" alt="" loading="lazy"><span>Project Manager</span></a><a class="side-link" href="../../modules/kicad/spice-simulator.html"><img src="../../assets/icons/kicad/simulator_48.png" width="18" height="18" alt="" loading="lazy"><span>SPICE-симулятор</span></a></div></aside>
+<main id="main" tabindex="-1">
+ <div style="display:flex;gap:16px;align-items:flex-start">
+  <div class="icon-block" style="width:64px;height:64px"><img src="../../assets/icons/kicad/icon_eeschema_48.png" width="40" height="40" alt="" loading="lazy"></div>
+  <div>
+   <div class="chips" style="margin-bottom:8px"><span class="badge accent">KiCad</span><a class="badge" style="text-decoration:none" href="../../products/kicad.html#editors">Редакторы</a><span class="badge">схема</span><span class="badge">netlist</span><span class="badge">erc</span><span class="badge">символы</span></div>
+   <h1>Eeschema</h1>
+   <div class="muted">схемный редактор: соединения и netlist</div>
+  </div>
+ </div>
+ <section class="tk-bar" data-tk-module="kicad/eeschema" data-tk-title="Eeschema"><style>
+.tk-bar{margin:14px 0 6px;padding:12px 14px;border:1px solid var(--line);
+border-radius:var(--radius,10px);background:var(--panel,#161c24);
+display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.tk-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tk-btn{font:inherit;font-size:13px;line-height:1.2;padding:7px 12px;
+border:1px solid var(--line);border-radius:8px;background:var(--panel-2,#1b222c);
+color:var(--text);cursor:pointer}
+.tk-btn:hover{border-color:var(--accent)}
+.tk-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tk-btn[aria-pressed="true"]{border-color:var(--accent);
+background:var(--accent-soft,rgba(255,165,61,.13));color:var(--text);font-weight:600}
+.tk-hint{margin:0;font-size:12px;color:var(--muted)}
+.tk-panel{margin:18px 0 4px;padding:16px 18px 14px;border:1px solid var(--line);
+border-left:3px solid var(--accent);border-radius:var(--radius,10px);
+background:var(--panel,#161c24)}
+.tk-h{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.tk-h-gap{margin-top:16px}
+.tk-prog{margin:0 0 10px}
+.tk-prog-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;
+color:var(--text);margin-bottom:5px}
+.tk-prog-name{color:var(--muted)}
+.tk-count{font-variant-numeric:tabular-nums}
+.tk-bar-track{height:7px;border-radius:999px;background:var(--panel-2,#1b222c);overflow:hidden}
+.tk-fill{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
+.tk-marks{font-size:14px;line-height:1.5;color:var(--text)}
+.tk-marks ul{margin:0;padding-left:18px}
+.tk-marks li{margin:3px 0}
+.tk-marks a{color:var(--accent)}
+.tk-io{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.tk-msg{margin:8px 0 0;font-size:13px;color:var(--muted);min-height:1.2em}
+.tk-link{color:var(--accent);font-size:13px;text-decoration:none}
+.tk-link:hover{text-decoration:underline}
+@media (max-width:560px){.tk-bar{padding:10px 12px}.tk-panel{padding:14px 12px 12px}}
+</style><div class="tk-actions"><button type="button" class="tk-btn" data-tk-done aria-pressed="false">Изучено</button><button type="button" class="tk-btn" data-tk-mark aria-pressed="false">В закладки</button></div><p class="tk-hint">Отметка живёт в этом браузере</p><a class="tk-link" data-tk-conspect href="../../conspect.html">Конспект по закладкам</a></section>
+ <section class="fit" id="fit"><style>
+.fit{margin:18px 0 4px;padding:16px 18px 14px;border:1px solid var(--line);
+border-left:3px solid var(--accent);border-radius:var(--radius,10px);
+background:var(--panel,#161c24)}
+.fit-title{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.fit-list{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.fit-line{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5;
+color:var(--text)}
+.fit-ico{flex:0 0 18px;width:18px;height:18px;margin-top:2px;border-radius:5px;
+display:inline-flex;align-items:center;justify-content:center;font-size:11px;
+font-weight:700;line-height:1;border:1px solid currentColor}
+.fit-fit{color:var(--text)}
+.fit-fit .fit-ico{color:var(--ok,#3fb950);background:color-mix(in srgb,var(--ok,#3fb950) 14%,transparent)}
+.fit-no{color:var(--text)}
+.fit-no .fit-ico{color:var(--bad,#f85149);background:color-mix(in srgb,var(--bad,#f85149) 14%,transparent)}
+.fit-check{color:var(--text)}
+.fit-check .fit-ico{color:var(--warn,#d29922);background:color-mix(in srgb,var(--warn,#d29922) 14%,transparent)}
+.fit-body{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:baseline}
+.fit-word{font-weight:600;white-space:nowrap}
+.fit-text{min-width:0}
+.fit-fit .fit-word{color:var(--ok,#3fb950)}
+.fit-no .fit-word{color:var(--bad,#f85149)}
+.fit-check .fit-word{color:var(--warn,#d29922)}
+.fit-note{margin:11px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+@media (max-width:560px){.fit-line{font-size:13.5px}.fit-word{white-space:normal}.fit-body{grid-template-columns:1fr;gap:1px}}
+</style><h2 class="fit-title">Подходит ли мне</h2><ul class="fit-list"><li class="fit-line fit-fit"><span class="fit-ico fit-ico-fit" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fit-body"><span class="fit-word">подходит</span><span class="fit-text">новая плата: сначала связи, потом медь</span></span></li><li class="fit-line fit-no"><span class="fit-ico fit-ico-no" aria-hidden="true">✗</span><span class="fit-body"><span class="fit-word">не подходит</span><span class="fit-text">трассировка дорожек и полигонов: медь только в pcbnew</span></span></li><li class="fit-line fit-check"><span class="fit-ico fit-ico-check" aria-hidden="true">?</span><span class="fit-body"><span class="fit-word">проверить</span><span class="fit-text">ERC проверяет типы выводов, а не целостность сигнала</span></span></li></ul><p class="fit-note">Из схемы выходит netlist и BOM.</p></section>
+ <p class="lead" style="margin-top:18px">Рисует электрическую схему: символы, цепи, иерархические <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">листы</span>, шины. Из схемы выходит <abbr class="term-tip" title="Список соединений между выводами компонентов. Связывает схему и плату: правка схемы переносится в плату через Update PCB.">netlist</abbr>, по которому плата получает связи, и BOM из полей символов. ERC проверяет электрические правила до трассировки.</p>
+ <div class="hero-stats" style="margin:6px 0 18px"><div class="hero-stat"><div class="n" style="font-size:15px">.kicad_sch, текстовый S-expression</div><div class="l">Формат</div></div><div class="hero-stat"><div class="n" style="font-size:15px">netlist и Update PCB from Schematic</div><div class="l">Связь с платой</div></div><div class="hero-stat"><div class="n" style="font-size:15px">ERC по типам выводов и питанию</div><div class="l">Проверка</div></div></div>
+ <figure class="diagram" data-kind="circuit" data-title="Делитель 10 кОм / 4,7 кОм с конденсатором 100 нФ: коэффициент деления 4,7/(10+4,7) = 0,32, Vout ≈ 3,8 В при Vin = 12 В, ERC — 0 ошибок."><div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" id="diag-eeschema" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Делитель напряжения с конденсатором"><title>Делитель напряжения с конденсатором</title><text x="16" y="22" font-size="15" fill="#e6edf3" font-weight="600">Фрагмент схемы: делитель и фильтр</text><path d="M120 70 H260 M260 70 V85 M260 125 V165 M260 205 V232 M260 150 H430 M430 150 V165 M430 205 V225 M260 232 H430" fill="none" stroke="#56d364" stroke-width="2"/><rect x="248" y="85" width="24" height="40" fill="none" stroke="#ff7b72" stroke-width="2"/><rect x="248" y="165" width="24" height="40" fill="none" stroke="#ff7b72" stroke-width="2"/><line x1="408" y1="187" x2="452" y2="187" stroke="#ff7b72" stroke-width="3"/><line x1="408" y1="197" x2="452" y2="197" stroke="#ff7b72" stroke-width="3"/><line x1="340" y1="232" x2="380" y2="232" stroke="#56d364" stroke-width="2"/><line x1="340" y1="232" x2="340" y2="238" stroke="#56d364" stroke-width="2"/><line x1="328" y1="238" x2="352" y2="238" stroke="#e6edf3" stroke-width="2"/><line x1="333" y1="244" x2="347" y2="244" stroke="#e6edf3" stroke-width="2"/><line x1="337" y1="250" x2="343" y2="250" stroke="#e6edf3" stroke-width="2"/><circle cx="260" cy="150" r="3.5" fill="#56d364"/><text x="60" y="64" font-size="12" fill="#e6edf3">Vin = 12 В</text><text x="288" y="110" font-size="12" fill="#e6edf3">R1 = 10 кОм</text><text x="288" y="190" font-size="12" fill="#e6edf3">R2 = 4,7 кОм</text><text x="466" y="186" font-size="12" fill="#e6edf3">C = 100 нФ</text><text x="440" y="146" font-size="12" fill="#5cd0e0">Vout ≈ 3,8 В</text><circle cx="260" cy="70" r="2.5" fill="#56d364"/><rect x="520" y="44" width="176" height="34" rx="6" fill="#56d364" fill-opacity="0.12" stroke="#56d364" stroke-width="1.2"/><path d="M534 61 L540 67 L552 53" fill="none" stroke="#56d364" stroke-width="2.4"/><text x="560" y="68" font-size="13" fill="#56d364" font-weight="600">ERC: 0 ошибок</text><text x="16" y="312" font-size="11" fill="#9aa7b4">Коэффициент деления 4,7/(10+4,7) = 0,32 · ток делителя ≈ 0,8 мА</text></svg></div><figcaption>Делитель 10 кОм / 4,7 кОм с конденсатором 100 нФ: коэффициент деления 4,7/(10+4,7) = 0,32, Vout ≈ 3,8 В при Vin = 12 В, ERC — 0 ошибок.</figcaption><div class="diagram-hint">Нажмите, чтобы открыть схему целиком</div></figure><section class="dg-acc" aria-label="Пояснения к схеме"><div class="dg-item"><button type="button" class="dg-head" id="dg-b-kicad-eeschema" aria-expanded="false" aria-controls="dg-a-kicad-eeschema"><span class="dg-chev" aria-hidden="true"></span><span class="dg-ht">Что на схеме</span><span class="dg-n">8 подписей</span></button><div class="dg-panel" id="dg-a-kicad-eeschema" role="region" aria-labelledby="dg-b-kicad-eeschema"><div class="dg-body"><ol class="dg-list"><li>Фрагмент схемы: делитель и фильтр</li><li>Vin = 12 В</li><li>R1 = 10 кОм</li><li>R2 = 4,7 кОм</li><li>C = 100 нФ</li><li>Vout ≈ 3,8 В</li><li>ERC: 0 ошибок</li><li>Коэффициент деления 4,7/(10+4,7) = 0,32 · <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">ток</span> делителя ≈ 0,8 мА</li></ol></div></div></div><div class="dg-item"><button type="button" class="dg-head" id="dg-b-kicad-eeschema-read" aria-expanded="false" aria-controls="dg-a-kicad-eeschema-read"><span class="dg-chev" aria-hidden="true"></span><span class="dg-ht">Как читать</span></button><div class="dg-panel" id="dg-a-kicad-eeschema-read" role="region" aria-labelledby="dg-b-kicad-eeschema-read"><div class="dg-body"><p class="dg-cap">Делитель 10 кОм / 4,7 кОм с конденсатором 100 нФ: коэффициент деления 4,7/(10+4,7) = 0,32, Vout ≈ 3,8 В при Vin = 12 В, ERC — 0 ошибок.</p><p class="dg-note">Рисует электрическую схему: символы, цепи, иерархические <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">листы</span>, шины. Из схемы выходит netlist, по которому плата получает связи, и BOM из полей символов.</p></div></div></div></section>
+ <div class="small muted" style="margin:14px 0 4px">Входы</div>
+ <div class="chips" style="margin-bottom:2px">
+  <span class="badge">→ библиотеки символов</span><span class="badge">→ символы и их поля (Value, Footprint, Datasheet)</span><span class="badge">→ <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">листы</span> и иерархия</span><span class="badge">→ цепи, шины, метки</span><span class="badge">→ правила ERC</span>
+ </div>
+ <div class="small muted" style="margin:10px 0 4px">Выходы</div>
+ <div class="chips" style="margin-bottom:6px">
+  <span class="badge accent">← .kicad_sch</span><span class="badge accent">← netlist</span><span class="badge accent">← отчёт ERC</span><span class="badge accent">← BOM</span><span class="badge accent">← PDF/SVG схемы</span>
+ </div>
+
+ <section class="explain">
+ <h2>Простыми словами</h2>
+ <p class="lead" style="margin-bottom:6px">Схема — это чертёж соединений: кто с кем связан проводом. Здесь ставят условные знаки <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">деталей</span> и рисуют линии связей, а не медь. Из схемы выходит список цепей (netlist), по нему плата узнаёт, что с чем соединять.</p>
+ <blockquote class="assoc">Как принципиальная схема блока питания в курсовой: сначала цепи на бумаге, потом плата в железе.</blockquote>
+ <div class="two-col">
+  <div><h3>По шагам</h3><ol class="steps"><li>Project Manager: File → New Project, папка board, имя board.</li><li>В дереве двойной клик по board.kicad_sch, откроется Eeschema.</li><li>Place → Add Symbol (A): поставить STM32F411 и BME280.</li><li>Place → Add Wire (W): соединить SDA и SCL, добавить подтяжку 4,7 кОм к 3,3 В.</li><li>Place → Add Power Symbol (P): поставить +3V3 и GND на нужные цепи.</li><li>Tools → Annotate Schematic: получить C1, R1, U1 вместо знаков вопроса.</li><li>Inspect → Electrical Rules Checker: запустить ERC и разобрать список.</li><li>Tools → Update PCB from Schematic (F8): плата получит около 30 компонентов и связи.</li></ol></div>
+  <div><h3>На что смотреть</h3><ul class="clean ok"><li>Панель <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">инструментов</span> под меню: иконки без подписей групп, группы разделены вертикальными линиями.</li><li>Панель Symbol Properties справа: Reference = U1, Value = LM358, Library — <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойства</span> выбранного символа, а не схемы.</li><li>Строка состояния: Ref/Value/Name/Lib слева, координаты X/Y и <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сетка</span> справа; ERC — отдельная кнопка на панели.</li><li>Строка единиц под панелью <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">инструментов</span>: in / mil / mm — переключатель системы единиц для полей размера.</li></ul></div>
+ </div>
+ <div class="panel note" style="margin-top:14px"><h3>Частая ошибка</h3><p style="margin:0">Оставить символ без поля Footprint. <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Признак</span>: при Update PCB для U1 появляется строка «no footprint assigned», и на плате нет площадок.</p></div>
+</section>
+
+ 
+
+ 
+
+ <div class="two-col" style="margin-top:22px">
+  <div class="panel good"><h3>Когда брать</h3><ul class="clean ok"><li>новая плата: сначала связи, потом медь</li><li>правка соединений после разводки, с обновлением платы</li><li>многостраничная схема: питания, МК, аналоговая часть отдельными <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">листами</span></li><li>проверка питания и цепей до заказа платы</li></ul></div>
+  <div class="panel bad"><h3>Когда нельзя</h3><ul class="clean bad"><li><b>трассировка дорожек и полигонов</b><br><span class="muted">в схеме нет меди и зазоров, любой рисунок дорожки не попадёт в Gerber; медь только в pcbnew</span></li><li><b>расчёт волнового сопротивления</b><br><span class="muted">для 50 или <span class="fx aw grad-word fx-current fx-num" data-fx="current" title="ток и поле" aria-label="ток и поле">90 Ом</span> нужны <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщина</span> диэлектрика и εr из stackup платы, в схеме этих <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">данных</span> нет</span></li><li><b>проверка габаритов и посадки в корпус</b><br><span class="muted">символы не имеют физических размеров, зазоры видны только в 3D или по чертежу</span></li></ul></div>
+ </div>
+
+ <h2>Пример</h2>
+ <div class="panel">
+  <p><b>Задача.</b> Плата датчика: STM32F411, BME280 по I2C, USB-C для питания и прошивки, разъём SWD.</p>
+  <p class="small muted">Числа примера условные и показывают порядок величин.</p>
+  <ol class="steps"><li>разложить символы по <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">листам</span>: МК, питание, датчик</li><li>соединить SDA/SCL с подтяжкой 4.7 кОм к 3.3 В</li><li>поставить power-флаги на 3.3 В и GND</li><li>заполнить поле Footprint у каждого символа</li><li>ERC: устранить выводы без драйвера</li><li>annotate, затем экспорт <abbr class="term-tip" title="Список соединений между выводами компонентов. Связывает схему и плату: правка схемы переносится в плату через Update PCB.">netlist</abbr></li></ol>
+  <div class="result-line"><b>Результат.</b> Схема без ошибок ERC, netlist с именами цепей. При обновлении платы pcbnew получает 34 компонента и связи, ratsnest показывает неразведённые цепи.</div>
+ </div>
+
+ <h2 id="window">Как выглядит окно модуля</h2><p class="muted">Раскладка повторяет окно программы: лента с вкладками и группами, дерево, поле, панель <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойств</span>, строка состояния. Подписи и иконки взяты из установленной версии, содержимое полей условное.</p><div id="mock" class="uw-anchor"></div><div class="uw uw-win-sch" role="group" aria-label="Макет окна KiCad 9.0.3 — Schematic Editor · Eeschema"><div class="uw-title"><span class="uw-ico-ph" aria-hidden="true" title="иконка не извлечена из установленной версии" style="width:16px;height:16px">◇</span><b>KiCad 9.0.3 — Schematic Editor</b><span class="uw-app">· Eeschema</span><span class="uw-mock">макет</span><span class="uw-win-btns" aria-hidden="true">— □ ×</span></div><div class="uw-menubar" role="menubar"><span role="menuitem">File</span><span role="menuitem">Edit</span><span role="menuitem">View</span><span role="menuitem">Place</span><span role="menuitem">Inspect</span><span role="menuitem">Tools</span><span role="menuitem">Preferences</span><span role="menuitem">Help</span></div><div class="uw-ribbon uw-toolbar"><div class="uw-groups" style="height:62px" tabindex="0" role="toolbar" aria-label="Панель инструментов"><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Save — сохранить схему" role="img" aria-label="Save"><img src="../../assets/icons/kicad/save_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Save As... — сохранить схему под новым именем" role="img" aria-label="Save As..."><img src="../../assets/icons/kicad/save_as_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Plot — вывод листов схемы на печать" role="img" aria-label="Plot"><img src="../../assets/icons/kicad/plot_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">File</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Undo — отменить последнее действие" role="img" aria-label="Undo"><img src="../../assets/icons/kicad/undo_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Redo — повторить отменённое действие" role="img" aria-label="Redo"><img src="../../assets/icons/kicad/redo_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Copy — скопировать выбранные объекты" role="img" aria-label="Copy"><img src="../../assets/icons/kicad/copy_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">Edit</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Zoom In — увеличить масштаб области" role="img" aria-label="Zoom In"><img src="../../assets/icons/kicad/zoom_area_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Show ERC Errors — показать ошибки электрических правил" role="img" aria-label="Show ERC Errors"><img src="../../assets/icons/kicad/ercerr_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Zoom Fit in Page — вписать лист в окно" role="img" aria-label="Zoom Fit in Page"><img src="../../assets/icons/kicad/zoom_fit_in_page_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">View</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico on" aria-current="true" title="Place Symbol — вставить символ из библиотеки" role="img" aria-label="Place Symbol"><img src="../../assets/icons/kicad/add_symbol_to_schematic_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Draw Wires — провести проводник" role="img" aria-label="Draw Wires"><img src="../../assets/icons/kicad/add_tracks_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Add Label — поставить локальную метку цепи" role="img" aria-label="Add Label"><img src="../../assets/icons/kicad/add_label_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">Place</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Annotate Schematic — расставить позиционные обозначения" role="img" aria-label="Annotate Schematic"><img src="../../assets/icons/kicad/annotate_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Assign Footprints — назначить корпуса символам" role="img" aria-label="Assign Footprints"><img src="../../assets/icons/kicad/edit_comp_footprint_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Update PCB from Schematic — передать изменения на плату" role="img" aria-label="Update PCB from Schematic"><img src="../../assets/icons/kicad/update_pcb_from_sch_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">Tools</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Electrical Rules Checker — проверка электрических правил" role="img" aria-label="Electrical Rules Checker"><img src="../../assets/icons/kicad/erc_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Run ERC — запустить ERC" role="img" aria-label="Run ERC"><img src="../../assets/icons/kicad/erc_green_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Perform ERC — выполнить проверку схемы" role="img" aria-label="Perform ERC"><img src="../../assets/icons/kicad/erc_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">Inspect</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Help — справка KiCad" role="img" aria-label="Help"><img src="../../assets/icons/kicad/help_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Report Bug — сообщить об ошибке" role="img" aria-label="Report Bug"><img src="../../assets/icons/kicad/bug_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="About KiCad — версия и сведения о сборке" role="img" aria-label="About KiCad"><img src="../../assets/icons/kicad/about_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">Help</div></div></div></div><div class="uw-body uw-cols-sch"><div class="uw-units" role="toolbar" aria-label="Единицы"><span class="uw-unit">in</span><span class="uw-unit">mil</span><span class="uw-unit on">mm</span></div><div class="uw-view"><div class="tm-view" aria-label="Графическое окно, схема макета">
+ <div class="tm-view-head"><span class="tm-view-cap">Поле результата:</span><span class="tm-view-field" data-view-field>Макет листа схемы: связи условные</span></div>
+ <svg class="tm-view-svg" viewBox="0 0 320 140" role="img"
+  aria-label="Схема модели: деталь, закрепление и нагрузка условные">
+  <rect class="tm-view-bg" x="0" y="0" width="320" height="140"/>
+  <rect class="tm-grid" x="8" y="8" width="304" height="124"/><path class="tm-grid" d="M8 122 H312 M256 96 H312 M256 96 V132"/><path class="tm-grid" d="M8 40 H12 M8 76 H12 M308 40 H312 M308 76 H312 M80 8 V12 M160 8 V12 M240 8 V12"/><path class="tm-part" d="M96 40 L156 64 L96 88 Z"/><path class="tm-trace" d="M66 52 H96 M66 76 H96"/><path class="tm-trace" d="M156 64 H188"/><path class="tm-trace" d="M188 64 H196 M220 64 H228"/><rect class="tm-part" x="196" y="57" width="24" height="14"/><path class="tm-trace" d="M228 64 H244 M244 36 V64 M244 36 H258"/><text class="tm-svg-note" x="261" y="33">OUT</text><path class="tm-trace" d="M244 64 V88"/><path class="tm-part" d="M244 88 V104 M236 104 H252"/><circle class="tm-pad" cx="66" cy="52" r="2.4"/><circle class="tm-pad" cx="66" cy="76" r="2.4"/><circle class="tm-pad" cx="244" cy="64" r="2.4"/><text class="tm-svg-note" x="100" y="112">U1 LM358</text><text class="tm-svg-note" x="186" y="46">R1 10k</text><text class="tm-svg-note" x="102" y="57">+</text><text class="tm-svg-note" x="102" y="80">−</text><text class="tm-svg-note" x="86" y="49">3</text><text class="tm-svg-note" x="86" y="73">2</text><text class="tm-svg-note" x="160" y="61">1</text>
+  
+ </svg>
+ 
+ <div class="tm-view-tag">макет: лист схемы условный</div>
+</div></div><div class="uw-details"><div class="uw-pane-h">Symbol Properties</div><div class="uw-kv"><span>Reference</span><b>U1</b></div><div class="uw-kv"><span>Value</span><b>LM358</b></div><div class="uw-kv"><span>Footprint</span><b>Package_SO:SOIC-8</b></div><div class="uw-kv"><span>Datasheet</span><b>LM358.pdf</b></div><div class="uw-kv"><span>Description</span><b>Dual operational amplifier</b></div><div class="uw-kv"><span>Keywords</span><b>opamp dual 1MHz</b></div><div class="uw-kv"><span>Sim.*</span><b>Spice_Model: LM358</b></div></div><div class="uw-rtools" role="toolbar" aria-label="Инструменты черчения"><span class="uw-rtool" title="Провести дорожку"><img src="../../assets/icons/kicad/add_tracks_16.png" width="16" height="16" alt=""></span><span class="uw-rtool" title="Переходное отверстие"><img src="../../assets/icons/kicad/add_via_16.png" width="16" height="16" alt=""></span><span class="uw-rtool" title="Медный полигон"><img src="../../assets/icons/kicad/add_zone_16.png" width="16" height="16" alt=""></span><span class="uw-rtool" title="Графический многоугольник"><img src="../../assets/icons/kicad/add_graphical_polygon_16.png" width="16" height="16" alt=""></span><span class="uw-rtool" title="Размер"><img src="../../assets/icons/kicad/add_aligned_dimension_16.png" width="16" height="16" alt=""></span><span class="uw-rtool" title="Текст"><img src="../../assets/icons/kicad/add_textbox_16.png" width="16" height="16" alt=""></span></div></div><div class="uw-status"><span>Ref: U1 · Value: LM358 · Name: U · Lib: Device</span><span class="uw-sp">Z 1.93</span><span class="uw-sp">X 118,42  Y 52,07</span><span class="uw-sp">grid 1.27</span><span class="uw-sp">mm</span></div><p class="uw-note">Узкий экран: лента листается вбок, часть панелей скрыта. Полный вид — при ширине окна от 900 px.</p></div>
+
+ 
+
+ <h2 id="shots">Скриншоты интерфейса</h2><div class="grid cols-2"><figure class="shot" style="margin:0" data-title="Eeschema: схема платы Glasgow"><img src="../../assets/shots/KiCad_V6_SCH.png" alt="Eeschema: схема платы Glasgow" width="1918" height="1048" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="small muted" style="margin-top:6px">Eeschema: схема платы Glasgow. Символы, цепи, рамка <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">листа</span>. Версия 6, раскладка как в 9. Автор: Jon Neal, <a href="https://commons.wikimedia.org/wiki/File:KiCad_V6_SCH.png" target="_blank" rel="noopener">источник</a> · CC BY-SA 4.0</figcaption></figure></div>
+
+ <section class="guide" id="guide"><h2>Eeschema — схемный редактор: соединения и netlist</h2><p class="guide-note"><small>Сценарий: Плата датчика: STM32F411, BME280 по I2C, USB-C для питания и прошивки, разъём SWD.</small></p><ol class="guide-steps"><li class="guide-step"><div class="guide-num">1</div><div class="guide-body"><div class="guide-action">Разложить символы по листам: МК, питание, датчик <button class="guide-btn" type="button" data-btn="Place Symbol">Place Symbol</button></div><div class="guide-input">вход: <code>библиотеки символов</code></div><div class="guide-tip"><small>скрытые выводы питания создают неявные цепи, искать их в свойствах символа</small></div></div></li><li class="guide-step"><div class="guide-num">2</div><div class="guide-body"><div class="guide-action">Соединить SDA/SCL с подтяжкой 4.7 кОм к 3.3 В <button class="guide-btn" type="button" data-btn="Draw Wires">Draw Wires</button></div><div class="guide-input">вход: <code>библиотеки символов / символы и их поля (Value, Footprint, Datasheet)</code></div></div></li><li class="guide-step"><div class="guide-num">3</div><div class="guide-body"><div class="guide-action">Поставить power-флаги на 3.3 В и GND <button class="guide-btn" type="button" data-btn="Place Power Symbols">Place Power Symbols</button></div><div class="guide-input">вход: <code>библиотеки символов / символы и их поля (Value, Footprint, Datasheet)</code></div></div></li><li class="guide-step"><div class="guide-num">4</div><div class="guide-body"><div class="guide-action">Заполнить поле Footprint у каждого символа <button class="guide-btn" type="button" data-btn="Assign Footprints">Assign Footprints</button></div><div class="guide-input">вход: <code>символы и их поля (Value, Footprint, Datasheet)</code></div><div class="guide-tip"><small>скрытые выводы питания создают неявные цепи, искать их в свойствах символа</small></div></div></li><li class="guide-step"><div class="guide-num">5</div><div class="guide-body"><div class="guide-action">ERC: устранить выводы без драйвера <button class="guide-btn" type="button" data-btn="Electrical Rules Checker">Electrical Rules Checker</button></div><div class="guide-input">вход: <code>библиотеки символов / символы и их поля (Value, Footprint, Datasheet)</code></div><div class="guide-tip"><small>ERC проверяет типы выводов, а не целостность сигнала: 3.3 В на входе 5-вольтовой микросхемы он пропустит</small></div></div></li><li class="guide-step"><div class="guide-num">6</div><div class="guide-body"><div class="guide-action">Annotate, затем экспорт netlist <button class="guide-btn" type="button" data-btn="Annotate Schematic">Annotate Schematic</button></div><div class="guide-input">вход: <code>библиотеки символов / символы и их поля (Value, Footprint, Datasheet)</code></div><div class="guide-result">→ Схема без ошибок ERC, netlist с именами цепей. При обновлении платы pcbnew получает 34 компонента и связи, ratsnest показывает неразведённые цепи.</div><div class="guide-tip"><small>нумерация компонентов обязательна до netlist, иначе `?` в именах</small></div></div></li></ol><div class="guide-foot"><button class="guide-route" type="button">Показать весь маршрут</button></div><div class="guide-io"><div class="guide-io-col"><div class="guide-io-head">На входе</div><ul><li>библиотеки символов</li><li>символы и их поля (Value, Footprint, Datasheet)</li><li><span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">листы</span> и иерархия</li><li>цепи, шины, метки</li><li>правила ERC</li></ul></div><div class="guide-io-col"><div class="guide-io-head">На выходе</div><ul><li>.kicad_sch</li><li>netlist</li><li>отчёт ERC</li><li>BOM</li><li>PDF/SVG схемы</li></ul></div></div><script>
+(function () {
+  var root = document.getElementById("guide");
+  if (!root || root.getAttribute("data-ready")) return;
+  root.setAttribute("data-ready", "1");
+
+  function norm(s) {
+    s = (s || "").replace(/Шаг\s*\d+\s*:\s*/, "");
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function pick(name) {
+    if (!name) return null;
+    var els = document.querySelectorAll(".rb-btn");
+    for (var i = 0; i < els.length; i++) {
+      // Подпись берём из .rb-cap: у кнопки-шага в textContent ещё номер-бейдж.
+      var capEl = els[i].querySelector(".rb-cap");
+      var cap = norm(capEl ? capEl.textContent : els[i].textContent);
+      var title = norm(els[i].getAttribute("title"));
+      if (cap === name) return els[i];
+      if (title.indexOf(name + " ·") === 0) return els[i];
+      if (title.indexOf(name + " —") === 0) return els[i];
+      if (title.indexOf(name) === 0 && title.charAt(name.length) === " ") return els[i];
+    }
+    return null;
+  }
+
+  function flash(el, ms) {
+    if (!el) return;
+    var had = el.classList.contains("is-step");
+    var outline = el.style.outline;
+    var offset = el.style.outlineOffset;
+    el.classList.add("is-step");
+    el.style.outline = "2px solid var(--accent)";
+    el.style.outlineOffset = "1px";
+    window.setTimeout(function () {
+      if (!had) el.classList.remove("is-step");
+      el.style.outline = outline;
+      el.style.outlineOffset = offset;
+    }, ms);
+  }
+
+  function route() {
+    var names = [];
+    var btns = root.querySelectorAll(".guide-btn");
+    for (var i = 0; i < btns.length; i++) {
+      names.push(btns[i].getAttribute("data-btn"));
+    }
+    var k = 0;
+    function next() {
+      if (k >= names.length) return;
+      var el = pick(names[k]);
+      k += 1;
+      if (el) {
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        flash(el, 600);
+      }
+      window.setTimeout(next, 600);
+    }
+    next();
+  }
+
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".guide-btn") : null;
+    if (b) {
+      flash(pick(b.getAttribute("data-btn")), 1500);
+      return;
+    }
+    var r = e.target.closest ? e.target.closest(".guide-route") : null;
+    if (r) route();
+  });
+})();
+</script></section>
+
+ <section class="errbox"><h2 id="errors">Что обычно идёт не так</h2><p class="muted"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Признаки</span> в окне, причина и правка — 6 разборов по <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шагам</span> этой задачи.</p><details class="err"><summary><span class="err-n">1</span><span class="err-s">При Update PCB from Schematic для U1 появляется строка «no footprint assigned», на плате контур без площадок.</span></summary><div class="err-b"><p><b>Причина.</b> У символа пустое поле Footprint: символ задаёт только условное обозначение, физическую посадку даёт библиотека посадочных мест.</p><p><b>Что сделать.</b> Tools → Assign Footprints, выбрать U1 и назначить Package_QFP:LQFP-48_7x7mm_P0.5mm из библиотеки. Повторить Update PCB from Schematic.</p></div></details><details class="err"><summary><span class="err-n">2</span><span class="err-s">ERC даёт «Input Power pin not driven by any Output Power pins» на +3V3 и GND, хотя провода и символы питания стоят правильно.</span></summary><div class="err-b"><p><b>Причина.</b> В схеме есть только потребители питания: выводы Power Input есть, источника с типом Power Output нет. PWR_FLAG как раз помечает цепь источником.</p><p><b>Что сделать.</b> Place → Place Power Symbols → PWR_FLAG на +3V3, GND и VBUS, затем Inspect → Run ERC. Понижать важность правила до Warning не нужно.</p></div></details><details class="err"><summary><span class="err-n">3</span><span class="err-s">В netlist и на плате часть компонентов называются U?, R?, C?.</span></summary><div class="err-b"><p><b>Причина.</b> Символы добавлены после последней аннотации, либо аннотация выполнялась с другим порядком и номера сдвинулись.</p><p><b>Что сделать.</b> Tools → Annotate Schematic, оставить «по X, затем по Y» и нажать Annotate. Старые номера сохраняются, знаки вопроса исчезают. После аннотации повторить Update PCB.</p></div></details><details class="err"><summary><span class="err-n">4</span><span class="err-s">В BOM у резистора пустой или неверный номинал, хотя на схеме подписано 4k7.</span></summary><div class="err-b"><p><b>Причина.</b> Value записано в форме 4k7, которую KiCad не разбирает: номинал — это текст поля, а не вычисляемое значение.</p><p><b>Что сделать.</b> Открыть Properties резистора и записать Value = 4.7k, затем заново сгенерировать BOM. Проверить остальные номиналы на ту же форму записи.</p></div></details><details class="err"><summary><span class="err-n">5</span><span class="err-s">Подсветка цепи SDA охватывает и SCL, в netlist вместо двух цепей одна с четырьмя выводами.</span></summary><div class="err-b"><p><b>Причина.</b> Провода SDA и SCL слиплись в одной точке, либо на обоих проводах стоит одна и та же метка.</p><p><b>Что сделать.</b> Удалить лишний сегмент в точке касания, развести провода, при необходимости поставить Place Global Labels с разными именами SDA и SCL. Проверить подсветкой: у каждой цепи ровно два вывода.</p></div></details><details class="err"><summary><span class="err-n">6</span><span class="err-s">ERC чист, а плата приходит с цепью, которой нет в схеме, или с оборванной землёй.</span></summary><div class="err-b"><p><b>Причина.</b> ERC проверяет типы выводов и питание, но не смысл соединений и не совпадение имён цепей между <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">листами</span>; 3V3 и +3V3 — разные цепи.</p><p><b>Что сделать.</b> Сверить имена символов питания на всех <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">листах</span>, прогнать Inspect → Run ERC ещё раз и сравнить netlist с ожидаемым списком цепей: 11 имён, ни одного дубля по смыслу.</p></div></details><div class="err-result"><b>Задача закрыта, когда.</b> Схема готова, если ERC даёт 0 нарушений при важности Power Input = Error, в netlist 8 компонентов, 11 цепей и 0 обозначений со знаком вопроса, а Update PCB from Schematic ставит на плату 8 посадочных мест без строк «no footprint assigned». Дальше — медь и зазоры, это уже Pcbnew: в Eeschema ни ширины дорожек, ни DRC нет.</div></section>
+
+ <h2>Что выбрать вместо</h2>
+ <div class="grid cols-3"><a class="card pad-sm" href="../../modules/kicad/symeditor.html"><div class="card-title">Symbol Editor</div><div class="card-sub">там правят сам символ и типы выводов, здесь его ставят на <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">лист</span></div></a><a class="card pad-sm" href="../../modules/kicad/pcbnew.html"><div class="card-title">Pcbnew</div><div class="card-sub">там связи превращаются в медь и проверяются DRC</div></a><a class="card pad-sm" href="../../modules/kicad/project-manager.html"><div class="card-title">Project Manager</div><div class="card-sub">оттуда запускают ERC и переход схема-плата</div></a></div>
+
+ <h2>Связь с вашим опытом</h2>
+ <blockquote class="assoc">как принципиальная схема в КОМПАС-Электрик, но символы берутся из общей библиотеки</blockquote><blockquote class="assoc">как связка schematic → PCB в Altium, только netlist обновляется вручную</blockquote>
+
+ 
+
+ <h2>Ограничения</h2>
+ <ul class="clean"><li>ERC проверяет типы выводов, а не целостность сигнала: 3.3 В на входе 5-вольтовой микросхемы он пропустит</li><li>скрытые выводы питания создают неявные цепи, искать их в <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойствах</span> символа</li><li>нумерация компонентов обязательна до <abbr class="term-tip" title="Список соединений между выводами компонентов. Связывает схему и плату: правка схемы переносится в плату через Update PCB.">netlist</abbr>, иначе `?` в именах</li><li>иерархические метки действуют только внутри своего <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">листа</span></li></ul>
+
+ <p class="small" style="margin-top:18px"><a href="../../compare.html?a=eeschema">Открыть сравнение с соседними модулями</a></p>
+
+ <h2>Где применяется</h2>
+ <ul class="clean"><li><a href="../../cases/board.html">Плата на STM32</a> — Схема, посадочные места, трассировка, выпуск и тепловая проверка.</li></ul>
+
+ <h2>Документация</h2>
+ <ul class="clean"><li><a href="https://docs.kicad.org/9.0/en/eeschema/eeschema.html" target="_blank" rel="noopener">KiCad Docs: Schematic Editor</a></li><li><a href="https://docs.kicad.org/9.0/en/eeschema/eeschema.html#netlist-export" target="_blank" rel="noopener">KiCad Docs: Netlist export</a></li></ul>
+
+ <div class="pager"><span></span><a href="../../modules/kicad/symeditor.html" style="text-align:right"><div class="p-dir">Следующий</div><div class="p-name">Symbol Editor</div></a></div>
+</main>
+</div>
+
+<script src="../../assets/taskmock.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/app.js?v=r11-40ea6cf0" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="../../assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>

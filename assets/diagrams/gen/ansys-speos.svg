@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="ansys/speos">
+<title>ansys/speos</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Speos</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">светотехника: лучи, освещённость, камеры</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<line x1="64" y1="150" x2="576" y2="150" stroke="#33414f" stroke-width="1" stroke-dasharray="6 5"/>
+<ellipse cx="300" cy="150" rx="17" ry="62" fill="#7fb2d9" fill-opacity="0.14" stroke="#7fb2d9" stroke-width="1.8"/>
+<path d="M64,110 H288 L566,193" fill="none" stroke="#8fd0ff" stroke-width="1.6"/>
+<path d="M64,190 H288 L566,107" fill="none" stroke="#8fd0ff" stroke-width="1.6"/>
+<polygon points="300,110 292,107 292,113" fill="#8fd0ff"/>
+<polygon points="300,190 292,187 292,193" fill="#8fd0ff"/>
+<circle cx="430" cy="150" r="4.5" fill="#ffb71b"/>
+<text x="64" y="96" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">параллельный пучок</text>
+<text x="438" y="176" font-size="11" fill="#ffd79a" font-family="Segoe UI, Arial, sans-serif">фокус F</text>
+<line x1="300" y1="252" x2="430" y2="252" stroke="#cfe0f0" stroke-width="1.2"/>
+<line x1="300" y1="248" x2="300" y2="256" stroke="#cfe0f0" stroke-width="1.2"/>
+<line x1="430" y1="248" x2="430" y2="256" stroke="#cfe0f0" stroke-width="1.2"/>
+<text x="365" y="246" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-weight="600">f</text>
+<text x="300" y="234" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">линза</text>
+<text x="64" y="232" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">преломление собирает пучок в точку</text>
+<text x="24" y="284" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Ход луча: тонкая линза 1/f = (n−1)(1/R₁ − 1/R₂); фокус там, где сходятся лучи</text>
+</svg>

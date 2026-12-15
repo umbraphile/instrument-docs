@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="ansys/performance-map">
+<title>ansys/performance-map</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Performance Map</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">напор и КПД по расходу и оборотам</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<path d="M64,104 H250 L290,132 H350 L390,104 H576" fill="none" stroke="#8fb6d6" stroke-width="2"/>
+<path d="M64,196 H250 L290,168 H350 L390,196 H576" fill="none" stroke="#8fb6d6" stroke-width="2"/>
+<path d="M64,104 V196" stroke="#8fb6d6" stroke-width="2"/>
+<path d="M576,104 V196" stroke="#8fb6d6" stroke-width="2"/>
+<path d="M64,124 C200,124 262,142 320,142 C378,142 440,124 576,124" fill="none" stroke="#59a7d6" stroke-width="1.4" stroke-dasharray="9 5" opacity="0.9"/>
+<path d="M64,150 H576" fill="none" stroke="#59a7d6" stroke-width="1.4" stroke-dasharray="9 5" opacity="0.9"/>
+<path d="M64,176 C200,176 262,158 320,158 C378,158 440,176 576,176" fill="none" stroke="#59a7d6" stroke-width="1.4" stroke-dasharray="9 5" opacity="0.9"/>
+<polygon points="500,124 488,119 488,129" fill="#59a7d6"/>
+<polygon points="500,150 488,145 488,155" fill="#59a7d6"/>
+<polygon points="500,176 488,171 488,181" fill="#59a7d6"/>
+<text x="64" y="96" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">вход</text>
+<text x="576" y="96" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="end" font-weight="600">выход</text>
+<text x="320" y="90" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">сужение</text>
+<line x1="320" y1="94" x2="320" y2="128" stroke="#3a4a5c" stroke-width="1"/>
+<rect x="368" y="206" width="150" height="34" rx="6" fill="#16202c" stroke="#3a4a5c"/>
+<text x="380" y="229" font-size="13" fill="#b9e2ff" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Δp = p₁ − p₂</text>
+<text x="64" y="232" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">скорость растёт, давление падает</text>
+<text x="24" y="284" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Неразрывность: A₁·v₁ = A₂·v₂; перепад Δp = p₁ − p₂ читается по давлениям на границах</text>
+</svg>

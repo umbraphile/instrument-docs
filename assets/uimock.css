@@ -1,0 +1,656 @@
+/* Макеты окон программ: лента, дерево, поле, панели, консоль, статус.
+   Собраны по реальной раскладке интерфейсов (ANSYS 2024 R1, KiCad 9.0.3,
+   KNIME 5.12.1). Кнопки и подписи берутся из установленных программ,
+   содержимое полей условное — плашка «макет» это говорит прямо. */
+
+.uw {
+  --uw-line: var(--line, #26303d);
+  --uw-line-soft: color-mix(in srgb, var(--line, #26303d) 55%, transparent);
+  --uw-head: var(--panel, #161c24);
+  --uw-body: var(--bg-soft, #0d1117);
+  --uw-canvas: #0b0f14;
+  --uw-ink: var(--text, #e6edf3);
+  --uw-dim: var(--muted, #8b98a8);
+  display: flex; flex-direction: column;
+  border: 1px solid var(--uw-line); border-radius: 10px; overflow: hidden;
+  background: var(--uw-body); color: var(--uw-ink);
+  font: 12px/1.35 var(--sans, system-ui, sans-serif);
+  margin: 14px 0 6px; min-height: 420px;
+  container-type: inline-size;
+}
+.uw[hidden] { display: none; }
+
+/* Подсказка узкого экрана: видна только когда контейнер макета уже 720 px. */
+.uw-note {
+  display: none; margin: 0; padding: 5px 10px; border-top: 1px solid var(--uw-line);
+  background: var(--uw-head); color: var(--uw-dim); font-size: 11px;
+}
+
+/* Заголовок окна */
+.uw-title {
+  display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px;
+  background: var(--uw-head); border-bottom: 1px solid var(--uw-line);
+  font-size: 12px; white-space: nowrap; overflow: hidden;
+}
+.uw-title img { width: 16px; height: 16px; }
+.uw-title b { font-weight: 600; }
+.uw-title .uw-app { color: var(--uw-dim); }
+.uw-title .uw-mock {
+  margin-left: auto; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--uw-line);
+  font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--uw-dim);
+}
+.uw-win-btns { display: flex; gap: 10px; color: var(--uw-dim); font-size: 11px; margin-left: 8px; }
+
+/* Строка меню */
+.uw-menubar {
+  display: flex; gap: 14px; padding: 3px 10px; font-size: 11.5px; color: var(--uw-dim);
+  background: var(--uw-head); border-bottom: 1px solid var(--uw-line-soft);
+}
+.uw-menubar span:hover { color: var(--uw-ink); }
+
+/* Лента */
+.uw-ribbon { background: var(--uw-head); border-bottom: 1px solid var(--uw-line); }
+.uw-tabs { display: flex; gap: 1px; padding: 0 8px; border-bottom: 1px solid var(--uw-line-soft); }
+.uw-tab {
+  padding: 4px 11px 3px; font-size: 11.5px; color: var(--uw-dim);
+  border-bottom: 2px solid transparent; white-space: nowrap;
+}
+.uw-tab.on { color: var(--uw-ink); border-bottom-color: var(--accent, #e8552d); }
+.uw-groups { display: flex; gap: 0; padding: 3px 2px 1px; overflow-x: auto; overflow-y: hidden; position: relative;
+  min-height: 68px; height: auto; scrollbar-width: thin; }
+.uw-group {
+  display: flex; flex-direction: column; min-width: 0;
+  padding: 1px 7px 0; border-right: 1px solid var(--uw-line-soft);
+}
+.uw-group:last-child { border-right: 0; }
+.uw-btns { display: flex; gap: 3px; align-items: flex-start; }
+.uw-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  min-width: 50px; max-width: 96px; padding: 1px 0; border-radius: 4px;
+  font-size: 9.5px; line-height: 1.15; color: var(--uw-dim); text-align: center;
+}
+.uw-btn img { width: 16px; height: 16px; object-fit: contain; }
+.uw-btn span {
+  display: block; max-width: 92px; overflow-wrap: break-word; word-break: normal;
+}
+.uw-glabel { margin-top: auto; padding-top: 1px; font-size: 9px; color: var(--uw-dim); text-align: center; }
+
+/* Скрытая подпись: остаётся в DOM и для чтения с экрана, но не рисуется.
+   Панели инструментов KiCad 9 и KNIME идут без текстовых подписей групп. */
+.uw-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Тело окна */
+.uw-body { flex: 1; display: grid; min-height: 320px; grid-template-columns: 220px minmax(0, 1fr) 232px; }
+.uw-body.uw-cols-2 { grid-template-columns: 220px minmax(0, 1fr); }
+.uw-body.uw-cols-3r { grid-template-columns: 210px minmax(0, 1fr) 300px; }
+.uw-body.uw-cols-toolbox { grid-template-columns: 190px minmax(0, 1fr) 210px; }
+
+/* Дерево */
+.uw-pane {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  background: var(--uw-head); border-right: 1px solid var(--uw-line);
+}
+.uw-pane-h {
+  display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px;
+  font-size: 10.5px; color: var(--uw-dim); border-bottom: 1px solid var(--uw-line-soft);
+  white-space: nowrap; overflow: hidden;
+}
+.uw-tree { padding: 4px 4px 6px; overflow: hidden; font-size: 11.5px; }
+.uw-node {
+  display: flex; align-items: center; gap: 4px; padding: 1px 4px; border-radius: 3px;
+  min-width: 0;
+}
+/* Имя посадочного места/файла в дереве бывает длинным (SOIC-8_3.9x4.9mm_P1.27mm):
+   переносим по словам, а не режем по краю панели. */
+.uw-node span { min-width: 0; white-space: normal; overflow-wrap: break-word; line-height: 1.2; }
+.uw-node i { color: var(--uw-dim); font-style: normal; font-size: 9px; width: 9px; flex: none; }
+.uw-node.sel { background: color-mix(in srgb, var(--accent, #e8552d) 22%, transparent); }
+.uw-node .uw-ico { width: 14px; height: 14px; flex: none; }
+.uw-node .uw-ico-real { width: 12px; height: 12px; object-fit: contain; flex: none; }
+.uw-node .uw-badge { margin-left: auto; font-size: 9px; color: var(--uw-dim); }
+
+/* Поле и панели справа */
+.uw-view {
+  position: relative; min-width: 0; min-height: 0; background: var(--uw-canvas);
+  display: flex; flex-direction: column;
+}
+.uw-view .tm-view { border: 0; border-radius: 0; height: 100%; display: flex; flex-direction: column; }
+.uw-view .tm-view-svg { flex: 1; min-height: 0; width: 100%; height: 100%; }
+.uw-details { background: var(--uw-head); border-left: 1px solid var(--uw-line); overflow: hidden; }
+/* Колонки значений: подпись переносится, а не обрезается. Замер 10.12 при 1093:
+   «Young's Modulus», «Thermal Cond.», «Import Geometry · STEP» резались на 5–25 px. */
+.uw-kv {
+  display: grid; grid-template-columns: minmax(72px, 46%) minmax(0, 1fr); gap: 6px;
+  padding: 2px 8px; font-size: 11px; border-bottom: 1px solid var(--uw-line-soft);
+  align-items: start;
+}
+.uw-kv span { color: var(--uw-dim); white-space: normal; overflow-wrap: anywhere; }
+.uw-kv b { font-weight: 500; white-space: normal; overflow-wrap: anywhere; }
+
+/* Рабочее поле KNIME: узлы стоят по своим координатам (до ~600 px). Пока макету
+   хватает ширины — панель описания справа остаётся; на ноутбучных ширинах она
+   уступает место холсту, иначе узлы уезжают под обрезку (замер 10.12: 140 px). */
+/* Панель Outline и консоль справа уступают холсту только на узких окнах. Поток
+   теперь в два ряда (≈490 px), поэтому при 990 px панель помещается: порог снижен
+   с 1099 до 899 (замер 11.12: на 1366x768 окно 990, холст 538). */
+@container (max-width: 899px) {
+  .uw-body:has(> .uw-flow) { grid-template-columns: 200px minmax(0, 1fr); }
+  .uw-body:has(> .uw-flow) > .uw-pane:last-child { display: none; }
+}
+
+/* Вкладки документа внутри окна (Engineering Data: A2 · Engineering Data Sources). */
+.uw-doctabs {
+  display: flex; gap: 2px; padding: 2px 8px 0; background: var(--uw-head);
+  border-bottom: 1px solid var(--uw-line);
+}
+.uw-doctab {
+  display: flex; align-items: center; gap: 6px; padding: 3px 10px; font-size: 11px;
+  color: var(--uw-dim); border: 1px solid transparent; border-bottom: none;
+  border-radius: 4px 4px 0 0; white-space: nowrap;
+}
+.uw-doctab.on { background: var(--uw-body); color: var(--uw-ink); border-color: var(--uw-line); }
+.uw-doctab-x { color: var(--uw-dim); font-size: 12px; line-height: 1; }
+
+/* Панель инструментов окна без ленты: поле фильтра и кнопки-надписи. */
+.uw-toolrow {
+  display: flex; align-items: center; gap: 10px; padding: 3px 10px;
+  background: var(--uw-head); border-bottom: 1px solid var(--uw-line-soft);
+  font-size: 11px; color: var(--uw-dim); white-space: nowrap; overflow: hidden;
+}
+.uw-field {
+  display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px;
+  border: 1px solid var(--uw-line-soft); border-radius: 4px; background: var(--uw-body);
+  color: var(--uw-dim); min-width: 120px; max-width: 190px; overflow: hidden;
+}
+.uw-tool { padding: 1px 4px; }
+.uw-tool:hover, .uw-field:hover { color: var(--uw-ink); }
+
+/* Таблица окна (Outline, Properties): общая сетка колонок, перенос без обрезки. */
+.uw-sheet { display: grid; align-content: start; font-size: 11px; overflow: hidden; }
+.uw-srow {
+  display: grid; grid-column: 1 / -1; grid-template-columns: subgrid;
+  border-bottom: 1px solid var(--uw-line-soft);
+}
+.uw-srow > span {
+  padding: 2px 8px; white-space: normal; overflow-wrap: break-word; min-width: 0;
+}
+.uw-shead > span {
+  color: var(--uw-dim); font-size: 9.5px; letter-spacing: .03em; text-transform: uppercase;
+  background: var(--uw-head);
+}
+.uw-srow:hover { background: color-mix(in srgb, var(--accent, #e8552d) 8%, transparent); }
+
+/* Engineering Data: Outline сверху на всю ширину, свойства строки под ним,
+   справа список библиотек — как в окне 2024 R1. */
+.uw-ed { grid-template-columns: minmax(0, 1fr) 300px; }
+.uw-ed-left { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.uw-ed-props { flex: 1; overflow: auto; border-top: 1px solid var(--uw-line); }
+@container (max-width: 1099px) {
+  .uw-ed { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* SpaceClaim: Structure слева, поле в центре, три панели стопкой справа. */
+.uw-cols-sc { grid-template-columns: 230px minmax(0, 1fr) 260px; min-height: 440px; }
+.uw-stack {
+  display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  border-left: 1px solid var(--uw-line); background: var(--uw-head); overflow: auto;
+}
+.uw-stack > .uw-pane + .uw-pane { border-top: 1px solid var(--uw-line); }
+@container (max-width: 899px) {
+  .uw-cols-sc { grid-template-columns: 190px minmax(0, 1fr); }
+  .uw-cols-sc > .uw-stack { display: none; }
+}
+
+/* Консоль и сообщения */
+.uw-console {
+  height: 74px; border-top: 1px solid var(--uw-line); background: #0a0d12;
+  font: 10.5px/1.45 var(--mono, ui-monospace, monospace); color: #9fb0c0;
+  padding: 5px 8px; overflow: hidden;
+}
+.uw-console .ok { color: #7ee787; }
+.uw-console .warn { color: #e8b32d; }
+.uw-tabsline { display: flex; gap: 12px; padding: 3px 8px; font-size: 10.5px; color: var(--uw-dim); border-bottom: 1px solid var(--uw-line-soft); background: var(--uw-head); }
+.uw-tabsline b { color: var(--uw-ink); font-weight: 600; }
+
+/* Статус */
+.uw-status {
+  display: flex; align-items: center; gap: 14px; height: 22px; padding: 0 10px;
+  background: var(--uw-head); border-top: 1px solid var(--uw-line);
+  font-size: 10.5px; color: var(--uw-dim); white-space: nowrap; overflow: hidden;
+}
+.uw-status .uw-sp { margin-left: auto; }
+
+/* Workbench: Toolbox + Project Schematic */
+.uw-wb { display: grid; grid-template-columns: 200px minmax(0, 1fr) 210px; flex: 1; min-height: 320px;
+  max-height: 560px; overflow: hidden; }
+.uw-toolbox { background: var(--uw-head); border-right: 1px solid var(--uw-line); overflow: hidden;
+  display: flex; flex-direction: column; min-height: 0; }
+.uw-tb-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+.uw-tb-foot { display: flex; justify-content: space-between; gap: 6px; padding: 3px 8px;
+  font-size: 10px; color: var(--uw-dim); border-top: 1px solid var(--uw-line-soft); }
+.uw-tb-item span { white-space: normal; overflow-wrap: break-word; line-height: 1.2; }
+.uw-tb-group { padding: 4px 8px 2px; font-size: 10px; color: var(--uw-dim); text-transform: uppercase; letter-spacing: .05em; }
+.uw-tb-item { display: flex; align-items: center; gap: 6px; padding: 1px 10px; font-size: 11.5px; }
+.uw-tb-item img { width: 14px; height: 14px; }
+.uw-schematic { background: var(--uw-canvas); padding: 8px 10px 12px; overflow: auto; }
+.uw-sch-head {
+  display: flex; align-items: center; gap: 8px; padding: 2px 2px 8px;
+  font-size: 11px; color: var(--uw-dim); border-bottom: 1px solid var(--uw-line-soft);
+  margin-bottom: 10px;
+}
+.uw-sys { display: flex; flex-direction: column; width: 210px; }
+.uw-sys-head {
+  font-size: 10.5px; color: var(--uw-dim); padding: 3px 6px; margin-bottom: 4px;
+  border: 1px solid var(--uw-line); border-radius: 4px; background: var(--uw-head);
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.uw-conn {
+  width: 1px; height: 13px; margin-left: 16px; background: #55657a;
+  position: relative;
+}
+.uw-conn::after {
+  content: ""; position: absolute; left: -3px; bottom: 0;
+  border-left: 3.5px solid transparent; border-right: 3.5px solid transparent;
+  border-top: 5px solid #55657a;
+}
+.uw-cell {
+  border: 1px solid var(--uw-line); border-radius: 6px; background: var(--uw-head);
+  padding: 5px 8px 6px 10px; font-size: 11px; position: relative; min-height: 38px;
+}
+.uw-cell b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  font-weight: 600; margin-bottom: 2px; overflow: hidden; word-break: break-word; }
+.uw-cell span { color: var(--uw-dim); font-size: 10px; }
+.uw-cell.ok { border-left: 3px solid #3fb950; }
+.uw-cell.run { border-left: 3px solid #e8b32d; }
+.uw-cell.wait { border-left: 3px solid #6b7684; }
+
+/* KiCad/KNIME: панели слоёв и репозитория */
+.uw-layers { background: var(--uw-head); border-left: 1px solid var(--uw-line); }
+.uw-layer { display: flex; align-items: center; gap: 6px; padding: 1px 8px; font-size: 11px;
+  min-width: 0; overflow: hidden; }
+.uw-layer span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uw-layer .uw-badge { flex: none; }
+.uw-layer i { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.uw-repo { background: var(--uw-head); border-right: 1px solid var(--uw-line); display: flex; flex-direction: column; min-height: 0; }
+.uw-repo-search { margin: 6px 8px; padding: 3px 7px; border: 1px solid var(--uw-line); border-radius: 5px; font-size: 10.5px; color: var(--uw-dim); }
+.uw-repo-list { padding: 0 6px 8px; font-size: 11px; overflow: hidden; }
+.uw-repo-cat { padding: 3px 4px 1px; color: var(--uw-dim); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
+.uw-flow { position: relative; background: var(--uw-canvas); overflow: hidden; }
+.uw-node-box {
+  position: absolute; display: flex; align-items: center; gap: 4px;
+  padding: 3px 6px; border: 1px solid var(--uw-line); border-radius: 5px;
+  background: var(--uw-head); font-size: 10px; white-space: nowrap;
+}
+.uw-node-box img { width: 14px; height: 14px; }
+
+@media (max-width: 900px) {
+  .uw-body, .uw-body.uw-cols-3r, .uw-body.uw-cols-toolbox, .uw-wb { grid-template-columns: 180px minmax(0, 1fr); }
+  .uw-details, .uw-layers { display: none; }
+  .uw-groups { height: 62px; }
+}
+@media (max-width: 620px) {
+  .uw-body, .uw-body.uw-cols-2, .uw-body.uw-cols-3r, .uw-body.uw-cols-toolbox, .uw-wb { grid-template-columns: minmax(0, 1fr); }
+  .uw-pane, .uw-repo, .uw-toolbox { display: none; }
+  .uw-groups { height: 56px; }
+  .uw-details, .uw-layers { display: none; }
+}
+
+/* Уменьшенный режим: контейнер уже 720 px — лента листается вбок, снизу подсказка.
+   Ниже этого порога панели сжимаются в кашу, поэтому честнее дать прокрутку. */
+@container (max-width: 720px) {
+  .uw-groups { overflow-x: auto; overflow-y: hidden; }
+  .uw-note { display: block; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Гид по макету: прожектор на элементе, карточка шага, стрелка        */
+/* ------------------------------------------------------------------ */
+.uw-tour-btn {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 9px; border-radius: 999px; border: 1px solid var(--uw-line);
+  background: color-mix(in srgb, var(--uw-head) 70%, #e8552d 30%);
+  color: var(--uw-ink); font-size: 10px; letter-spacing: .02em; cursor: pointer;
+}
+.uw-tour-btn:hover { border-color: #e8552d; }
+.uw-tour-btn:focus-visible { outline: 2px solid #e8552d; outline-offset: 2px; }
+/* Вкладки ленты живые: клик переставляет активную и подменяет набор групп */
+.uw-tab { cursor: pointer; }
+.uw-tab:hover { filter: brightness(1.12); }
+.uw-tab:focus-visible { outline: 2px solid #e8552d; outline-offset: -2px; }
+/* Вкладка без групп в данных: пустая полоса не должна выглядеть поломкой */
+.uw-groups:empty::after {
+  content: "Команд на этой вкладке в макете нет";
+  align-self: center; padding: 0 8px; color: var(--uw-ink-dim, #8b98a8); font-size: 11.5px;
+}
+.uw-tour-btn::before { content: "◎"; font-size: 11px; color: #ffb35e; }
+/* Внутри заголовка кнопка не должна отбирать место у названия */
+.uw-title .uw-tour-btn { margin-left: auto; margin-right: 6px; }
+.uw-title .uw-mock { margin-left: 0; }
+
+/* Затемнение и рамка прожектора: два неподвижных слоя во весь экран,
+   положение цели — clip-path (paint-only), поэтому layout shift за тур = 0.
+   Анимация пульса снята: анимация box-shadow давала записи layout-shift. */
+.uw-dim {
+  position: fixed; inset: 0; z-index: 899; pointer-events: none;
+  background: rgba(4, 8, 14, .72);
+}
+.uw-spot {
+  position: fixed; inset: 0; z-index: 900; pointer-events: none;
+  background: #ffb35e;
+}
+.uw-spot.pulse { animation: none; }
+.uw-tour-card {
+  position: fixed; z-index: 901; left: 16px; right: 16px; bottom: 14px;
+  height: 116px; box-sizing: border-box; overflow: hidden;
+  padding: 10px 14px; border-radius: 12px;
+  background: #141a22; border: 1px solid #33404f; color: #e6edf3;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .55);
+  font: 13px/1.4 var(--sans, system-ui, sans-serif);
+  display: flex; flex-direction: column;
+}
+.uw-tour-card h4 {
+  margin: 0 0 2px; font-size: 13.5px; font-weight: 600; color: #ffcf9a;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.uw-tour-card p {
+  margin: 0; color: #c8d0dc; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.uw-tour-card .uw-tour-foot { margin-top: auto; display: flex; align-items: center; gap: 6px; }
+.uw-tour-card .uw-tour-n { margin-right: auto; color: #8b98a8; font-size: 11.5px; }
+.uw-tour-card button {
+  padding: 4px 10px; border-radius: 7px; border: 1px solid #33404f;
+  background: #1b2430; color: #e6edf3; font-size: 12px; cursor: pointer;
+}
+.uw-tour-card button:hover:not(:disabled) { border-color: #e8552d; }
+.uw-tour-card button:disabled { opacity: .4; cursor: default; }
+.uw-tour-card button.accent { background: #e8552d; border-color: #e8552d; color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .uw-spot { transition: none; }
+  .uw-spot.pulse { animation: none; }
+}
+
+/* Панель инструментов без вкладок (KiCad, KNIME): группы через разделитель */
+.uw-toolbar .uw-group { border-right: 1px solid var(--uw-line-soft); }
+.uw-toolbar .uw-group:last-child { border-right: 0; }
+
+/* Узлы KNIME: порты входа/выхода и светофор состояния, как в рабочем поле */
+.uw-node-box { overflow: visible; }
+.uw-node-box::before, .uw-node-box::after {
+  content: ""; position: absolute; top: 50%; width: 0; height: 0;
+  border: 5px solid transparent; transform: translateY(-50%);
+}
+.uw-node-box::before { left: -10px; border-right-color: #6f7d8d; }
+.uw-node-box::after { right: -10px; border-left-color: #6f7d8d; }
+.uw-st { width: 7px; height: 7px; border-radius: 50%; flex: none; background: #3fb950; box-shadow: 0 0 0 1px rgba(0,0,0,.4); }
+.uw-node-box.st-cfg .uw-st { background: #e8b32d; }
+.uw-node-box.st-wait .uw-st { background: #6b7684; }
+
+/* Подпись кнопки панели: слово не рвётся посередине, кнопка держит свою ширину,
+   а лента при нехватке места прокручивается вбок — как панель в самой программе */
+.uw-btn span { white-space: normal; }
+.uw-groups { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.uw-groups::-webkit-scrollbar { height: 6px; }
+.uw-groups::-webkit-scrollbar-thumb { background: #38424f; border-radius: 3px; }
+
+.uw-groups > .uw-group { flex: 0 0 auto; }
+.uw-groups > .uw-group .uw-btn { flex: 0 0 auto; }
+.uw-groups > .uw-group .uw-glabel { white-space: nowrap; }
+
+/* Панель инструментов: кнопка-иконка 26×24, подпись — в title и aria-label */
+.uw-btn-ico { width: 26px; min-width: 26px; height: 24px; padding: 4px 5px; justify-content: center; }
+.uw-btn-ico img { width: 16px; height: 16px; }
+.uw-toolbar .uw-btns { gap: 1px; }
+.uw-toolbar .uw-group { padding: 1px 6px 0; }
+
+/* Заглушка иконки: файла в наборе нет — первая буква подписи вместо пустой клетки */
+.uw-ico-ph { display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 4px; border: 1px solid var(--uw-line); color: var(--uw-dim);
+  background: color-mix(in srgb, var(--uw-head) 70%, #000 30%); font-weight: 600; flex: none; }
+
+/* Правая панель черчения KiCad: узкая колонка иконок слева от менеджера слоёв */
+.uw-dock { display: grid; grid-template-columns: 34px minmax(0, 1fr); background: var(--uw-head);
+  border-left: 1px solid var(--uw-line); min-width: 0; }
+.uw-rtools { display: flex; flex-direction: column; gap: 2px; padding: 4px 3px;
+  border-right: 1px solid var(--uw-line-soft); }
+.uw-rtool { display: flex; align-items: center; justify-content: center; width: 28px; height: 26px;
+  border-radius: 4px; }
+.uw-rtool:hover { background: color-mix(in srgb, var(--uw-line) 45%, transparent); }
+
+/* KiCad: цвета сцены по слоям и сетка 0,25 мм — как в редакторе платы.
+   Рецензия Gemini 10.12: дорожки были синие при красном F.Cu, контур белый
+   при жёлтом Edge.Cuts, сетки не было вовсе. */
+.uw-win-pcb .tm-part,
+.uw-win-fp .tm-part { stroke: #e8b32d; fill: rgba(232, 179, 45, .05); }
+.uw-win-pcb .tm-trace,
+.uw-win-fp .tm-trace { stroke: #c83434; }
+.uw-win-pcb .tm-pad,
+.uw-win-fp .tm-pad { fill: #d8a12a; stroke: #0b1016; }
+.uw-win-pcb .tm-view-svg,
+.uw-win-fp .tm-view-svg {
+  background-color: var(--uw-canvas);
+  background-image:
+    linear-gradient(to right, rgba(120, 140, 165, .10) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 140, 165, .10) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+/* Активный слой выделен полосой слева, как в менеджере слоёв KiCad */
+.uw-layer.act {
+  background: color-mix(in srgb, #c83434 18%, transparent);
+  box-shadow: inset 3px 0 0 #c83434;
+}
+/* Текстовый слой: иконка была бледнее остальных */
+.uw-rtool img { opacity: .92; }
+
+/* optiSLang: слева Wizards/Modules/шаблоны, справа Scenery и журнал. */
+.uw-opts { grid-template-columns: 250px minmax(0, 1fr); min-height: 440px; }
+.uw-right { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.uw-right > .uw-view { flex: 1; min-height: 220px; }
+@container (max-width: 899px) {
+  .uw-opts { grid-template-columns: minmax(0, 1fr); }
+  .uw-opts > .uw-stack { display: none; }
+}
+
+/* KiCad PCB Editor: строка выпадающих списков под меню и панель Appearance справа. */
+.uw-controls { display: flex; gap: 6px; padding: 3px 10px; background: var(--uw-head);
+  border-bottom: 1px solid var(--uw-line-soft); font-size: 11px; color: var(--uw-dim);
+  white-space: nowrap; overflow: hidden; }
+.uw-select { display: inline-flex; align-items: center; gap: 6px; padding: 1px 7px;
+  border: 1px solid var(--uw-line-soft); border-radius: 4px; background: var(--uw-body); }
+.uw-select b { font-weight: 400; color: var(--uw-dim); font-size: 9px; }
+.uw-cols-pcb { grid-template-columns: 34px minmax(0, 1fr) 256px; }
+.uw-appearance { background: var(--uw-head); border-left: 1px solid var(--uw-line);
+  overflow: auto; min-width: 0; }
+.uw-appearance .uw-doctabs { background: transparent; border-bottom: 1px solid var(--uw-line-soft); }
+.uw-rtools { display: flex; flex-direction: column; gap: 3px; padding: 5px 4px;
+  background: var(--uw-head); border-right: 1px solid var(--uw-line); }
+.uw-rtool { display: grid; place-items: center; width: 24px; height: 22px; border-radius: 4px; }
+.uw-rtool:hover { background: color-mix(in srgb, var(--accent, #e8552d) 20%, transparent); }
+@container (max-width: 899px) {
+  .uw-cols-pcb { grid-template-columns: 34px minmax(0, 1fr); }
+  .uw-appearance { display: none; }
+}
+
+/* KNIME 5.x: нижняя панель данных (таблица + переменные потока). */
+.uw-knime-bottom { border-top: 1px solid var(--uw-line); background: var(--uw-head);
+  max-height: 132px; overflow: auto; }
+.uw-knime-bottom .uw-tabsline { justify-content: flex-start; gap: 14px; }
+.uw-knime-bottom .uw-sp { margin-left: auto; color: var(--uw-dim); }
+.uw-tabsline .uw-sp { margin-left: auto; }
+
+/* Якорь «К макету»: нулевая высота, чтобы кнопка вела к окну, а не к заголовку. */
+.uw-anchor { display: block; height: 0; scroll-margin-top: 66px; }
+
+/* Легенда поля результата: вертикальная шкала поверх сцены, как в Mechanical */
+.uw-scene-wrap { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.uw-legend { position: absolute; right: 10px; bottom: 34px; display: grid;
+  grid-template-rows: auto 1fr auto; justify-items: center; gap: 3px;
+  padding: 6px 6px 4px; border-radius: 6px; background: rgba(8, 12, 18, .82);
+  border: 1px solid var(--uw-line); color: var(--uw-ink); font-size: 9.5px; line-height: 1.1; }
+.uw-leg-bar { width: 10px; height: 76px; border-radius: 2px;
+  background: linear-gradient(to top, #2b4bd0, #23a7c9, #39c07a, #e3c53a, #e8742c, #d22323); }
+.uw-leg-unit { font-size: 9px; color: var(--uw-dim); }
+
+/* KiCad Schematic/Footprint/Symbol: полоса единиц слева, панель инструментов справа. */
+.uw-cols-sch { grid-template-columns: 30px minmax(0, 1fr) 240px 34px; min-height: 400px; }
+.uw-units { display: flex; flex-direction: column; gap: 2px; padding: 4px 3px;
+  background: var(--uw-head); border-right: 1px solid var(--uw-line); font-size: 9px;
+  color: var(--uw-dim); align-items: center; }
+.uw-unit { padding: 1px 3px; border-radius: 3px; }
+.uw-unit.on { background: color-mix(in srgb, var(--accent, #e8552d) 25%, transparent); color: var(--uw-ink); }
+@container (max-width: 899px) {
+  .uw-cols-sch { grid-template-columns: 30px minmax(0, 1fr); }
+  .uw-cols-sch > .uw-details, .uw-cols-sch > .uw-rtools { display: none; }
+}
+
+/* Footprint Editor: единицы, дерево площадок, поле, свойства, инструменты. */
+.uw-cols-fp { grid-template-columns: 30px 200px minmax(0, 1fr) 220px 34px; min-height: 400px; }
+/* 1366×768 (контейнер макета 988 px): панель «Слои» шириной 34 px теряла имена
+   (замер WA3 05:16: 5 строк из 5 обрезаны). Оставляем ей 170 px, прячем только
+   правую полосу инструментов. */
+@container (max-width: 1099px) {
+  .uw-cols-fp { grid-template-columns: 30px 170px minmax(0, 1fr) 170px; }
+}
+@container (max-width: 899px) {
+  .uw-cols-fp { grid-template-columns: 30px minmax(0, 1fr); }
+  .uw-cols-fp > .uw-pane, .uw-cols-fp > .uw-layers { display: none; }
+}
+
+/* Ожившие значки: короткая реакция на наведение (без JS и без мигания).
+   Только transform и filter — они уходят в композитор и не грузят CPU;
+   при prefers-reduced-motion анимация выключена. */
+.uw-btn img, .uw-rtool img, .uw-tool img, .uw-leg-bar,
+.side-link img, .card img {
+  transition: transform 150ms ease, filter 150ms ease;
+  will-change: transform;
+}
+.uw-btn:hover img, .uw-rtool:hover img, .uw-tool:hover img {
+  transform: translateY(-1px) scale(1.1) rotate(-4deg);
+  filter: brightness(1.18) saturate(1.1);
+}
+.side-link:hover img, .card:hover img {
+  transform: scale(1.06);
+  filter: brightness(1.1);
+}
+.uw-node-box:hover img { transform: rotate(-6deg) scale(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .uw-btn img, .uw-rtool img, .uw-tool img, .side-link img, .card img, .uw-node-box img {
+    transition: none;
+  }
+  .uw-btn:hover img, .uw-rtool:hover img, .uw-tool:hover img,
+  .side-link:hover img, .card:hover img, .uw-node-box:hover img {
+    transform: none; filter: none;
+  }
+}
+
+/* Категория свойств Engineering Data: строка-заголовок группы. */
+.uw-srow.uw-sgroup > span { font-weight: 600; color: var(--uw-ink); }
+
+/* Сцена optiSLang: граф процесса и подпись под ним. */
+.uw-flow-note { position: absolute; left: 10px; bottom: 6px; font-size: 10px; color: var(--uw-dim); }
+
+/* KiCad: панели инструментов без подписей групп. В окне KiCad у панелей нет подписей
+   категорий — категории названы только в меню (File, Edit, View, Place, Route, Inspect,
+   Tools, Help), поэтому подпись группы дублировала пункт меню (замер 11.12: 8 групп
+   с подписями на макете PCB). Группы разделены вертикальной чертой. */
+.uw-win-pcb .uw-glabel, .uw-win-sch .uw-glabel,
+.uw-win-fp .uw-glabel, .uw-win-sym .uw-glabel { display: none; }
+.uw-win-pcb .uw-group, .uw-win-sch .uw-group,
+.uw-win-fp .uw-group, .uw-win-sym .uw-group {
+  border-right: 1px solid rgba(255,255,255,.14); padding-right: 7px; margin-right: 7px; }
+.uw-win-pcb .uw-group:last-child, .uw-win-sch .uw-group:last-child,
+.uw-win-fp .uw-group:last-child, .uw-win-sym .uw-group:last-child {
+  border-right: 0; padding-right: 0; margin-right: 0; }
+.uw-win-pcb .uw-groups, .uw-win-sch .uw-groups,
+.uw-win-fp .uw-groups, .uw-win-sym .uw-groups { align-items: center; min-height: 34px; }
+
+/* Целевая кнопка модуля: подсветка рамкой и полной яркостью, соседние —
+   приглушённые иконки и приглушённый (но читаемый) текст.
+   Целиком opacity на кнопке роняла контраст подписи до 3.5:1 и axe валил
+   color-contrast (гейт 12.12): теперь прозрачность только у иконки, текст
+   держит --uw-dim (#8b98a8 на #161c24 ≈ 5.5:1). */
+.uw-groups .uw-btn { color: var(--uw-dim); transition: color .15s ease; }
+.uw-groups .uw-btn > img,
+.uw-groups .uw-btn > .uw-ico-ph { opacity: .85; transition: opacity .15s ease; }
+.uw-groups .uw-btn.on {
+  color: var(--uw-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc, #e07a2f) 70%, transparent);
+  border-radius: 5px;
+}
+.uw-groups .uw-btn.on > img,
+.uw-groups .uw-btn.on > .uw-ico-ph { opacity: 1; }
+.uw-groups:hover .uw-btn { color: var(--uw-ink); }
+.uw-groups:hover .uw-btn > img,
+.uw-groups:hover .uw-btn > .uw-ico-ph { opacity: .8; }
+.uw-groups:hover .uw-btn.on > img,
+.uw-groups:hover .uw-btn.on > .uw-ico-ph { opacity: 1; }
+.uw-groups .uw-btn:focus-visible { outline: 2px solid var(--acc, #e07a2f); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .uw-groups .uw-btn, .uw-groups .uw-btn > img { transition: none; } }
+
+/* Окно модуля из данных установленной программы (без отдельного профиля). */
+.uw-body.uw-cols-gen {
+  display: grid; grid-template-columns: 190px minmax(0, 1fr) 230px;
+  align-items: stretch; min-height: 300px;
+}
+.uw-cols-gen > .uw-pane { border-right: 1px solid var(--uw-line); min-width: 0; }
+.uw-cols-gen > .uw-pane:last-child { border-right: 0; border-left: 1px solid var(--uw-line); }
+.uw-gen-field {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 18px 16px; background: var(--uw-canvas); min-height: 260px; position: relative;
+}
+.uw-gen-title { font-size: 15px; font-weight: 600; color: var(--uw-dim); text-align: center; }
+.uw-gen-sub { font-size: 11px; color: var(--uw-dim); }
+.uw-gen-frame {
+  width: min(78%, 460px); aspect-ratio: 4 / 3; border: 1px dashed var(--uw-line);
+  border-radius: 8px; margin-top: 6px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, color-mix(in srgb, var(--uw-line) 45%, transparent) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, color-mix(in srgb, var(--uw-line) 45%, transparent) 23px 24px);
+}
+@media (max-width: 900px) {
+  .uw-body.uw-cols-gen { grid-template-columns: 150px minmax(0, 1fr); }
+  .uw-cols-gen > .uw-pane:last-child { display: none; }
+}
+
+/* Строка «где кнопка модуля» под лентой: пояснение к макету. */
+.uw-loc {
+  display: block;
+  padding: 4px 10px; border-bottom: 1px solid var(--uw-line);
+  background: color-mix(in srgb, var(--uw-head) 80%, transparent);
+  font-size: 11px; color: var(--uw-dim);
+}
+.uw-loc b { color: var(--uw-ink); font-weight: 600; }
+.uw-loc span { color: var(--uw-dim); }
+
+/* Заглушка иконки: контур вместо точки в залитой клетке — лента не выглядит
+   выключенной, но и не выдаёт заглушку за настоящую иконку (title поясняет). */
+.uw-ico-ph {
+  background: transparent;
+  border: 1px dashed color-mix(in srgb, var(--uw-line) 80%, transparent);
+  color: color-mix(in srgb, var(--uw-dim) 75%, transparent);
+}
+
+/* Заглушка-плитка: в клетке 16×16 теперь двухбуквенный глиф имени команды
+   (RF = Row Filter, CR = Column Rename), а не пустая штриховка: пустая клетка
+   не сообщала, ЧТО за команда, и читалась как недорисованная иконка.
+   Цвет --uw-dim на --uw-head ≈ 5.5:1, opacity 1 — при .85 и 75% цвет давал
+   3.4:1 и axe валил color-contrast. Размер и место прежние: inline
+   width/height="16px" в разметке не меняются (bbox замерен до/после). */
+.uw-ico-ph {
+  background:
+    repeating-linear-gradient(45deg,
+      color-mix(in srgb, var(--uw-dim) 16%, transparent) 0 1px,
+      transparent 1px 4px);
+  border: 1px solid color-mix(in srgb, var(--uw-line) 85%, transparent);
+  color: var(--uw-dim);
+  font: 600 8px/1 var(--sans, system-ui, sans-serif);
+  letter-spacing: -.02em;
+  opacity: 1;
+}
+
+/* Целевой узел KNIME в потоке: акцентная рамка, соседние без изменений. */
+.uw-node-box.hi { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc, #e07a2f) 75%, transparent); }
+.uw-trow.sel span { color: var(--uw-ink); }

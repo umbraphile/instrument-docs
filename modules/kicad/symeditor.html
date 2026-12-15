@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>Symbol Editor — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов</title>
+<meta name="description" content="Symbol Editor — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="Symbol Editor — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов">
+<meta property="og:description" content="Symbol Editor — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../../assets/content.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../../assets/taskmock.css?v=r11-40ea6cf0"><link rel="stylesheet" href="../../assets/uimock.css?v=r11-40ea6cf0"><link rel="stylesheet" href="../../assets/errors.css?v=r11-40ea6cf0">
+<script src="../../assets/fidget-kicad.js" defer></script>
+<link rel="stylesheet" href="../../assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="../../index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm"><a href="../../index.html">Атлас</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm"><a href="../../products/kicad.html">KiCad</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-mid"><a href="../../products/kicad.html">Редакторы</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-cur"><span>Symbol Editor</span><a class="to-mock" href="#mock" aria-label="Перейти к макету"><span aria-hidden="true">↓</span>К макету</a></span></nav>
+ <div class="fid-strip" data-fid-strip data-fid="kicad" role="group" aria-label="Сетка дорожек: проведи по ячейкам"><div class="fidget fidget-kicad" data-fid="kicad" title="Проведи по ячейкам"><canvas width="128" height="64" aria-label="Сетка дорожек: проведи по ячейкам"></canvas></div></div>
+ <div class="top-actions">
+  <a class="badge" href="../../compare.html">Сравнить</a>
+  <a class="badge" href="../../faq.html">Вопросы</a>
+  <a class="badge" href="../../glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-group"><div class="side-title">Продукты</div><a class="side-link side-prod" href="../../products/ansys.html">ANSYS 2024 R1</a><a class="side-link side-prod active" href="../../products/kicad.html">KiCad 9.0.3</a><a class="side-link side-prod" href="../../products/knime.html">KNIME 5.12.1</a></div><div class="side-group"><div class="side-title">Редакторы</div><a class="side-link" href="../../modules/kicad/eeschema.html"><img src="../../assets/icons/kicad/icon_eeschema_48.png" width="18" height="18" alt="" loading="lazy"><span>Eeschema</span></a><a class="side-link active" href="../../modules/kicad/symeditor.html"><img src="../../assets/icons/kicad/icon_libedit_48.png" width="18" height="18" alt="" loading="lazy"><span>Symbol Editor</span></a><a class="side-link" href="../../modules/kicad/pcbnew.html"><img src="../../assets/icons/kicad/icon_pcbnew_48.png" width="18" height="18" alt="" loading="lazy"><span>Pcbnew</span></a><a class="side-link" href="../../modules/kicad/fpeditor.html"><img src="../../assets/icons/kicad/icon_modedit_48.png" width="18" height="18" alt="" loading="lazy"><span>Footprint Editor</span></a><a class="side-link" href="../../modules/kicad/3dviewer.html"><img src="../../assets/icons/kicad/icon_3d_48.png" width="18" height="18" alt="" loading="lazy"><span>3D Viewer</span></a><a class="side-link" href="../../modules/kicad/gerbview.html"><img src="../../assets/icons/kicad/icon_gerbview_48.png" width="18" height="18" alt="" loading="lazy"><span>GerbView</span></a></div><div class="side-group"><div class="side-title">Утилиты</div><a class="side-link" href="../../modules/kicad/calculator.html"><img src="../../assets/icons/kicad/icon_pcbcalculator_48.png" width="18" height="18" alt="" loading="lazy"><span>PCB Calculator</span></a><a class="side-link" href="../../modules/kicad/plugin-manager.html"><img src="../../assets/icons/kicad/icon_pcm_48.png" width="18" height="18" alt="" loading="lazy"><span>Plugin and Content Manager</span></a><a class="side-link" href="../../modules/kicad/kicad-cli.html"><img src="../../assets/icons/kicad/config_48.png" width="18" height="18" alt="" loading="lazy"><span>kicad-cli</span></a><a class="side-link" href="../../modules/kicad/python-api.html"><img src="../../assets/icons/kicad/py_script_48.png" width="18" height="18" alt="" loading="lazy"><span>Python API</span></a><a class="side-link" href="../../modules/kicad/board-setup.html"><img src="../../assets/icons/kicad/layers_manager_48.png" width="18" height="18" alt="" loading="lazy"><span>Board Setup</span></a><a class="side-link" href="../../modules/kicad/plot-export.html"><img src="../../assets/icons/kicad/plot_48.png" width="18" height="18" alt="" loading="lazy"><span>Plot / Export</span></a><a class="side-link" href="../../modules/kicad/library-tables.html"><img src="../../assets/icons/kicad/library_table_48.png" width="18" height="18" alt="" loading="lazy"><span>Library Tables</span></a><a class="side-link" href="../../modules/kicad/project-manager.html"><img src="../../assets/icons/kicad/project_kicad_48.png" width="18" height="18" alt="" loading="lazy"><span>Project Manager</span></a><a class="side-link" href="../../modules/kicad/spice-simulator.html"><img src="../../assets/icons/kicad/simulator_48.png" width="18" height="18" alt="" loading="lazy"><span>SPICE-симулятор</span></a></div></aside>
+<main id="main" tabindex="-1">
+ <div style="display:flex;gap:16px;align-items:flex-start">
+  <div class="icon-block" style="width:64px;height:64px"><img src="../../assets/icons/kicad/icon_libedit_48.png" width="40" height="40" alt="" loading="lazy"></div>
+  <div>
+   <div class="chips" style="margin-bottom:8px"><span class="badge accent">KiCad</span><a class="badge" style="text-decoration:none" href="../../products/kicad.html#editors">Редакторы</a><span class="badge">символ</span><span class="badge">библиотека</span><span class="badge">выводы</span><span class="badge">уго</span></div>
+   <h1>Symbol Editor</h1>
+   <div class="muted">редактор символов: выводы, типы, несколько секций</div>
+  </div>
+ </div>
+ <section class="tk-bar" data-tk-module="kicad/symeditor" data-tk-title="Symbol Editor"><style>
+.tk-bar{margin:14px 0 6px;padding:12px 14px;border:1px solid var(--line);
+border-radius:var(--radius,10px);background:var(--panel,#161c24);
+display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.tk-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tk-btn{font:inherit;font-size:13px;line-height:1.2;padding:7px 12px;
+border:1px solid var(--line);border-radius:8px;background:var(--panel-2,#1b222c);
+color:var(--text);cursor:pointer}
+.tk-btn:hover{border-color:var(--accent)}
+.tk-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tk-btn[aria-pressed="true"]{border-color:var(--accent);
+background:var(--accent-soft,rgba(255,165,61,.13));color:var(--text);font-weight:600}
+.tk-hint{margin:0;font-size:12px;color:var(--muted)}
+.tk-panel{margin:18px 0 4px;padding:16px 18px 14px;border:1px solid var(--line);
+border-left:3px solid var(--accent);border-radius:var(--radius,10px);
+background:var(--panel,#161c24)}
+.tk-h{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.tk-h-gap{margin-top:16px}
+.tk-prog{margin:0 0 10px}
+.tk-prog-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;
+color:var(--text);margin-bottom:5px}
+.tk-prog-name{color:var(--muted)}
+.tk-count{font-variant-numeric:tabular-nums}
+.tk-bar-track{height:7px;border-radius:999px;background:var(--panel-2,#1b222c);overflow:hidden}
+.tk-fill{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
+.tk-marks{font-size:14px;line-height:1.5;color:var(--text)}
+.tk-marks ul{margin:0;padding-left:18px}
+.tk-marks li{margin:3px 0}
+.tk-marks a{color:var(--accent)}
+.tk-io{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.tk-msg{margin:8px 0 0;font-size:13px;color:var(--muted);min-height:1.2em}
+.tk-link{color:var(--accent);font-size:13px;text-decoration:none}
+.tk-link:hover{text-decoration:underline}
+@media (max-width:560px){.tk-bar{padding:10px 12px}.tk-panel{padding:14px 12px 12px}}
+</style><div class="tk-actions"><button type="button" class="tk-btn" data-tk-done aria-pressed="false">Изучено</button><button type="button" class="tk-btn" data-tk-mark aria-pressed="false">В закладки</button></div><p class="tk-hint">Отметка живёт в этом браузере</p><a class="tk-link" data-tk-conspect href="../../conspect.html">Конспект по закладкам</a></section>
+ <section class="fit" id="fit"><style>
+.fit{margin:18px 0 4px;padding:16px 18px 14px;border:1px solid var(--line);
+border-left:3px solid var(--accent);border-radius:var(--radius,10px);
+background:var(--panel,#161c24)}
+.fit-title{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.fit-list{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.fit-line{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5;
+color:var(--text)}
+.fit-ico{flex:0 0 18px;width:18px;height:18px;margin-top:2px;border-radius:5px;
+display:inline-flex;align-items:center;justify-content:center;font-size:11px;
+font-weight:700;line-height:1;border:1px solid currentColor}
+.fit-fit{color:var(--text)}
+.fit-fit .fit-ico{color:var(--ok,#3fb950);background:color-mix(in srgb,var(--ok,#3fb950) 14%,transparent)}
+.fit-no{color:var(--text)}
+.fit-no .fit-ico{color:var(--bad,#f85149);background:color-mix(in srgb,var(--bad,#f85149) 14%,transparent)}
+.fit-check{color:var(--text)}
+.fit-check .fit-ico{color:var(--warn,#d29922);background:color-mix(in srgb,var(--warn,#d29922) 14%,transparent)}
+.fit-body{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:baseline}
+.fit-word{font-weight:600;white-space:nowrap}
+.fit-text{min-width:0}
+.fit-fit .fit-word{color:var(--ok,#3fb950)}
+.fit-no .fit-word{color:var(--bad,#f85149)}
+.fit-check .fit-word{color:var(--warn,#d29922)}
+.fit-note{margin:11px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+@media (max-width:560px){.fit-line{font-size:13.5px}.fit-word{white-space:normal}.fit-body{grid-template-columns:1fr;gap:1px}}
+</style><h2 class="fit-title">Подходит ли мне</h2><ul class="fit-list"><li class="fit-line fit-fit"><span class="fit-ico fit-ico-fit" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fit-body"><span class="fit-word">подходит</span><span class="fit-text">нестандартная цоколёвка разъёма или модуля</span></span></li><li class="fit-line fit-no"><span class="fit-ico fit-ico-no" aria-hidden="true">✗</span><span class="fit-body"><span class="fit-word">не подходит</span><span class="fit-text">рисовать контактные площадки и корпус детали: посадку задаёт fpeditor</span></span></li><li class="fit-line fit-check"><span class="fit-ico fit-ico-check" aria-hidden="true">?</span><span class="fit-body"><span class="fit-word">проверить</span><span class="fit-text">правка символа не меняет уже расставленные экземпляры без Update Symbols</span></span></li></ul><p class="fit-note">Один символ может иметь несколько секций A, B, C.</p></section>
+ <p class="lead" style="margin-top:18px">Создаёт и правит условные графические обозначения: контур, выводы с номерами и электрическими типами, поля. Символ задаёт то, что схема знает о <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">детали</span>, без физических размеров. Один символ может иметь несколько секций (A, B, C) и варианты De Morgan.</p>
+ <div class="hero-stats" style="margin:6px 0 18px"><div class="hero-stat"><div class="n" style="font-size:15px">.kicad_sym, библиотека из символов</div><div class="l">Формат</div></div><div class="hero-stat"><div class="n" style="font-size:15px">1.27 мм (50 mil) по умолчанию</div><div class="l">Сетка</div></div><div class="hero-stat"><div class="n" style="font-size:15px">несколько секций A, B, C в одном символе</div><div class="l">Секции</div></div></div>
+ <figure class="diagram" data-kind="block" data-title="Суть — редактор символов: выводы, типы, несколько секций"><div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="kicad/symeditor">
+<title>kicad/symeditor</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Symbol Editor</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">редактор символов: выводы, типы, несколько секций</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<rect x="64" y="76" width="512" height="146" rx="10" fill="none" stroke="#3a4a5c" stroke-dasharray="6 5"/>
+<rect x="88" y="96" width="120" height="90" rx="8" fill="#1b2430" stroke="#4c86b8" stroke-width="1.4"/>
+<text x="148" y="118" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-weight="600">вход</text>
+<text x="148" y="138" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">datasheet:</text>
+<text x="148" y="150" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">цоколёвка и</text>
+<text x="148" y="162" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">назначение выводов</text>
+<text x="148" y="88" font-size="11" fill="#7f8c99" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">1</text>
+<rect x="260" y="96" width="120" height="90" rx="8" fill="#1b2430" stroke="#4c86b8" stroke-width="1.4"/>
+<text x="320" y="118" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-weight="600">обработка</text>
+<text x="320" y="138" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">редактор символов:</text>
+<text x="320" y="150" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">выводы, типы,</text>
+<text x="320" y="162" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">несколько секций</text>
+<text x="320" y="88" font-size="11" fill="#7f8c99" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">2</text>
+<rect x="432" y="96" width="120" height="90" rx="8" fill="#1b2430" stroke="#4c86b8" stroke-width="1.4"/>
+<text x="492" y="118" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-weight="600">выход</text>
+<text x="492" y="138" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">.kicad_sym, запись</text>
+<text x="492" y="150" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">библиотеки</text>
+<text x="492" y="88" font-size="11" fill="#7f8c99" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">3</text>
+<line x1="212" y1="136" x2="250" y2="136" stroke="#8fb6d6" stroke-width="2"/>
+<polygon points="250,136 240,131 240,141" fill="#8fb6d6"/>
+<line x1="384" y1="136" x2="422" y2="136" stroke="#8fb6d6" stroke-width="2"/>
+<polygon points="422,136 412,131 412,141" fill="#8fb6d6"/>
+<text x="320" y="212" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">Редакторы</text>
+<text x="24" y="268" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Создаёт и правит условные графические обозначения</text>
+</svg></div><figcaption>Суть — редактор символов: выводы, типы, несколько секций</figcaption><div class="diagram-hint">Нажмите, чтобы открыть схему целиком</div></figure><section class="dg-acc" aria-label="Пояснения к схеме"><div class="dg-item"><button type="button" class="dg-head" id="dg-b-kicad-symeditor" aria-expanded="false" aria-controls="dg-a-kicad-symeditor"><span class="dg-chev" aria-hidden="true"></span><span class="dg-ht">Что на схеме</span><span class="dg-n">18 подписей</span></button><div class="dg-panel" id="dg-a-kicad-symeditor" role="region" aria-labelledby="dg-b-kicad-symeditor"><div class="dg-body"><ol class="dg-list"><li>Symbol Editor</li><li>редактор символов: выводы, типы, несколько секций</li><li>вход</li><li>datasheet:</li><li>цоколёвка и</li><li>назначение выводов</li><li>1</li><li>обработка</li><li>редактор символов:</li><li>выводы, типы,</li><li>несколько секций</li><li>2</li><li>выход</li><li>.kicad_sym, запись</li><li>библиотеки</li><li>3</li><li>Редакторы</li><li>Создаёт и правит условные графические обозначения</li></ol></div></div></div><div class="dg-item"><button type="button" class="dg-head" id="dg-b-kicad-symeditor-read" aria-expanded="false" aria-controls="dg-a-kicad-symeditor-read"><span class="dg-chev" aria-hidden="true"></span><span class="dg-ht">Как читать</span></button><div class="dg-panel" id="dg-a-kicad-symeditor-read" role="region" aria-labelledby="dg-b-kicad-symeditor-read"><div class="dg-body"><p class="dg-cap">Суть — редактор символов: выводы, типы, несколько секций</p><p class="dg-note">Создаёт и правит условные графические обозначения: контур, выводы с номерами и электрическими типами, поля. Символ задаёт то, что схема знает о <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">детали</span>, без физических размеров.</p></div></div></div></section>
+ <div class="small muted" style="margin:14px 0 4px">Входы</div>
+ <div class="chips" style="margin-bottom:2px">
+  <span class="badge">→ datasheet: цоколёвка и назначение выводов</span><span class="badge">→ имя посадочного места для поля Footprint</span><span class="badge">→ типы выводов: input, output, power, passive</span><span class="badge">→ графика: прямоугольники, дуги, текст</span>
+ </div>
+ <div class="small muted" style="margin:10px 0 4px">Выходы</div>
+ <div class="chips" style="margin-bottom:6px">
+  <span class="badge accent">← .kicad_sym, запись библиотеки</span><span class="badge accent">← <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблица</span> выводов с номерами</span><span class="badge accent">← поля символа</span>
+ </div>
+
+ <section class="explain">
+ <h2>Простыми словами</h2>
+ <p class="lead" style="margin-bottom:6px">Символ — условный рисунок <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">детали</span> для схемы: рамка, выводы и их номера. Физических размеров у него нет. Один символ может быть разбит на части, например два операционных усилителя в одном корпусе.</p>
+ <blockquote class="assoc">Как библиотека УГО в КОМПАС-Электрик: рисуешь один раз, потом ставишь в любую схему.</blockquote>
+ <div class="two-col">
+  <div><h3>По шагам</h3><ol class="steps"><li>Eeschema: Tools → Symbol Editor.</li><li>File → New Symbol, имя SWD_2x05, библиотека проекта.</li><li>Place → Pin (P): поставить 10 выводов, номера по datasheet.</li><li>Двойной клик по выводу: тип Power Input для 3V3 и GND, Bidirectional для SWDIO.</li><li>Открыть Symbol Properties и задать поле Footprint: PinHeader_2x05_P1,27mm.</li><li>Проверить <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сетку</span> <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">1,27 мм</span>: все выводы должны стоять на узлах.</li><li>File → Save, затем в схеме Tools → Update Symbols from Library.</li></ol></div>
+  <div><h3>На что смотреть</h3><ul class="clean ok"><li>Панель Symbol Properties справа: Name = LM358, Library = Amplifier_Operational — имя символа и библиотека.</li><li>Строка состояния: «8 выводов», grid <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">1.27 мм</span> и координаты — число выводов символа и <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шаг</span> <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сетки</span>.</li><li>Список выводов: номера идут по порядку и совпадают с datasheet (у LM358 — 8 выводов).</li><li>Панель <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">инструментов</span>: иконки без подписей групп, разделители; меню без пункта Route (трассировка — работа платы).</li></ul></div>
+ </div>
+ <div class="panel note" style="margin-top:14px"><h3>Частая ошибка</h3><p style="margin:0">Рисовать символ по размеру корпуса в миллиметрах. <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Признак</span>: выводы стоят через <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">2,54 мм</span>, а посадочное место под <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шаг</span> <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">1,27 мм</span>.</p></div>
+</section>
+
+ 
+
+ 
+
+ <div class="two-col" style="margin-top:22px">
+  <div class="panel good"><h3>Когда брать</h3><ul class="clean ok"><li><span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">детали</span> нет в стандартной библиотеке</li><li>нестандартная цоколёвка разъёма или <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуля</span></li><li>сдвоенный ОУ удобно рисовать двумя секциями</li><li>ERC ругается на питание: у вывода не тот тип</li></ul></div>
+  <div class="panel bad"><h3>Когда нельзя</h3><ul class="clean bad"><li><b>рисовать контактные площадки и корпус детали</b><br><span class="muted">символ не имеет размеров в мм, посадку задаёт fpeditor, иначе плата не совпадёт с <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">деталью</span></span></li><li><b>ставить номер вывода, которого нет на посадочном месте</b><br><span class="muted"><abbr class="term-tip" title="Список соединений между выводами компонентов. Связывает схему и плату: правка схемы переносится в плату через Update PCB.">netlist</abbr> связывает вывод и площадку по номеру; при расхождении цепь останется без меди</span></li><li><b>делать отдельный символ на каждый номинал резистора</b><br><span class="muted">номинал это поле Value, десятки копий символа ломают библиотеку и BOM</span></li></ul></div>
+ </div>
+
+ <h2>Пример</h2>
+ <div class="panel">
+  <p><b>Задача.</b> Разъём SWD 2x5 для платы STM32: нужно своё обозначение с питанием и землёй.</p>
+  <p class="small muted">Числа примера условные и показывают порядок величин.</p>
+  <ol class="steps"><li>новый символ в библиотеке проекта, <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сетка</span> <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">1.27 мм</span></li><li>два ряда по 5 выводов, номера по datasheet</li><li>тип выводов: 3V3 и GND как power input, SWDIO/SWCLK как bidirectional</li><li>поле Footprint: Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical</li><li>сохранить, поставить на схему</li></ol>
+  <div class="result-line"><b>Результат.</b> Символ в схеме, ERC видит питание и не требует power-флага на разъёме. Плата получает 10 площадок с совпадающими номерами.</div>
+ </div>
+
+ <h2 id="window">Как выглядит окно модуля</h2><p class="muted">Раскладка повторяет окно программы: лента с вкладками и группами, дерево, поле, панель <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойств</span>, строка состояния. Подписи и иконки взяты из установленной версии, содержимое полей условное.</p><div id="mock" class="uw-anchor"></div><div class="uw uw-win-sym" role="group" aria-label="Макет окна KiCad 9.0.3 — Schematic Editor · Symbol Editor"><div class="uw-title"><span class="uw-ico-ph" aria-hidden="true" title="иконка не извлечена из установленной версии" style="width:16px;height:16px">◇</span><b>KiCad 9.0.3 — Symbol Editor</b><span class="uw-mock">макет</span><span class="uw-win-btns" aria-hidden="true">— □ ×</span></div><div class="uw-menubar" role="menubar"><span role="menuitem">File</span><span role="menuitem">Edit</span><span role="menuitem">View</span><span role="menuitem">Place</span><span role="menuitem">Inspect</span><span role="menuitem">Tools</span><span role="menuitem">Preferences</span><span role="menuitem">Help</span></div><div class="uw-ribbon uw-toolbar"><div class="uw-groups" style="height:62px" tabindex="0" role="toolbar" aria-label="Панель инструментов"><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Save — сохранить схему" role="img" aria-label="Save"><img src="../../assets/icons/kicad/save_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Save As... — сохранить схему под новым именем" role="img" aria-label="Save As..."><img src="../../assets/icons/kicad/save_as_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Plot — вывод листов схемы на печать" role="img" aria-label="Plot"><img src="../../assets/icons/kicad/plot_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">File</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Undo — отменить последнее действие" role="img" aria-label="Undo"><img src="../../assets/icons/kicad/undo_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Redo — повторить отменённое действие" role="img" aria-label="Redo"><img src="../../assets/icons/kicad/redo_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Copy — скопировать выбранные объекты" role="img" aria-label="Copy"><img src="../../assets/icons/kicad/copy_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">Edit</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Zoom In — увеличить масштаб области" role="img" aria-label="Zoom In"><img src="../../assets/icons/kicad/zoom_area_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Show ERC Errors — показать ошибки электрических правил" role="img" aria-label="Show ERC Errors"><img src="../../assets/icons/kicad/ercerr_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Zoom Fit in Page — вписать лист в окно" role="img" aria-label="Zoom Fit in Page"><img src="../../assets/icons/kicad/zoom_fit_in_page_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">View</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Place Symbol — вставить символ из библиотеки" role="img" aria-label="Place Symbol"><img src="../../assets/icons/kicad/add_symbol_to_schematic_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Draw Wires — провести проводник" role="img" aria-label="Draw Wires"><img src="../../assets/icons/kicad/add_tracks_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Add Label — поставить локальную метку цепи" role="img" aria-label="Add Label"><img src="../../assets/icons/kicad/add_label_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">Place</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Annotate Schematic — расставить позиционные обозначения" role="img" aria-label="Annotate Schematic"><img src="../../assets/icons/kicad/annotate_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico on" aria-current="true" title="Assign Footprints — назначить корпуса символам" role="img" aria-label="Assign Footprints"><img src="../../assets/icons/kicad/edit_comp_footprint_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Update PCB from Schematic — передать изменения на плату" role="img" aria-label="Update PCB from Schematic"><img src="../../assets/icons/kicad/update_pcb_from_sch_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">Tools</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Electrical Rules Checker — проверка электрических правил" role="img" aria-label="Electrical Rules Checker"><img src="../../assets/icons/kicad/erc_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Run ERC — запустить ERC" role="img" aria-label="Run ERC"><img src="../../assets/icons/kicad/erc_green_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Perform ERC — выполнить проверку схемы" role="img" aria-label="Perform ERC"><img src="../../assets/icons/kicad/erc_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">Inspect</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn uw-btn-ico" title="Help — справка KiCad" role="img" aria-label="Help"><img src="../../assets/icons/kicad/help_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="Report Bug — сообщить об ошибке" role="img" aria-label="Report Bug"><img src="../../assets/icons/kicad/bug_32.png" width="16" height="16" alt=""></span><span class="uw-btn uw-btn-ico" title="About KiCad — версия и сведения о сборке" role="img" aria-label="About KiCad"><img src="../../assets/icons/kicad/about_32.png" width="16" height="16" alt=""></span></div><div class="uw-glabel uw-sr">Help</div></div></div></div><div class="uw-controls" role="toolbar" aria-label="Параметры символа"><span class="uw-select" title="блок символа">Unit A<b aria-hidden="true">▾</b></span></div><div class="uw-body uw-cols-sch"><div class="uw-units" role="toolbar" aria-label="Единицы"><span class="uw-unit">in</span><span class="uw-unit">mil</span><span class="uw-unit on">mm</span></div><div class="uw-view"><div class="tm-view" aria-label="Графическое окно, схема макета">
+ <div class="tm-view-head"><span class="tm-view-cap">Поле результата:</span><span class="tm-view-field" data-view-field>Symbol LM358 · восемь выводов, номера и имена условные</span></div>
+ <svg class="tm-view-svg" viewBox="0 0 320 140" role="img"
+  aria-label="Схема модели: деталь, закрепление и нагрузка условные">
+  <rect class="tm-view-bg" x="0" y="0" width="320" height="140"/>
+  <rect class="tm-part" x="132" y="26" width="56" height="84" rx="2"/><path class="tm-trace" d="M116 36 H132"/><text class="tm-svg-note" x="120" y="33">1</text><path class="tm-trace" d="M188 36 H204"/><text class="tm-svg-note" x="192" y="33">8</text><path class="tm-trace" d="M116 54 H132"/><text class="tm-svg-note" x="120" y="51">2</text><path class="tm-trace" d="M188 54 H204"/><text class="tm-svg-note" x="192" y="51">7</text><path class="tm-trace" d="M116 72 H132"/><text class="tm-svg-note" x="120" y="69">3</text><path class="tm-trace" d="M188 72 H204"/><text class="tm-svg-note" x="192" y="69">6</text><path class="tm-trace" d="M116 90 H132"/><text class="tm-svg-note" x="120" y="87">4</text><path class="tm-trace" d="M188 90 H204"/><text class="tm-svg-note" x="192" y="87">5</text><text class="tm-svg-note" x="140" y="44">IN+</text><text class="tm-svg-note" x="140" y="62">IN−</text><text class="tm-svg-note" x="170" y="98">OUT</text><text class="tm-svg-note" x="136" y="120">U1 LM358</text>
+  
+ </svg>
+ 
+ <div class="tm-view-tag">макет: условное обозначение условное</div>
+</div></div><div class="uw-details"><div class="uw-pane-h">Symbol Properties</div><div class="uw-kv"><span>Name</span><b>LM358</b></div><div class="uw-kv"><span>Library</span><b>Amplifier_Operational</b></div><div class="uw-kv"><span>Pins</span><b>8</b></div><div class="uw-kv"><span>Units</span><b>2</b></div></div></div><div class="uw-status"><span>Z 2.50</span><span class="uw-sp">X 0,00  Y 0,00</span><span class="uw-sp">grid 1.27</span><span class="uw-sp">mm</span><span class="uw-sp">8 выводов</span></div><p class="uw-note">Узкий экран: лента листается вбок, часть панелей скрыта. Полный вид — при ширине окна от 900 px.</p></div>
+
+ 
+
+ <h2 id="shots">Скриншоты интерфейса</h2><div class="grid cols-2"><figure class="shot" style="margin:0" data-title="Symbol Editor: символ LM2904"><img src="../../assets/shots/kicad_symeditor_ui.png" alt="Symbol Editor: символ LM2904" width="1280" height="749" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="small muted" style="margin-top:6px">Symbol Editor: символ LM2904. Библиотека Amplifier_Operational, панель Properties. KiCad 9. Автор: KiCad Documentation Team, <a href="https://docs.kicad.org/9.0/en/eeschema/eeschema.html" target="_blank" rel="noopener">источник</a> · документация производителя</figcaption></figure></div>
+
+ <section class="guide" id="guide"><h2>Symbol Editor — редактор символов: выводы, типы, несколько секций</h2><p class="guide-note"><small>Сценарий: Разъём SWD 2x5 для платы STM32: нужно своё обозначение с питанием и землёй.</small></p><ol class="guide-steps"><li class="guide-step"><div class="guide-num">1</div><div class="guide-body"><div class="guide-action">Новый символ в библиотеке проекта, сетка 1.27 мм</div><div class="guide-input">вход: <code>datasheet: цоколёвка и назначение выводов / имя посадочного места для поля Footprint</code></div><div class="guide-result">→ .kicad_sym, запись библиотеки</div><div class="guide-tip"><small>библиотека символов подключается через sym-lib-table, без записи в таблице символ не найдётся</small></div></div></li><li class="guide-step"><div class="guide-num">2</div><div class="guide-body"><div class="guide-action">Два ряда по 5 выводов, номера по datasheet</div><div class="guide-input">вход: <code>datasheet: цоколёвка и назначение выводов</code></div><div class="guide-result">→ таблица выводов с номерами</div><div class="guide-tip"><small>типы выводов влияют на ERC: passive на питании отключит проверку драйвера</small></div></div></li><li class="guide-step"><div class="guide-num">3</div><div class="guide-body"><div class="guide-action">Тип выводов: 3V3 и GND как power input, SWDIO/SWCLK как bidirectional</div><div class="guide-input">вход: <code>типы выводов: input, output, power, passive</code></div><div class="guide-result">→ таблица выводов с номерами</div><div class="guide-tip"><small>типы выводов влияют на ERC: passive на питании отключит проверку драйвера</small></div></div></li><li class="guide-step"><div class="guide-num">4</div><div class="guide-body"><div class="guide-action">Поле Footprint: Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical</div><div class="guide-input">вход: <code>имя посадочного места для поля Footprint</code></div></div></li><li class="guide-step"><div class="guide-num">5</div><div class="guide-body"><div class="guide-action">Сохранить, поставить на схему <button class="guide-btn" type="button" data-btn="Save">Save</button></div><div class="guide-input">вход: <code>datasheet: цоколёвка и назначение выводов / имя посадочного места для поля Footprint</code></div><div class="guide-result">→ Символ в схеме, ERC видит питание и не требует power-флага на разъёме. Плата получает 10 площадок с совпадающими номерами.</div></div></li></ol><div class="guide-foot"><button class="guide-route" type="button">Показать весь маршрут</button></div><div class="guide-io"><div class="guide-io-col"><div class="guide-io-head">На входе</div><ul><li>datasheet: цоколёвка и назначение выводов</li><li>имя посадочного места для поля Footprint</li><li>типы выводов: input, output, power, passive</li><li>графика: прямоугольники, дуги, текст</li></ul></div><div class="guide-io-col"><div class="guide-io-head">На выходе</div><ul><li>.kicad_sym, запись библиотеки</li><li><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблица</span> выводов с номерами</li><li>поля символа</li></ul></div></div><script>
+(function () {
+  var root = document.getElementById("guide");
+  if (!root || root.getAttribute("data-ready")) return;
+  root.setAttribute("data-ready", "1");
+
+  function norm(s) {
+    s = (s || "").replace(/Шаг\s*\d+\s*:\s*/, "");
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function pick(name) {
+    if (!name) return null;
+    var els = document.querySelectorAll(".rb-btn");
+    for (var i = 0; i < els.length; i++) {
+      // Подпись берём из .rb-cap: у кнопки-шага в textContent ещё номер-бейдж.
+      var capEl = els[i].querySelector(".rb-cap");
+      var cap = norm(capEl ? capEl.textContent : els[i].textContent);
+      var title = norm(els[i].getAttribute("title"));
+      if (cap === name) return els[i];
+      if (title.indexOf(name + " ·") === 0) return els[i];
+      if (title.indexOf(name + " —") === 0) return els[i];
+      if (title.indexOf(name) === 0 && title.charAt(name.length) === " ") return els[i];
+    }
+    return null;
+  }
+
+  function flash(el, ms) {
+    if (!el) return;
+    var had = el.classList.contains("is-step");
+    var outline = el.style.outline;
+    var offset = el.style.outlineOffset;
+    el.classList.add("is-step");
+    el.style.outline = "2px solid var(--accent)";
+    el.style.outlineOffset = "1px";
+    window.setTimeout(function () {
+      if (!had) el.classList.remove("is-step");
+      el.style.outline = outline;
+      el.style.outlineOffset = offset;
+    }, ms);
+  }
+
+  function route() {
+    var names = [];
+    var btns = root.querySelectorAll(".guide-btn");
+    for (var i = 0; i < btns.length; i++) {
+      names.push(btns[i].getAttribute("data-btn"));
+    }
+    var k = 0;
+    function next() {
+      if (k >= names.length) return;
+      var el = pick(names[k]);
+      k += 1;
+      if (el) {
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        flash(el, 600);
+      }
+      window.setTimeout(next, 600);
+    }
+    next();
+  }
+
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".guide-btn") : null;
+    if (b) {
+      flash(pick(b.getAttribute("data-btn")), 1500);
+      return;
+    }
+    var r = e.target.closest ? e.target.closest(".guide-route") : null;
+    if (r) route();
+  });
+})();
+</script></section>
+
+ <section class="errbox"><h2 id="errors">Что обычно идёт не так</h2><p class="muted"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Признаки</span> в окне, причина и правка — 6 разборов по <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шагам</span> этой задачи.</p><details class="err"><summary><span class="err-n">1</span><span class="err-s">Провод на схеме нарисован, но подсветка цепи его не захватывает, и в netlist эта цепь короче ожидаемой.</span></summary><div class="err-b"><p><b>Причина.</b> Вывод символа стоит не на узле <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сетки</span> <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">1,27 мм</span>: провод приходит рядом с точкой подключения, а не в неё.</p><p><b>Что сделать.</b> В Symbol Editor включить <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сетку</span> <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">1,27 мм</span> и привязку, подвинуть выводы на узлы, сохранить символ, затем в схеме Tools → Update Symbols from Library.</p></div></details><details class="err"><summary><span class="err-n">2</span><span class="err-s">ERC не замечает, что цепь питания ни к чему не подключена, и пропускает схему без питания.</span></summary><div class="err-b"><p><b>Причина.</b> У выводов 3V3 и GND стоит тип Passive вместо Power Input: ERC проверяет питание только по типам выводов.</p><p><b>Что сделать.</b> Открыть Pin Properties каждого вывода питания и поставить Power Input, сохранить символ, обновить его в схеме и прогнать ERC заново.</p></div></details><details class="err"><summary><span class="err-n">3</span><span class="err-s">При Update PCB from Schematic у нового разъёма нет площадок, в диалоге строка «no footprint assigned».</span></summary><div class="err-b"><p><b>Причина.</b> Поле Footprint у символа пустое: символ не знает, какое посадочное место ему соответствует.</p><p><b>Что сделать.</b> Symbol Properties → Footprint: вписать Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical, сохранить символ и обновить его в схеме, затем повторить Update PCB.</p></div></details><details class="err"><summary><span class="err-n">4</span><span class="err-s">После правки символа в библиотеке уже расставленные в схеме экземпляры остались старыми.</span></summary><div class="err-b"><p><b>Причина.</b> Экземпляры в схеме хранят копию символа: правка библиотеки сама по себе их не переписывает.</p><p><b>Что сделать.</b> В Eeschema Tools → Update Symbols from Library, выбрать обновляемый символ и подтвердить. После обновления проверить типы выводов и поле Footprint, затем снова Update PCB.</p></div></details><details class="err"><summary><span class="err-n">5</span><span class="err-s">На плате две цепи слились в одну, DRC показывает замыкание между SWDIO и землёй.</span></summary><div class="err-b"><p><b>Причина.</b> В символе два вывода получили один номер или нумерация не совпадает с посадочным местом: связь идёт по номеру, а не по положению.</p><p><b>Что сделать.</b> Inspect → Symbol Checker: убрать повторяющиеся номера, привести нумерацию к datasheet. Затем Update Symbols from Library и Update PCB from Schematic.</p></div></details><details class="err"><summary><span class="err-n">6</span><span class="err-s">Новый символ не появляется в диалоге Choose Symbol после сохранения.</span></summary><div class="err-b"><p><b>Причина.</b> Библиотека проекта не подключена в Manage Symbol Libraries, либо символ сохранён в другой файл библиотеки.</p><p><b>Что сделать.</b> Preferences → Manage Symbol Libraries: добавить .kicad_sym проекта, затем File → Save в редакторе символов и перечитать библиотеку в Choose Symbol.</p></div></details><div class="err-result"><b>Задача закрыта, когда.</b> Символ годен, если в нём 10 выводов с номерами 1…10 без повторов, все на сетке 1,27 мм, четыре вывода имеют тип Power Input (3V3 и GND по паре), поле Footprint заполнено, Symbol Checker даёт 0 замечаний, а в netlist разъём получает 10 площадок и 0 расхождений номеров. Физические размеры символ не задаёт — площадки и courtyard приходят из посадочного места, сделанного в Footprint Editor.</div></section>
+
+ <h2>Что выбрать вместо</h2>
+ <div class="grid cols-3"><a class="card pad-sm" href="../../modules/kicad/eeschema.html"><div class="card-title">Eeschema</div><div class="card-sub">там символ ставят и соединяют, здесь правят его содержимое</div></a><a class="card pad-sm" href="../../modules/kicad/fpeditor.html"><div class="card-title">Footprint Editor</div><div class="card-sub">там делают медные площадки и courtyard под этот же номер вывода</div></a></div>
+
+ <h2>Связь с вашим опытом</h2>
+ <blockquote class="assoc">как библиотека УГО в КОМПАСе, где один раз рисуешь обозначение и берёшь его в схемы</blockquote><blockquote class="assoc">как создание component в Altium, только без привязки к <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модели</span> сразу</blockquote>
+
+ 
+
+ <h2>Ограничения</h2>
+ <ul class="clean"><li>библиотека символов подключается через sym-lib-table, без записи в <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблице</span> символ не найдётся</li><li>правка символа не меняет уже расставленные экземпляры, нужно Update Symbols from Library</li><li>типы выводов влияют на ERC: passive на питании отключит проверку драйвера</li><li>текст и графика в условных единицах, к <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">геометрии</span> платы отношения не имеют</li></ul>
+
+ <p class="small" style="margin-top:18px"><a href="../../compare.html?a=symeditor">Открыть сравнение с соседними модулями</a></p>
+
+ <h2>Где применяется</h2>
+ <ul class="clean"><li class="muted">Отдельных сценариев с этим <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модулем</span> нет.</li></ul>
+
+ <h2>Документация</h2>
+ <ul class="clean"><li><a href="https://docs.kicad.org/9.0/en/eeschema/eeschema.html#symbol_editor_overview" target="_blank" rel="noopener">KiCad Docs: Symbol Editor</a></li><li><a href="https://docs.kicad.org/9.0/en/eeschema/eeschema.html#symbols-and-symbol-libraries" target="_blank" rel="noopener">KiCad Docs: Symbol libraries</a></li></ul>
+
+ <div class="pager"><a href="../../modules/kicad/eeschema.html"><div class="p-dir">Предыдущий</div><div class="p-name">Eeschema</div></a><a href="../../modules/kicad/pcbnew.html" style="text-align:right"><div class="p-dir">Следующий</div><div class="p-name">Pcbnew</div></a></div>
+</main>
+</div>
+
+<script src="../../assets/taskmock.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/app.js?v=r11-40ea6cf0" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="../../assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>

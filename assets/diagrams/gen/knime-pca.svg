@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="knime/pca">
+<title>knime/pca</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">PCA</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">главные компоненты, снижение размерности</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<line x1="84" y1="240" x2="470" y2="240" stroke="#6b7c8f" stroke-width="1.4"/>
+<line x1="84" y1="240" x2="84" y2="88" stroke="#6b7c8f" stroke-width="1.4"/>
+<circle cx="150" cy="200" r="4.2" fill="#6fc3ff" opacity="0.9"/>
+<circle cx="168" cy="186" r="4.2" fill="#6fc3ff" opacity="0.9"/>
+<circle cx="186" cy="210" r="4.2" fill="#6fc3ff" opacity="0.9"/>
+<circle cx="160" cy="216" r="4.2" fill="#6fc3ff" opacity="0.9"/>
+<circle cx="204" cy="194" r="4.2" fill="#6fc3ff" opacity="0.9"/>
+<circle cx="300" cy="130" r="4.2" fill="#f5d000" opacity="0.9"/>
+<circle cx="318" cy="118" r="4.2" fill="#f5d000" opacity="0.9"/>
+<circle cx="334" cy="140" r="4.2" fill="#f5d000" opacity="0.9"/>
+<circle cx="312" cy="152" r="4.2" fill="#f5d000" opacity="0.9"/>
+<circle cx="290" cy="142" r="4.2" fill="#f5d000" opacity="0.9"/>
+<circle cx="420" cy="190" r="4.2" fill="#7ee0a8" opacity="0.9"/>
+<circle cx="440" cy="176" r="4.2" fill="#7ee0a8" opacity="0.9"/>
+<circle cx="458" cy="196" r="4.2" fill="#7ee0a8" opacity="0.9"/>
+<circle cx="430" cy="210" r="4.2" fill="#7ee0a8" opacity="0.9"/>
+<circle cx="412" cy="172" r="4.2" fill="#7ee0a8" opacity="0.9"/>
+<text x="84" y="100" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">признак 2</text>
+<text x="470" y="256" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">признак 1</text>
+<text x="492" y="116" font-size="12" fill="#cfe0f0" font-family="Segoe UI, Arial, sans-serif" font-weight="600">кластеры</text>
+<circle cx="498" cy="136" r="4" fill="#6fc3ff"/>
+<text x="510" y="140" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">группа 1</text>
+<circle cx="498" cy="158" r="4" fill="#f5d000"/>
+<text x="510" y="162" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">группа 2</text>
+<circle cx="498" cy="180" r="4" fill="#7ee0a8"/>
+<text x="510" y="184" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">группа 3</text>
+<text x="492" y="210" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">метки классов</text>
+<text x="492" y="226" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">на тех же точках</text>
+<text x="24" y="268" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Признаки — точки в пространстве: кластер или класс виден как группа, а не как строка таблицы</text>
+</svg>

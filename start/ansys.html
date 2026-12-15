@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>Первый расчёт в ANSYS</title>
+<meta name="description" content="Первый расчёт в ANSYS. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="Первый расчёт в ANSYS">
+<meta property="og:description" content="Первый расчёт в ANSYS. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../assets/content.css?v=r11-40ea6cf0">
+
+
+<link rel="stylesheet" href="../assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="../index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm"><a href="../index.html">Атлас</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm"><a href="../products/ansys.html">ANSYS</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-cur"><span>Первые шаги</span></span></nav>
+ <div class="fid-strip" data-fid-strip data-fid="ansys" role="group" aria-label="Аквариум: пугни рыбок"><div class="fidget fidget-ansys" data-fid="ansys" title="Пугни рыбок"><canvas width="128" height="64" aria-label="Аквариум: пугни рыбок"></canvas></div></div>
+ <div class="top-actions">
+  <a class="badge" href="../compare.html">Сравнить</a>
+  <a class="badge" href="../faq.html">Вопросы</a>
+  <a class="badge" href="../glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout" style="grid-template-columns:1fr">
+<main id="main" tabindex="-1" style="max-width:860px;margin:0 auto">
+ <div class="eyebrow">ANSYS 2024 R1</div>
+ <h1>Первый расчёт в ANSYS</h1>
+ <p class="lead">Порядок от пустого проекта до картинки с <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжениями</span>. Каждый <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шаг</span> — <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">ячейка</span> схемы проекта.</p>
+ <h2>Порядок</h2>
+ <div class="grid" style="gap:8px"><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/ansys/icon_NewStaticStructural_48x48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Запустить Workbench</div><div class="card-sub">Ярлык Workbench 2024 R1. Слева Toolbox со списком систем, справа пустая схема проекта.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/ansys/icon_NewStaticStructural_48x48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Добавить систему</div><div class="card-sub">Перетащить Static Structural из Toolbox в схему. Появятся <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">ячейки</span> Engineering Data, Geometry, Model, Setup, Solution, Results.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/ansys/icon_display_style_material_48x48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Задать <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">материал</span></div><div class="card-sub">Двойной щелчок по Engineering Data. Для стали проверить E = <span class="fx aw grad-word fx-stress fx-num" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">200 ГПа</span>, ν = 0.3, <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">предел</span> текучести. Свои <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">материалы</span> вводятся вручную.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/ansys/icon_add_geometry_48x48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Импортировать <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">геометрию</span></div><div class="card-sub">Geometry: правый щелчок, Import Geometry, файл STEP. Единицы проверить до импорта: ANSYS не пересчитывает мм в м.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/ansys/icon_cs_mesh_48x48_3.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Построить <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сетку</span></div><div class="card-sub">Model: правый щелчок по Mesh, Generate Mesh. Для первой оценки хватает размера по умолчанию; на галтели добавить Sizing 1–<span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">2 мм</span>.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/ansys/icon_environment_external_force_48x48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Закрепить и нагрузить</div><div class="card-sub">Static Structural: Insert, Fixed Support на одну грань, Force или Pressure на другую. Направление задаётся вектором.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/ansys/icon_analysis_48x48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Решить</div><div class="card-sub">Solution: правый щелчок, Solve. Смотреть на сходимость и на предупреждения: <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">контакт</span> по умолчанию bonded, не скользит.</div></div></div><div class="card pad-sm" style="display:flex;gap:12px;align-items:flex-start"><div class="icon-block" style="width:38px;height:38px"><img src="../assets/icons/ansys/icon_results_48x48.png" width="24" height="24" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Прочитать <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">результат</span></div><div class="card-sub">Solution, Insert, Equivalent Stress и Total Deformation. Сравнить максимум с <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">пределом</span> текучести: отношение и есть запас.</div></div></div></div>
+ <h2>Где обычно спотыкаются</h2>
+ <div class="panel bad"><ul class="clean bad"><li>Единицы: смешение мм и м даёт <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжение</span> в 1000 раз меньше.</li><li><span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">Контакт</span> bonded по умолчанию склеивает <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">детали</span>; для подвижного узла задать frictional или frictionless.</li><li>Решение на грубой <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сетке</span> занижает концентраторы; <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сгущение</span> обязательно там, где ожидается максимум.</li><li>Лицензия: если <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">токен</span> занят, Solve встаёт в очередь без сообщения.</li></ul></div>
+ <div class="pager"><a href="../products/ansys.html"><div class="p-dir">Назад</div><div class="p-name">Все модули ANSYS</div></a></div>
+</main>
+</div>
+<script src="../assets/app.js?v=r11-40ea6cf0" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="../assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="../assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="../assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>

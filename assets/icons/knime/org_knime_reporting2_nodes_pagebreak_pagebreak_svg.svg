@@ -1,0 +1,21 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1479_1809)">
+<path d="M11.5 -10V-9.5H12H12.5V-9V-8.5H13H13.5V4.5H2.5V-10.5H6.5H11.5V-10Z" fill="white" stroke="#201E1E"/>
+<mask id="path-2-inside-1_1479_1809" fill="white">
+<path d="M4 2V3H6V2H4Z"/>
+</mask>
+<path d="M4 3H3V4H4V3ZM4 2V1H3V2H4ZM6 2H7V1H6V2ZM6 3V4H7V3H6ZM5 3V2H3V3H5ZM4 3H6V1H4V3ZM5 2V3H7V2H5ZM6 2H4V4H6V2Z" fill="#C0C4C6" mask="url(#path-2-inside-1_1479_1809)"/>
+<path d="M7.5 2.5V0.5H8.5V2.5H7.5Z" stroke="#6E6E6E"/>
+<path d="M10.5 2.5V-2.5H11.5V2.5H10.5Z" stroke="#3E3A39"/>
+<path d="M11.5 11V11.5H12H12.5V12V12.5H13H13.5V25.5H2.5V10.5H6.5H11.5V11Z" fill="white" stroke="#201E1E"/>
+<path d="M13 12.5H13.5V14.5H9.5V10.5H11.5V11V11.5H12H12.5V12V12.5H13Z" stroke="black"/>
+<rect y="7" width="4" height="1" fill="#201E1E"/>
+<rect x="6" y="7" width="4" height="1" fill="#201E1E"/>
+<rect x="12" y="7" width="4" height="1" fill="#201E1E"/>
+</g>
+<defs>
+<clipPath id="clip0_1479_1809">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

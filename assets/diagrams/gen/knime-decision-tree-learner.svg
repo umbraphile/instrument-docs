@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="knime/decision-tree-learner">
+<title>knime/decision-tree-learner</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Decision Tree Learner</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">дерево решений, правила на признаках</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<rect x="40" y="96" width="132" height="104" fill="#131b24" stroke="#3a4a5c"/>
+<rect x="40" y="96" width="132" height="20" fill="#263445"/>
+<line x1="106.0" y1="96" x2="106.0" y2="200" stroke="#2a3746"/>
+<line x1="40" y1="137.0" x2="172" y2="137.0" stroke="#2a3746"/>
+<line x1="40" y1="158.0" x2="172" y2="158.0" stroke="#2a3746"/>
+<line x1="40" y1="179.0" x2="172" y2="179.0" stroke="#2a3746"/>
+<text x="40" y="74" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">обучающая таблица с</text>
+<text x="40" y="86" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">колонкой класса</text>
+<line x1="178" y1="152" x2="206" y2="152" stroke="#8fb6d6" stroke-width="2"/>
+<polygon points="206,152 197,147 197,157" fill="#8fb6d6"/>
+<rect x="236" y="86" width="164" height="38" rx="6" fill="#1b2430" stroke="#f5d000" stroke-width="1.4"/>
+<text x="318" y="110" font-size="11" fill="#ffe680" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">признак ≤ порог</text>
+<line x1="318" y1="124" x2="318" y2="146" stroke="#8fb6d6" stroke-width="1.6"/>
+<line x1="236" y1="146" x2="400" y2="146" stroke="#8fb6d6" stroke-width="1.6"/>
+<line x1="236" y1="146" x2="236" y2="168" stroke="#8fb6d6" stroke-width="1.6"/>
+<line x1="400" y1="146" x2="400" y2="168" stroke="#8fb6d6" stroke-width="1.6"/>
+<text x="208" y="142" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">да</text>
+<text x="406" y="142" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">нет</text>
+<rect x="194" y="168" width="120" height="36" rx="6" fill="#16202c" stroke="#6fc3ff" stroke-width="1.2"/>
+<text x="254" y="191" font-size="11" fill="#6fc3ff" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">класс A</text>
+<rect x="358" y="168" width="120" height="36" rx="6" fill="#16202c" stroke="#7ee0a8" stroke-width="1.2"/>
+<text x="418" y="191" font-size="11" fill="#7ee0a8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">класс B</text>
+<text x="470" y="108" font-size="12" fill="#cfe0f0" font-family="Segoe UI, Arial, sans-serif" font-weight="600">правило</text>
+<text x="470" y="128" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">читается</text>
+<text x="470" y="144" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">сверху вниз</text>
+<text x="470" y="176" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">модель</text>
+<text x="470" y="192" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">без формул</text>
+<text x="24" y="268" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Дерево решений: каждый узел — проверка признака, лист — класс; модель объясняется словами</text>
+</svg>

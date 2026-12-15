@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440"
+     font-family="Segoe UI, sans-serif" fill="none" stroke="currentColor" stroke-width="1.4"
+     stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="ttl">
+<title id="ttl">Три типа контакта: bonded, frictionless, frictional</title>
+<text x="24" y="34" font-size="15" font-weight="600" text-anchor="start" fill="currentColor" stroke="none">Три типа контакта: что передаётся через шов</text>
+<text x="24" y="58" font-size="11" text-anchor="start" opacity="0.72" fill="currentColor" stroke="none">тип контакта задаёт не вид соединения, а какие усилия проходят через поверхность</text>
+<rect x="20" y="80" width="266" height="300" rx="10" fill="currentColor" fill-opacity="0.03" stroke-width="1.2" opacity="0.7"/>
+<text x="38" y="108" font-size="14" font-weight="600" text-anchor="start" fill="currentColor" stroke="none">Связанный</text>
+<text x="38" y="128" font-size="11" text-anchor="start" opacity="0.7" fill="currentColor" stroke="none">Bonded</text>
+<text x="153" y="300" font-size="12" font-weight="600" text-anchor="middle" opacity="0.9" fill="currentColor" stroke="none">шов: общие узлы</text>
+<rect x="300" y="80" width="266" height="300" rx="10" fill="currentColor" fill-opacity="0.03" stroke-width="1.2" opacity="0.7"/>
+<text x="318" y="108" font-size="14" font-weight="600" text-anchor="start" fill="currentColor" stroke="none">Без трения</text>
+<text x="318" y="128" font-size="11" text-anchor="start" opacity="0.7" fill="currentColor" stroke="none">Frictionless</text>
+<text x="433" y="300" font-size="12" font-weight="600" text-anchor="middle" opacity="0.9" fill="currentColor" stroke="none">зазор: сдвиг свободен</text>
+<rect x="580" y="80" width="266" height="300" rx="10" fill="currentColor" fill-opacity="0.03" stroke-width="1.2" opacity="0.7"/>
+<text x="598" y="108" font-size="14" font-weight="600" text-anchor="start" fill="currentColor" stroke="none">С трением</text>
+<text x="598" y="128" font-size="11" text-anchor="start" opacity="0.7" fill="currentColor" stroke="none">Frictional</text>
+<text x="713" y="300" font-size="12" font-weight="600" text-anchor="middle" opacity="0.9" fill="currentColor" stroke="none">τ ≤ μ·N: трение до предела</text>
+<rect x="60" y="148" width="180" height="56" fill="currentColor" fill-opacity="0.10" stroke-width="1.5"/>
+<rect x="60" y="204" width="180" height="56" fill="currentColor" fill-opacity="0.06" stroke-width="1.5"/>
+<line x1="60" y1="204" x2="240" y2="204" stroke-width="2.8"/>
+<circle cx="80" cy="204" r="3.2" fill="currentColor" stroke="none"/>
+<circle cx="120" cy="204" r="3.2" fill="currentColor" stroke="none"/>
+<circle cx="160" cy="204" r="3.2" fill="currentColor" stroke="none"/>
+<circle cx="200" cy="204" r="3.2" fill="currentColor" stroke="none"/>
+<path d="M100 192 L100 216" stroke-width="1.3" opacity="0.78" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<path d="M180 192 L180 216" stroke-width="1.3" opacity="0.78" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<rect x="340" y="148" width="180" height="52" fill="currentColor" fill-opacity="0.10" stroke-width="1.5"/>
+<rect x="340" y="212" width="180" height="52" fill="currentColor" fill-opacity="0.06" stroke-width="1.5"/>
+<circle cx="390" cy="206" r="5.5" stroke-width="1.3" opacity="0.85"/>
+<circle cx="430" cy="206" r="5.5" stroke-width="1.3" opacity="0.85"/>
+<circle cx="470" cy="206" r="5.5" stroke-width="1.3" opacity="0.85"/>
+<rect x="620" y="148" width="180" height="54" fill="currentColor" fill-opacity="0.10" stroke-width="1.5"/>
+<rect x="620" y="206" width="180" height="54" fill="currentColor" fill-opacity="0.06" stroke-width="1.5"/>
+<line x1="620" y1="204" x2="800" y2="204" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.78"/>
+<path d="M660 178 L740 178" stroke-width="1.6" opacity="0.78" marker-end="url(#ah)"/>
+<path d="M740 232 L660 232" stroke-width="1.6" opacity="0.72" marker-end="url(#ah)"/>
+<text x="700" y="168" font-size="11" text-anchor="middle" opacity="0.62" fill="currentColor" stroke="none">сдвиг</text>
+<text x="40" y="332" font-size="11" text-anchor="start" opacity="0.72" fill="currentColor" stroke="none">сшитые узлы: шов монолитен,</text>
+<text x="40" y="350" font-size="11" text-anchor="start" opacity="0.72" fill="currentColor" stroke="none">сдвиг и отрыв передаются полностью</text>
+<text x="320" y="332" font-size="11" text-anchor="start" opacity="0.72" fill="currentColor" stroke="none">только нормальное давление,</text>
+<text x="320" y="350" font-size="11" text-anchor="start" opacity="0.72" fill="currentColor" stroke="none">сдвиг не передаётся, шов может раскрыться</text>
+<text x="600" y="332" font-size="11" text-anchor="start" opacity="0.72" fill="currentColor" stroke="none">сдвиг передаётся до τ = μ·N,</text>
+<text x="600" y="350" font-size="11" text-anchor="start" opacity="0.72" fill="currentColor" stroke="none">при перегрузке шов проскальзывает</text>
+<text x="24" y="414" font-size="11" text-anchor="start" opacity="0.72" fill="currentColor" stroke="none">Выбор контакта — допущение о физике шва; в отчёте его фиксируют явно.</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="currentColor" stroke="none"/></marker></defs>
+</svg>
