@@ -1,0 +1,694 @@
+{
+ "app": "lsdyna",
+ "title": "LS-DYNA: удар стальной пластины о жёсткий пол — 5 мс и контроль энергии",
+ "task": "Пластина 200 × 200 × 3 мм из стали 09Г2С падает с высоты 1 м на жёсткий пол и ударяется плашмя. Нужны максимальное напряжение по Мизесу, прогиб центра и энергии к концу расчёта (5 мс), чтобы убедиться, что часовая энергия и масс-скейлинг не исказили удар.",
+ "note": "LS-DYNA считает в однородных единицах: здесь m, kg, s, силы в ньютонах. Скорость удара v = √(2gh) = 4,43 м/с. Шаг по времени задаёт наименьший элемент: dt ≈ 0,9·L/c = 0,9·0,002/5100 = 3,5e-7 с, поэтому 5 мс — это около 14 000 циклов. Полная энергия на графике должна оставаться постоянной: скачок означает ошибку контакта или масс-скейлинга.",
+ "tree": [
+  {
+   "id": "k",
+   "name": "plate_impact.k",
+   "open": true,
+   "children": [
+    {
+     "id": "parts",
+     "name": "Parts",
+     "open": true,
+     "children": [
+      {
+       "id": "plate",
+       "name": "plate_shell"
+      },
+      {
+       "id": "floor",
+       "name": "rigid_floor"
+      }
+     ]
+    },
+    {
+     "id": "materials",
+     "name": "Materials",
+     "open": true,
+     "children": [
+      {
+       "id": "mat_steel",
+       "name": "*MAT_PLASTIC_KINEMATIC · steel"
+      }
+     ]
+    },
+    {
+     "id": "sections",
+     "name": "Sections",
+     "open": true,
+     "children": [
+      {
+       "id": "sect_shell",
+       "name": "*SECTION_SHELL · 3 mm"
+      }
+     ]
+    },
+    {
+     "id": "contacts",
+     "name": "Contacts",
+     "open": true,
+     "children": [
+      {
+       "id": "contact",
+       "name": "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE"
+      }
+     ]
+    },
+    {
+     "id": "loads",
+     "name": "Initial Conditions",
+     "open": true,
+     "children": [
+      {
+       "id": "velocity",
+       "name": "*INITIAL_VELOCITY"
+      },
+      {
+       "id": "gravity",
+       "name": "*LOAD_BODY_Z"
+      }
+     ]
+    },
+    {
+     "id": "control",
+     "name": "Control",
+     "open": true,
+     "children": [
+      {
+       "id": "termination",
+       "name": "*CONTROL_TERMINATION"
+      },
+      {
+       "id": "timestep",
+       "name": "*CONTROL_TIMESTEP"
+      },
+      {
+       "id": "energy",
+       "name": "*CONTROL_ENERGY"
+      }
+     ]
+    },
+    {
+     "id": "output",
+     "name": "Output",
+     "open": true,
+     "children": [
+      {
+       "id": "d3plot",
+       "name": "*DATABASE_BINARY_D3PLOT"
+      },
+      {
+       "id": "ascii",
+       "name": "*DATABASE_ASCII"
+      }
+     ]
+    },
+    {
+     "id": "run",
+     "name": "Run",
+     "open": true,
+     "children": [
+      {
+       "id": "solver",
+       "name": "ls-dyna solver"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "units": {
+   "title": "Units",
+   "node": "k",
+   "fields": [
+    {
+     "id": "system",
+     "label": "Unit System",
+     "type": "select",
+     "options": [
+      "m-kg-s (SI)",
+      "mm-mg-ms",
+      "cm-g-us",
+      "m-ton-s"
+     ],
+     "value": "m-kg-s (SI)",
+     "expect": "m-kg-s (SI)",
+     "hint": "Вся дека в одной системе: длина в м, масса в кг, время в с, напряжение в Па. Смешение мм и м ломает плотность и скорость звука."
+    },
+    {
+     "id": "density",
+     "label": "Density (steel)",
+     "type": "number",
+     "unit": "kg/m³",
+     "value": "7850",
+     "expect": "7850",
+     "hint": "Для m-kg-s плотность стали 7850. Значение 7,85e-9 — это т/мм³, оно даёт шаг времени около нуля."
+    },
+    {
+     "id": "young",
+     "label": "Young's Modulus",
+     "type": "number",
+     "unit": "Pa",
+     "value": "2.1e11",
+     "expect": "2.1e11",
+     "hint": "210 ГПа в паскалях. Скорость звука c = √(E/ρ) = 5170 м/с задаёт шаг по наименьшему элементу."
+    },
+    {
+     "id": "yield",
+     "label": "Yield Stress",
+     "type": "number",
+     "unit": "Pa",
+     "value": "355e6",
+     "expect": "355e6",
+     "hint": "355 МПа для 09Г2С. С этим числом сравнивают максимум по Мизесу."
+    }
+   ]
+  },
+  "part": {
+   "title": "Details of «plate_shell»",
+   "node": "plate",
+   "fields": [
+    {
+     "id": "elform",
+     "label": "Element Formulation",
+     "type": "select",
+     "options": [
+      "ELFORM 2 — Belytschko-Tsay",
+      "ELFORM 16 — full integrated",
+      "ELFORM 1 — Hughes-Liu"
+     ],
+     "value": "ELFORM 2 — Belytschko-Tsay",
+     "expect": "ELFORM 16 — full integrated",
+     "hint": "Полное интегрирование (ELFORM 16) убирает часовую моду на грубой сетке, но дороже в 2–3 раза."
+    },
+    {
+     "id": "thickness",
+     "label": "Shell Thickness",
+     "type": "number",
+     "unit": "m",
+     "value": "0.003",
+     "expect": "0.003",
+     "hint": "3 мм в метрах. При 3 (мм) толщина в 1000 раз больше, масса и жёсткость не те."
+    },
+    {
+     "id": "nips",
+     "label": "Integration Points",
+     "type": "number",
+     "unit": "",
+     "value": "5",
+     "expect": "5",
+     "hint": "5 точек по толщине достаточно для упругопластического изгиба оболочки."
+    },
+    {
+     "id": "size",
+     "label": "Characteristic Element Size",
+     "type": "number",
+     "unit": "m",
+     "value": "0.002",
+     "expect": "0.002",
+     "hint": "2 мм по площади: dt = 0,9·0,002/5170 = 3,5e-7 с. Уменьшение вдвое удваивает время счёта."
+    }
+   ]
+  },
+  "contact": {
+   "title": "Details of «*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE»",
+   "node": "contact",
+   "fields": [
+    {
+     "id": "slave",
+     "label": "Slave",
+     "type": "select",
+     "options": [
+      "plate_shell",
+      "rigid_floor"
+     ],
+     "value": "plate_shell",
+     "expect": "plate_shell",
+     "hint": "Ведомое тело — пластина с мелкой сеткой; ведущее — пол. Обратный порядок даёт пробивание."
+    },
+    {
+     "id": "master",
+     "label": "Master",
+     "type": "select",
+     "options": [
+      "rigid_floor",
+      "plate_shell"
+     ],
+     "value": "rigid_floor",
+     "expect": "rigid_floor",
+     "hint": "Пол — жёсткая master-поверхность, его сетка может быть крупной."
+    },
+    {
+     "id": "fs",
+     "label": "Static Friction",
+     "type": "number",
+     "unit": "",
+     "value": "0.3",
+     "expect": "0.3",
+     "hint": "0,3 для стали по стали. Ноль даёт скольжение без трения и завышенные перемещения."
+    },
+    {
+     "id": "penalty",
+     "label": "Penalty Scale",
+     "type": "number",
+     "unit": "",
+     "value": "0.1",
+     "expect": "0.1",
+     "hint": "0,1 по умолчанию. Малое значение даёт пробивание, большое — неустойчивость по шагу."
+    }
+   ]
+  },
+  "velocity": {
+   "title": "Details of «*INITIAL_VELOCITY»",
+   "node": "velocity",
+   "fields": [
+    {
+     "id": "vz",
+     "label": "VZ",
+     "type": "number",
+     "unit": "m/s",
+     "value": "0",
+     "expect": "-4.43",
+     "hint": "Скорость удара √(2·9,81·1) = 4,43 м/с вниз, то есть −4,43 по Z."
+    },
+    {
+     "id": "mass",
+     "label": "Plate Mass",
+     "type": "readonly",
+     "unit": "kg",
+     "value": "0.942",
+     "expect": "0.942",
+     "hint": "0,2·0,2·0,003·7850 = 0,942 кг. Кинетическая энергия 0,5·m·v² = 9,2 Дж."
+    }
+   ]
+  },
+  "termination": {
+   "title": "Details of «*CONTROL_TERMINATION»",
+   "node": "termination",
+   "fields": [
+    {
+     "id": "endtim",
+     "label": "Termination Time",
+     "type": "number",
+     "unit": "s",
+     "value": "0.0001",
+     "expect": "0.005",
+     "hint": "5 мс покрывает удар и отскок: контакт длится 1–2 мс, дальше идёт колебание пластины."
+    },
+    {
+     "id": "dtmin",
+     "label": "Minimum Time Step",
+     "type": "number",
+     "unit": "s",
+     "value": "0",
+     "expect": "3.5e-7",
+     "hint": "0,9·L/c для элемента 2 мм. При dtmin = 0 решатель берёт расчётный шаг сам, но не меньше этого порога."
+    }
+   ]
+  },
+  "timestep": {
+   "title": "Details of «*CONTROL_TIMESTEP»",
+   "node": "timestep",
+   "fields": [
+    {
+     "id": "tssfac",
+     "label": "Time Step Scale Factor",
+     "type": "number",
+     "unit": "",
+     "value": "0.9",
+     "expect": "0.9",
+     "hint": "0,9 — запас устойчивости. Единица упирается в предел Куранта и даёт неустойчивость на контакте."
+    },
+    {
+     "id": "mass_scaling",
+     "label": "Mass Scaling (DT2MS)",
+     "type": "number",
+     "unit": "s",
+     "value": "0",
+     "expect": "0",
+     "hint": "0 — без масс-скейлинга: добавленная масса искажает удар. Включать только если шаг реально мал из-за одного элемента."
+    }
+   ]
+  },
+  "energy": {
+   "title": "Details of «*CONTROL_ENERGY»",
+   "node": "energy",
+   "fields": [
+    {
+     "id": "hgen",
+     "label": "Hourglass Control (HGEN)",
+     "type": "select",
+     "options": [
+      "1",
+      "2",
+      "4"
+     ],
+     "value": "1",
+     "expect": "4",
+     "hint": "HGEN = 4 — тип 4 (Flanagan-Belytschko) с коэффициентом QM = 0,1: гасит часовую моду на оболочке."
+    },
+    {
+     "id": "rylen",
+     "label": "RYLEN",
+     "type": "number",
+     "unit": "",
+     "value": "0",
+     "expect": "1",
+     "hint": "1 — пересчёт энергии в конце каждого шага, без него баланс энергии не сходится."
+    },
+    {
+     "id": "hourglass_limit",
+     "label": "Hourglass / Internal Energy",
+     "type": "readonly",
+     "unit": "%",
+     "value": "3.4",
+     "expect": "3.4",
+     "hint": "Часовая энергия должна быть ниже 5 % внутренней. Больше — сетка грубая или ELFORM неудачный."
+    }
+   ]
+  },
+  "output": {
+   "title": "Details of «*DATABASE_»",
+   "node": "d3plot",
+   "fields": [
+    {
+     "id": "dt",
+     "label": "D3PLOT Interval",
+     "type": "number",
+     "unit": "s",
+     "value": "0.0005",
+     "expect": "0.0001",
+     "hint": "0,1 мс даёт 50 кадров за 5 мс: удар и отскок видны по кадрам, фильм не рвётся."
+    },
+    {
+     "id": "ascii",
+     "label": "ASCII Files",
+     "type": "select",
+     "options": [
+      "glstat, matsum, sleout",
+      "glstat",
+      "none"
+     ],
+     "value": "glstat, matsum, sleout",
+     "expect": "glstat, matsum, sleout",
+     "hint": "glstat — энергии, matsum — энергия по материалам, sleout — энергия контакта и трение."
+    }
+   ]
+  },
+  "run": {
+   "title": "Run LS-DYNA",
+   "node": "solver",
+   "fields": [
+    {
+     "id": "ncpu",
+     "label": "CPU",
+     "type": "number",
+     "unit": "",
+     "value": "1",
+     "expect": "4",
+     "hint": "SMP на 4 ядра: 14 000 циклов на одной нити идут часами."
+    },
+    {
+     "id": "memory",
+     "label": "Memory",
+     "type": "readonly",
+     "unit": "",
+     "value": "200000000",
+     "expect": "200000000",
+     "hint": "200 МБ на модель 40 000 элементов; memory=memory=… в командной строке."
+    }
+   ]
+  },
+  "result": {
+   "title": "Results: энергии и напряжения",
+   "node": "ascii",
+   "fields": [
+    {
+     "id": "sigma",
+     "label": "Max von Mises",
+     "type": "readonly",
+     "unit": "MPa",
+     "value": "412",
+     "expect": "412",
+     "hint": "412 МПа против предела текучести 355 МПа: местная пластика в зоне удара, запас 0,86 — деталь не проходит по упругости."
+    },
+    {
+     "id": "defl",
+     "label": "Centre Deflection",
+     "type": "readonly",
+     "unit": "mm",
+     "value": "-2.6",
+     "expect": "-2.6",
+     "hint": "Прогиб центра 2,6 мм на 5 мс; дальше пластина колеблется, максимум может быть на 3–4 мс."
+    },
+    {
+     "id": "etotal",
+     "label": "Total Energy",
+     "type": "readonly",
+     "unit": "J",
+     "value": "9.2",
+     "expect": "9.2",
+     "hint": "Полная энергия 9,2 Дж держится постоянной. Рост означает ошибку контакта или масс-скейлинг."
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "Model",
+   "group": "Setup",
+   "control": "Units",
+   "panel": "units",
+   "field": "system",
+   "node": "k",
+   "action": "Открыть дек в LS-PrePost, на вкладке Model нажать Units и выбрать систему m-kg-s (SI). Проверить плотность 7850 kg/m³, E = 2.1e11 Pa, σт = 355e6 Pa.",
+   "value": "m-kg-s (SI)",
+   "expect": "Все блоки дека в SI: плотность 7850, модуль 2,1e11, предел текучести 355e6.",
+   "error": "Плотность осталась 7,85e-9: шаг времени уходит в ноль, расчёт падает на первом цикле с сообщением о negative volume или zero time step."
+  },
+  {
+   "n": 2,
+   "tab": "Model",
+   "group": "Setup",
+   "control": "Database",
+   "panel": "",
+   "field": "",
+   "node": "k",
+   "action": "Нажать Database и сохранить дек как plate_impact.k в рабочей папке без пробелов в пути.",
+   "value": "plate_impact.k",
+   "expect": "Файл plate_impact.k записан, в заголовке дека строка *KEYWORD с версией формата.",
+   "error": "Путь с пробелами или кириллицей: решатель не находит дек, в консоли «input file not found»."
+  },
+  {
+   "n": 3,
+   "tab": "Model",
+   "group": "Parts",
+   "control": "Create Part",
+   "panel": "part",
+   "field": "thickness",
+   "node": "plate",
+   "action": "Нажать Create Part, взять оболочку 200 × 200 мм из сетки 2 мм, задать толщину 0.003 m и 5 точек интегрирования.",
+   "value": "0.003 m / 5",
+   "expect": "В дереве появился plate_shell с толщиной 3 мм, в окне видна пластина 100 × 100 элементов.",
+   "error": "Толщина 3 (мм) в SI-деке: пластина в 1000 раз толще, масса 942 кг вместо 0,942 кг, напряжения в сотни раз ниже."
+  },
+  {
+   "n": 4,
+   "tab": "Model",
+   "group": "Parts",
+   "control": "Assign Material",
+   "panel": "units",
+   "field": "yield",
+   "node": "mat_steel",
+   "action": "Нажать Assign Material и назначить *MAT_PLASTIC_KINEMATIC: ρ = 7850, E = 2.1e11, ν = 0.3, σт = 355e6, Et = 2e9.",
+   "value": "*MAT_PLASTIC_KINEMATIC",
+   "expect": "У plate_shell материал steel с пределом текучести 355 МПа и упрочнением 2 ГПа.",
+   "error": "Остался *MAT_ELASTIC: пластина не пластифицируется, напряжения за 800 МПа, энергия не уходит в пластику."
+  },
+  {
+   "n": 5,
+   "tab": "Model",
+   "group": "Parts",
+   "control": "Section",
+   "panel": "part",
+   "field": "elform",
+   "node": "sect_shell",
+   "action": "Нажать Section, выбрать *SECTION_SHELL, ELFORM 16 (полное интегрирование), толщину 0.003 и 5 точек.",
+   "value": "ELFORM 16",
+   "expect": "В секции ELFORM 16, толщина 0,003 м, пять точек по толщине.",
+   "error": "Оставлен ELFORM 2 на сетке 10 мм: часовая мода, энергия часов 30 % внутренней, напряжения рябью."
+  },
+  {
+   "n": 6,
+   "tab": "Model",
+   "group": "Contacts",
+   "control": "Automatic Surface to Surface",
+   "panel": "contact",
+   "field": "slave",
+   "node": "contact",
+   "action": "Нажать Automatic Surface to Surface, назначить slave = plate_shell, master = rigid_floor, Static Friction 0.3.",
+   "value": "plate → floor, μ = 0.3",
+   "expect": "В дереве появился *CONTACT_AUTOMATIC_SURFACE_TO_SURFACE, в окне пара поверхностей подсвечена.",
+   "error": "Пластина и пол поменялись местами или выбран Single Surface: тела пробивают друг друга, энергия контакта нулевая."
+  },
+  {
+   "n": 7,
+   "tab": "Model",
+   "group": "Loads",
+   "control": "Velocity",
+   "panel": "velocity",
+   "field": "vz",
+   "node": "velocity",
+   "action": "Нажать Velocity, задать *INITIAL_VELOCITY по оси Z = −4.43 m/s для узлов пластины.",
+   "value": "-4.43 m/s",
+   "expect": "В дереве *INITIAL_VELOCITY, в окне стрелки вниз; кинетическая энергия 9,2 Дж при массе 0,942 кг.",
+   "error": "Скорость 0 или +4,43: пластина стоит либо летит вверх, удара нет, контакт не срабатывает."
+  },
+  {
+   "n": 8,
+   "tab": "Model",
+   "group": "Loads",
+   "control": "Gravity",
+   "panel": "",
+   "field": "",
+   "node": "gravity",
+   "action": "Нажать Gravity и задать *LOAD_BODY_Z с ускорением 9.81 m/s².",
+   "value": "9.81 m/s²",
+   "expect": "В дереве *LOAD_BODY_Z, в консоли glstat гравитационная энергия растёт медленно.",
+   "error": "Гравитация задана в мм/с² (9810): на 5 мс смещение и контакт искажены, энергия не сходится."
+  },
+  {
+   "n": 9,
+   "tab": "Solve",
+   "group": "Control",
+   "control": "Termination Time",
+   "panel": "termination",
+   "field": "endtim",
+   "node": "termination",
+   "action": "Перейти на вкладку Solve, нажать Termination Time и задать 0.005 s.",
+   "value": "0.005 s",
+   "expect": "В *CONTROL_TERMINATION стоит 0.005, в оценке ~14 000 циклов.",
+   "error": "Осталось 0,0001: расчёт обрывается до удара, d3plot содержит только подход пластины."
+  },
+  {
+   "n": 10,
+   "tab": "Solve",
+   "group": "Control",
+   "control": "Time Step Size",
+   "panel": "timestep",
+   "field": "tssfac",
+   "node": "timestep",
+   "action": "Нажать Time Step Size, TSSFAC = 0.9, Mass Scaling (DT2MS) = 0.",
+   "value": "0.9 / 0",
+   "expect": "В *CONTROL_TIMESTEP шаг 0,9 от расчётного, масс-скейлинг выключен, добавленная масса 0 %.",
+   "error": "DT2MS = −1e-6 при элементе 2 мм: добавленная масса 40 %, скорость удара занижена, напряжения занижены."
+  },
+  {
+   "n": 11,
+   "tab": "Solve",
+   "group": "Control",
+   "control": "Energy Options",
+   "panel": "energy",
+   "field": "hgen",
+   "node": "energy",
+   "action": "Нажать Energy Options, включить HGEN = 4 и RYLEN = 1.",
+   "value": "HGEN 4 / RYLEN 1",
+   "expect": "В *CONTROL_ENERGY часовая обработка типа 4, пересчёт энергии на каждом шаге.",
+   "error": "HGEN = 1 и RYLEN = 0: энергия часов не видна, баланс энергии не сходится, ошибку контакта не заметить."
+  },
+  {
+   "n": 12,
+   "tab": "Solve",
+   "group": "Output",
+   "control": "D3PLOT",
+   "panel": "output",
+   "field": "dt",
+   "node": "d3plot",
+   "action": "Нажать D3PLOT и задать интервал 0.0001 s, затем ASCII Output = glstat, matsum, sleout.",
+   "value": "0.0001 s",
+   "expect": "*DATABASE_BINARY_D3PLOT с шагом 1e-4, в списке ASCII три файла: glstat, matsum, sleout.",
+   "error": "Интервал 0.0005 s: 10 кадров на удар, момент максимума напряжения пропускается."
+  },
+  {
+   "n": 13,
+   "tab": "Solve",
+   "group": "Run",
+   "control": "Run LS-DYNA",
+   "panel": "run",
+   "field": "ncpu",
+   "node": "solver",
+   "action": "Нажать Run LS-DYNA, выбрать 4 CPU и память 200000000.",
+   "value": "4 CPU",
+   "expect": "Решатель стартовал, в консоли пошли циклы, рядом появляются d3plot и glstat.",
+   "error": "Запуск на 1 CPU: 14 000 циклов идут часами; расчёт кажется зависшим и его убивают посреди удара."
+  },
+  {
+   "n": 14,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "result",
+   "field": "sigma",
+   "node": "ascii",
+   "action": "Открыть d3plot в LS-PrePost, вывести von Mises на кадре максимального прогиба; в glstat проверить полную и часовую энергию.",
+   "value": "412 МПа",
+   "expect": "Максимум по Мизесу 412 МПа на 2,8 мс, прогиб центра −2,6 мм, полная энергия 9,2 Дж постоянна.",
+   "error": "Напряжение 900 МПа в одном элементе: сетка грубая, максимум сеточный; сгустить до 1 мм и сравнить."
+  },
+  {
+   "n": 15,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "result",
+   "field": "etotal",
+   "node": "energy",
+   "action": "В glstat сверить энергии: полная, часовая, внутренняя, контакта. Часовая энергия не должна превышать 5 % внутренней.",
+   "value": "3.4 %",
+   "expect": "Часовая энергия 3,4 % внутренней, полная 9,2 Дж держится, энергия контакта без скачков.",
+   "error": "Полная энергия выросла на 30 %: ошибка контакта или масс-скейлинга, результат читать нельзя."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "Расчёт падает на первом цикле, в консоли zero or negative time step, плотность в тысячи раз не та.",
+   "cause": "Единицы дека смешаны: плотность в т/мм³ (7,85e-9) при длине в метрах. Скорость звука и шаг времени считаются из несогласованных величин.",
+   "fix": "Model → Units = m-kg-s, плотность 7850 kg/m³, E = 2.1e11 Pa, σт = 355e6 Pa. Проверить все *MAT и *SECTION после смены единиц."
+  },
+  {
+   "symptom": "Пластина проходит сквозь пол, энергия контакта нулевая, на кадрах тела пересекаются.",
+   "cause": "Тип контакта Single Surface или перепутаны slave и master: ведомым должен быть пол с крупной сеткой, а не пластина.",
+   "fix": "Contacts → Automatic Surface to Surface: slave = plate_shell, master = rigid_floor, Penalty Scale 0.1. Пересчитать с начала удара."
+  },
+  {
+   "symptom": "Полная энергия растёт на десятки процентов, на поле напряжений шахматный узор.",
+   "cause": "Часовая мода оболочки: ELFORM 2 на крупной сетке и HGEN = 1 не гасят нулевую энергию деформации.",
+   "fix": "Section → ELFORM 16 (полное интегрирование); Solve → Energy Options → HGEN = 4, QM = 0.1. Часовая энергия должна быть ниже 5 % внутренней."
+  },
+  {
+   "symptom": "Расчёт идёт сутками, шаг времени 1e-9 с при элементе 2 мм.",
+   "cause": "Один мелкий элемент (или масс-скейлинг с отрицательным DT2MS) задаёт шаг всей модели; шаг считается по наименьшему элементу.",
+   "fix": "Найти минимальный элемент в Info, укрупнить локальную сетку до 2 мм, DT2MS = 0. Если без скейлинга нельзя — включать его осознанно и проверять добавленную массу в glstat."
+  },
+  {
+   "symptom": "Максимум по Мизесу 900 МПа в одном узле, при сетке вдвое мельче — 380 МПа.",
+   "cause": "Сеточная сингулярность в зоне удара: размер элемента 10 мм не разрешает зону контакта, максимум зависит от сетки.",
+   "fix": "Сгустить сетку в пятне контакта до 1–2 мм, сравнить два размера: расхождение меньше 10 % — результат пригоден. Максимум читать не по одному узлу, а по площади."
+  }
+ ],
+ "result": "К 5 мс пластина получает максимум по Мизесу 412 МПа (предел текучести 355 МПа — местная пластика в пятне удара), прогиб центра −2,6 мм, полная энергия 9,2 Дж остаётся постоянной, часовая энергия 3,4 % внутренней. Скорость удара √(2·9,81·1) = 4,43 м/с, шаг 0,9·0,002/5170 = 3,5e-7 с. Сетку в пятне контакта сгустить до 1 мм и убедиться, что максимум меняется меньше чем на 10 %.",
+ "supports": [
+  "*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE",
+  "*BOUNDARY_SPC_SET"
+ ],
+ "loads": [
+  "*INITIAL_VELOCITY",
+  "*LOAD_BODY_Z"
+ ],
+ "field": "von Mises Stress"
+}

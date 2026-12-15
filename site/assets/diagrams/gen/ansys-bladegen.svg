@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="ansys/bladegen">
+<title>ansys/bladegen</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">BladeGen</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">профиль лопатки: углы, толщина, крутка</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<line x1="64" y1="100" x2="576" y2="100" stroke="#d6e2ee" stroke-width="2"/>
+<line x1="64" y1="216" x2="576" y2="216" stroke="#d6e2ee" stroke-width="2"/>
+<path d="M132,108 C112,140 112,178 132,210 C150,178 150,140 132,108 Z" fill="#2f5d8a" stroke="#9dc3e0" stroke-width="1.4"/>
+<path d="M252,108 C232,140 232,178 252,210 C270,178 270,140 252,108 Z" fill="#2f5d8a" stroke="#9dc3e0" stroke-width="1.4"/>
+<path d="M372,108 C352,140 352,178 372,210 C390,178 390,140 372,108 Z" fill="#2f5d8a" stroke="#9dc3e0" stroke-width="1.4"/>
+<path d="M492,108 C472,140 472,178 492,210 C510,178 510,140 492,108 Z" fill="#2f5d8a" stroke="#9dc3e0" stroke-width="1.4"/>
+<line x1="72" y1="128" x2="560" y2="128" stroke="#59a7d6" stroke-width="1.2" stroke-dasharray="8 5" opacity="0.85"/>
+<polygon points="300,128 290,123 290,133" fill="#59a7d6"/>
+<line x1="72" y1="158" x2="560" y2="158" stroke="#59a7d6" stroke-width="1.2" stroke-dasharray="8 5" opacity="0.85"/>
+<polygon points="300,158 290,153 290,163" fill="#59a7d6"/>
+<line x1="72" y1="188" x2="560" y2="188" stroke="#59a7d6" stroke-width="1.2" stroke-dasharray="8 5" opacity="0.85"/>
+<polygon points="300,188 290,183 290,193" fill="#59a7d6"/>
+<text x="64" y="90" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">поток</text>
+<text x="576" y="90" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="end" font-weight="600">за венцом</text>
+<line x1="132" y1="232" x2="252" y2="232" stroke="#cfe0f0" stroke-width="1.2"/>
+<line x1="132" y1="228" x2="132" y2="236" stroke="#cfe0f0" stroke-width="1.2"/>
+<line x1="252" y1="228" x2="252" y2="236" stroke="#cfe0f0" stroke-width="1.2"/>
+<text x="192" y="250" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-weight="600">шаг t</text>
+<text x="24" y="158" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">лопатки</text>
+<text x="576" y="122" font-size="13" fill="#b9e2ff" font-family="Segoe UI, Arial, sans-serif" text-anchor="end" font-weight="600">профиль</text>
+<text x="576" y="146" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">сечения по высоте</text>
+<text x="24" y="284" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Решётка профилей: форма лопатки, шаг и углы задают, как поток поворачивает и с какой скоростью уходит</text>
+</svg>

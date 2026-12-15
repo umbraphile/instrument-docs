@@ -1,0 +1,38 @@
+{
+ "title": "KNIME Hub и развёртывание — публикация, расписания, вызов извне",
+ "note": "Сценарий: Сводка по новым опытам должна считаться каждую ночь.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Вынести путь к выгрузке в flow variable",
+   "button": "Table Row to Variable",
+   "input": "готовый workflow / учётная запись Hub",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 2,
+   "action": "Опубликовать workflow на Hub",
+   "button": "Upload to KNIME Hub",
+   "input": "готовый workflow",
+   "result": "опубликованный workflow",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "Расписание 02:00 в Business Hub",
+   "button": "",
+   "input": "готовый workflow / учётная запись Hub",
+   "result": "",
+   "tip": "Расписание: Business Hub, запуск по времени"
+  },
+  {
+   "n": 4,
+   "action": "Проверить историю запусков",
+   "button": "",
+   "input": "параметры запуска в переменных",
+   "result": "Утренняя сводка готова до прихода смены, ошибки видны в истории задач.",
+   "tip": ""
+  }
+ ]
+}

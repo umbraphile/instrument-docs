@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470"
+     font-family="Segoe UI, sans-serif" fill="none" stroke="currentColor" stroke-width="1.4"
+     stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="ttl">
+<title id="ttl">Качество элемента: вытянутый против правильного</title>
+<text x="24" y="34" font-size="15" font-weight="600" text-anchor="start" fill="currentColor" stroke="none">Качество элемента: вытянутый против правильного</text>
+<rect x="20" y="56" width="400" height="374" rx="10" fill="currentColor" fill-opacity="0.03" stroke-width="1.2" opacity="0.7"/>
+<rect x="440" y="56" width="400" height="374" rx="10" fill="currentColor" fill-opacity="0.03" stroke-width="1.2" opacity="0.7"/>
+<text x="40" y="84" font-size="14" font-weight="600" text-anchor="start" fill="currentColor" stroke="none">Плохо: вытянут и скошен</text>
+<text x="460" y="84" font-size="14" font-weight="600" text-anchor="start" fill="currentColor" stroke="none">Хорошо: близок к квадрату</text>
+<g stroke-width="1.1" opacity="0.7">
+<line x1="60" y1="104" x2="64" y2="126"/>
+<line x1="160" y1="104" x2="164" y2="126"/>
+<line x1="260" y1="104" x2="264" y2="126"/>
+<line x1="360" y1="104" x2="364" y2="126"/>
+<line x1="60" y1="104" x2="360" y2="104"/>
+<line x1="60" y1="115" x2="360" y2="115"/>
+<line x1="60" y1="126" x2="360" y2="126"/>
+</g>
+<path d="M70 238 L280 238 L264 264 L54 264 Z" fill="currentColor" fill-opacity="0.06" stroke-width="2"/>
+<path d="M70 220 L280 220" stroke-width="1" opacity="0.7"/>
+<path d="M70 224 L70 216 M280 224 L280 216" stroke-width="1.1" opacity="0.7"/>
+<path d="M70 220 L70 238 M280 220 L280 238" stroke-width="0.9" opacity="0.3"/>
+<text x="175" y="210" font-size="11" text-anchor="middle" opacity="0.7" fill="currentColor" stroke="none">a = 40 мм</text>
+<path d="M292 238 L292 264" stroke-width="1" opacity="0.7"/>
+<path d="M288 238 L296 238 M288 264 L296 264" stroke-width="1.1" opacity="0.7"/>
+<text x="300" y="256" font-size="11" text-anchor="start" opacity="0.7" fill="currentColor" stroke="none">b = 5 мм</text>
+<path d="M88 264 A34 34 0 0 1 99 246" stroke-width="1" opacity="0.45"/>
+<text x="92" y="284" font-size="11" text-anchor="start" opacity="0.62" fill="currentColor" stroke="none">32°</text>
+<text x="40" y="330" font-size="13" font-weight="600" text-anchor="start" opacity="0.95" fill="currentColor" stroke="none">aspect ratio a/b ≈ 8,0</text>
+<text x="40" y="350" font-size="11" text-anchor="start" opacity="0.62" fill="currentColor" stroke="none">skewness 0,86 — на грани брака</text>
+<text x="40" y="374" font-size="11" text-anchor="start" opacity="0.72" fill="currentColor" stroke="none">Тонкий элемент плохо держит изгиб:</text>
+<text x="40" y="392" font-size="11" text-anchor="start" opacity="0.72" fill="currentColor" stroke="none">жёсткость завышена, напряжения занижены.</text>
+<g stroke-width="1.1" opacity="0.7">
+<line x1="496" y1="96" x2="496" y2="168"/>
+<line x1="520" y1="96" x2="520" y2="168"/>
+<line x1="544" y1="96" x2="544" y2="168"/>
+<line x1="568" y1="96" x2="568" y2="168"/>
+<line x1="496" y1="96" x2="568" y2="96"/>
+<line x1="496" y1="120" x2="568" y2="120"/>
+<line x1="496" y1="144" x2="568" y2="144"/>
+<line x1="496" y1="168" x2="568" y2="168"/>
+</g>
+<rect x="470" y="206" width="150" height="135" fill="currentColor" fill-opacity="0.06" stroke-width="2"/>
+<path d="M470 192 L620 192" stroke-width="1" opacity="0.7"/>
+<path d="M470 196 L470 188 M620 196 L620 188" stroke-width="1.1" opacity="0.7"/>
+<path d="M470 192 L470 206 M620 192 L620 206" stroke-width="0.9" opacity="0.3"/>
+<text x="545" y="184" font-size="11" text-anchor="middle" opacity="0.7" fill="currentColor" stroke="none">a = 40 мм</text>
+<path d="M634 206 L634 341" stroke-width="1" opacity="0.7"/>
+<path d="M630 206 L638 206 M630 341 L638 341" stroke-width="1.1" opacity="0.7"/>
+<text x="642" y="278" font-size="11" text-anchor="start" opacity="0.7" fill="currentColor" stroke="none">b = 36 мм</text>
+<text x="460" y="372" font-size="13" font-weight="600" text-anchor="start" opacity="0.95" fill="currentColor" stroke="none">aspect ratio a/b ≈ 1,1</text>
+<text x="460" y="392" font-size="11" text-anchor="start" opacity="0.62" fill="currentColor" stroke="none">skewness 0,07 — годно</text>
+<text x="460" y="416" font-size="11" text-anchor="start" opacity="0.72" fill="currentColor" stroke="none">решение сходится и от сетки не зависит</text>
+<text x="24" y="456" font-size="11" text-anchor="start" opacity="0.72" fill="currentColor" stroke="none">Порог приёмки: a/b ≤ 3…5, skewness ≤ 0,8; элемент на пределе — повод сгустить сетку.</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="currentColor" stroke="none"/></marker></defs>
+</svg>

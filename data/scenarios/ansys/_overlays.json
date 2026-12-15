@@ -1,0 +1,244 @@
+{
+ "schema": "overlay-v1",
+ "note": "Надстройки к автосценарию Mechanical по классу модуля. Не отдельный файл на модуль: 31 модуль делят 8 классов. Поля и числа условные, подписи — как в ANSYS Mechanical 2024 R1.",
+ "classes": {
+  "structural": {
+   "name": "прочность",
+   "tree": ["Fixed Support", "Force", "Pressure", "Solution"],
+   "support": "Fixed Support",
+   "loads": ["Force", "Pressure"],
+   "field": "Equivalent (von-Mises) Stress",
+   "fields": [
+    {"id": "scoping", "label": "Scoping Method", "type": "select", "options": ["Geometry Selection", "Named Selection"], "value": "Geometry Selection", "expect": "Geometry Selection", "hint": "Закрепление ставится на грань или на именованный набор; на набор — надёжнее при пересборке геометрии."},
+    {"id": "support_type", "label": "Type", "type": "readonly", "value": "Fixed Support", "expect": "", "hint": "Fixed запрещает все степени свободы. Frictionless оставляет скольжение по нормали, Compression Only — только сжатие."},
+    {"id": "load_type", "label": "Define By", "type": "select", "options": ["Vector", "Components"], "value": "Vector", "expect": "Vector", "hint": "Force задаётся вектором или компонентами; для силы по оси удобнее Components."},
+    {"id": "magnitude", "label": "Magnitude", "type": "number", "value": "100", "unit": "Н", "expect": "", "hint": "Сила — это модуль; знак задаётся направлением, а не минусом в Magnitude."},
+    {"id": "step_end", "label": "Step End Time", "type": "number", "value": "1", "unit": "с", "expect": "", "hint": "Горизонт расчёта. Таблица нагрузки за концом шага помечается N/A и расчёт не продлевает."}
+   ],
+   "table": {
+    "title": "Tabular Data · Force",
+    "cols": ["Время, с", "Сила, Н"],
+    "rows": [["0", "0"], ["0,5", "50"], ["1", "100"]]
+   },
+   "chart": {
+    "title": "Сила во времени",
+    "x": "Время, с",
+    "y": "Сила, Н",
+    "points": [[0, 0], [0.5, 50], [1, 100]]
+   }
+  },
+  "thermal": {
+   "name": "тепло",
+   "tree": ["Temperature", "Convection", "Heat Flow", "Solution"],
+   "support": "Convection",
+   "loads": ["Temperature", "Heat Flow"],
+   "field": "Temperature",
+   "fields": [
+    {"id": "temp", "label": "Temperature", "type": "number", "value": "120", "unit": "°C", "expect": "", "hint": "Температура на грани — граничное условие первого рода; заменяет конвекцию на этой грани."},
+    {"id": "film", "label": "Film Coefficient", "type": "number", "value": "25", "unit": "Вт/(м²·К)", "expect": "", "hint": "Коэффициент теплоотдачи для конвекции. Для свободного воздуха 5–25, для воды сотни."},
+    {"id": "ambient", "label": "Ambient Temperature", "type": "number", "value": "22", "unit": "°C", "expect": "", "hint": "Температура среды, к которой отводится тепло; не путать с начальной температурой тела."},
+    {"id": "heat", "label": "Heat Flow", "type": "number", "value": "10", "unit": "Вт", "expect": "", "hint": "Полная мощность источника на выбранной грани или теле."}
+   ],
+   "table": {
+    "title": "Tabular Data · Heat Flow",
+    "cols": ["Время, с", "Мощность, Вт"],
+    "rows": [["0", "0"], ["60", "10"], ["300", "10"]]
+   },
+   "chart": {
+    "title": "Температура в контрольной точке",
+    "x": "Время, с",
+    "y": "Температура, °C",
+    "points": [[0, 22], [60, 58], [150, 84], [300, 96]]
+   }
+  },
+  "modal": {
+   "name": "собственные частоты",
+   "tree": ["Fixed Support", "Solution"],
+   "support": "Fixed Support",
+   "loads": [],
+   "field": "Total Deformation",
+   "fields": [
+    {"id": "modes", "label": "Max Modes to Find", "type": "number", "value": "6", "expect": "", "hint": "Число искомых форм. Для проверки отрыва от возбуждения хватает 6–10."},
+    {"id": "range", "label": "Limit Search to Range", "type": "select", "options": ["No", "Yes"], "value": "No", "expect": "No", "hint": "Диапазон поиска сужает счёт, но можно пропустить форму ниже нижней границы."},
+    {"id": "support", "label": "Type", "type": "readonly", "value": "Fixed Support", "expect": "", "hint": "Собственные частоты определяются закреплением: свободное тело даёт шесть нулевых форм."}
+   ],
+   "table": {
+    "title": "Tabular Data · Mode Frequencies",
+    "cols": ["Форма", "Частота, Гц"],
+    "rows": [["1", "182,4"], ["2", "418,7"], ["3", "742,1"], ["4", "1 204"]]
+   },
+   "chart": {
+    "title": "Формы по частоте",
+    "x": "Форма",
+    "y": "Частота, Гц",
+    "points": [[1, 182], [2, 419], [3, 742], [4, 1204]]
+   }
+  },
+  "explicit": {
+   "name": "явная динамика",
+   "tree": ["Fixed Support", "Velocity", "Solution"],
+   "support": "Fixed Support",
+   "loads": ["Velocity", "Displacement"],
+   "field": "Total Deformation",
+   "fields": [
+    {"id": "end", "label": "End Time", "type": "number", "value": "0,02", "unit": "с", "expect": "", "hint": "Явный шаг устойчив только при малом dt; End Time задаёт длительность удара."},
+    {"id": "velocity", "label": "Velocity", "type": "number", "value": "5", "unit": "м/с", "expect": "", "hint": "Начальная скорость ударника; кинетическая энергия растёт как квадрат скорости."},
+    {"id": "mass", "label": "Mass", "type": "number", "value": "2,5", "unit": "кг", "expect": "", "hint": "Масса тела в явной постановке берётся из плотности и объёма; проверьте единицы."}
+   ],
+   "table": {
+    "title": "Tabular Data · Velocity",
+    "cols": ["Время, с", "Скорость, м/с"],
+    "rows": [["0", "5"], ["0,01", "5"], ["0,02", "4,2"]]
+   },
+   "chart": {
+    "title": "Энергия удара",
+    "x": "Время, с",
+    "y": "Энергия, Дж",
+    "points": [[0, 31], [0.006, 22], [0.012, 9], [0.02, 4]]
+   }
+  },
+  "hydro": {
+   "name": "гидродинамика",
+   "tree": ["Fixed Support", "Hydrostatic Pressure", "Solution"],
+   "support": "Fixed Support",
+   "loads": ["Hydrostatic Pressure", "Hydrodynamic Pressure"],
+   "field": "Equivalent (von-Mises) Stress",
+   "fields": [
+    {"id": "depth", "label": "Depth", "type": "number", "value": "120", "unit": "м", "expect": "", "hint": "Глубина отсчитывается от свободной поверхности; давление растёт линейно."},
+    {"id": "density", "label": "Fluid Density", "type": "number", "value": "1025", "unit": "кг/м³", "expect": "", "hint": "Морская вода 1025 кг/м³, пресная 1000 кг/м³."},
+    {"id": "gravity", "label": "Gravity", "type": "select", "options": ["9,81", "9,80665"], "value": "9,81", "unit": "м/с²", "expect": "", "hint": "Расхождение в третьем знаке на глубине 120 м даёт доли процента."}
+   ],
+   "table": {
+    "title": "Tabular Data · Hydrostatic Pressure",
+    "cols": ["Глубина, м", "Давление, кПа"],
+    "rows": [["0", "0"], ["60", "603"], ["120", "1 207"]]
+   },
+   "chart": {
+    "title": "Давление по глубине",
+    "x": "Глубина, м",
+    "y": "Давление, кПа",
+    "points": [[0, 0], [40, 402], [80, 804], [120, 1207]]
+   }
+  },
+  "em": {
+   "name": "электромагнетизм",
+   "tree": ["Current", "Magnetic Flux Parallel", "Solution"],
+   "support": "Magnetic Flux Parallel",
+   "loads": ["Current"],
+   "field": "Total Magnetic Flux Density",
+   "fields": [
+    {"id": "current", "label": "Current", "type": "number", "value": "12", "unit": "А", "expect": "", "hint": "Ток задаётся на проводнике или катушке; направление — по сечению."},
+    {"id": "turns", "label": "Number of Turns", "type": "number", "value": "60", "expect": "", "hint": "Ампер-витки = ток × число витков."},
+    {"id": "material", "label": "Assignment", "type": "select", "options": ["Steel", "Air", "Copper"], "value": "Steel", "expect": "Steel", "hint": "Кривая B-H для стали нелинейна; для воздуха μ = μ0."}
+   ],
+   "table": {
+    "title": "Tabular Data · Current",
+    "cols": ["Время, с", "Ток, А"],
+    "rows": [["0", "0"], ["0,2", "12"], ["1", "12"]]
+   },
+   "chart": {
+    "title": "Магнитная индукция в зазоре",
+    "x": "Ток, А",
+    "y": "B, Тл",
+    "points": [[0, 0], [4, 0.62], [8, 0.94], [12, 1.08]]
+   }
+  },
+  "optimization": {
+   "name": "оптимизация",
+   "tree": ["Parameters", "Design of Experiments", "Response Surface", "Optimization"],
+   "support": "Design of Experiments",
+   "loads": ["Optimization"],
+   "field": "Pareto Front",
+   "fields": [
+    {"id": "samples", "label": "Number of Samples", "type": "number", "value": "50", "expect": "", "hint": "Число точек DOE. Для пяти параметров меньше 30 точек даёт негодную поверхность отклика."},
+    {"id": "objective", "label": "Objective", "type": "select", "options": ["Minimize Mass", "Minimize Stress", "Maximize Stiffness"], "value": "Minimize Mass", "expect": "Minimize Mass", "hint": "Цель выбирается одна; остальные ограничения задаются как constraints."},
+    {"id": "limit", "label": "Stress Limit", "type": "number", "value": "180", "unit": "МПа", "expect": "", "hint": "Ограничение по напряжению превращает минимизацию массы в условную задачу."}
+   ],
+   "table": {
+    "title": "Tabular Data · Candidate Points",
+    "cols": ["Точка", "Масса, кг", "σ, МПа"],
+    "rows": [["1", "2,41", "176"], ["2", "2,44", "168"], ["3", "2,52", "151"]]
+   },
+   "chart": {
+    "title": "Фронт Парето",
+    "x": "Масса, кг",
+    "y": "Напряжение, МПа",
+    "points": [[2.41, 176], [2.44, 168], [2.52, 151], [2.61, 139]]
+   }
+  },
+  "mesh": {
+   "name": "сетка и данные",
+   "tree": ["Mesh", "Named Selections", "External Data"],
+   "support": "Named Selections",
+   "loads": ["External Data"],
+   "field": "Mesh Metric",
+   "fields": [
+    {"id": "size", "label": "Element Size", "type": "number", "value": "4", "unit": "мм", "expect": "", "hint": "Глобальный размер элемента; локальные сгущения задаются отдельно."},
+    {"id": "metric", "label": "Mesh Metric", "type": "select", "options": ["Skewness", "Orthogonal Quality", "Jacobian Ratio"], "value": "Skewness", "expect": "Skewness", "hint": "Skewness больше 0,95 — плохой элемент; Orthogonal Quality ниже 0,1 — тоже."},
+    {"id": "method", "label": "Method", "type": "select", "options": ["Tetrahedrons", "Hex Dominant", "Sweep"], "value": "Tetrahedrons", "expect": "Tetrahedrons", "hint": "Sweep даёт гексаэдры на протяжённых телах и точнее по напряжению."}
+   ],
+   "table": {
+    "title": "Tabular Data · Mesh Statistics",
+    "cols": ["Показатель", "Значение"],
+    "rows": [["Узлы", "184 220"], ["Элементы", "96 431"], ["Skewness max", "0,87"]]
+   },
+   "chart": {
+    "title": "Сходимость по размеру элемента",
+    "x": "Размер, мм", "y": "σmax, МПа",
+    "points": [[8, 148], [6, 158], [4, 171], [2.5, 174]]
+   }
+  },
+  "apdl": {
+   "name": "APDL",
+   "tree": ["Preprocessor", "Solution", "General Postproc"],
+   "support": "D, ALL, ALL",
+   "loads": ["F, NODE, FY"],
+   "field": "SEQV",
+   "fields": [
+    {"id": "et", "label": "ET", "type": "readonly", "value": "SOLID186", "expect": "", "hint": "Тип элемента задаётся до сетки: SOLID186 — квадратичный тетраэдр/гексаэдр."},
+    {"id": "ex", "label": "EX", "type": "number", "value": "2e11", "unit": "Па", "expect": "", "hint": "Модуль упругости в Па; 2e11 = 200 ГПа для стали."},
+    {"id": "force", "label": "FY", "type": "number", "value": "-100", "unit": "Н", "expect": "", "hint": "Сила в узле; знак минус — вниз по оси Y."}
+   ],
+   "table": {
+    "title": "Tabular Data · Command Log",
+    "cols": ["Команда", "Аргумент"],
+    "rows": [["ET,1", "SOLID186"], ["EX,1", "2e11"], ["D,ALL,ALL", "0"]]
+   },
+   "chart": {
+    "title": "SEQV по пути",
+    "x": "Путь, мм", "y": "SEQV, МПа",
+    "points": [[0, 120], [50, 166], [100, 171], [150, 132]]
+   }
+  }
+ },
+ "modules": {
+  "coupled-field": "structural",
+  "structural-optimization": "structural",
+  "shape-optimization": "structural",
+  "random-vibration": "structural",
+  "response-spectrum": "structural",
+  "eigenvalue-buckling": "structural",
+  "substructure": "structural",
+  "aqwa-response": "structural",
+  "steady-state-thermal": "thermal",
+  "transient-thermal": "thermal",
+  "thermal-electric": "thermal",
+  "electric": "thermal",
+  "injection-molding": "thermal",
+  "modal": "modal",
+  "acoustics": "modal",
+  "acoustics-systems": "modal",
+  "aqwa": "modal",
+  "explicit-dynamics": "explicit",
+  "rigid-dynamics": "explicit",
+  "motion": "explicit",
+  "additive": "explicit",
+  "aqwa-diffraction": "hydro",
+  "magnetostatic": "em",
+  "optimization": "optimization",
+  "optislang": "optimization",
+  "meshing": "mesh",
+  "external-data": "mesh",
+  "mechanical-apdl": "apdl"
+ }
+}

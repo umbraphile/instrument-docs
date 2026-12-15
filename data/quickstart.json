@@ -1,0 +1,158 @@
+{
+ "ansys": {
+  "title": "Первый расчёт в ANSYS",
+  "lead": "Порядок от пустого проекта до картинки с напряжениями. Каждый шаг — ячейка схемы проекта.",
+  "steps": [
+   {
+    "t": "Запустить Workbench",
+    "d": "Ярлык Workbench 2024 R1. Слева Toolbox со списком систем, справа пустая схема проекта.",
+    "i": "ansys/icon_NewStaticStructural_48x48.png"
+   },
+   {
+    "t": "Добавить систему",
+    "d": "Перетащить Static Structural из Toolbox в схему. Появятся ячейки Engineering Data, Geometry, Model, Setup, Solution, Results.",
+    "i": "ansys/icon_NewStaticStructural_48x48.png"
+   },
+   {
+    "t": "Задать материал",
+    "d": "Двойной щелчок по Engineering Data. Для стали проверить E = 200 ГПа, ν = 0.3, предел текучести. Свои материалы вводятся вручную.",
+    "i": "ansys/icon_display_style_material_48x48.png"
+   },
+   {
+    "t": "Импортировать геометрию",
+    "d": "Geometry: правый щелчок, Import Geometry, файл STEP. Единицы проверить до импорта: ANSYS не пересчитывает мм в м.",
+    "i": "ansys/icon_add_geometry_48x48.png"
+   },
+   {
+    "t": "Построить сетку",
+    "d": "Model: правый щелчок по Mesh, Generate Mesh. Для первой оценки хватает размера по умолчанию; на галтели добавить Sizing 1–2 мм.",
+    "i": "ansys/icon_cs_mesh_48x48_3.png"
+   },
+   {
+    "t": "Закрепить и нагрузить",
+    "d": "Static Structural: Insert, Fixed Support на одну грань, Force или Pressure на другую. Направление задаётся вектором.",
+    "i": "ansys/icon_environment_external_force_48x48.png"
+   },
+   {
+    "t": "Решить",
+    "d": "Solution: правый щелчок, Solve. Смотреть на сходимость и на предупреждения: контакт по умолчанию bonded, не скользит.",
+    "i": "ansys/icon_analysis_48x48.png"
+   },
+   {
+    "t": "Прочитать результат",
+    "d": "Solution, Insert, Equivalent Stress и Total Deformation. Сравнить максимум с пределом текучести: отношение и есть запас.",
+    "i": "ansys/icon_results_48x48.png"
+   }
+  ],
+  "pitfalls": [
+   "Единицы: смешение мм и м даёт напряжение в 1000 раз меньше.",
+   "Контакт bonded по умолчанию склеивает детали; для подвижного узла задать frictional или frictionless.",
+   "Решение на грубой сетке занижает концентраторы; сгущение обязательно там, где ожидается максимум.",
+   "Лицензия: если токен занят, Solve встаёт в очередь без сообщения."
+  ]
+ },
+ "kicad": {
+  "title": "Первая плата в KiCad",
+  "lead": "От пустого проекта до файлов для завода. Схема и плата связаны netlist.",
+  "steps": [
+   {
+    "t": "Создать проект",
+    "d": "KiCad, File, New Project. Проект — это папка с .kicad_pro, .kicad_sch и .kicad_pcb.",
+    "i": "kicad/add_component_48.png"
+   },
+   {
+    "t": "Нарисовать схему",
+    "d": "Eeschema: клавиша A — добавить символ, W — провод, P — питание. Номиналы и обозначения задаются двойным щелчком.",
+    "i": "kicad/add_component_48.png"
+   },
+   {
+    "t": "Проверить ERC",
+    "d": "Inspect, Electrical Rules Checker. Неподключённые выводы и конфликты выходов исправляются до перехода на плату.",
+    "i": "kicad/erc_48.png"
+   },
+   {
+    "t": "Назначить посадочные места",
+    "d": "Tools, Assign Footprints. Каждому символу — корпус: 0402, SOIC-8, разъём. Без footprint плата не соберётся.",
+    "i": "kicad/module_48.png"
+   },
+   {
+    "t": "Перенести в плату",
+    "d": "Update PCB from Schematic. На плате появятся рамка связей и все компоненты.",
+    "i": "kicad/export_to_pcbnew_48.png"
+   },
+   {
+    "t": "Развести",
+    "d": "Pcbnew: X — трассировка, V — переходное отверстие. Ширина питания от тока: 1 А при 35 мкм меди — около 0.5 мм с запасом.",
+    "i": "kicad/add_tracks_48.png"
+   },
+   {
+    "t": "Проверить DRC",
+    "d": "Inspect, Design Rules Checker. Зазоры и ширины сверяются с board setup; нарушения исправляются до выпуска.",
+    "i": "kicad/drc_48.png"
+   },
+   {
+    "t": "Выпустить файлы",
+    "d": "File, Fabrication Outputs: Gerber и drill. Для 3D и механики — Export STEP из pcbnew.",
+    "i": "kicad/plot_48.png"
+   }
+  ],
+  "pitfalls": [
+   "Правка связей прямо на плате теряется при следующем Update PCB.",
+   "DRC не проверяет импеданс 50 Ом: для ВЧ нужны правила и расчёт ширины.",
+   "Полигон земли без тепловых зазоров мешает пайке.",
+   "Gerber без drill-файла не принимают на производстве."
+  ]
+ },
+ "knime": {
+  "title": "Первый поток в KNIME",
+  "lead": "От таблицы Excel до графика. Поток повторяется кнопкой, без переписывания кода.",
+  "steps": [
+   {
+    "t": "Открыть workspace",
+    "d": "При первом запуске выбрать папку workspace. Workflow хранятся в ней папками, переносятся копированием.",
+    "i": "knime/org_knime_ext_poi_node_readsheets_xlssheetreader_png.png"
+   },
+   {
+    "t": "Создать workflow",
+    "d": "File, New, New KNIME Workflow. Имя латиницей без пробелов удобнее для экспорта.",
+    "i": "knime/org_knime_base_node_preproc_pivot_pivot_png.png"
+   },
+   {
+    "t": "Найти узлы",
+    "d": "Поиск в панели узлов по названию: Excel Reader, Missing Value, Joiner. Узел перетаскивается на холст.",
+    "i": "knime/org_knime_base_node_preproc_join_joiner_png.png"
+   },
+   {
+    "t": "Соединить порты",
+    "d": "Выход одного узла соединяется со входом другого. Красный значок после запуска означает ошибку конфигурации или данных.",
+    "i": "knime/org_knime_base_node_preproc_missingval_missing_png.png"
+   },
+   {
+    "t": "Настроить узел",
+    "d": "Двойной щелчок: выбор файла, колонок, типа операции. Предпросмотр показывает первые строки до запуска.",
+    "i": "knime/org_knime_base_node_preproc_joiner_joiner_neu_png.png"
+   },
+   {
+    "t": "Запустить",
+    "d": "Выполнить все узлы (Ctrl+F7). Узлы подсвечиваются по мере выполнения, внизу время и число строк.",
+    "i": "knime/org_knime_base_node_mine_scorer_scorer_png.png"
+   },
+   {
+    "t": "Добавить модель",
+    "d": "Decision Tree Learner и Predictor: обучение на части строк, проверка на остальных через Partitioning.",
+    "i": "knime/org_knime_base_node_mine_decisiontree2_learner_dectree_png.png"
+   },
+   {
+    "t": "Сохранить и передать",
+    "d": "Workflow сохраняется автоматически; экспорт — .knwf. На KNIME Hub публикуется правым щелчком.",
+    "i": "knime/org_knime_ext_poi_node_read2_xlswriter_png.png"
+   }
+  ],
+  "pitfalls": [
+   "Путь к файлу в узле абсолютный: при переносе на другую машину чтение сломается.",
+   "Joiner без проверки дублей ключа размножает строки.",
+   "Модель обучать и проверять на одних данных бессмысленно: нужен Partitioning.",
+   "Расширения ставятся под версию KNIME; после обновления проверить совместимость."
+  ]
+ }
+}

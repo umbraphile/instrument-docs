@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" id="diag-steady-state-thermal" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Тепловой путь кристалл — корпус — радиатор — воздух: 8 Вт, 5,5 К/Вт, Tj = 69 °C">
+<title>Тепловой путь: кристалл → корпус → радиатор → воздух</title>
+<defs>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#ffa657"/></marker>
+<marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#5cd0e0"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#0f1319"/></marker>
+</defs>
+<text x="16" y="22" font-size="15" fill="#e6edf3" font-weight="600">Тепловой путь: кристалл → корпус → радиатор → воздух</text>
+<path d="M110 40 C140 35 170 45 200 40 S260 35 290 40 S350 45 380 40 S440 35 470 40 S530 45 560 40 L598 40" fill="none" stroke="#5cd0e0" stroke-width="1.3" opacity="0.75" marker-end="url(#ai)"/>
+<text x="16" y="44" font-size="12" fill="#5cd0e0">воздух, 25 °C</text>
+<rect x="128" y="62" width="7" height="50" fill="#9aa7b4" fill-opacity="0.55" stroke="#e6edf3" stroke-opacity="0.35"/><line x1="131.5" y1="60" x2="131.5" y2="52" stroke="#ffa657" stroke-width="1.4" marker-end="url(#ao)"/><rect x="156" y="62" width="7" height="50" fill="#9aa7b4" fill-opacity="0.55" stroke="#e6edf3" stroke-opacity="0.35"/><line x1="159.5" y1="60" x2="159.5" y2="52" stroke="#ffa657" stroke-width="1.4" marker-end="url(#ao)"/><rect x="184" y="62" width="7" height="50" fill="#9aa7b4" fill-opacity="0.55" stroke="#e6edf3" stroke-opacity="0.35"/><line x1="187.5" y1="60" x2="187.5" y2="52" stroke="#ffa657" stroke-width="1.4" marker-end="url(#ao)"/><rect x="212" y="62" width="7" height="50" fill="#9aa7b4" fill-opacity="0.55" stroke="#e6edf3" stroke-opacity="0.35"/><line x1="215.5" y1="60" x2="215.5" y2="52" stroke="#ffa657" stroke-width="1.4" marker-end="url(#ao)"/><rect x="240" y="62" width="7" height="50" fill="#9aa7b4" fill-opacity="0.55" stroke="#e6edf3" stroke-opacity="0.35"/><line x1="243.5" y1="60" x2="243.5" y2="52" stroke="#ffa657" stroke-width="1.4" marker-end="url(#ao)"/><rect x="268" y="62" width="7" height="50" fill="#9aa7b4" fill-opacity="0.55" stroke="#e6edf3" stroke-opacity="0.35"/><line x1="271.5" y1="60" x2="271.5" y2="52" stroke="#ffa657" stroke-width="1.4" marker-end="url(#ao)"/><rect x="296" y="62" width="7" height="50" fill="#9aa7b4" fill-opacity="0.55" stroke="#e6edf3" stroke-opacity="0.35"/><line x1="299.5" y1="60" x2="299.5" y2="52" stroke="#ffa657" stroke-width="1.4" marker-end="url(#ao)"/><rect x="324" y="62" width="7" height="50" fill="#9aa7b4" fill-opacity="0.55" stroke="#e6edf3" stroke-opacity="0.35"/><line x1="327.5" y1="60" x2="327.5" y2="52" stroke="#ffa657" stroke-width="1.4" marker-end="url(#ao)"/>
+<rect x="120" y="112" width="220" height="18" fill="#9aa7b4" fill-opacity="0.55" stroke="#e6edf3" stroke-opacity="0.4"/>
+<rect x="170" y="130" width="80" height="30" fill="#3b4756" stroke="#e6edf3" stroke-opacity="0.5"/>
+<rect x="186" y="136" width="48" height="18" fill="#ffa657" fill-opacity="0.8" stroke="#e6edf3" stroke-opacity="0.5"/>
+<line x1="210" y1="155" x2="210" y2="135" stroke="#0f1319" stroke-width="2.6" marker-end="url(#ak)"/>
+<text x="210" y="180" font-size="11" fill="#9aa7b4" text-anchor="middle">кристалл</text>
+<text x="258" y="152" font-size="12" fill="#ffa657" font-weight="600">P = 8 Вт</text>
+<rect x="372" y="62" width="328" height="106" rx="8" fill="#79c0ff" fill-opacity="0.05" stroke="#9aa7b4" stroke-opacity="0.35"/>
+<text x="386" y="86" font-size="12" fill="#e6edf3">P = 8 Вт;  Tвозд = 25 °C</text>
+<text x="386" y="106" font-size="12" fill="#e6edf3">RΣ = 0,8 + 1,2 + 3,5 = 5,5 К/Вт</text>
+<text x="386" y="126" font-size="12" fill="#5cd0e0">ΔT = P·RΣ = 8 × 5,5 = 44 °C</text>
+<text x="386" y="150" font-size="14" fill="#ffa657" font-weight="600">Tj = 25 + 44 = 69 °C</text>
+<line x1="88" y1="245" x2="606" y2="245" stroke="#9aa7b4" stroke-width="1.4"/>
+<circle cx="88" cy="245" r="3.5" fill="#ffa657"/>
+<circle cx="606" cy="245" r="3.5" fill="#5cd0e0"/>
+<rect x="95" y="231" width="100" height="28" fill="#0f1319" stroke="#e6edf3" stroke-width="1.2"/>
+<text x="145" y="250" font-size="13" fill="#ffa657" text-anchor="middle" font-weight="600">R1</text>
+<text x="145" y="222" font-size="11" fill="#e6edf3" text-anchor="middle">кристалл → корпус</text>
+<text x="145" y="278" font-size="12" fill="#5cd0e0" text-anchor="middle">0,8 К/Вт</text>
+<rect x="255" y="231" width="100" height="28" fill="#0f1319" stroke="#e6edf3" stroke-width="1.2"/>
+<text x="305" y="250" font-size="13" fill="#ffa657" text-anchor="middle" font-weight="600">R2</text>
+<text x="305" y="222" font-size="11" fill="#e6edf3" text-anchor="middle">корпус → радиатор</text>
+<text x="305" y="278" font-size="12" fill="#5cd0e0" text-anchor="middle">1,2 К/Вт</text>
+<rect x="415" y="231" width="100" height="28" fill="#0f1319" stroke="#e6edf3" stroke-width="1.2"/>
+<text x="465" y="250" font-size="13" fill="#ffa657" text-anchor="middle" font-weight="600">R3</text>
+<text x="465" y="222" font-size="11" fill="#e6edf3" text-anchor="middle">радиатор → воздух</text>
+<text x="465" y="278" font-size="12" fill="#5cd0e0" text-anchor="middle">3,5 К/Вт</text>
+<text x="16" y="238" font-size="12" fill="#ffa657" font-weight="600">Tj</text>
+<text x="16" y="258" font-size="11" fill="#e6edf3">69 °C</text>
+<text x="614" y="238" font-size="12" fill="#5cd0e0">воздух</text>
+<text x="614" y="258" font-size="11" fill="#e6edf3">25 °C</text>
+<text x="88" y="302" font-size="11" fill="#9aa7b4">RΣ = 0,8 + 1,2 + 3,5 = 5,5 К/Вт;  P = 8 Вт</text>
+<text x="88" y="320" font-size="11" fill="#e6edf3">P·RΣ = 8 × 5,5 = 44 °C → Tj = 25 + 44 = 69 °C</text>
+</svg>

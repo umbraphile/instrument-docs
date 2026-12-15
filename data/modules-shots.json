@@ -1,0 +1,157 @@
+{
+  "ansys/workbench": [
+    {
+      "file": "ansys_workbench_xcarat.png",
+      "title": "Workbench: схема проекта с плагином XCARAT",
+      "note": "Окно Workbench: Toolbox, системы A–D, панель плагина.",
+      "author": "FEMopt Studios",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:XCARAT_Ansys_Plugin.png",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "ansys/engineering-data": [
+    {
+      "file": "ansys_engineering_data.png",
+      "title": "Engineering Data: свойства Structural Steel",
+      "note": "Таблица материалов: плотность, упругость, прочность, S-N кривая.",
+      "author": "Xyz00030280",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ansys_sample_Print_Screen_Structural_Steel_Properties.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "ansys/spaceclaim": [
+    {
+      "file": "ansys_spaceclaim_ui.png",
+      "title": "SpaceClaim: сборка корпуса телефона",
+      "note": "Лента Display, дерево Structure, Layers. Кадр 431×231, fair use.",
+      "author": "SpaceClaim Corporation",
+      "license": "fair use (скриншот производителя)",
+      "source": "https://en.wikipedia.org/wiki/File:SpaceClaim-Screenshot.png"
+    }
+  ],
+  "ansys/designmodeler": [
+    {
+      "file": "ansys_designmodeler_ui.png",
+      "title": "DesignModeler: импорт STEP в систему Mesh",
+      "note": "Дерево Import1, Details View, 7 тел, статус Ready.",
+      "author": "REC618",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:15InitialCAD.png"
+    }
+  ],
+  "ansys/static-structural": [
+    {
+      "file": "ansys_mechanical_ui.jpg",
+      "title": "Mechanical: система Static Structural (B: Static Structural)",
+      "note": "Лента File/Home/Model/Display/Selection…, Outline до Solution Information, Details of \"Model (B4)\", статус Ready · No Messages · No Selection · Metric (m, kg, N, s, V, A). Рисунок 2.1 из Mechanical User's Guide (2026 R1).",
+      "author": "ANSYS, Inc. (рисунок справки)",
+      "license": "fair use (скриншот производителя, справка ANSYS)",
+      "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/pdf/ANSYS_Mechanical_Users_Guide.pdf"
+    }
+  ],
+  "ansys/meshing": [
+    {
+      "file": "ansys_meshing_ui.jpg",
+      "title": "Сетка: контекст Mesh в Ansys Mechanical Enterprise",
+      "note": "Лента с вкладкой Mesh (Mesh Workflow, Feature Detection, Method, Sizing, Inflation, Mesh Edit), дерево до Mesh → Automatic Method, Details of \"Automatic Method\" (6 Bodies), шкала 0…90 мм, статус Ready · 1 Message. Рисунок 3 из Meshing User's Guide (2026 R1).",
+      "author": "ANSYS, Inc. (рисунок справки)",
+      "license": "fair use (скриншот производителя, справка ANSYS)",
+      "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/pdf/ANSYS_Meshing_Users_Guide.pdf"
+    }
+  ],
+  "ansys/optislang": [
+    {
+      "file": "ansys_optislang_ui.png",
+      "title": "optiSLang 4: схема workflow оптимизации",
+      "note": "Узлы Sensitivity, MOP, NLPQL, ARSM; панели Modules и Wizards.",
+      "author": "Dynardo GmbH",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:OptiSLangScreenShot.png",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "ansys/fluent": [
+    {
+      "file": "fluent_pump.webp",
+      "title": "CFD-Post: давление и линии тока в насосе",
+      "note": "Два вида результата Fluent: поле давления и линии тока.",
+      "author": "cfd.ninja",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ansys_Fluent.webp",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "file": "ansys_fluent_launcher.png",
+      "title": "Fluent Launcher: запуск решателя",
+      "note": "Диалог старта: 3D, Parallel (Local Machine), 4 процесса.",
+      "author": "REC618",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:24Fluent.png"
+    }
+  ],
+  "kicad/eeschema": [
+    {
+      "file": "KiCad_V6_SCH.png",
+      "title": "Eeschema: схема платы Glasgow",
+      "note": "Символы, цепи, рамка листа. Версия 6, раскладка как в 9.",
+      "author": "Jon Neal",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:KiCad_V6_SCH.png",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "kicad/pcbnew": [
+    {
+      "file": "KiCad_V6_PCB.png",
+      "title": "Pcbnew: разводка платы Glasgow",
+      "note": "Слои, дорожки, посадочные места. Версия 6.",
+      "author": "Jon Neal",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:KiCad_V6_PCB.png",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "kicad/fpeditor": [
+    {
+      "file": "kicad_fpeditor_ui.png",
+      "title": "Footprint Editor: посадочное место кнопки RESET",
+      "note": "Сетка 0.05 мм, Layer Manager, окно 3D-просмотра. KiCad 5.",
+      "author": "Mrkindustries",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kicad_Footprint_Editor.png",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "kicad/symeditor": [
+    {
+      "file": "kicad_symeditor_ui.png",
+      "title": "Symbol Editor: символ LM2904",
+      "note": "Библиотека Amplifier_Operational, панель Properties. KiCad 9.",
+      "author": "KiCad Documentation Team",
+      "license": "документация производителя",
+      "source": "https://docs.kicad.org/9.0/en/eeschema/eeschema.html"
+    }
+  ],
+  "knime/workbench": [
+    {
+      "file": "Knime_5.2_GUI.png",
+      "title": "KNIME 5.2: холст workflow",
+      "note": "Узлы на холсте, панель описания, интерфейс 5.x.",
+      "author": "KNIME AG (автор не указан)",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Knime_5.2_GUI.png",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "file": "knime5_node_repository.png",
+      "title": "KNIME 5.x: панель Node Repository",
+      "note": "Поиск, теги, карточки узлов — панель репозитория узлов (видна только панель).",
+      "author": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Knime_node_repository.png",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ]
+}

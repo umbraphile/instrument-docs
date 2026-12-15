@@ -1,0 +1,478 @@
+{
+ "app": "designmodeler",
+ "title": "Кронштейн опоры: стенка 4 мм выходит параметром P",
+ "task": "Кронштейн из стали: плита 80×60 мм, высота 40 мм, стенка 4 мм, остальное — полость. Нужно дерево операций внутри Workbench, где толщина стенки помечена параметром P и меняется в диапазоне 3–6 мм, а на выходе одно тело.",
+ "note": "DesignModeler строит геометрию внутри Workbench и хранит историю: операция ниже зависит от верхней, менять порядок нельзя. Параметр ставится галочкой P у размера в Details; без неё DesignXplorer размера не увидит. Стенка получается вычитанием внутреннего объёма, а не отдельной операцией.",
+ "tree": [
+  {
+   "id": "model",
+   "name": "DM: кронштейн опоры",
+   "open": true,
+   "children": [
+    {
+     "id": "planes",
+     "name": "Planes",
+     "open": true,
+     "children": [
+      {
+       "id": "xy",
+       "name": "XYPlane"
+      }
+     ]
+    },
+    {
+     "id": "sketch1",
+     "name": "Sketch1 (XYPlane)"
+    },
+    {
+     "id": "extrude1",
+     "name": "Extrude1 (плита)"
+    },
+    {
+     "id": "sketch2",
+     "name": "Sketch2 (верхняя грань)"
+    },
+    {
+     "id": "extrude2",
+     "name": "Extrude2 (полость)"
+    },
+    {
+     "id": "body",
+     "name": "1 Part, 1 Body",
+     "open": true,
+     "children": [
+      {
+       "id": "solid",
+       "name": "Solid"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "sketch1": {
+   "title": "Sketch1: Details",
+   "node": "sketch1",
+   "fields": [
+    {
+     "id": "plane",
+     "label": "Plane",
+     "type": "readonly",
+     "value": "XYPlane",
+     "expect": "XYPlane",
+     "hint": "Эскиз лежит на XYPlane. Смена плоскости после построения переворачивает выдавливание."
+    },
+    {
+     "id": "width",
+     "label": "Width",
+     "type": "number",
+     "unit": "mm",
+     "value": "80",
+     "expect": "80",
+     "hint": "Ширина плиты по чертежу. Размер ставится инструментом Dimension и виден в Details."
+    },
+    {
+     "id": "height",
+     "label": "Height",
+     "type": "number",
+     "unit": "mm",
+     "value": "60",
+     "expect": "60",
+     "hint": "Глубина плиты. Вместе с шириной даёт контур 80×60 мм."
+    }
+   ]
+  },
+  "extrude1": {
+   "title": "Extrude1: Details",
+   "node": "extrude1",
+   "fields": [
+    {
+     "id": "depth",
+     "label": "Depth",
+     "type": "number",
+     "unit": "mm",
+     "value": "40",
+     "expect": "40",
+     "hint": "Высота кронштейна от плиты. Задаётся в Details и фиксируется кнопкой Generate."
+    },
+    {
+     "id": "operation",
+     "label": "Operation",
+     "type": "select",
+     "options": [
+      "Add Material",
+      "Cut Material",
+      "Slice Material"
+     ],
+     "value": "Add Material",
+     "expect": "Add Material",
+     "hint": "Первый Extrude только добавляет материал: тело ещё не существует."
+    },
+    {
+     "id": "bodies",
+     "label": "Bodies",
+     "type": "readonly",
+     "value": "1",
+     "expect": "1",
+     "hint": "Один solid на выходе. Два означают, что контур разомкнут и эскиз дал две области."
+    }
+   ]
+  },
+  "sketch2": {
+   "title": "Sketch2: Details",
+   "node": "sketch2",
+   "fields": [
+    {
+     "id": "plane",
+     "label": "Plane",
+     "type": "readonly",
+     "value": "Верхняя грань",
+     "expect": "Верхняя грань",
+     "hint": "Эскиз полости строится на верхней грани, а не на XYPlane: иначе вырез пойдёт с другой стороны."
+    },
+    {
+     "id": "diameter",
+     "label": "Diameter",
+     "type": "number",
+     "unit": "mm",
+     "value": "72",
+     "expect": "72",
+     "hint": "72 = 80 − 2·4: по 4 мм стенки с каждой стороны. Радиус скругления угла 6 мм."
+    }
+   ]
+  },
+  "extrude2": {
+   "title": "Extrude2: Details",
+   "node": "extrude2",
+   "fields": [
+    {
+     "id": "depth",
+     "label": "Depth",
+     "type": "number",
+     "unit": "mm",
+     "value": "40",
+     "expect": "36",
+     "hint": "36 = 40 − 4: вырез не доходит до низа на толщину стенки. При 40 полость режет насквозь."
+    },
+    {
+     "id": "operation",
+     "label": "Operation",
+     "type": "select",
+     "options": [
+      "Add Material",
+      "Cut Material",
+      "Slice Material"
+     ],
+     "value": "Add Material",
+     "expect": "Cut Material",
+     "hint": "Cut Material вычитает объём эскиза из тела плиты."
+    },
+    {
+     "id": "parameter",
+     "label": "P (параметр)",
+     "type": "select",
+     "options": [
+      "No",
+      "Yes"
+     ],
+     "value": "No",
+     "expect": "Yes",
+     "hint": "Галочка P у размера делает его параметром. Только такие размеры видны в DesignXplorer и Parameter Set."
+    }
+   ]
+  },
+  "section": {
+   "title": "Section Plane: Details",
+   "node": "body",
+   "fields": [
+    {
+     "id": "plane",
+     "label": "Plane",
+     "type": "select",
+     "options": [
+      "XY",
+      "ZX",
+      "YZ"
+     ],
+     "value": "ZX",
+     "expect": "ZX",
+     "hint": "Секущая плоскость поперёк плиты показывает сечение стенки."
+    },
+    {
+     "id": "offset",
+     "label": "Offset",
+     "type": "number",
+     "unit": "mm",
+     "value": "0",
+     "expect": "20",
+     "hint": "20 мм от низа — середина высоты, где стенка не искажена галтелью."
+    },
+    {
+     "id": "wall",
+     "label": "Толщина стенки по сечению",
+     "type": "readonly",
+     "unit": "mm",
+     "value": "4.0",
+     "expect": "4.0",
+     "hint": "Измеренная толщина. 4,0 ± 0,1 мм — признак, что вырез и параметр заданы верно."
+    }
+   ]
+  },
+  "body": {
+   "title": "Body: Details",
+   "node": "body",
+   "fields": [
+    {
+     "id": "solids",
+     "label": "Solids",
+     "type": "readonly",
+     "value": "1",
+     "expect": "1",
+     "hint": "Одно тело. Два solid означают щель между плитой и стенкой, сетка на стыке не сшивается."
+    },
+    {
+     "id": "volume",
+     "label": "Volume",
+     "type": "readonly",
+     "unit": "mm³",
+     "value": "184320",
+     "expect": "184320",
+     "hint": "Объём плиты минус полость. Контрольная величина: при 40 мм выреза объём падает до нуля."
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "Toolbars",
+   "group": "Active Plane",
+   "control": "XYPlane",
+   "panel": "",
+   "field": "",
+   "node": "xy",
+   "action": "Нажать XYPlane в группе Active Plane на вкладке Toolbars. Плоскость подсветится в графическом окне.",
+   "value": "XYPlane",
+   "expect": "XYPlane активна, в дереве она выделена, вид сверху вдоль оси Z.",
+   "error": "Активна ZXPlane: эскиз ляжет в вертикальной плоскости, выдавливание пойдёт вбок и плита встанет на ребро."
+  },
+  {
+   "n": 2,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "sketch1",
+   "field": "plane",
+   "node": "sketch1",
+   "action": "Создать новый эскиз на активной плоскости и проверить в Details, что Plane = XYPlane.",
+   "value": "XYPlane",
+   "expect": "В дереве появился Sketch1, режим рисования включён, плоскость XYPlane.",
+   "error": "Эскиз создан на импортированной грани: при перестроении дерева он теряет привязку."
+  },
+  {
+   "n": 3,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "sketch1",
+   "field": "width",
+   "node": "sketch1",
+   "action": "Нарисовать прямоугольник и поставить размеры: Width 80, Height 60 инструментом Dimension.",
+   "value": "80 × 60",
+   "expect": "Контур замкнут, в Details два размера 80 и 60 мм, линий без размера нет.",
+   "error": "Контур не замкнут или размеры не совпадают с чертежом: Extrude даст две области или тело другого размера."
+  },
+  {
+   "n": 4,
+   "tab": "Toolbars",
+   "group": "Feature",
+   "control": "Extrude",
+   "panel": "extrude1",
+   "field": "depth",
+   "node": "extrude1",
+   "action": "Нажать Extrude в группе Feature, выбрать Sketch1, задать Depth 40 мм и нажать Generate.",
+   "value": "40 мм",
+   "expect": "В дереве появился Extrude1, в окне плита высотой 40 мм, Details показывает Depth 40.",
+   "error": "Глубина 4 мм вместо 40: перепутаны толщина стенки и высота, кронштейн получается плоским."
+  },
+  {
+   "n": 5,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "extrude1",
+   "field": "operation",
+   "node": "extrude1",
+   "action": "Проверить Operation = Add Material и число тел после Generate.",
+   "value": "Add Material",
+   "expect": "Операция Add Material, одно тело, объём 80·60·40 = 192000 мм³.",
+   "error": "Cut Material на первом Extrude: тела нет, вычитать не из чего, Generate выдаёт ошибку."
+  },
+  {
+   "n": 6,
+   "tab": "Toolbars",
+   "group": "Selection",
+   "control": "Select Face",
+   "panel": "",
+   "field": "",
+   "node": "extrude1",
+   "action": "Нажать Select Face в группе Selection и выбрать верхнюю грань плиты.",
+   "value": "",
+   "expect": "Грань подсвечена, в строке состояния указан её номер и площадь 80×60.",
+   "error": "Выбрана боковая грань: эскиз полости ляжет на боковину, вырез пойдёт поперёк кронштейна."
+  },
+  {
+   "n": 7,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "sketch2",
+   "field": "plane",
+   "node": "sketch2",
+   "action": "Создать Sketch2 на выбранной грани и проверить привязку плоскости в Details.",
+   "value": "Верхняя грань",
+   "expect": "Sketch2 лежит на верхней грани, в Details Plane — верхняя грань.",
+   "error": "Sketch2 снова на XYPlane: вырез пойдёт от основания и стенка останется только сверху."
+  },
+  {
+   "n": 8,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "sketch2",
+   "field": "diameter",
+   "node": "sketch2",
+   "action": "Нарисовать контур полости со скруглением R6 и поставить размер 72 мм по ширине.",
+   "value": "72 мм",
+   "expect": "Контур полости замкнут внутри контура 80×60, зазор до края 4 мм по всем сторонам.",
+   "error": "Размер 72 вписан как радиус: контур выходит за габарит плиты, Cut Material режет наружную стенку."
+  },
+  {
+   "n": 9,
+   "tab": "Toolbars",
+   "group": "Feature",
+   "control": "Extrude",
+   "panel": "extrude2",
+   "field": "depth",
+   "node": "extrude2",
+   "action": "Нажать Extrude, выбрать Sketch2, задать Depth 36 мм и Operation Cut Material, нажать Generate.",
+   "value": "36 мм",
+   "expect": "В дереве Extrude2, в окне полость с дном на 4 мм выше низа плиты.",
+   "error": "Depth 40: полость режет насквозь, нижней стенки нет, тело превращается в трубу."
+  },
+  {
+   "n": 10,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "extrude2",
+   "field": "operation",
+   "node": "extrude2",
+   "action": "Проверить в Details, что Operation = Cut Material, а не Add Material.",
+   "value": "Cut Material",
+   "expect": "Полость вычтена из плиты, в графике видно дно полости.",
+   "error": "Add Material: внутри плиты вырос второй объём, тела пересекаются, в Workbench 2 solids."
+  },
+  {
+   "n": 11,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "extrude2",
+   "field": "parameter",
+   "node": "extrude2",
+   "action": "Поставить галочку P у размера 36 мм и убедиться, что размер помечен знаком P.",
+   "value": "P = Yes",
+   "expect": "Размер 36 мм помечен P, в дереве у операции значок параметра.",
+   "error": "Галочка не стоит: в Parameter Set размера нет, DesignXplorer не может менять толщину стенки."
+  },
+  {
+   "n": 12,
+   "tab": "Toolbars",
+   "group": "Display",
+   "control": "Shaded Exterior and Edges",
+   "panel": "",
+   "field": "",
+   "node": "body",
+   "action": "Нажать Shaded Exterior and Edges в группе Display, чтобы видеть кромки и дно полости.",
+   "value": "",
+   "expect": "Тело закрашено, кромки видны, внутренние лишние рёбра не подсвечены.",
+   "error": "Wireframe: полость читается как набор проволок, глубину выреза на глаз не проверить."
+  },
+  {
+   "n": 13,
+   "tab": "Toolbars",
+   "group": "Graphics",
+   "control": "Section Planes",
+   "panel": "section",
+   "field": "offset",
+   "node": "body",
+   "action": "Нажать Section Planes, выбрать плоскость ZX и поставить смещение 20 мм.",
+   "value": "20 мм",
+   "expect": "В окне сечение по середине высоты: видны две стенки по 4 мм и дно.",
+   "error": "Секущая плоскость стоит на 0: сечение идёт по дну, толщина стенки не читается."
+  },
+  {
+   "n": 14,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "section",
+   "field": "wall",
+   "node": "body",
+   "action": "Измерить толщину стенки на сечении и сверить с 4 мм.",
+   "value": "4,0 мм",
+   "expect": "Толщина 4,0 ± 0,1 мм по обеим сторонам, дно 4 мм.",
+   "error": "Стенка 2 мм: размер полости 76 вместо 72, жёсткость занижена вдвое."
+  },
+  {
+   "n": 15,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "body",
+   "field": "solids",
+   "node": "body",
+   "action": "Проверить в Details тела число solid и объём, затем обновить ячейку Geometry в Workbench.",
+   "value": "1 solid",
+   "expect": "1 solid, объём 184320 мм³, у ячейки Geometry появляется Parameter Set.",
+   "error": "2 solids: между плитой и стенкой осталась щель, сетка на стыке не сшивается, расчёт даёт ложную податливость."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "В DesignXplorer нет размера толщины стенки, Parameter Set пуст.",
+   "cause": "У размера не поставлена галочка P: обычный размер в параметры не попадает.",
+   "fix": "Выделить Extrude2, в Details найти размер 36 мм, поставить P = Yes, обновить ячейку Geometry."
+  },
+  {
+   "symptom": "Модель получилась в 25 раз крупнее чертежа, габарит 2000 мм вместо 80.",
+   "cause": "Импорт пришёл в дюймах, а единицы Workbench — миллиметры.",
+   "fix": "В Workbench Units проверить mm, при импорте STEP задать единицы Millimeter и перестроить дерево."
+  },
+  {
+   "symptom": "В Details тела 2 solids, сетка на стыке плиты и стенки не сшивается.",
+   "cause": "Между операциями осталась щель: контур полости не совпал с контуром плиты.",
+   "fix": "Проверить размеры Sketch1 и Sketch2 (80 против 72 при стенке 4 мм), при необходимости Boolean Add и повторный Generate."
+  },
+  {
+   "symptom": "Полость режет кронштейн насквозь, нижней стенки нет.",
+   "cause": "Depth у Extrude2 равен 40 мм — глубине плиты, а не 36 мм.",
+   "fix": "В Details Extrude2 поставить Depth 36 и Generate: дно остаётся толщиной 4 мм."
+  },
+  {
+   "symptom": "После правки верхнего размера дерево не перестраивается, операция ниже помечена ошибкой.",
+   "cause": "Размер правили в нижней операции, а зависит она от верхней: порядок дерева нарушен.",
+   "fix": "Править размеры в операции, где они заданы; при смене порядка — перетащить операцию в дереве и сделать Generate."
+  }
+ ],
+ "result": "Толщина стенки 4,0 ± 0,1 мм параметром P у размера 36 мм, диапазон изменения 3–6 мм, одно тело (1 solid) объёмом 184320 мм³, в Parameter Set строка размера видна DesignXplorer. Проверка сечения на 20 мм подтверждает стенку 4 мм.",
+ "supports": [
+  "Fixed Support"
+ ],
+ "loads": [
+  "Force"
+ ],
+ "field": "Толщина стенки, мм"
+}

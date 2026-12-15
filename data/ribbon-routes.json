@@ -1,0 +1,2142 @@
+{
+ "ansys/static-structural": {
+  "steps": [
+   {
+    "tab": "Model",
+    "group": "Prepare",
+    "button": "Geometry",
+    "what": "геометрия: Import Geometry или связь с CAD, единицы и масштаб проверяешь здесь",
+    "then": "в дереве появляется строка Geometry, а под ней — тела модели"
+   },
+   {
+    "tab": "Mesh",
+    "group": "Controls",
+    "button": "Method",
+    "what": "сетка: Method = Hex Dominant или Tetrahedrons, затем сетка строится по всему телу",
+    "then": "под Mesh появляется запись Method, а после Generate — ячейка Mesh с числом элементов"
+   },
+   {
+    "tab": "Environment",
+    "group": "Structural",
+    "button": "Fixed",
+    "what": "закрепление: выбираешь грань, DofType по X/Y/Z; все три = жёсткая заделка",
+    "then": "в дереве появляется запись Fixed Support, а на грани — значок закрепления"
+   },
+   {
+    "tab": "Environment",
+    "group": "Structural",
+    "button": "Force",
+    "what": "нагружение: грань или торец, Magnitude в Н и Direction — Components по осям",
+    "then": "в дереве появляется запись Force, стрелки показывают направление"
+   },
+   {
+    "tab": "Home",
+    "group": "Solve",
+    "button": "Solve",
+    "what": "решение: Solve, ждёшь, пока в Solution Information пробежит прогресс",
+    "then": "под Solution появляются Solution, а внизу — предупреждения и время счёта"
+   },
+   {
+    "tab": "Solution",
+    "group": "Results",
+    "button": "Deformation",
+    "what": "результат: Total Deformation, при желании Stress и Strain",
+    "then": "в графическом окне — контур с легендой, в дереве — запись Total Deformation"
+   }
+  ],
+  "notes": [
+   "шаг «Solution / Results / Total Deformation» отвергнут: в раскладке кнопка называется Deformation, а Total — это уже тип результата в свойствах детали",
+   "шаг «Mesh / Controls / Hex Dominant» отвергнут: Hex Dominant — значение Method, отдельной кнопки в группе Controls нет"
+  ]
+ },
+ "ansys/modal": {
+  "steps": [
+   {
+    "tab": "Model",
+    "group": "Prepare",
+    "button": "Geometry",
+    "what": "геометрия и материалы: сюда же приходят плотность, E и коэффициент Пуассона из Engineering Data",
+    "then": "в дереве — Geometry с телами и назначенный материал"
+   },
+   {
+    "tab": "Mesh",
+    "group": "Controls",
+    "button": "Method",
+    "what": "сетка: для мод достаточно Tetrahedrons, но гуще — на интересующих формах",
+    "then": "под Mesh появляется Method, после Generate — посчитанная сетка"
+   },
+   {
+    "tab": "Environment",
+    "group": "Structural",
+    "button": "Fixed",
+    "what": "закрепление: DofType по X/Y/Z, иначе появятся нулевые или лишние формы",
+    "then": "в дереве — Fixed Support, на модели — метка закрепления"
+   },
+   {
+    "tab": "Home",
+    "group": "Solve",
+    "button": "Solve",
+    "what": "решение: моды считаются быстро, следи за предупреждениями о массе",
+    "then": "под Solution — Tabular Data с частотами и участие масс"
+   },
+   {
+    "tab": "Solution",
+    "group": "Results",
+    "button": "Deformation",
+    "what": "результат: форма колебаний по номеру Mode в деталях Deformation",
+    "then": "контур формы и частоты в таблице Solution"
+   }
+  ],
+  "notes": [
+   "шаг «Solution / Results / Mode Shape» отвергнут: в группе Results вкладки Solution такой кнопки нет — форма задаётся через Deformation и свойство Mode"
+  ]
+ },
+ "ansys/steady-state-thermal": {
+  "steps": [
+   {
+    "tab": "Model",
+    "group": "Prepare",
+    "button": "Geometry",
+    "what": "геометрия: тела и материалы с теплопроводностью (Engineering Data)",
+    "then": "в дереве — Geometry, у тел — тепловые свойства"
+   },
+   {
+    "tab": "Mesh",
+    "group": "Controls",
+    "button": "Method",
+    "what": "сетка: Tetrahedrons, сгущение у стенок и контактов",
+    "then": "под Mesh — Method и построенная сетка"
+   },
+   {
+    "tab": "Environment",
+    "group": "Thermal",
+    "button": "Temperature",
+    "what": "граничное условие: выбираешь поверхность и задаёшь Temperature в °C",
+    "then": "в дереве — запись Temperature, на грани — метка условия"
+   },
+   {
+    "tab": "Environment",
+    "group": "Thermal",
+    "button": "Convection",
+    "what": "конвекция: Film Coefficient и Ambient Temperature на выбранных стенках",
+    "then": "в дереве — Convection с заданным коэффициентом"
+   },
+   {
+    "tab": "Home",
+    "group": "Solve",
+    "button": "Solve",
+    "what": "решение: стационарная задача, один проход",
+    "then": "под Solution — Temperature и Reaction, в Solution Information — остатки"
+   },
+   {
+    "tab": "Solution",
+    "group": "Results",
+    "button": "Thermal",
+    "what": "результат: Temperature, Total Heat Flux",
+    "then": "контур температур с легендой"
+   }
+  ],
+  "notes": [
+   "шаг «Environment / Thermal / Heat Flux» отвергнут: в группе Thermal есть Heat, а Heat Flux задаётся внутри него как тип, отдельной кнопки нет"
+  ]
+ },
+ "ansys/fluent": {
+  "steps": [
+   {
+    "tab": "Domain",
+    "group": "Mesh",
+    "button": "Check",
+    "what": "сетка: Check на минимальный объём и отрицательные ячейки — до всего остального",
+    "then": "в консоли — отчёт о качестве, при ошибке дальше не идти"
+   },
+   {
+    "tab": "Physics",
+    "group": "Models",
+    "button": "Viscous",
+    "what": "модель течения: k-omega SST для турбулентности или laminar",
+    "then": "в дереве Physics — включённая Viscous модель"
+   },
+   {
+    "tab": "Physics",
+    "group": "Models",
+    "button": "Energy",
+    "what": "теплообмен: Energy on, если считаешь температуры",
+    "then": "в дереве — Energy, уравнение энергии включено"
+   },
+   {
+    "tab": "Physics",
+    "group": "Conditions",
+    "button": "Boundary Conditions",
+    "what": "граничные условия: inlet velocity, outlet pressure, стенки",
+    "then": "в дереве — список зон с заданными условиями"
+   },
+   {
+    "tab": "Solution",
+    "group": "Run",
+    "button": "Initialize",
+    "what": "инициализация: Hybrid Initialization от inlets",
+    "then": "в консоли — Initialize done, поля заполнены начальными значениями"
+   },
+   {
+    "tab": "Solution",
+    "group": "Run",
+    "button": "Calculate",
+    "what": "счёт: Number of Iterations, затем Calculate",
+    "then": "графики невязок, в консоли — итерации и сходимость"
+   }
+  ],
+  "notes": [
+   "шаг «Physics / Models / Turbulence» отвергнут: турбулентность включается внутри Viscous, отдельной кнопки Turbulence в раскладке нет",
+   "шаг «Solution / Run / Run Calculation» отвергнут: кнопка называется Calculate"
+  ]
+ },
+ "ansys/meshing": {
+  "steps": [
+   {
+    "tab": "Model",
+    "group": "Prepare",
+    "button": "Geometry",
+    "what": "геометрия: Import Geometry, проверяешь зазоры и мелкие грани до сетки",
+    "then": "в дереве — Geometry с телами"
+   },
+   {
+    "tab": "Mesh",
+    "group": "Detect",
+    "button": "Feature Detection",
+    "what": "поиск особенностей: углы и касания, которые надо ловить сеткой",
+    "then": "в дереве — Feature Detection с найденными кромками"
+   },
+   {
+    "tab": "Mesh",
+    "group": "Controls",
+    "button": "Sizing",
+    "what": "размеры: Element Size и Growth Rate для тела или грани",
+    "then": "в дереве — Sizing, на модели — узлы будущей сетки"
+   },
+   {
+    "tab": "Mesh",
+    "group": "Controls",
+    "button": "Method",
+    "what": "метод: Hex Dominant, Sweep или Tetrahedrons под форму тела",
+    "then": "в дереве — Method, привязка к выбранным телам"
+   },
+   {
+    "tab": "Mesh",
+    "group": "Mesh",
+    "button": "Generate",
+    "what": "построение: Generate и ожидание конца построения",
+    "then": "ячейка Mesh с числом узлов и элементов, качество в Metric Graph"
+   },
+   {
+    "tab": "Mesh",
+    "group": "Metrics Display",
+    "button": "Metric Graph",
+    "what": "метрики: Element Quality, Skewness, Aspect Ratio",
+    "then": "график распределения качества и доля плохих элементов"
+   }
+  ],
+  "notes": [
+   "шаг «Mesh / Controls / Mapped Face Meshing» отвергнут: кнопка называется Face Meshing, а Mapped — это свойство внутри неё"
+  ]
+ },
+ "ansys/explicit-dynamics": {
+  "steps": [
+   {
+    "tab": "Model",
+    "group": "Prepare",
+    "button": "Geometry",
+    "what": "геометрия: тела и толщины оболочек, без лишних мелких деталей",
+    "then": "в дереве — Geometry"
+   },
+   {
+    "tab": "Mesh",
+    "group": "Mesh",
+    "button": "Generate",
+    "what": "сетка: для явной схемы важна равномерность и размер элемента",
+    "then": "под Mesh — построенная сетка с числом элементов"
+   },
+   {
+    "tab": "Environment",
+    "group": "Structural",
+    "button": "Fixed",
+    "what": "закрепление: DofType, обычно все три оси на торце",
+    "then": "в дереве — Fixed Support"
+   },
+   {
+    "tab": "Environment",
+    "group": "Structural",
+    "button": "Force",
+    "what": "нагрузка: Force или Pressure, при ударе — начальная скорость тела",
+    "then": "в дереве — Force, стрелки на грани"
+   },
+   {
+    "tab": "Home",
+    "group": "Solve",
+    "button": "Solve",
+    "what": "решение: End Time и шаг задаются в Analysis Settings",
+    "then": "Solution Information с энергией и стабильностью шага"
+   },
+   {
+    "tab": "Solution",
+    "group": "Results",
+    "button": "Deformation",
+    "what": "результат: Total Deformation по кадрам, Stress при необходимости",
+    "then": "контур по времени с ползунком кадров"
+   }
+  ],
+  "notes": [
+   "шаг «Environment / Drop Test / Drop Test Wizard» отвергнут: мастер есть в раскладке, но для явной динамики он не обязателен, а без точного имени шага в группе Structural его подсветка была бы ложной"
+  ]
+ },
+ "ansys/random-vibration": {
+  "steps": [
+   {
+    "tab": "Model",
+    "group": "Prepare",
+    "button": "Geometry",
+    "what": "геометрия и материалы: масса и жёсткость определяют отклик",
+    "then": "в дереве — Geometry с телами"
+   },
+   {
+    "tab": "Mesh",
+    "group": "Controls",
+    "button": "Method",
+    "what": "сетка: моды должны быть точными, сгущение на тонких стенках",
+    "then": "под Mesh — Method и сетка"
+   },
+   {
+    "tab": "Environment",
+    "group": "Random Vibration",
+    "button": "PSD Acceleration",
+    "what": "спектр: PSD Acceleration, таблица g²/Hz по частотам",
+    "then": "в дереве — PSD Acceleration с таблицей спектра"
+   },
+   {
+    "tab": "Environment",
+    "group": "Structural",
+    "button": "Fixed",
+    "what": "закрепление: жёсткая заделка по DofType X/Y/Z",
+    "then": "в дереве — Fixed Support"
+   },
+   {
+    "tab": "Solution",
+    "group": "Solve",
+    "button": "Solve",
+    "what": "решение: сначала моды (Mode 1..N), затем PSD-отклик",
+    "then": "Solution — таблица частот и отклика"
+   },
+   {
+    "tab": "Solution",
+    "group": "Results",
+    "button": "Deformation",
+    "what": "результат: 1σ displacement и stress по спектру",
+    "then": "контур 1 sigma с легендой"
+   }
+  ],
+  "notes": [
+   "шаг «Environment / Random Vibration / PSD Velocity» отвергнут для этого модуля: кнопка есть, но начинают с ускорения; в маршрут попал только PSD Acceleration, чтобы не путать порядок"
+  ]
+ },
+ "ansys/transient-structural": {
+  "steps": [
+   {
+    "tab": "Model",
+    "group": "Prepare",
+    "button": "Geometry",
+    "what": "геометрия: тела и контакты, которые будут работать в переходном процессе",
+    "then": "в дереве — Geometry и Contacts"
+   },
+   {
+    "tab": "Mesh",
+    "group": "Controls",
+    "button": "Method",
+    "what": "сетка: Tetrahedrons, сгущение в зоне контакта",
+    "then": "под Mesh — Method и сетка"
+   },
+   {
+    "tab": "Environment",
+    "group": "Structural",
+    "button": "Fixed",
+    "what": "закрепление: DofType по осям на опорных гранях",
+    "then": "в дереве — Fixed Support"
+   },
+   {
+    "tab": "Environment",
+    "group": "Structural",
+    "button": "Force",
+    "what": "нагрузка: Force или Pressure, в деталях — Tabular Data по времени",
+    "then": "в дереве — Force с таблицей шагов времени"
+   },
+   {
+    "tab": "Solution",
+    "group": "Solve",
+    "button": "Solve",
+    "what": "решение: Number of Steps и время в Analysis Settings",
+    "then": "Solution — результаты по шагам времени"
+   },
+   {
+    "tab": "Solution",
+    "group": "Results",
+    "button": "Deformation",
+    "what": "результат: Deformation по последнему или выбранному шагу",
+    "then": "контур с ползунком времени"
+   }
+  ],
+  "notes": [
+   "шаг «Environment / Structural / Conditions» отвергнут: группа Conditions — контейнер, а не отдельная операция маршрута"
+  ]
+ },
+ "ansys/engineering-data": {
+  "steps": [
+   {
+    "tab": "Toolbox",
+    "group": "Component Systems",
+    "button": "Engineering Data",
+    "what": "библиотека материалов: добавляешь материал и правишь Density, E, Poisson",
+    "then": "открывается Engineering Data, материал появляется в списке проекта"
+   },
+   {
+    "tab": "Toolbox",
+    "group": "Analysis Systems",
+    "button": "Static Structural",
+    "what": "схема: перетаскиваешь Static Structural и соединяешь с Engineering Data",
+    "then": "в проекте — система с ячейками Engineering Data, Geometry, Model"
+   },
+   {
+    "tab": "Home",
+    "group": "Solve",
+    "button": "Update All",
+    "what": "обновление: Update All, чтобы свойства дошли до модели",
+    "then": "ячейки зеленеют, материал виден в Mechanical"
+   },
+   {
+    "tab": "Home",
+    "group": "Project",
+    "button": "Save",
+    "what": "сохранение: Save, проект .wbpj с материалами",
+    "then": "файл проекта на диске, материалы в его составе"
+   }
+  ],
+  "notes": [
+   "шаг «Toolbox / Component Systems / Material Designer» отвергнут: кнопка есть, но это отдельный продукт для гомогенизации, а не шаг наполнения Engineering Data"
+  ]
+ },
+ "ansys/designmodeler": {
+  "steps": [
+   {
+    "tab": "Geometry",
+    "group": "Sketch",
+    "button": "Rectangle",
+    "what": "эскиз: плоскость и Rectangle с размерами",
+    "then": "в дереве — Sketch с замкнутым профилем"
+   },
+   {
+    "tab": "Geometry",
+    "group": "Modeling",
+    "button": "Extrude",
+    "what": "тело: Extrude профиля на нужную глубину",
+    "then": "в дереве — Extrude и Solid Body"
+   },
+   {
+    "tab": "Geometry",
+    "group": "Boolean",
+    "button": "Subtract",
+    "what": "вычитание: Target Body минус Tool Body — отверстия и карманы",
+    "then": "в дереве — Boolean, тело с вырезом"
+   },
+   {
+    "tab": "View",
+    "group": "Tools",
+    "button": "Measure",
+    "what": "проверка: Measure габаритов и толщин перед передачей в Mechanical",
+    "then": "в окне сообщений — числа, геометрия готова к экспорту"
+   }
+  ],
+  "notes": [
+   "шаг «Geometry / Modeling / Fillet» отвергнут: в группе Modeling этой раскладки есть Extrude, Revolve, Sweep, Skin/Loft, Thin/Surface, Pattern, а Fillet нет"
+  ]
+ },
+ "ansys/harmonic-response": {
+  "steps": [
+   {
+    "tab": "Model",
+    "group": "Prepare",
+    "button": "Geometry",
+    "what": "геометрия и материалы: демпфирование задаётся в свойствах материала",
+    "then": "в дереве — Geometry с телами"
+   },
+   {
+    "tab": "Mesh",
+    "group": "Controls",
+    "button": "Method",
+    "what": "сетка: должна разрешать частоты в диапазоне свипа",
+    "then": "под Mesh — Method и сетка"
+   },
+   {
+    "tab": "Environment",
+    "group": "Structural",
+    "button": "Fixed",
+    "what": "закрепление: DofType по осям на опорах",
+    "then": "в дереве — Fixed Support"
+   },
+   {
+    "tab": "Environment",
+    "group": "Structural",
+    "button": "Pressure",
+    "what": "возбуждение: Pressure или Force с Harmonic-зависимостью",
+    "then": "в дереве — Pressure с гармонической амплитудой"
+   },
+   {
+    "tab": "Solution",
+    "group": "Solve",
+    "button": "Solve",
+    "what": "решение: Range Minimum/Maximum и число точек в Analysis Settings",
+    "then": "Solution — отклик по частотам"
+   },
+   {
+    "tab": "Solution",
+    "group": "Results",
+    "button": "Deformation",
+    "what": "результат: амплитуда и фаза на выбранной частоте",
+    "then": "контур с ползунком частоты"
+   }
+  ],
+  "notes": [
+   "шаг «Solution / Diagram / Campbell Diagram» отвергнут: диаграмма есть в раскладке, но для гармонического отклика это дополнительный вид вне шагов маршрута"
+  ]
+ },
+ "ansys/structural-optimization": {
+  "steps": [
+   {
+    "tab": "Model",
+    "group": "Prepare",
+    "button": "Geometry",
+    "what": "геометрия: тело, из которого оптимизатор будет вырезать материал",
+    "then": "в дереве — Geometry"
+   },
+   {
+    "tab": "Mesh",
+    "group": "Controls",
+    "button": "Method",
+    "what": "сетка: равномерная, иначе оптимизация пойдёт по сетке, а не по нагрузке",
+    "then": "под Mesh — Method и сетка"
+   },
+   {
+    "tab": "Environment",
+    "group": "Optimization",
+    "button": "Optimization Region",
+    "what": "зона оптимизации: какие тела можно thinning, какие оставить",
+    "then": "в дереве — Optimization Region"
+   },
+   {
+    "tab": "Environment",
+    "group": "Optimization",
+    "button": "Objective",
+    "what": "цель: Minimize Compliance или Minimize Mass",
+    "then": "в дереве — Objective с выбранной метрикой"
+   },
+   {
+    "tab": "Environment",
+    "group": "Optimization",
+    "button": "Response Constraint",
+    "what": "ограничение: Mass 30% или Max Stress",
+    "then": "в дереве — Response Constraint"
+   },
+   {
+    "tab": "Solution",
+    "group": "Solve",
+    "button": "Solve",
+    "what": "решение: оптимизатор перебирает плотности элементов",
+    "then": "Solution — итерации и сошедшийся критерий"
+   },
+   {
+    "tab": "Solution",
+    "group": "Results",
+    "button": "Shape Finder",
+    "what": "результат: Shape Finder показывает, что осталось бы после вырезания",
+    "then": "контур плотности, годный для реконструкции геометрии"
+   }
+  ],
+  "notes": [
+   "модуль «топологическая оптимизация» в данных называется structural-optimization (Structural Optimization) — отдельного id topology-optimization в data/ansys нет, поэтому маршрут записан на structural-optimization",
+   "шаг «Environment / Optimization / Manufacturing Constraint» отвергнут: кнопка есть, но это необязательное ограничение печати, не шаг базового маршрута"
+  ]
+ },
+ "kicad/pcbnew": {
+  "steps": [
+   {
+    "tab": "PCB Editor",
+    "group": "Tools",
+    "button": "Update PCB from Schematic",
+    "what": "перенос схемы: Update PCB from Schematic, проверяешь список изменений",
+    "then": "на плате появляются футпринты и крысиные линии связей"
+   },
+   {
+    "tab": "PCB Editor",
+    "group": "Place",
+    "button": "Place Footprint",
+    "what": "размещение: расставляешь компоненты по плате, крутишь ориентацию",
+    "then": "футпринты на месте, связи перестраиваются"
+   },
+   {
+    "tab": "PCB Editor",
+    "group": "Place",
+    "button": "Fill Zone",
+    "what": "полигон: Draw Zone → Fill Zone на слое GND, до трассировки",
+    "then": "залитый полигон, связи GND уходят в медь"
+   },
+   {
+    "tab": "PCB Editor",
+    "group": "Route",
+    "button": "Route Single Track",
+    "what": "трассировка: Route Single Track, ширина из класса цепи",
+    "then": "дорожка от пада до пада, связь гаснет"
+   },
+   {
+    "tab": "PCB Editor",
+    "group": "Inspect",
+    "button": "Design Rules Checker",
+    "what": "проверка: Design Rules Checker (DRC) на зазоры и неподключённые цепи",
+    "then": "отчёт DRC, ошибки в списке с переходом к месту"
+   },
+   {
+    "tab": "PCB Editor",
+    "group": "File",
+    "button": "Export Gerbers",
+    "what": "выпуск: Export Gerbers, затем сверка слоёв в просмотрщике",
+    "then": "набор Gerber-файлов для производства"
+   }
+  ],
+  "notes": [
+   "шаг «PCB Editor / Route / Autoroute» отвергнут: в раскладке группы Route такой кнопки нет (есть Route Single Track, Route Differential Pair, Tune Length, Switch Track Posture, Break Track)"
+  ]
+ },
+ "knime/csv-reader": {
+  "steps": [
+   {
+    "tab": "IO",
+    "group": "Read",
+    "button": "CSV Reader",
+    "what": "чтение: CSV Reader, разделитель, кодировка, типы колонок",
+    "then": "узел в рабочем потоке, в outlier-таблице — первые строки данных"
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Column",
+    "button": "Column Filter",
+    "what": "колонки: Column Filter оставляет только нужные признаки",
+    "then": "выходная таблица с урезанным набором колонок"
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Normalize",
+    "button": "Normalizer",
+    "what": "нормализация: Normalizer, метод Min-Max или Z-Score",
+    "then": "значения в одном масштабе, статистика в описании узла"
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Row",
+    "button": "Row Filter",
+    "what": "строки: Row Filter по условию, например отбросить пропуски",
+    "then": "таблица без отфильтрованных строк"
+   },
+   {
+    "tab": "Views",
+    "group": "Legacy",
+    "button": "Scatter Plot",
+    "what": "просмотр: Scatter Plot двух колонок, цвет по классу",
+    "then": "окно графика, точки раскрашены"
+   },
+   {
+    "tab": "Workbench",
+    "group": "Run",
+    "button": "Execute All",
+    "what": "запуск: Execute All, ждёшь зелёные светофоры на всех узлах",
+    "then": "все узлы выполнены, в консоли — время и предупреждения"
+   }
+  ],
+  "notes": [
+   "шаг «Manipulation / Normalize / Min-Max Normalizer» отвергнут: кнопка называется Normalizer, а Min-Max — это метод внутри неё"
+  ]
+ },
+ "ansys/acoustics": {
+  "steps": [
+   {
+    "tab": "Solution",
+    "group": "Results",
+    "button": "Acoustics",
+    "what": "Workbench: Harmonic Acoustics, Geometry — воздушный объём вокруг стенда",
+    "then": ""
+   },
+   {
+    "tab": "Environment",
+    "group": "Thermal",
+    "button": "Radiation",
+    "what": "Границы: жёсткая стенка на корпусе, Radiation на внешней границе",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "ansys/ansys-viewer": {
+  "steps": [
+   {
+    "tab": "Home",
+    "group": "File",
+    "button": "Export",
+    "what": "В Mechanical нажать Export и выбрать формат AVZ",
+    "then": ""
+   },
+   {
+    "tab": "Home",
+    "group": "File",
+    "button": "Open",
+    "what": "Открыть Ansys Viewer и через File, Open загрузить AVZ",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "ansys/cfd-post": {
+  "steps": [
+   {
+    "tab": "Insert",
+    "group": "Locations",
+    "button": "Plane",
+    "what": "Создать Plane: два сечения до и после образца",
+    "then": ""
+   },
+   {
+    "tab": "Insert",
+    "group": "Data",
+    "button": "Streamline",
+    "what": "Contour на плоскости, Streamline от входа",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "ansys/custom-systems": {
+  "steps": [
+   {
+    "tab": "Toolbox",
+    "group": "Analysis Systems",
+    "button": "Static Structural",
+    "what": "Custom Systems: FSI CFX → Static Structural",
+    "then": ""
+   },
+   {
+    "tab": "Toolbox",
+    "group": "Analysis Systems",
+    "button": "CFX",
+    "what": "CFX: течение в канале, 180 кПа среднее, равнодействующая 2.59 кН на площадь 0.0144 м²",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "ansys/external-model": {
+  "steps": [
+   {
+    "tab": "Toolbox",
+    "group": "Analysis Systems",
+    "button": "Fluent",
+    "what": "В Fluent Meshing созданы зоны solid и именованные выборки фланцев",
+    "then": ""
+   },
+   {
+    "tab": "Toolbox",
+    "group": "Component Systems",
+    "button": "External Model",
+    "what": "Система External Model подключена к Mechanical",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "ansys/lumerical-device": {
+  "steps": [
+   {
+    "tab": "DEVICE",
+    "group": "Solvers",
+    "button": "CHARGE",
+    "what": "Запустить CHARGE в стационарном режиме при 25 °C, снять темновой ток",
+    "then": ""
+   },
+   {
+    "tab": "DEVICE",
+    "group": "Solvers",
+    "button": "HEAT",
+    "what": "Включить HEAT при рассеиваемой мощности 5 мВт, получить нагрев кристалла",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "ansys/rigid-dynamics": {
+  "steps": [
+   {
+    "tab": "Model",
+    "group": "Prepare",
+    "button": "Connections",
+    "what": "Connections, Joints, Revolute: выбрать ось петли",
+    "then": ""
+   },
+   {
+    "tab": "Mesh",
+    "group": "Metrics Display",
+    "button": "Probe",
+    "what": "Joint Probe: график реакции в петле и угла по времени",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "ansys/sherlock": {
+  "steps": [
+   {
+    "tab": "Analysis",
+    "group": "Life Cycle",
+    "button": "Thermal Cycle",
+    "what": "Thermal Cycle: от −20 до +60 °C, цикл 80 минут, выдержка 20",
+    "then": ""
+   },
+   {
+    "tab": "Analysis",
+    "group": "Life Cycle",
+    "button": "Random Vibration",
+    "what": "Random Vibration: вставить PSD из протокола",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "ansys/siwave": {
+  "steps": [
+   {
+    "tab": "SIwave",
+    "group": "Import",
+    "button": "ODB++",
+    "what": "Открыть SIwave, Import ODB++, дождаться разбора слоёв",
+    "then": ""
+   },
+   {
+    "tab": "HFSS",
+    "group": "Boundaries",
+    "button": "Impedance",
+    "what": "Запустить Impedance Scan 0,1–200 МГц, цель 20 мОм",
+    "then": ""
+   },
+   {
+    "tab": "SIwave",
+    "group": "Simulation",
+    "button": "DC IR Drop",
+    "what": "Отдельно посчитать DC IR drop при пиковом токе 2 А",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "ansys/system-coupling": {
+  "steps": [
+   {
+    "tab": "Toolbox",
+    "group": "Analysis Systems",
+    "button": "Static Structural",
+    "what": "В Workbench поставить рядом системы Fluent и Static Structural",
+    "then": ""
+   },
+   {
+    "tab": "Toolbox",
+    "group": "Component Systems",
+    "button": "System Coupling",
+    "what": "Перетащить System Coupling на обе системы: появляется общая ячейка",
+    "then": ""
+   },
+   {
+    "tab": "Toolbox",
+    "group": "Analysis Systems",
+    "button": "Fluent",
+    "what": "В Fluent пометить границу как interface",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "ansys/thermal-electric": {
+  "steps": [
+   {
+    "tab": "Environment",
+    "group": "Magnetostatic",
+    "button": "Voltage",
+    "what": "Voltage: 5 В на одном торце, 0 В на другом",
+    "then": ""
+   },
+   {
+    "tab": "Environment",
+    "group": "Thermal",
+    "button": "Convection",
+    "what": "Convection: h = 8 Вт/(м²·К), воздух 300 K; Radiation ε = 0.7",
+    "then": ""
+   },
+   {
+    "tab": "Environment",
+    "group": "Thermal",
+    "button": "Temperature",
+    "what": "Вывести Temperature, Electric Potential, Total Current Density",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "ansys/transient-thermal": {
+  "steps": [
+   {
+    "tab": "Environment",
+    "group": "Thermal",
+    "button": "Temperature",
+    "what": "Initial Temperature: 293 K на всё тело",
+    "then": ""
+   },
+   {
+    "tab": "Environment",
+    "group": "Thermal",
+    "button": "Heat",
+    "what": "Heat Generation: 30 Вт ступенькой 0–900 с, дальше ноль",
+    "then": ""
+   },
+   {
+    "tab": "Environment",
+    "group": "Thermal",
+    "button": "Convection",
+    "what": "Radiation и Convection как в стационарной задаче",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "ansys/turbogrid": {
+  "steps": [
+   {
+    "tab": "Vista CPD",
+    "group": "Load",
+    "button": "Load Geometry",
+    "what": "Открыть TurboGrid, Load Geometry: лопатка, ступица, корпус из STEP",
+    "then": ""
+   },
+   {
+    "tab": "TurboGrid",
+    "group": "Mesh",
+    "button": "Generate Mesh",
+    "what": "Generate Mesh, затем Check Mesh — качество",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "kicad/3dviewer": {
+  "steps": [
+   {
+    "tab": "PCB Editor",
+    "group": "View",
+    "button": "3D Viewer",
+    "what": "Открыть 3D из pcbnew",
+    "then": ""
+   },
+   {
+    "tab": "PCB Editor",
+    "group": "File",
+    "button": "Export 3D Model",
+    "what": "Экспорт STEP",
+    "then": "STEP для КОМПАС/SolidWorks"
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "kicad/board-setup": {
+  "steps": [
+   {
+    "tab": "PCB Editor",
+    "group": "Tools",
+    "button": "Board Setup",
+    "what": "Board Setup: 4 слоя, 1.6 мм, медь 35 мкм",
+    "then": ""
+   },
+   {
+    "tab": "PCB Editor",
+    "group": "Inspect",
+    "button": "Design Rules Checker",
+    "what": "DRC severity: неразведённые цепи как ошибка",
+    "then": "Плата с заданным стеком, DRC проверяет зазоры по классам. Импеданс подтверждён у фабрики по её стеку, числа совпали с расчётом."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "kicad/calculator": {
+  "steps": [
+   {
+    "tab": "Utilities",
+    "group": "Calculator",
+    "button": "Track Width",
+    "what": "Track Width: 1 А, 35 мкм, ΔT 10 °C",
+    "then": ""
+   },
+   {
+    "tab": "Utilities",
+    "group": "Calculator",
+    "button": "Transmission Line",
+    "what": "TransLine: microstrip, εr 4.3, h 0.2 мм, цель 50 Ом",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "kicad/eeschema": {
+  "steps": [
+   {
+    "tab": "Schematic Editor",
+    "group": "Place",
+    "button": "Place Symbol",
+    "what": "Разложить символы по листам: МК, питание, датчик",
+    "then": ""
+   },
+   {
+    "tab": "Schematic Editor",
+    "group": "Place",
+    "button": "Draw Wires",
+    "what": "Соединить SDA/SCL с подтяжкой 4.7 кОм к 3.3 В",
+    "then": ""
+   },
+   {
+    "tab": "Schematic Editor",
+    "group": "Place",
+    "button": "Place Power Symbols",
+    "what": "Поставить power-флаги на 3.3 В и GND",
+    "then": ""
+   },
+   {
+    "tab": "Schematic Editor",
+    "group": "Tools",
+    "button": "Assign Footprints",
+    "what": "Заполнить поле Footprint у каждого символа",
+    "then": ""
+   },
+   {
+    "tab": "Schematic Editor",
+    "group": "Inspect",
+    "button": "Electrical Rules Checker",
+    "what": "ERC: устранить выводы без драйвера",
+    "then": ""
+   },
+   {
+    "tab": "Schematic Editor",
+    "group": "Tools",
+    "button": "Annotate Schematic",
+    "what": "Annotate, затем экспорт netlist",
+    "then": "Схема без ошибок ERC, netlist с именами цепей. При обновлении платы pcbnew получает 34 компонента и связи, ratsnest показывает неразведённые цепи."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "kicad/kicad-cli": {
+  "steps": [
+   {
+    "tab": "Command Line",
+    "group": "PCB",
+    "button": "DRC",
+    "what": "Kicad-cli pcb drc --exit-code-violations -o drc.rpt board.kicad_pcb",
+    "then": ""
+   },
+   {
+    "tab": "Command Line",
+    "group": "PCB",
+    "button": "Gerbers",
+    "what": "Kicad-cli pcb export gerbers -o fab/ board.kicad_pcb",
+    "then": "Gerber, drill, STEP, PDF, SVG, netlist, BOM"
+   },
+   {
+    "tab": "Command Line",
+    "group": "PCB",
+    "button": "Drill Files",
+    "what": "Kicad-cli pcb export drill -o fab/ board.kicad_pcb",
+    "then": "Gerber, drill, STEP, PDF, SVG, netlist, BOM"
+   },
+   {
+    "tab": "Command Line",
+    "group": "PCB",
+    "button": "STEP Export",
+    "what": "Kicad-cli pcb export step -o board.step board.kicad_pcb",
+    "then": "Gerber, drill, STEP, PDF, SVG, netlist, BOM"
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "kicad/library-tables": {
+  "steps": [
+   {
+    "tab": "Utilities",
+    "group": "Libraries",
+    "button": "Manage Footprint Libraries",
+    "what": "В проектной fp-lib-table указать ${KIPRJMOD}/lib/My.pretty",
+    "then": ""
+   },
+   {
+    "tab": "Utilities",
+    "group": "Libraries",
+    "button": "Manage Symbol Libraries",
+    "what": "В sym-lib-table указать ${KIPRJMOD}/lib/My.kicad_sym",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "kicad/project-manager": {
+  "steps": [
+   {
+    "tab": "Project Manager",
+    "group": "File",
+    "button": "New Project",
+    "what": "Новый проект в папке, имя board",
+    "then": "согласованный проект"
+   },
+   {
+    "tab": "Project Manager",
+    "group": "File",
+    "button": "Archive Project",
+    "what": "Архив проекта и git commit",
+    "then": "Проект из четырёх файлов, ERC и DRC чистые, история в git. Передача коллеге идёт одним архивом с библиотеками проекта."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "kicad/spice-simulator": {
+  "steps": [
+   {
+    "tab": "Schematic Editor",
+    "group": "Place",
+    "button": "Place Symbol",
+    "what": "Собрать RC в eeschema",
+    "then": ""
+   },
+   {
+    "tab": "Schematic Editor",
+    "group": "Tools",
+    "button": "Run Simulation",
+    "what": "Построить АЧХ в симуляторе",
+    "then": "Срез 995 Гц при R = 1,6 кОм и C = 100 нФ. На 50 Гц такой фильтр давит на 0,01 дБ; 26 дБ он даёт на 20 кГц — для сетевой помехи нужен режектор или ФВЧ."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/bar-chart": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Transform",
+    "button": "GroupBy",
+    "what": "GroupBy по серии: mean силы",
+    "then": ""
+   },
+   {
+    "tab": "Views",
+    "group": "Legacy",
+    "button": "Bar Chart",
+    "what": "Bar Chart, ось категорий — серия",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Подписи значений на столбцах",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/binner": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Normalize",
+    "button": "Numeric Binner",
+    "what": "Numeric Binner, равная ширина, 5 интервалов",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Границы вывести в отдельные колонки",
+    "then": ""
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Transform",
+    "button": "GroupBy",
+    "what": "GroupBy по интервалу",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/column-filter": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Column",
+    "button": "Column Filter",
+    "what": "Column Filter, режим Wildcard по префиксу ch_",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Исключить метку времени и номер опыта",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Apply",
+    "what": "Проверить число колонок в предпросмотре",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/database": {
+  "steps": [
+   {
+    "tab": "Data & Time",
+    "group": "Databases",
+    "button": "DB Connector",
+    "what": "DB Connector: PostgreSQL, хост, база",
+    "then": ""
+   },
+   {
+    "tab": "Data & Time",
+    "group": "Databases",
+    "button": "DB Query Reader",
+    "what": "DB Query: выборка по номеру серии",
+    "then": ""
+   },
+   {
+    "tab": "Data & Time",
+    "group": "Databases",
+    "button": "DB Writer",
+    "what": "DB Writer в таблицу results",
+    "then": "Сводка в базе, следующий поток забирает её запросом без ручной выгрузки."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/datetime-nodes": {
+  "steps": [
+   {
+    "tab": "Data & Time",
+    "group": "Date&Time",
+    "button": "String to Date&Time",
+    "what": "String to Date&Time с форматом yyyy-MM-dd HH:mm:ss.SSS",
+    "then": ""
+   },
+   {
+    "tab": "Data & Time",
+    "group": "Date&Time",
+    "button": "Date&Time Difference",
+    "what": "Date&Time Difference от старта опыта",
+    "then": ""
+   },
+   {
+    "tab": "Data & Time",
+    "group": "Date&Time",
+    "button": "Extract Date&Time Fields",
+    "what": "Extract Date&Time Fields: секунды",
+    "then": ""
+   },
+   {
+    "tab": "Data & Time",
+    "group": "Time Series",
+    "button": "Moving Average",
+    "what": "Сортировка по времени, затем Moving Average",
+    "then": "Единая шкала времени опыта, кривые сопоставимы между датчиками."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/db-query": {
+  "steps": [
+   {
+    "tab": "Data & Time",
+    "group": "Databases",
+    "button": "DB Connector",
+    "what": "DB Connector к базе стенда",
+    "then": ""
+   },
+   {
+    "tab": "Data & Time",
+    "group": "Databases",
+    "button": "DB Query Reader",
+    "what": "DB Query: WHERE дата BETWEEN и серия = 'Б'",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/decision-tree-learner": {
+  "steps": [
+   {
+    "tab": "Analytics",
+    "group": "Decision Tree",
+    "button": "Decision Tree Learner",
+    "what": "Decision Tree Learner, Gini, минимум 5 записей в узле",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Глубина ограничена 4",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "Run",
+    "button": "Execute Selected",
+    "what": "Execute Selected: открыть вид дерева, прочитать правила от корня к листьям",
+    "then": ""
+   },
+   {
+    "tab": "Analytics",
+    "group": "Scoring",
+    "button": "Scorer",
+    "what": "Scorer на проверочной части",
+    "then": "Правило: пористость выше 2.1 % и средний размер поры выше 40 мкм даёт брак. Точность 0.83 на 7 полях, правило совпало с заключением металловеда."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/excel-reader": {
+  "steps": [
+   {
+    "tab": "IO",
+    "group": "Read",
+    "button": "Excel Reader",
+    "what": "Excel Reader, режим «все листы»",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Диапазон A4:H2004",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/excel-writer": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Transform",
+    "button": "GroupBy",
+    "what": "GroupBy по серии",
+    "then": ""
+   },
+   {
+    "tab": "IO",
+    "group": "Write",
+    "button": "Excel Writer",
+    "what": "Excel Writer, лист по имени серии",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Заголовки включены, файл перезаписывается",
+    "then": "Книга из четырёх листов ушла в приложение к отчёту. Числа совпали с таблицей в KNIME построчно."
+   },
+   {
+    "tab": "Workbench",
+    "group": "Run",
+    "button": "Execute Selected",
+    "what": "Execute Selected: записать книгу и проверить лист",
+    "then": "Файл .xlsx на диске; таблица на выходе проходит без изменений."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/groupby": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Transform",
+    "button": "GroupBy",
+    "what": "GroupBy по номеру опыта",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Агрегаты: mean, max, std dev по силе",
+    "then": "таблица агрегатов по группам"
+   },
+   {
+    "tab": "Workbench",
+    "group": "Run",
+    "button": "Execute Selected",
+    "what": "Count для проверки полноты записи",
+    "then": "Таблица 12 × 4. Пик 14.1 кН на опыте 7, разброс между опытами 6 %. Count совпал с планом, потерь записи нет."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/hub-deploy": {
+  "steps": [
+   {
+    "tab": "IO",
+    "group": "Other",
+    "button": "Table Row to Variable",
+    "what": "Вынести путь к выгрузке в flow variable",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "Deploy",
+    "button": "Upload to KNIME Hub",
+    "what": "Опубликовать workflow на Hub",
+    "then": "опубликованный workflow"
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/image-processing": {
+  "steps": [
+   {
+    "tab": "Extensions",
+    "group": "Image",
+    "button": "Image Reader",
+    "what": "Image Reader, Convert Type",
+    "then": ""
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Row",
+    "button": "Row Filter",
+    "what": "Row Filter по площади, гистограмма",
+    "then": "Доля площади пор 1.8 % по 24 полям зрения, сравнение с нормой 2 %."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/io-nodes": {
+  "steps": [
+   {
+    "tab": "IO",
+    "group": "Read",
+    "button": "CSV Reader",
+    "what": "CSV Reader: «;», десятичная запятая, UTF-8",
+    "then": ""
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Column",
+    "button": "Column Rename",
+    "what": "Column Rename под общую схему",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/java-snippet": {
+  "steps": [
+   {
+    "tab": "Scripting",
+    "group": "Java",
+    "button": "Java Snippet (simple)",
+    "what": "Java Snippet (simple): выражение с if",
+    "then": ""
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Column",
+    "button": "Column Expressions",
+    "what": "Column Expressions для разбора кода образца",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/joiner": {
+  "steps": [
+   {
+    "tab": "IO",
+    "group": "Read",
+    "button": "CSV Reader",
+    "what": "CSV Reader на каждый файл",
+    "then": ""
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Transform",
+    "button": "Joiner",
+    "what": "Joiner по метке времени, Inner",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Configure: режим Inner, суффиксы для одноимённых колонок",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "Run",
+    "button": "Execute Selected",
+    "what": "Проверка статистики: 39 800 совпадений из 40 000",
+    "then": "Потеря 200 строк объясняется разной частотой опроса. Для сравнения каналов взят Left Outer по самому частому датчику."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/kmeans": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Normalize",
+    "button": "Normalizer",
+    "what": "Number Normalizer по трём признакам",
+    "then": ""
+   },
+   {
+    "tab": "Analytics",
+    "group": "Clustering",
+    "button": "k-Means",
+    "what": "K-Means, k = 4, инициализация random",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "Run",
+    "button": "Execute Selected",
+    "what": "Execute Selected: открыть второй выход — таблицу центров",
+    "then": ""
+   },
+   {
+    "tab": "Views",
+    "group": "Legacy",
+    "button": "Scatter Plot",
+    "what": "Scatter Plot с цветом по кластеру",
+    "then": "Четыре режима: покой, нагружение, удар, отскок. Границы совпали с отметками оператора на осциллограмме."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/knime-ai": {
+  "steps": [
+   {
+    "tab": "Extensions",
+    "group": "Text",
+    "button": "Strings to Document",
+    "what": "PDF Parser в текст, Strings to Document",
+    "then": ""
+   },
+   {
+    "tab": "Extensions",
+    "group": "AI",
+    "button": "LLM Prompter",
+    "what": "LLM Prompter: вопрос и найденные фрагменты",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/knime-hub": {
+  "steps": [
+   {
+    "tab": "Nodes",
+    "group": "Repository",
+    "button": "Search",
+    "what": "Поиск на hub.knime.com по «JSON parser»",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "Deploy",
+    "button": "Download from KNIME Hub",
+    "what": "Скачать в workspace",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/knn": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Sampling",
+    "button": "Partitioning",
+    "what": "Partitioning 75/25",
+    "then": ""
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Normalize",
+    "button": "Normalizer",
+    "what": "Number Normalizer на признаках",
+    "then": ""
+   },
+   {
+    "tab": "Analytics",
+    "group": "Nearest Neighbor",
+    "button": "k-Nearest Neighbor",
+    "what": "kNN, k = 5, взвешивание по расстоянию",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/manipulation-nodes": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Row",
+    "button": "Row Filter",
+    "what": "Row Filter: только рабочий участок, t > 0.1 с",
+    "then": ""
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Transform",
+    "button": "GroupBy",
+    "what": "GroupBy по серии и номеру опыта: max усилия, max хода",
+    "then": ""
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Transform",
+    "button": "Pivot",
+    "what": "Pivot: серии в колонки",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/missing-value": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Missing",
+    "button": "Missing Value",
+    "what": "Missing Value по колонке перемещения: previous value",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Задать правило в диалоге: previous value, остальные колонки без изменений",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/ml-nodes": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Column",
+    "button": "Column Filter",
+    "what": "Column Filter: признаки режима",
+    "then": ""
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Sampling",
+    "button": "Partitioning",
+    "what": "X-Partitioner на 10 фолдов",
+    "then": ""
+   },
+   {
+    "tab": "Analytics",
+    "group": "Ensemble",
+    "button": "Random Forest Learner",
+    "what": "Random Forest Learner и Predictor",
+    "then": ""
+   },
+   {
+    "tab": "Analytics",
+    "group": "Scoring",
+    "button": "Scorer",
+    "what": "X-Aggregator и Scorer: R², RMSE",
+    "then": "R² около 0.8 на кросс-валидации, выбросы видны по остаткам."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/modern-ui": {
+  "steps": [
+   {
+    "tab": "Nodes",
+    "group": "Repository",
+    "button": "Search",
+    "what": "В поиске набрать groupby и перетащить узел на полотно",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "View",
+    "button": "Description",
+    "what": "Закрепить панель Description справа",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/node-dialog": {
+  "steps": [
+   {
+    "tab": "IO",
+    "group": "Read",
+    "button": "CSV Reader",
+    "what": "CSV Reader: разделитель «;», десятичный «,»",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Apply",
+    "what": "Предпросмотр: проверить, что числа стали double, а не string",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Вкладка Flow Variables: подставить разделитель из переменной",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "Run",
+    "button": "Execute Selected",
+    "what": "OK, затем Execute",
+    "then": "Типы определены верно, GroupBy считает средние без ручного приведения колонок."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/node-repository": {
+  "steps": [
+   {
+    "tab": "Nodes",
+    "group": "Repository",
+    "button": "Search",
+    "what": "Поиск по «moving average»",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "View",
+    "button": "Description",
+    "what": "Открыть описание, проверить вход и параметр окна",
+    "then": ""
+   },
+   {
+    "tab": "Extensions",
+    "group": "Manager",
+    "button": "Install Extensions",
+    "what": "Если узла нет — поставить расширение",
+    "then": ""
+   },
+   {
+    "tab": "Data & Time",
+    "group": "Time Series",
+    "button": "Moving Average",
+    "what": "Перетащить на полотно после сортировки по времени",
+    "then": "Узел Moving Average подключён к отсортированной таблице, окно 50 отсчётов."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/number-normalizer": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Normalize",
+    "button": "Normalizer",
+    "what": "Number Normalizer, z-score",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Выбрать 6 признаков в диалоге",
+    "then": ""
+   },
+   {
+    "tab": "Analytics",
+    "group": "Clustering",
+    "button": "k-Means",
+    "what": "k-Means на нормализованной таблице",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/partition": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Sampling",
+    "button": "Partitioning",
+    "what": "Partitioning, 70 % на обучение",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Стратификация по классу отказа",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/pca": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Normalize",
+    "button": "Normalizer",
+    "what": "Number Normalizer, z-score",
+    "then": ""
+   },
+   {
+    "tab": "Analytics",
+    "group": "Dimensionality",
+    "button": "PCA",
+    "what": "PCA, 3 компоненты",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/pivot": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Transform",
+    "button": "Pivot",
+    "what": "Pivot: группировка по опыту и времени",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Колонка значений — имя канала",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "Run",
+    "button": "Execute Selected",
+    "what": "Агрегат first",
+    "then": "Таблица 12 опытов × 6 000 строк × 4 канала. Дальше Scatter Plot силы по перемещению с цветом по опыту."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/random-forest-learner": {
+  "steps": [
+   {
+    "tab": "Analytics",
+    "group": "Ensemble",
+    "button": "Random Forest Learner",
+    "what": "Random Forest Learner, 100 деревьев",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Отбор признаков по умолчанию",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "Run",
+    "button": "Execute Selected",
+    "what": "Execute Selected: прочитать важность признаков в представлении модели",
+    "then": ""
+   },
+   {
+    "tab": "Analytics",
+    "group": "Scoring",
+    "button": "Scorer",
+    "what": "Scorer на 30 % проверки",
+    "then": "Точность 0.91 против 0.78 у одиночного дерева. Важнейшие признаки: расход и температура стека."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/rest-api": {
+  "steps": [
+   {
+    "tab": "Scripting",
+    "group": "Web",
+    "button": "GET Request",
+    "what": "GET Request с токеном",
+    "then": ""
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Transform",
+    "button": "Joiner",
+    "what": "Joiner с паспортом образца",
+    "then": "Таблица на 240 строк, обновление по номеру серии без ручной выгрузки."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/row-filter": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Row",
+    "button": "Row Filter",
+    "what": "Row Filter по колонке времени: от 0.100 до 0.200 с",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Исключить строки с пустым каналом силы",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "Run",
+    "button": "Execute Selected",
+    "what": "Второй Row Filter по силе выше 0.5 кН",
+    "then": "Окно 900 строк вокруг удара. Пик 14.1 кН читается на графике без шума стенда."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/scatter-plot": {
+  "steps": [
+   {
+    "tab": "Views",
+    "group": "Legacy",
+    "button": "Scatter Plot",
+    "what": "Scatter Plot, X — перемещение, Y — сила",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Цвет по номеру опыта",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Apply",
+    "what": "Выделение области удара мышью",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/scorer": {
+  "steps": [
+   {
+    "tab": "Analytics",
+    "group": "Scoring",
+    "button": "Scorer",
+    "what": "Scorer, эталон — колонка класса",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Прогноз от Random Forest подать на второй вход",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "Run",
+    "button": "Execute Selected",
+    "what": "Execute Selected",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/string-nodes": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Column",
+    "button": "String Manipulation",
+    "what": "String Manipulation: replace на пустую строку для «кН»",
+    "then": ""
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Column",
+    "button": "Column Rename",
+    "what": "Column Rename в «F, кН»",
+    "then": "Числовая колонка, пригодная для статистики и графиков."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/table-creator": {
+  "steps": [
+   {
+    "tab": "IO",
+    "group": "Other",
+    "button": "Table Creator",
+    "what": "Table Creator: нагрузка кН, напряжение мВ, дата",
+    "then": ""
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Задать типы колонок в диалоге",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/text-processing": {
+  "steps": [
+   {
+    "tab": "Extensions",
+    "group": "Text",
+    "button": "Strings to Document",
+    "what": "Strings to Document, Sentence Extractor",
+    "then": ""
+   },
+   {
+    "tab": "Extensions",
+    "group": "Text",
+    "button": "Bag Of Words Creator",
+    "what": "Bag of Words Creator, TF-IDF",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/time-series": {
+  "steps": [
+   {
+    "tab": "IO",
+    "group": "Read",
+    "button": "Table Reader",
+    "what": "Table Reader, сортировка по времени",
+    "then": ""
+   },
+   {
+    "tab": "Data & Time",
+    "group": "Time Series",
+    "button": "Moving Average",
+    "what": "Moving Average, окно 20 отсчётов",
+    "then": ""
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/unpivot": {
+  "steps": [
+   {
+    "tab": "Manipulation",
+    "group": "Transform",
+    "button": "Unpivot",
+    "what": "Unpivot, ручной выбор четырёх колонок",
+    "then": "длинная таблица: ключи, имя колонки, значение"
+   },
+   {
+    "tab": "Nodes",
+    "group": "Node Dialog",
+    "button": "Configure",
+    "what": "Имена колонок в признак, значения в число",
+    "then": "длинная таблица: ключи, имя колонки, значение"
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Row",
+    "button": "Row Filter",
+    "what": "Row Filter по признаку для одного канала",
+    "then": "48 строк. Один Box Plot по четырём каналам вместо четырёх отдельных графиков."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/workflow-editor": {
+  "steps": [
+   {
+    "tab": "IO",
+    "group": "Read",
+    "button": "CSV Reader",
+    "what": "CSV Reader на каждый файл или List Files и цикл",
+    "then": ""
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Transform",
+    "button": "Joiner",
+    "what": "Joiner по метке времени",
+    "then": ""
+   },
+   {
+    "tab": "Manipulation",
+    "group": "Transform",
+    "button": "GroupBy",
+    "what": "GroupBy по опыту: среднее, максимум, стандартное отклонение",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "Run",
+    "button": "Execute All",
+    "what": "Execute All и проверка промежуточных таблиц на каждом порту",
+    "then": "Полотно из восьми узлов, пересчёт новой серии — одно нажатие Execute All."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ },
+ "knime/workbench": {
+  "steps": [
+   {
+    "tab": "Workbench",
+    "group": "File",
+    "button": "New Workflow",
+    "what": "Создать проект на серию опытов",
+    "then": ""
+   },
+   {
+    "tab": "Workbench",
+    "group": "File",
+    "button": "Save Workflow",
+    "what": "Сохранить поток в .knwf после каждого изменения",
+    "then": "Поток ссылается на данные относительным путём, каталог серии переносится копированием целиком."
+   }
+  ],
+  "notes": "источник: гайд шагов, кнопки сверены с раскладкой"
+ }
+}

@@ -1,0 +1,540 @@
+{
+ "app": "fluent",
+ "title": "Fluent Meshing: водонепроницаемая сетка корпуса клапана под y+ = 1",
+ "task": "Корпус клапана DN50 приходит из КОМПАСа одним STEP в миллиметрах. Нужна объёмная сетка для расчёта воды: поверхность 2 мм, локально 0,5 мм на седле и кромках, 12 призматических слоёв с первой ячейкой 0,08 мм под y+ = 1, ортогональность выше 0,2, готовый case для Fluent.",
+ "note": "Watertight Geometry работает по шагам мастера: импорт CAD, закрытие утечек, поля размеров, поверхностная сетка, объёмная сетка с призматическими слоями. Геометрия из CAD приходит в мм, поэтому единицы проверяют до построения сетки: при глобальном размере 2 мм в миллиметрах получается 2 метра, и число ячеек уходит в миллиарды. Призматический слой живёт только там, где назначены стеновые зоны: без этого первый узел отходит от стенки и y+ = 1 не достигается.",
+ "tree": [
+  {
+   "id": "msh",
+   "name": "valve_body.msh",
+   "open": true,
+   "children": [
+    {
+     "id": "cad",
+     "name": "Import: valve_body.step",
+     "open": true,
+     "children": [
+      {
+       "id": "faces",
+       "name": "faces (498)"
+      },
+      {
+       "id": "leaks",
+       "name": "3 утечки на фланцах"
+      }
+     ]
+    },
+    {
+     "id": "workflow",
+     "name": "Watertight Workflow",
+     "open": true,
+     "children": [
+      {
+       "id": "sizing",
+       "name": "Size Fields"
+      },
+      {
+       "id": "surface",
+       "name": "Surface Mesh"
+      },
+      {
+       "id": "volume",
+       "name": "Volume Mesh (poly-hexcore)"
+      }
+     ]
+    },
+    {
+     "id": "zones",
+     "name": "Zones",
+     "open": true,
+     "children": [
+      {
+       "id": "inlet",
+       "name": "inlet"
+      },
+      {
+       "id": "outlet",
+       "name": "outlet"
+      },
+      {
+       "id": "wall_seat",
+       "name": "wall_seat"
+      },
+      {
+       "id": "wall_body",
+       "name": "wall_body"
+      }
+     ]
+    },
+    {
+     "id": "quality",
+     "name": "Mesh Metrics",
+     "open": true,
+     "children": [
+      {
+       "id": "ortho",
+       "name": "Orthogonal Quality"
+      },
+      {
+       "id": "yplus",
+       "name": "First Layer Height"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "cad": {
+   "title": "Import CAD",
+   "node": "cad",
+   "fields": [
+    {
+     "id": "file",
+     "label": "File",
+     "type": "readonly",
+     "value": "valve_body.step",
+     "expect": "valve_body.step",
+     "hint": "STEP из КОМПАСа, одно тело. Parasolid читается быстрее, но в обмене с КОМПАСом надёжнее STEP."
+    },
+    {
+     "id": "units",
+     "label": "Import Units",
+     "type": "select",
+     "options": [
+      "mm",
+      "m",
+      "cm"
+     ],
+     "value": "mm",
+     "expect": "mm",
+     "hint": "В STEP единицы записаны в мм. Если выбрать m, корпус станет 50 м в поперечнике."
+    },
+    {
+     "id": "leaks",
+     "label": "Leak Detection",
+     "type": "readonly",
+     "value": "3 open edges",
+     "expect": "0 open edges",
+     "hint": "Открытые кромки на фланцах: три утечки, обёртка не замыкает объём, объёмная сетка не построится."
+    }
+   ]
+  },
+  "sizing": {
+   "title": "Size Fields",
+   "node": "sizing",
+   "fields": [
+    {
+     "id": "global",
+     "label": "Global Min Size",
+     "type": "number",
+     "unit": "mm",
+     "value": "2",
+     "expect": "2",
+     "hint": "Глобальный размер 2 мм по объёму: 2,4 млн ячеек на корпус DN50. Меньше 1 мм — 20 млн и ночь счёта."
+    },
+    {
+     "id": "curv",
+     "label": "Curvature Normal Angle",
+     "type": "number",
+     "unit": "°",
+     "value": "18",
+     "expect": "18",
+     "hint": "18° на дуге седла: не больше 5° на ячейку, иначе фаска седла срезается."
+    },
+    {
+     "id": "local",
+     "label": "Local Size on Seat",
+     "type": "number",
+     "unit": "mm",
+     "value": "0.5",
+     "expect": "0.5",
+     "hint": "0,5 мм на седле и кромках: зазор в 1 мм должен попадать в 2–3 ячейки."
+    },
+    {
+     "id": "boi",
+     "label": "BOI Cell Size",
+     "type": "number",
+     "unit": "mm",
+     "value": "1",
+     "expect": "1",
+     "hint": "Body of Influence вокруг седла с 1 мм: переход от 2 мм к 0,5 мм без скачка размера."
+    }
+   ]
+  },
+  "surface": {
+   "title": "Surface Mesh",
+   "node": "surface",
+   "fields": [
+    {
+     "id": "cells",
+     "label": "Surface Cells",
+     "type": "readonly",
+     "unit": "",
+     "value": "186420",
+     "expect": "186420",
+     "hint": "Поверхностная сетка на 2 мм даёт около 186 тысяч треугольников; рост втрое — признак размера в других единицах."
+    },
+    {
+     "id": "min_size",
+     "label": "Minimum Size",
+     "type": "number",
+     "unit": "mm",
+     "value": "0.5",
+     "expect": "0.5",
+     "hint": "Минимум 0,5 мм на кромке седла: меньше — скошенность растёт, больше — зазор теряется."
+    },
+    {
+     "id": "quality",
+     "label": "Min Orthogonal Quality (surface)",
+     "type": "readonly",
+     "unit": "",
+     "value": "0.31",
+     "expect": "0.31",
+     "hint": "Поверхностная ортогональность 0,31: ниже 0,1 объёмная сетка не вырастет."
+    }
+   ]
+  },
+  "volume": {
+   "title": "Volume Mesh (poly-hexcore)",
+   "node": "volume",
+   "fields": [
+    {
+     "id": "fill",
+     "label": "Fill With",
+     "type": "select",
+     "options": [
+      "poly-hexcore",
+      "poly",
+      "hexcore",
+      "tetrahedral"
+     ],
+     "value": "poly-hexcore",
+     "expect": "poly-hexcore",
+     "hint": "poly-hexcore даёт гекса-ядро и полиэдрическую стенку: меньше ячеек при том же y+, сходимость устойчивее."
+    },
+    {
+     "id": "layers",
+     "label": "Number of Prism Layers",
+     "type": "number",
+     "unit": "",
+     "value": "0",
+     "expect": "12",
+     "hint": "12 слоёв при росте 1,2 перекрывают пограничный слой толщиной δ ≈ 4 мм."
+    },
+    {
+     "id": "first",
+     "label": "First Layer Height",
+     "type": "number",
+     "unit": "mm",
+     "value": "0.5",
+     "expect": "0.08",
+     "hint": "0,08 мм под y+ = 1 при скорости 2 м/с: y+ = ρ·uτ·Δy/μ. Первый слой 0,5 мм даёт y+ около 6."
+    },
+    {
+     "id": "growth",
+     "label": "Growth Rate",
+     "type": "number",
+     "unit": "",
+     "value": "1.2",
+     "expect": "1.2",
+     "hint": "1,2 — предел, при котором призмы не выворачиваются на кривом седле; 1,4 даёт negative volume."
+    }
+   ]
+  },
+  "zones": {
+   "title": "Zones: стенки для призм",
+   "node": "wall_seat",
+   "fields": [
+    {
+     "id": "wall_seat",
+     "label": "wall_seat",
+     "type": "select",
+     "options": [
+      "wall",
+      "interface",
+      "symmetry"
+     ],
+     "value": "wall",
+     "expect": "wall",
+     "hint": "Седло — стенка. Призмы вырастают только от зон, помеченных wall."
+    },
+    {
+     "id": "wall_body",
+     "label": "wall_body",
+     "type": "select",
+     "options": [
+      "wall",
+      "interface",
+      "symmetry"
+     ],
+     "value": "wall",
+     "expect": "wall",
+     "hint": "Корпус тоже стенка: без него призмы только на седле, у остальной стенки y+ в десятках."
+    },
+    {
+     "id": "inlet",
+     "label": "inlet",
+     "type": "select",
+     "options": [
+      "velocity-inlet",
+      "pressure-inlet",
+      "wall"
+     ],
+     "value": "velocity-inlet",
+     "expect": "velocity-inlet",
+     "hint": "Вход задаётся скоростью, тип зоны переносится в Fluent как velocity-inlet."
+    }
+   ]
+  },
+  "quality": {
+   "title": "Mesh Metrics",
+   "node": "ortho",
+   "fields": [
+    {
+     "id": "ortho_min",
+     "label": "Minimum Orthogonal Quality",
+     "type": "readonly",
+     "unit": "",
+     "value": "0.24",
+     "expect": "0.24",
+     "hint": "0,24 выше порога 0,2. Ниже 0,1 Fluent ругается на вырожденные ячейки и расчёт расходится."
+    },
+    {
+     "id": "skew",
+     "label": "Maximum Skewness",
+     "type": "readonly",
+     "unit": "",
+     "value": "0.78",
+     "expect": "0.78",
+     "hint": "0,78 при пределе 0,95: скошенность в переходе poly-hexcore, на седле остаётся ниже 0,8."
+    },
+    {
+     "id": "cells",
+     "label": "Cells",
+     "type": "readonly",
+     "unit": "",
+     "value": "2411600",
+     "expect": "2411600",
+     "hint": "2,41 млн ячеек: 12 призматических слоёв добавляют около 0,6 млн к гекса-ядру."
+    },
+    {
+     "id": "yplus",
+     "label": "y+ (wall_seat)",
+     "type": "readonly",
+     "unit": "",
+     "value": "1.1",
+     "expect": "1.1",
+     "hint": "Первый слой 0,08 мм даёт y+ = 1,1 при скорости 2 м/с — пристеночная модель SST работает."
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "Meshing",
+   "group": "Workflow",
+   "control": "Import CAD",
+   "panel": "cad",
+   "field": "file",
+   "node": "cad",
+   "action": "Открыть Fluent Meshing, на вкладке Meshing нажать Import CAD и выбрать valve_body.step, единицы импорта mm.",
+   "value": "valve_body.step / mm",
+   "expect": "В дереве появился импорт с 498 гранями, габарит корпуса 220 мм, единицы mm.",
+   "error": "Импорт в m: корпус 220 м в поперечнике, поверхностная сетка 2 мм даёт миллиарды ячеек, мастер падает по памяти."
+  },
+  {
+   "n": 2,
+   "tab": "Meshing",
+   "group": "Workflow",
+   "control": "Watertight Geometry",
+   "panel": "cad",
+   "field": "leaks",
+   "node": "workflow",
+   "action": "Нажать Watertight Geometry и запустить мастер; на шаге проверки утечек посмотреть открытые кромки.",
+   "value": "Watertight Workflow",
+   "expect": "Мастер открыл список шагов от Import Geometry до Generate Volume Mesh, найдено 3 открытые кромки на фланцах.",
+   "error": "Утечки не показаны, но объёмная сетка потом не строится: проверка пропущена, обёртка не замкнула объём."
+  },
+  {
+   "n": 3,
+   "tab": "Domain",
+   "group": "Mesh",
+   "control": "Units",
+   "panel": "cad",
+   "field": "units",
+   "node": "cad",
+   "action": "Перейти на вкладку Domain, нажать Units и убедиться, что модель в mm; при необходимости Scale mm → m.",
+   "value": "mm",
+   "expect": "В заголовке Domain Extents габарит 0,22 м; координаты в метрах, модель в мм.",
+   "error": "Габарит 220: единицы не пересчитаны, скорость 2 м/с даёт Re в 1000 раз больше, всё поле в турбулентном ядре."
+  },
+  {
+   "n": 4,
+   "tab": "Meshing",
+   "group": "Size Fields",
+   "control": "Curvature",
+   "panel": "sizing",
+   "field": "curv",
+   "node": "sizing",
+   "action": "Нажать Curvature в группе Size Fields, задать Normal Angle 18° и Min Size 0,5 мм.",
+   "value": "18° / 0.5 мм",
+   "expect": "Поле по кривизне создано: на седле и в галтелях размер падает до 0,5 мм.",
+   "error": "Угол 40°: дуга седла описана 3–4 ячейками, фаска срезана, зазор клапана посчитан неверно."
+  },
+  {
+   "n": 5,
+   "tab": "Meshing",
+   "group": "Size Fields",
+   "control": "Proximity",
+   "panel": "sizing",
+   "field": "local",
+   "node": "sizing",
+   "action": "Нажать Proximity и задать 2 ячейки в зазоре, локальный размер 0,5 мм на седле.",
+   "value": "2 cells / 0.5 мм",
+   "expect": "Поле по близости создано: в зазоре 1 мм укладывается по 2 ячейки на сторону.",
+   "error": "Одна ячейка в зазоре: переток через щель не разрешён, расход через клапан занижен в разы."
+  },
+  {
+   "n": 6,
+   "tab": "Meshing",
+   "group": "Size Fields",
+   "control": "BOI",
+   "panel": "sizing",
+   "field": "boi",
+   "node": "sizing",
+   "action": "Нажать BOI, построить параллелепипед вокруг седла и задать размер 1 мм.",
+   "value": "1 мм",
+   "expect": "Вокруг седла создана зона сгущения 1 мм, переход от 2 мм к 0,5 мм плавный.",
+   "error": "BOI без перекрытия с седлом: переход 2 → 0,5 мм скачком, скошенность в переходе выше 0,9."
+  },
+  {
+   "n": 7,
+   "tab": "Meshing",
+   "group": "Operations",
+   "control": "Generate Surface Mesh",
+   "panel": "surface",
+   "field": "min_size",
+   "node": "surface",
+   "action": "Нажать Generate Surface Mesh, размер 2 мм, минимум 0,5 мм; после закрытия трёх утечек повторить обёртку.",
+   "value": "2 мм / 0.5 мм",
+   "expect": "Поверхностная сетка построена: 186 420 треугольников, 0 открытых кромок, объём замкнут.",
+   "error": "Осталась одна открытая кромка: обёртка не замкнула объём, следующий шаг выдаст «volume mesh failed»."
+  },
+  {
+   "n": 8,
+   "tab": "Meshing",
+   "group": "Display",
+   "control": "Mesh",
+   "panel": "surface",
+   "field": "quality",
+   "node": "surface",
+   "action": "Нажать Mesh и осмотреть поверхность: седло, галтели, фланцы; проверить ортогональность поверхности.",
+   "value": "",
+   "expect": "На седле видна сгущённая сетка, минимальная поверхностная ортогональность 0,31, вырожденных треугольников нет.",
+   "error": "На седле 2–3 треугольника на фаску: Curvature не применилась, вернуться к полям размеров."
+  },
+  {
+   "n": 9,
+   "tab": "Meshing",
+   "group": "Operations",
+   "control": "Generate Volume Mesh",
+   "panel": "volume",
+   "field": "first",
+   "node": "volume",
+   "action": "Нажать Generate Volume Mesh: Fill With = poly-hexcore, 12 призм, первая ячейка 0.08 мм, рост 1.2.",
+   "value": "12 слоёв / 0.08 мм",
+   "expect": "Объёмная сетка построена: гекса-ядро с полиэдрической стенкой, призмы на всех стенках, прироста размера нет.",
+   "error": "Negative volume в призмах: первая ячейка 0,08 мм при росте 1,4 на кривом седле, призмы вывернулись. Рост вернуть на 1,2."
+  },
+  {
+   "n": 10,
+   "tab": "Domain",
+   "group": "Mesh",
+   "control": "Check",
+   "panel": "quality",
+   "field": "ortho_min",
+   "node": "ortho",
+   "action": "Перейти на вкладку Domain, нажать Check и прочитать метрики в консоли.",
+   "value": "",
+   "expect": "Минимальная ортогональность 0,24, максимальная скошенность 0,78, отрицательных объёмов нет.",
+   "error": "Ортогональность 0,05 на седле: переход poly-hexcore слишком резкий, нужен BOI и рост 1,1."
+  },
+  {
+   "n": 11,
+   "tab": "Domain",
+   "group": "Mesh",
+   "control": "Info",
+   "panel": "quality",
+   "field": "cells",
+   "node": "quality",
+   "action": "Нажать Info и сверить число ячеек, узлов и зон с ожидаемым.",
+   "value": "",
+   "expect": "2 411 600 ячеек, 14 зон, зоны inlet, outlet, wall_seat, wall_body на месте.",
+   "error": "Ячеек 200 тысяч: объёмная сетка построена без призм, пристеночный слой отсутствует."
+  },
+  {
+   "n": 12,
+   "tab": "Meshing",
+   "group": "Display",
+   "control": "Sections",
+   "panel": "quality",
+   "field": "yplus",
+   "node": "yplus",
+   "action": "Нажать Sections, разрезать корпус плоскостью через седло и посмотреть призматический слой.",
+   "value": "",
+   "expect": "На разрезе 12 призматических слоёв, первый слой 0,08 мм, рост к ядру плавный.",
+   "error": "Призмы только на седле: wall_body не назначен стенкой, у остальной стенки первый узел в 2 мм, y+ около 60."
+  },
+  {
+   "n": 13,
+   "tab": "Meshing",
+   "group": "Workflow",
+   "control": "Watertight Geometry",
+   "panel": "quality",
+   "field": "skew",
+   "node": "workflow",
+   "action": "Вернуться в мастер Watertight Geometry, проверить итог и выгрузить сетку в Fluent (Switch to Solution).",
+   "value": "2.41 млн ячеек",
+   "expect": "Мастер завершён, сетка с призмами передана в Fluent, case содержит 2,41 млн ячеек и 14 зон.",
+   "error": "Передача в Fluent падает: незакрытая утечка или вырожденная зона, в консоли строка о failed zone."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "Мастер падает по памяти, число поверхностных ячеек в сотнях миллионов, габарит модели 220.",
+   "cause": "STEP прочитан как метры: корпус DN50 длиной 220 мм работает как 220 м, глобальный размер 2 мм превращается в 2 м.",
+   "fix": "Domain → Mesh → Units: mm, при необходимости Scale mm → m. Проверить Domain Extents: 0,22 м. Затем заново Import CAD."
+  },
+  {
+   "symptom": "Объёмная сетка не строится, в консоли «volume mesh failed» или «non-manifold edges».",
+   "cause": "Обёртка не замкнула объём: на фланцах остались открытые кромки (три утечки), Watertight не выполнен.",
+   "fix": "Watertight Workflow: шаг проверки утечек, закрыть открытые кромки, повторить обёртку до 0 open edges, только потом Generate Surface Mesh."
+  },
+  {
+   "symptom": "Призмы вывернулись, в консоли negative volume, расчёт в Fluent сразу расходится.",
+   "cause": "Первая ячейка 0,08 мм и рост 1,4 на кривом седле: призмы не помещаются в пограничный слой и пересекаются.",
+   "fix": "Volume Mesh: рост 1,1–1,2, 12 слоёв, первая ячейка 0,08 мм. При необходимости уменьшить локальный размер у стенки до 0,4 мм."
+  },
+  {
+   "symptom": "Ортогональность на седле 0,05, скошенность 0,96.",
+   "cause": "Скачок размера 2 → 0,5 мм без зоны перехода: poly-hexcore строит переходные ячейки на одном слое.",
+   "fix": "Size Fields → BOI: 1 мм вокруг седла. Глобальный размер 2 мм, локальный 0,5 мм, рост 1,2. Перестроить поверхностную и объёмную сетку."
+  },
+  {
+   "symptom": "12 слоёв заданы, но на стенке корпуса первого узла нет, y+ в десятках.",
+   "cause": "Для призм выбраны не все стеновые зоны: wall_body остался interface или не помечен wall, Inflation вырастает только от назначенных зон.",
+   "fix": "Zones: wall_seat и wall_body = wall, inlet = velocity-inlet. Перегенерировать объёмную сетку и проверить первый слой по разрезу."
+  }
+ ],
+ "result": "Готовая сетка: 2 411 600 ячеек poly-hexcore, 12 призматических слоёв с первой ячейкой 0,08 мм, y+ = 1,1 на седле, минимальная ортогональность 0,24, максимальная скошенность 0,78, 14 зон. Поверхностная сетка 2 мм с локальными 0,5 мм даёт 186 420 треугольников. Сетка передана в Fluent; при первом расчёте сверить y+ по стенке и изменение перепада при сгущении до 1,5 мм — расхождение должно быть меньше 5 %.",
+ "supports": [
+  "velocity-inlet",
+  "pressure-outlet"
+ ],
+ "loads": [
+  "velocity-inlet"
+ ],
+ "field": "First Layer Height / y+"
+}

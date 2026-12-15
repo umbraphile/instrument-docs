@@ -1,0 +1,36 @@
+{
+ "title": "Как сделать шаг за шагом",
+ "note": "Частая ошибка: Считать интеграл по плоскости, срезанной косо к потоку. Признак: расход на входе и выходе расходится на 10–20 %, хотя невязки в решателе были хорошие.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Открыть CFD-Post, File, Load Results — .cas/.dat или .res"
+  },
+  {
+   "n": 2,
+   "action": "Создать Plane: два сечения до и после образца",
+   "button": "Plane"
+  },
+  {
+   "n": 3,
+   "action": "Variables: включить Pressure, Velocity, Total Pressure"
+  },
+  {
+   "n": 4,
+   "action": "Expression: задать формулу полного давления"
+  },
+  {
+   "n": 5,
+   "action": "Function Calculator: massFlow и massFlowAve по плоскостям"
+  },
+  {
+   "n": 6,
+   "action": "Contour на плоскости, Streamline от входа",
+   "button": "Streamline"
+  },
+  {
+   "n": 7,
+   "action": "Session, Save State, чтобы повторить набор на следующем расчёте"
+  }
+ ]
+}

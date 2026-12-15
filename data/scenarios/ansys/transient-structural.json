@@ -1,0 +1,603 @@
+{
+ "app": "mechanical",
+ "title": "Transient Structural: сила выходит на 100 Н за 5 с и держится до 10 с",
+ "task": "Деталь закреплена фланцем. Сила на торце растёт от 0 до 100 Н за первые 5 с и держится до 10 с. Нужна история во времени: когда пик, как меняются напряжение и перемещение, а не один кадр.",
+ "note": "Transient Structural считает шаги интегрирования внутри одного шага нагружения. Горизонт задаёт Step End Time, плотность шага — Auto Time Stepping с Initial, Minimum и Maximum Time Step. Материал обязан иметь Density, иначе решатель не соберёт массовую матрицу и остановится.",
+ "tree": [
+  {
+   "id": "model",
+   "name": "Model",
+   "open": true,
+   "children": [
+    {
+     "id": "geom",
+     "name": "Geometry",
+     "children": [
+      {
+       "id": "solid",
+       "name": "Solid"
+      }
+     ],
+     "open": true
+    },
+    {
+     "id": "mesh",
+     "name": "Mesh"
+    },
+    {
+     "id": "system",
+     "name": "Transient Structural",
+     "open": true,
+     "children": [
+      {
+       "id": "fixed",
+       "name": "Fixed Support"
+      },
+      {
+       "id": "force",
+       "name": "Force"
+      },
+      {
+       "id": "analysis",
+       "name": "Analysis Settings"
+      },
+      {
+       "id": "solution",
+       "name": "Solution",
+       "open": true,
+       "children": [
+        {
+         "id": "deform",
+         "name": "Total Deformation"
+        },
+        {
+         "id": "stress",
+         "name": "Equivalent Stress"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "geometry": {
+   "title": "Details of «Solid»",
+   "node": "solid",
+   "note": "Состав полей макета условный: в Mechanical на этом шаге Details показывает источник геометрии и единицы импорта.",
+   "lists": [
+    {
+     "title": "Definition",
+     "items": [
+      "Source: STEP-файл детали (Import Geometry)",
+      "Type: Solid",
+      "Length Unit: mm — сверить с чертежом"
+     ]
+    },
+    {
+     "title": "Material",
+     "items": [
+      "Assignment: Structural Steel",
+      "Проверяется в Engineering Data: Physical Properties"
+     ]
+    }
+   ],
+   "fields": []
+  },
+  "analysis": {
+   "title": "Details of «Analysis Settings»",
+   "node": "analysis",
+   "fields": [
+    {
+     "id": "step_end_time",
+     "label": "Step End Time",
+     "type": "number",
+     "unit": "s",
+     "value": "1",
+     "expect": "10",
+     "hint": "Конец расчёта. По умолчанию 1 с — из-за него решение и встаёт на 1 с."
+    },
+    {
+     "id": "auto_time_stepping",
+     "label": "Auto Time Stepping",
+     "type": "select",
+     "unit": "",
+     "value": "Off",
+     "expect": "On",
+     "hint": "On разрешает решателю дробить шаг по фронту нагрузки.",
+     "options": [
+      "Off",
+      "On"
+     ]
+    },
+    {
+     "id": "define_by",
+     "label": "Define By",
+     "type": "select",
+     "unit": "",
+     "value": "Time",
+     "expect": "Time",
+     "hint": "Шаг задаётся в секундах, а не числом подшагов.",
+     "options": [
+      "Time",
+      "Substeps"
+     ]
+    },
+    {
+     "id": "initial_time_step",
+     "label": "Initial Time Step",
+     "type": "number",
+     "unit": "s",
+     "value": "1",
+     "expect": "0.1",
+     "hint": "Первый подшаг. 0,1 с даёт около 50 точек на фронте 5 с."
+    },
+    {
+     "id": "minimum_time_step",
+     "label": "Minimum Time Step",
+     "type": "number",
+     "unit": "s",
+     "value": "1e-2",
+     "expect": "0.01",
+     "hint": "Нижний предел дробления. Меньше 0,01 при такой задаче не нужно."
+    },
+    {
+     "id": "maximum_time_step",
+     "label": "Maximum Time Step",
+     "type": "number",
+     "unit": "s",
+     "value": "0.5",
+     "expect": "0.5",
+     "hint": "Верхний предел. 0,5 с не даёт проскочить фронт между точками."
+    }
+   ],
+   "graph": {
+    "title": "Сила по времени",
+    "x": "Time [s]",
+    "y": "Force [N]",
+    "points": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "5",
+      "100"
+     ],
+     [
+      "10",
+      "100"
+     ]
+    ]
+   },
+   "graph_marker": "step_end_time",
+   "note": "Значения полей — состояние до правок: шаги 11–15 последовательно исправляют горизонт и шаг."
+  },
+  "force": {
+   "title": "Details of «Force»",
+   "node": "force",
+   "fields": [
+    {
+     "id": "define_by",
+     "label": "Define By",
+     "type": "select",
+     "unit": "",
+     "value": "Vector",
+     "expect": "Components",
+     "hint": "Components даёт X, Y, Z по осям глобальной системы координат.",
+     "options": [
+      "Vector",
+      "Components"
+     ]
+    },
+    {
+     "id": "magnitude",
+     "label": "Magnitude",
+     "type": "number",
+     "unit": "N",
+     "value": "0",
+     "expect": "100",
+     "hint": "Только чтение при заполненной таблице: равно последней строке."
+    }
+   ],
+   "table": {
+    "title": "Tabular Data",
+    "cols": [
+     "Time [s]",
+     "Force [N]"
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "5",
+      "100"
+     ],
+     [
+      "10",
+      "100"
+     ]
+    ]
+   }
+  },
+  "material": {
+   "title": "Details of «Solid»",
+   "node": "solid",
+   "fields": [
+    {
+     "id": "material_assignment",
+     "label": "Material Assignment",
+     "type": "select",
+     "unit": "",
+     "value": "Structural Steel",
+     "expect": "Structural Steel",
+     "hint": "Материал с заданной плотностью. Без Density переходный расчёт не пойдёт.",
+     "options": [
+      "Structural Steel",
+      "Aluminum Alloy"
+     ]
+    },
+    {
+     "id": "density",
+     "label": "Density",
+     "type": "number",
+     "unit": "kg/m³",
+     "value": "0",
+     "expect": "7850",
+     "hint": "Проверяется в Engineering Data: Physical Properties → Density для стали 7850, для алюминия 2770."
+    }
+   ]
+  },
+  "result": {
+   "title": "Details of «Total Deformation»",
+   "node": "deform",
+   "fields": [
+    {
+     "id": "display_time",
+     "label": "Display Time",
+     "type": "select",
+     "unit": "",
+     "options": [
+      "Last",
+      "5 s",
+      "10 s"
+     ],
+     "value": "Last",
+     "expect": "5 s",
+     "hint": "В переходном расчёте время настоящее: 5 с — момент выхода силы на полку."
+    }
+   ],
+   "note": "Шкала времени внизу вьюпорта переключает кадры; Last показывает только конец."
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "Model",
+   "group": "Prepare",
+   "control": "Geometry",
+   "panel": "geometry",
+   "field": "",
+   "node": "solid",
+   "action": "Нажать Geometry в группе Prepare на вкладке Model, в Details выбрать Import Geometry и указать STEP детали.",
+   "value": "STEP-файл детали",
+   "expect": "В дереве под Geometry появилось тело Solid, в окне видна деталь.",
+   "error": "Тела нет: файл не прочитан или единицы импорта дали деталь на порядки больше чертёжной."
+  },
+  {
+   "n": 2,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "material",
+   "field": "material_assignment",
+   "node": "solid",
+   "action": "Выделить тело в Geometry, в Details of Solid проверить Material Assignment. Если материала нет в списке, добавить его через Engineering Data и обновить проект.",
+   "value": "Structural Steel",
+   "expect": "В Details of Solid стоит материал, у которого в Engineering Data заполнена Density.",
+   "error": "Материал назначен, но Density пустая: решатель остановится с сообщением об отсутствии плотности."
+  },
+  {
+   "n": 3,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "material",
+   "field": "density",
+   "node": "solid",
+   "action": "Открыть Engineering Data, выбрать этот материал, в Physical Properties → Density вписать 7850 кг/м³, вернуться в Mechanical и обновить.",
+   "value": "7850",
+   "expect": "Density в свойствах материала заполнена, Material Assignment в Mechanical не помечен жёлтым.",
+   "error": "Плотность не появилась: правка сделана в другом материале или проект не обновлён после Engineering Data."
+  },
+  {
+   "n": 4,
+   "tab": "Home",
+   "group": "Mesh",
+   "control": "Generate",
+   "panel": "",
+   "field": "",
+   "node": "mesh",
+   "action": "Выделить Mesh, нажать Generate в группе Mesh на вкладке Home.",
+   "value": "Размер по умолчанию",
+   "expect": "У Mesh появились числа узлов и элементов, в окне видна сетка.",
+   "error": "У Mesh нет чисел: сетка не построена, Solve считает по пустой модели."
+  },
+  {
+   "n": 5,
+   "tab": "Environment",
+   "group": "Supports",
+   "control": "Fixed Support",
+   "panel": "",
+   "field": "",
+   "node": "fixed",
+   "action": "Выделить Transient в дереве, нажать Fixed в группе Structural на вкладке Environment, щёлкнуть торец крепления и нажать Apply.",
+   "value": "Один торец",
+   "expect": "В дереве появился Fixed Support, на торце значок закрепления.",
+   "error": "Закрепление на всей детали или на грани силы: перемещения нулевые либо решение падает."
+  },
+  {
+   "n": 6,
+   "tab": "Environment",
+   "group": "Loads",
+   "control": "Force",
+   "panel": "",
+   "field": "",
+   "node": "force",
+   "action": "Нажать Force в группе Structural на вкладке Environment, щёлкнуть противоположный торец, нажать Apply.",
+   "value": "Одна грань",
+   "expect": "В дереве появился Force, в окне стрелки, в Details открылись Magnitude и Tabular Data.",
+   "error": "Стрелки на закреплённой грани: нагрузка не работает, напряжения близки к нулю."
+  },
+  {
+   "n": 7,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "force",
+   "field": "define_by",
+   "node": "force",
+   "action": "В Details of Force переключить Define By с Vector на Components.",
+   "value": "Components",
+   "expect": "Появились поля X, Y, Z Component.",
+   "error": "Осталось Vector: направление задано мышью и не повторяется от запуска к запуску."
+  },
+  {
+   "n": 8,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "force",
+   "field": "tabular_row_0",
+   "node": "force",
+   "action": "В Tabular Data проверить первую строку: 0 s и 0 N.",
+   "value": "0 / 0",
+   "expect": "Первая строка таблицы 0 с, 0 Н.",
+   "error": "Первая строка 0 с и 100 Н: мгновенный удар вместо плавного выхода на режим."
+  },
+  {
+   "n": 9,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "force",
+   "field": "tabular_row_1",
+   "node": "force",
+   "action": "Вписать вторую строку: 5 s и 100 N. Строку добавить правым кликом по таблице.",
+   "value": "5 / 100",
+   "expect": "Между строками наклонный участок 0–100 Н за 5 с, на графике видна прямая.",
+   "error": "Таблица осталась с одной строкой: сила постоянна, фронта нет."
+  },
+  {
+   "n": 10,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "force",
+   "field": "tabular_row_2",
+   "node": "force",
+   "action": "Вписать третью строку: 10 s и 100 N.",
+   "value": "10 / 100",
+   "expect": "Таблица заканчивается на 10 с, участок 5–10 с горизонтальный.",
+   "error": "Строка на 1 с: нагрузка описана только до 1 с, дальше решатель держит последнее значение."
+  },
+  {
+   "n": 11,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "analysis",
+   "field": "step_end_time",
+   "node": "analysis",
+   "action": "Выделить Analysis Settings, в Step Controls вписать в Step End Time 10 и нажать Enter.",
+   "value": "10",
+   "expect": "Конец шага 10 s, в дереве видно, что расчёт идёт до 10 с.",
+   "error": "Осталось 1: решение встанет на 1 с, таблица нагрузки обрежется."
+  },
+  {
+   "n": 12,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "analysis",
+   "field": "auto_time_stepping",
+   "node": "analysis",
+   "action": "Переключить Auto Time Stepping с Off на On.",
+   "value": "On",
+   "expect": "Появились поля Initial, Minimum и Maximum Time Step.",
+   "error": "Осталось Off: шаг постоянный, решатель не дробит его на фронте силы и проскакивает пик."
+  },
+  {
+   "n": 13,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "analysis",
+   "field": "initial_time_step",
+   "node": "analysis",
+   "action": "Вписать Initial Time Step = 0.1.",
+   "value": "0.1",
+   "expect": "Первый подшаг 0,1 с, на фронте 5 с получается порядка пятидесяти точек.",
+   "error": "Initial Time Step равен 10: решатель делает один подшаг на весь расчёт, история теряется."
+  },
+  {
+   "n": 14,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "analysis",
+   "field": "minimum_time_step",
+   "node": "analysis",
+   "action": "Вписать Minimum Time Step = 0.01.",
+   "value": "0.01",
+   "expect": "Нижний предел 0,01 с.",
+   "error": "Минимум больше Initial: Mechanical поправит значение с предупреждением, шаг станет крупнее задуманного."
+  },
+  {
+   "n": 15,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "analysis",
+   "field": "maximum_time_step",
+   "node": "analysis",
+   "action": "Вписать Maximum Time Step = 0.5.",
+   "value": "0.5",
+   "expect": "Верхний предел 0,5 с, решатель не перескочит фронт между двумя точками.",
+   "error": "Максимум больше Step End Time: ограничение не работает, шаг упирается в конец расчёта."
+  },
+  {
+   "n": 16,
+   "tab": "Home",
+   "group": "Solve",
+   "control": "Solve",
+   "panel": "",
+   "field": "",
+   "node": "solution",
+   "action": "Нажать Solve в группе Solve на вкладке Home.",
+   "value": "",
+   "expect": "У Solution зелёная галочка, в Solution Information видно, что шаг уменьшался на фронте.",
+   "error": "Решение падает: нет плотности, шаг упёрся в минимум или контакт не сходится."
+  },
+  {
+   "n": 17,
+   "tab": "Solution",
+   "group": "Results",
+   "control": "Deformation",
+   "panel": "",
+   "field": "",
+   "node": "deform",
+   "action": "Выделить Solution, нажать Deformation в группе Results на вкладке Solution.",
+   "value": "",
+   "expect": "В дереве появился Total Deformation, внизу шкала времени с ползунком.",
+   "error": "Шкалы времени нет: результат добавлен в статическую систему, а не в переходную."
+  },
+  {
+   "n": 18,
+   "tab": "Solution",
+   "group": "Results",
+   "control": "Stress",
+   "panel": "",
+   "field": "",
+   "node": "stress",
+   "action": "Нажать Stress в группе Results, в Details выбрать Equivalent (von-Mises).",
+   "value": "Equivalent (von-Mises)",
+   "expect": "Контур напряжений с ползунком времени и анимацией.",
+   "error": "В Details стоит Maximum Principal: сравнение с пределом текучести по Мизесу некорректно."
+  },
+  {
+   "n": 19,
+   "tab": "Solution",
+   "group": "Views",
+   "control": "Graph",
+   "panel": "",
+   "field": "",
+   "node": "stress",
+   "action": "Выделить Equivalent Stress, нажать Graph в группе Views на вкладке Solution.",
+   "value": "",
+   "expect": "График максимума напряжения по времени: рост до 5 с, полка до 10 с.",
+   "error": "График пустой: результат не выбран или решение не обновлено после правки нагрузок."
+  },
+  {
+   "n": 20,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "result",
+   "field": "display_time",
+   "node": "deform",
+   "action": "В Details of Total Deformation снять галочку с All Time Points или выбрать в списке 5 с.",
+   "value": "5 s",
+   "expect": "В окне кадр на 5 с, в легенде значение для этого времени.",
+   "error": "Стоит Last: виден только конечный кадр, момент выхода на режим не читается."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "Solve останавливается сразу, в сообщениях строка о плотности материала.",
+   "cause": "У назначенного материала не заполнена Density: переходному расчёту нужна массовая матрица.",
+   "fix": "Engineering Data → материал → Physical Properties → Density = 7850 кг/м³. Вернуться в Mechanical, обновить проект, проверить Material Assignment у тела и решить заново."
+  },
+  {
+   "symptom": "В решении один подшаг: анимация из одного кадра, время только 10 с.",
+   "cause": "Initial Time Step = 10 (или равен Step End Time), Auto Time Stepping не дробит шаг.",
+   "fix": "Auto Time Stepping = On, Initial Time Step = 0.1, Minimum 0.01, Maximum 0.5, Solve заново."
+  },
+  {
+   "symptom": "Шаг постоянный, фронт силы 0–100 Н за 5 с проскочил, пик напряжения не поймали.",
+   "cause": "Auto Time Stepping = Off: шаг держится равным Initial Time Step и не уменьшается на фронте.",
+   "fix": "Step Controls → Auto Time Stepping = On, Initial 0.1, Max 0.5. Проверить в Solution Information, что шаг уменьшался."
+  },
+  {
+   "symptom": "Решение встало на 1 с, история заканчивается на 1 с.",
+   "cause": "Step End Time остался по умолчанию 1 с.",
+   "fix": "Analysis Settings → Step Controls → Step End Time = 10, Solve заново."
+  },
+  {
+   "symptom": "Увеличил Number of Steps, время расчёта не изменилось.",
+   "cause": "Number of Steps делит расчёт на шаги нагружения, но у каждого Step End Time = 1 с: горизонт не вырос.",
+   "fix": "Править Step End Time у каждого шага (5 и 10 с) либо оставить один шаг и задать ему Step End Time = 10."
+  },
+  {
+   "symptom": "В Tabular Data график обрывается на 1 с, точки 5 и 10 с не строятся.",
+   "cause": "Таблица обрезана концом шага: строки за пределами Step End Time не принимаются.",
+   "fix": "Сначала Step End Time = 10, затем строки 0, 5 и 10 с. После правки горизонта таблицу перечитать."
+  },
+  {
+   "symptom": "Сила приложена мгновенно, на графике вертикальная ступенька в 0 с.",
+   "cause": "В таблице одна строка 0 с = 100 Н либо сумма Initial Time Step и Maximum Time Step перекрывает фронт.",
+   "fix": "Строки 0 с = 0 Н и 5 с = 100 Н. Initial Time Step 0.1, Maximum 0.5 — тогда фронт разложен на десятки подшагов."
+  },
+  {
+   "symptom": "Расчёт идёт часами или не сходится на фронте.",
+   "cause": "Maximum Time Step задан мелким (например 0,001) или Minimum Time Step слишком мал, решатель дробит каждый подшаг.",
+   "fix": "Initial 0.1, Minimum 0.01, Maximum 0.5. Если не сходится контакт, уменьшать Maximum до 0.2, а не Minimum."
+  },
+  {
+   "symptom": "Энергия растёт, решение разваливается к 6–7 с.",
+   "cause": "Крупный шаг на нелинейности (контакт, большие перемещения) без дробления.",
+   "fix": "Maximum Time Step = 0.2, включить Large Deflection в Analysis Settings, проверить тип контакта."
+  },
+  {
+   "symptom": "После счёта виден только последний кадр, ползунок времени отсутствует.",
+   "cause": "В Details результата включено All Time Points = Off и выбран Last, либо результат добавлен в статическую систему.",
+   "fix": "Details of Total Deformation → All Time Points = On, затем выбрать 5 с. Проверить, что система Transient Structural, а не Static Structural."
+  },
+  {
+   "symptom": "Перемещения в 10^5 мм, деталь улетает.",
+   "cause": "Несогласованные единицы: геометрия в мм, плотность в кг/м³, сила в Н.",
+   "fix": "Units → mm, N, s, kg/mm³-совместимая плотность. Плотность вводить в кг/м³ при единицах mm-t-s нельзя: проверить систему единиц и пересчитать."
+  }
+ ],
+ "result": "По графику напряжения найти время выхода на полку (около 5 с) и пик. Сравнить пик по Мизесу с пределом текучести: запас σт / σmax. Перемещение на 10 с сравнить с допуском. Если пик приходится на момент удара, статика его не покажет — она даёт только конечное состояние.",
+ "supports": [
+  "Fixed Support"
+ ],
+ "loads": [
+  "Force"
+ ],
+ "field": "Equivalent (von-Mises) Stress"
+}

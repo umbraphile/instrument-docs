@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="ansys/electronics-reliability">
+<title>ansys/electronics-reliability</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Electronics Reliability</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">термоциклы, вибрация, отказы электроники</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<rect x="64" y="116" width="100" height="72" rx="4" fill="#7a3b22" stroke="#f0a060" stroke-width="1.8"/>
+<rect x="284" y="92" width="42" height="120" fill="#2b3a4a" stroke="#7d9db8" stroke-width="1.8"/>
+<rect x="484" y="116" width="100" height="72" rx="4" fill="#17415a" stroke="#4fa3c7" stroke-width="1.8"/>
+<line x1="166" y1="138" x2="278" y2="138" stroke="#f0a060" stroke-width="2"/>
+<polygon points="278,138 268,133 268,143" fill="#f0a060"/>
+<line x1="330" y1="138" x2="478" y2="138" stroke="#4fa3c7" stroke-width="2"/>
+<polygon points="478,138 468,133 468,143" fill="#4fa3c7"/>
+<line x1="166" y1="170" x2="278" y2="170" stroke="#f0a060" stroke-width="2"/>
+<polygon points="278,170 268,165 268,175" fill="#f0a060"/>
+<line x1="330" y1="170" x2="478" y2="170" stroke="#4fa3c7" stroke-width="2"/>
+<polygon points="478,170 468,165 468,175" fill="#4fa3c7"/>
+<text x="114" y="108" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">источник</text>
+<text x="114" y="206" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">P, Вт</text>
+<text x="534" y="108" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">сток</text>
+<text x="534" y="206" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">радиатор, корпус</text>
+<text x="305" y="226" font-size="11" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">стенка δ</text>
+<line x1="284" y1="82" x2="326" y2="82" stroke="#7d9db8" stroke-width="1.2"/>
+<line x1="284" y1="78" x2="284" y2="86" stroke="#7d9db8" stroke-width="1.2"/>
+<line x1="326" y1="78" x2="326" y2="86" stroke="#7d9db8" stroke-width="1.2"/>
+<text x="64" y="92" font-size="14" fill="#ffcfae" font-family="Segoe UI, Arial, sans-serif" font-weight="600">T₁ ?</text>
+<text x="412" y="92" font-size="14" fill="#9fd6ee" font-family="Segoe UI, Arial, sans-serif" font-weight="600">T₂ &lt; T₁</text>
+<text x="218" y="132" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">тепло</text>
+<text x="24" y="284" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Тепло идёт от источника к стоку: R = δ/λ, Q = (T₁ − T₂)/R, ΔT = Q·R</text>
+</svg>

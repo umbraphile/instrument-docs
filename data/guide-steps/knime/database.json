@@ -1,0 +1,38 @@
+{
+ "title": "Database — JDBC, SQL, запись результата",
+ "note": "Сценарий: Сводка по опытам должна попадать в базу лаборатории после каждого расчёта.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "DB Connector: PostgreSQL, хост, база",
+   "button": "DB Connector",
+   "input": "строка подключения JDBC",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 2,
+   "action": "DB Query: выборка по номеру серии",
+   "button": "DB Query Reader",
+   "input": "SQL-запрос или имя таблицы",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "Расчёт в потоке",
+   "button": "",
+   "input": "таблица результата",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 4,
+   "action": "DB Writer в таблицу results",
+   "button": "DB Writer",
+   "input": "логин и пароль",
+   "result": "Сводка в базе, следующий поток забирает её запросом без ручной выгрузки.",
+   "tip": ""
+  }
+ ]
+}

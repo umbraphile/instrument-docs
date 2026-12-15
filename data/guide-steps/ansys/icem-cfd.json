@@ -1,0 +1,43 @@
+{
+ "title": "Как сделать шаг за шагом",
+ "steps": [
+  {
+   "n": 1,
+   "action": "File, Import Geometry: STEP или Parasolid",
+   "button": "Import Geometry"
+  },
+  {
+   "n": 2,
+   "action": "Geometry, Repair: закрыть дыры и убрать наложения поверхностей"
+  },
+  {
+   "n": 3,
+   "action": "Blocking, Create Block: стартовый блок вокруг канала",
+   "button": "Block"
+  },
+  {
+   "n": 4,
+   "action": "Split Block: разрезать по профилю, O-сетка вокруг кромки",
+   "button": "Split Block"
+  },
+  {
+   "n": 5,
+   "action": "Associate: привязать блоки к поверхностям и кромкам"
+  },
+  {
+   "n": 6,
+   "action": "Pre-Mesh: задать размеры и сгущение к стенке"
+  },
+  {
+   "n": 7,
+   "action": "Check Mesh: углы, аспект, ортогональность",
+   "button": "Check"
+  },
+  {
+   "n": 8,
+   "action": "Output: сохранить в формат CFX или Fluent",
+   "button": "Fluent"
+  }
+ ],
+ "note": "Частая ошибка: Импортировать геометрию без починки. Признак: Pre-Mesh не строится на части поверхностей, в дереве висят непривязанные блоки, сетка выходит за канал."
+}

@@ -1,0 +1,693 @@
+{
+ "date": "2026-12-06",
+ "ansys_root": "D:\\ANSYS Inc\\v241",
+ "groups": {
+  "Analysis Systems": [
+   "analysis",
+   "Расчётные системы: от статики до гидродинамики, запускают решатель из Project Schematic."
+  ],
+  "Component Systems": [
+   "component",
+   "Компоненты схемы: геометрия, сетка, данные, результаты и отдельные решатели."
+  ],
+  "Custom Systems": [
+   "custom",
+   "Готовые связки систем из GlobalTemplates.xml установки: FSI, AM, тепло и прочность."
+  ],
+  "Design Exploration": [
+   "design",
+   "Исследование проекта DesignXplorer: оптимизация, корреляция, шесть сигм."
+  ]
+ },
+ "systems": {
+  "ACP (Pre)": {
+   "ru": "ACP, препроцессинг",
+   "page_id": "acp",
+   "page": "modules/ansys/acp.html",
+   "icon": "ansys/icon_material_project_48x48.png",
+   "note": "Композитная оболочка: собрать слоистую модель и передать в Mechanical."
+  },
+  "ACP (Post)": {
+   "ru": "ACP, постпроцессинг",
+   "page_id": "acp",
+   "page": "modules/ansys/acp.html",
+   "icon": "ansys/icon_material_project_48x48.png",
+   "note": "Разбор результатов композитов: слои, критерии разрушения, запасы."
+  },
+  "Hydrodynamic Diffraction (AQWA)": {
+   "ru": "Дифракция волн (AQWA)",
+   "page_id": "aqwa-diffraction",
+   "page": "modules/ansys/aqwa-diffraction.html",
+   "icon": "ansys/icon_AqwaCosimulation_48x48.png",
+   "note": "Расчёт гидродинамических коэффициентов корпуса на регулярном волнении."
+  },
+  "Hydrodynamic Response (AQWA)": {
+   "ru": "Отклик на волнение (AQWA)",
+   "page_id": "aqwa-response",
+   "page": "modules/ansys/aqwa-response.html",
+   "icon": "ansys/icon_AqwaCosimulation_48x48.png",
+   "note": "Движения и нагрузки плавучего объекта в нерегулярном волнении."
+  },
+  "Results": {
+   "ru": "Результаты (CFD-Post)",
+   "page_id": "cfd-post",
+   "page": "modules/ansys/cfd-post.html",
+   "icon": "ansys/icon_results_48x48.png",
+   "note": "Просмотр полей CFD без запуска решателя, только постобработка."
+  },
+  "CFX": {
+   "ru": "CFX, компонент",
+   "page_id": "cfx",
+   "page": "modules/ansys/cfx.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Отдельный блок CFX для сборки схемы вручную; иконки CFX в наборе нет, взята иконка Fluent."
+  },
+  "Fluid Flow (CFX)": {
+   "ru": "Течение (CFX)",
+   "page_id": "cfx",
+   "page": "modules/ansys/cfx.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Стационарное или нестационарное течение в CFX, когда нужен плотный контроль сетки и турбулентности."
+  },
+  "CFX (Beta)": {
+   "ru": "CFX, бета",
+   "page_id": "cfx",
+   "page": "modules/ansys/cfx.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Бета-вариант того же шаблона CFX; иконки CFX в наборе нет, взята иконка Fluent."
+  },
+  "Chemkin": {
+   "ru": "Chemkin, кинетика",
+   "page_id": "chemkin",
+   "page": "modules/ansys/chemkin.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Детальная химическая кинетика: горение, пиролиз, выбросы."
+  },
+  "External Data": {
+   "ru": "Внешние данные",
+   "page_id": "external-data",
+   "page": "modules/ansys/external-data.html",
+   "icon": "ansys/icon_external_model_browser_48x48.png",
+   "note": "Загрузить табличные или полевые данные из файла и отдать их в систему."
+  },
+  "External Model": {
+   "ru": "Внешняя модель",
+   "page_id": "external-model",
+   "page": "modules/ansys/external-model.html",
+   "icon": "ansys/icon_external_model_browser_48x48.png",
+   "note": "Готовая сетка или модель из другого продукта без геометрии."
+  },
+  "Forte": {
+   "ru": "Forte, поршневые ДВС",
+   "page_id": "forte",
+   "page": "modules/ansys/forte.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Цилиндропоршневая группа, впрыск и горение в двигателе."
+  },
+  "Injection Molding Data": {
+   "ru": "Данные литья пластмасс",
+   "page_id": "injection-molding",
+   "page": "modules/ansys/injection-molding.html",
+   "icon": "ansys/icon_general_materials_48x48.png",
+   "note": "Подготовка данных полимера и режима литья для расчёта."
+  },
+  "Mesh": {
+   "ru": "Сетка",
+   "page_id": "meshing",
+   "page": "modules/ansys/meshing.html",
+   "icon": "ansys/icon_mesh_obj_48x48.png",
+   "note": "Отдельная сеточная система, когда сетку делают до выбора расчёта."
+  },
+  "System Coupling": {
+   "ru": "Связывание систем",
+   "page_id": "system-coupling",
+   "page": "modules/ansys/system-coupling.html",
+   "icon": "ansys/icon_environment_structural_system_coupling_region_48x48.png",
+   "note": "Обмен полями между решателями во времени, например прочность и CFD."
+  },
+  "SherlockPost": {
+   "ru": "Sherlock, постпроцессинг",
+   "page_id": "sherlock",
+   "page": "modules/ansys/sherlock.html",
+   "icon": "ansys/icon_designLife_48x48.png",
+   "note": "Оценка надёжности электроники после расчёта."
+  },
+  "SherlockPre": {
+   "ru": "Sherlock, препроцессинг",
+   "page_id": "sherlock",
+   "page": "modules/ansys/sherlock.html",
+   "icon": "ansys/icon_designLife_48x48.png",
+   "note": "Подготовка платы и условий эксплуатации для расчёта надёжности."
+  },
+  "Mechanical Model": {
+   "ru": "Модель Mechanical",
+   "page_id": "workbench",
+   "page": "modules/ansys/workbench.html",
+   "icon": "ansys/icon_project_48x48.png",
+   "note": "Готовая модель Mechanical без геометрии; отдельной страницы нет, ведёт на обзор Workbench."
+  },
+  "Electric (ANSYS)": {
+   "ru": "Электрическое поле",
+   "page_id": "electric",
+   "page": "modules/ansys/electric.html",
+   "icon": "ansys/icon_NewElectric_48x48.png",
+   "note": "Электростатика и постоянный ток в проводниках и диэлектриках."
+  },
+  "Harmonic Response (ANSYS)": {
+   "ru": "Гармонический отклик",
+   "page_id": "harmonic-response",
+   "page": "modules/ansys/harmonic-response.html",
+   "icon": "ansys/icon_NewHarmonicResponse_48x48.png",
+   "note": "Отклик конструкции на синусоидальную нагрузку в частотном диапазоне."
+  },
+  "Linear Buckling (ANSYS)": {
+   "ru": "Потеря устойчивости",
+   "page_id": "eigenvalue-buckling",
+   "page": "modules/ansys/eigenvalue-buckling.html",
+   "icon": "ansys/icon_NewEigenvalueBuckling_48x48.png",
+   "note": "Критические нагрузки и формы выпучивания линейной модели."
+  },
+  "Magnetostatic (ANSYS)": {
+   "ru": "Магнитостатика",
+   "page_id": "magnetostatic",
+   "page": "modules/ansys/magnetostatic.html",
+   "icon": "ansys/icon_NewMagnetostatic_48x48.png",
+   "note": "Магнитное поле от постоянных токов, магнитов и ферромагнетиков."
+  },
+  "Modal Acoustics (ANSYS)": {
+   "ru": "Модальная акустика",
+   "page_id": "acoustics-systems",
+   "page": "modules/ansys/acoustics-systems.html",
+   "icon": "ansys/icon_home_Acoustics_48x48.png",
+   "note": "Собственные частоты акустической полости вместе с конструкцией."
+  },
+  "Harmonic Acoustics (ANSYS)": {
+   "ru": "Гармоническая акустика",
+   "page_id": "acoustics-systems",
+   "page": "modules/ansys/acoustics-systems.html",
+   "icon": "ansys/icon_home_Acoustics_48x48.png",
+   "note": "Звуковое поле на заданных частотах: передача, излучение, импеданс."
+  },
+  "Modal (ANSYS)": {
+   "ru": "Модальный анализ",
+   "page_id": "modal",
+   "page": "modules/ansys/modal.html",
+   "icon": "ansys/icon_NewModal_48x48.png",
+   "note": "Собственные частоты и формы колебаний конструкции."
+  },
+  "Substructure Generation (ANSYS)": {
+   "ru": "Генерация подструктур",
+   "page_id": "substructure",
+   "page": "modules/ansys/substructure.html",
+   "icon": "ansys/icon_NewSubstructure_48x48.png",
+   "note": "Сжатие большой модели в суперэлемент для сборки или повторных расчётов."
+  },
+  "Random Vibration (ANSYS)": {
+   "ru": "Случайная вибрация",
+   "page_id": "random-vibration",
+   "page": "modules/ansys/random-vibration.html",
+   "icon": "ansys/icon_NewRandomVibration_48x48.png",
+   "note": "Отклик на спектральную плотность мощности случайного процесса."
+  },
+  "Response Spectrum (ANSYS)": {
+   "ru": "Спектр отклика",
+   "page_id": "response-spectrum",
+   "page": "modules/ansys/response-spectrum.html",
+   "icon": "ansys/icon_NewResponseSpectrum_48x48.png",
+   "note": "Расчёт по спектру ускорений или перемещений, обычно для сейсмики."
+  },
+  "Structural Optimization (ANSYS)": {
+   "ru": "Структурная оптимизация",
+   "page_id": "structural-optimization",
+   "page": "modules/ansys/structural-optimization.html",
+   "icon": "ansys/icon_NewShapeOptimization_48x48.png",
+   "note": "Топологическая и параметрическая оптимизация несущей конструкции."
+  },
+  "Static Structural (ANSYS)": {
+   "ru": "Статическая прочность",
+   "page_id": "static-structural",
+   "page": "modules/ansys/static-structural.html",
+   "icon": "ansys/icon_NewStaticStructural_48x48.png",
+   "note": "Напряжения и перемещения при постоянной или медленно меняющейся нагрузке."
+  },
+  "Static Acoustics (ANSYS)": {
+   "ru": "Статическая акустика",
+   "page_id": "acoustics-systems",
+   "page": "modules/ansys/acoustics-systems.html",
+   "icon": "ansys/icon_home_Acoustics_48x48.png",
+   "note": "Установившееся звуковое поле от заданных источников."
+  },
+  "Static Mechanical (ANSYS)": {
+   "ru": "Связанное поле, статика",
+   "page_id": "coupled-field",
+   "page": "modules/ansys/coupled-field.html",
+   "icon": "ansys/icon_coupled_static_48x48.png",
+   "note": "Совместный статический расчёт полей, например термомеханика или пьезоэлектрика."
+  },
+  "Transient Mechanical (ANSYS)": {
+   "ru": "Связанное поле, переходный",
+   "page_id": "coupled-field",
+   "page": "modules/ansys/coupled-field.html",
+   "icon": "ansys/icon_coupled_transient_48x48.png",
+   "note": "Связанные поля во времени: нагрев, деформация, электромагнетизм."
+  },
+  "Coupled Field Harmonic (ANSYS)": {
+   "ru": "Связанное поле, гармоника",
+   "page_id": "coupled-field",
+   "page": "modules/ansys/coupled-field.html",
+   "icon": "ansys/icon_coupled_field_harmonic_48x48.png",
+   "note": "Связанные поля на синусоидальном режиме, например пьезоэлектрика."
+  },
+  "Coupled Field Modal (ANSYS)": {
+   "ru": "Связанное поле, модальный",
+   "page_id": "coupled-field",
+   "page": "modules/ansys/coupled-field.html",
+   "icon": "ansys/icon_coupled_field_harmonic_48x48.png",
+   "note": "Собственные частоты связанной системы; отдельной иконки модального варианта нет."
+  },
+  "Steady-State Thermal (ANSYS)": {
+   "ru": "Установившаяся теплота",
+   "page_id": "steady-state-thermal",
+   "page": "modules/ansys/steady-state-thermal.html",
+   "icon": "ansys/icon_NewSteadyStateThermal_48x48.png",
+   "note": "Температурное поле при постоянных источниках и граничных условиях."
+  },
+  "Transient Structural (ANSYS)": {
+   "ru": "Нестационарная прочность",
+   "page_id": "transient-structural",
+   "page": "modules/ansys/transient-structural.html",
+   "icon": "ansys/icon_NewTransientStructural_48x48.png",
+   "note": "Динамика конструкции при произвольной нагрузке во времени."
+  },
+  "Rigid Dynamics": {
+   "ru": "Динамика жёстких тел",
+   "page_id": "rigid-dynamics",
+   "page": "modules/ansys/rigid-dynamics.html",
+   "icon": "ansys/icon_NewRigidDynamics_48x48.png",
+   "note": "Кинематика и реакции механизмов из жёстких тел."
+  },
+  "Explicit Dynamics (AUTODYN)": {
+   "ru": "Явная динамика",
+   "page_id": "explicit-dynamics",
+   "page": "modules/ansys/explicit-dynamics.html",
+   "icon": "ansys/icon_NewExplicitDynamics_48x48.png",
+   "note": "Быстрые процессы: удары, пробивание, импульсные нагрузки."
+  },
+  "Thermal-Electric (ANSYS)": {
+   "ru": "Термоэлектрика",
+   "page_id": "thermal-electric",
+   "page": "modules/ansys/thermal-electric.html",
+   "icon": "ansys/icon_NewThermalElectric_48x48.png",
+   "note": "Джоулев нагрев и термоЭДС при протекании тока."
+  },
+  "Transient Thermal (ANSYS)": {
+   "ru": "Нестационарная теплота",
+   "page_id": "transient-thermal",
+   "page": "modules/ansys/transient-thermal.html",
+   "icon": "ansys/icon_NewTransientThermal_48x48.png",
+   "note": "Изменение температуры во времени при нагреве и охлаждении."
+  },
+  "BladeGen": {
+   "ru": "BladeGen, лопасти",
+   "page_id": "bladegen",
+   "page": "modules/ansys/bladegen.html",
+   "icon": "ansys/icon_geometry_single_48x48.png",
+   "note": "Построение профиля лопасти по углам и толщинам; отдельной иконки BladeGen нет."
+  },
+  "BladeGenBeta": {
+   "ru": "BladeGen, бета",
+   "page_id": "bladegen",
+   "page": "modules/ansys/bladegen.html",
+   "icon": "ansys/icon_geometry_single_48x48.png",
+   "note": "Бета-вариант шаблона BladeGen; отдельной иконки BladeGen нет."
+  },
+  "TurboGrid": {
+   "ru": "TurboGrid, сетка лопастей",
+   "page_id": "turbogrid",
+   "page": "modules/ansys/turbogrid.html",
+   "icon": "ansys/icon_mesh_obj_48x48.png",
+   "note": "Структурированная сетка лопаточного аппарата для CFX и Fluent."
+  },
+  "TurboSetup": {
+   "ru": "Настройка турбомашины",
+   "page_id": "turbo-setup",
+   "page": "modules/ansys/turbo-setup.html",
+   "icon": "ansys/icon_geometry_single_48x48.png",
+   "note": "Сборка проточной части из лопаток и выбор режимов."
+  },
+  "PerformanceMap": {
+   "ru": "Карта характеристик",
+   "page_id": "performance-map",
+   "page": "modules/ansys/performance-map.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Расчёт характеристики компрессора или турбины по частотам вращения."
+  },
+  "VistaRTD": {
+   "ru": "Vista RTD, радиально-осевая",
+   "page_id": "vista-rtd",
+   "page": "modules/ansys/vista-rtd.html",
+   "icon": "ansys/icon_results_48x48.png",
+   "note": "Быстрый одномерный расчёт радиально-осевой турбины."
+  },
+  "VistaRTDBeta": {
+   "ru": "Vista RTD, бета",
+   "page_id": "vista-rtd",
+   "page": "modules/ansys/vista-rtd.html",
+   "icon": "ansys/icon_results_48x48.png",
+   "note": "Бета-вариант шаблона Vista RTD."
+  },
+  "VistaCCD": {
+   "ru": "Vista CCD, центробежный",
+   "page_id": "vista-suite",
+   "page": "modules/ansys/vista-suite.html",
+   "icon": "ansys/icon_results_48x48.png",
+   "note": "Одномерный расчёт центробежного компрессора."
+  },
+  "VistaCCD (with CCM)": {
+   "ru": "Vista CCD с CCM",
+   "page_id": "vista-suite",
+   "page": "modules/ansys/vista-suite.html",
+   "icon": "ansys/icon_results_48x48.png",
+   "note": "Вариант Vista CCD с моделью потерь CCM."
+  },
+  "VistaCPD": {
+   "ru": "Vista CPD, предварительный расчёт",
+   "page_id": "vista-cpd",
+   "page": "modules/ansys/vista-cpd.html",
+   "icon": "ansys/icon_results_48x48.png",
+   "note": "Предварительная оценка ступени до трёхмерного расчёта."
+  },
+  "VistaAFD": {
+   "ru": "Vista AFD, осевой вентилятор",
+   "page_id": "vista-suite",
+   "page": "modules/ansys/vista-suite.html",
+   "icon": "ansys/icon_results_48x48.png",
+   "note": "Одномерный расчёт осевого вентилятора или насоса."
+  },
+  "TurboFlow": {
+   "ru": "Течение в турбомашине (BladeEditor)",
+   "page_id": "turbomachinery",
+   "page": "modules/ansys/turbomachinery.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Бета-шаблон проточной части с редактированием лопасти."
+  },
+  "TurboFlowBG": {
+   "ru": "Течение в турбомашине (BladeGen)",
+   "page_id": "turbomachinery",
+   "page": "modules/ansys/turbomachinery.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Бета-шаблон проточной части с геометрией из BladeGen."
+  },
+  "TurboFluidFlow": {
+   "ru": "Течение в турбомашине",
+   "page_id": "turbomachinery",
+   "page": "modules/ansys/turbomachinery.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Полный расчёт ступени: сетка, течение, результаты."
+  },
+  "LSDYNAAcoustic": {
+   "ru": "Акустика LS-DYNA",
+   "page_id": "acoustics-systems",
+   "page": "modules/ansys/acoustics-systems.html",
+   "icon": "ansys/icon_home_Acoustics_48x48.png",
+   "note": "Бета-расчёт акустики явным решателем LS-DYNA."
+  },
+  "LSDYNA": {
+   "ru": "LS-DYNA, явная динамика",
+   "page_id": "ls-dyna",
+   "page": "modules/ansys/ls-dyna.html",
+   "icon": "ansys/icon_NewExplicitDynamics_48x48.png",
+   "note": "Экспорт и расчёт явной динамики в LS-DYNA."
+  },
+  "RestartLSDYNA": {
+   "ru": "LS-DYNA, перезапуск",
+   "page_id": "ls-dyna",
+   "page": "modules/ansys/ls-dyna.html",
+   "icon": "ansys/icon_NewExplicitDynamics_48x48.png",
+   "note": "Продолжение прерванного расчёта LS-DYNA с сохранённого шага."
+  },
+  "Throughflow": {
+   "ru": "Осевое течение (Throughflow)",
+   "page_id": "throughflow",
+   "page": "modules/ansys/throughflow.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Одномерное осевое течение через проточную часть."
+  },
+  "ThroughflowBG": {
+   "ru": "Осевое течение (BladeGen)",
+   "page_id": "throughflow",
+   "page": "modules/ansys/throughflow.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Одномерное течение с геометрией из BladeGen."
+  },
+  "Vista TF": {
+   "ru": "Vista TF, осевое течение",
+   "page_id": "vista-tf",
+   "page": "modules/ansys/vista-tf.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Одномерный расчёт осевой турбины или компрессора."
+  },
+  "Vista TF No Results": {
+   "ru": "Vista TF без результатов",
+   "page_id": "vista-tf",
+   "page": "modules/ansys/vista-tf.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Вариант Vista TF без ячейки результатов."
+  },
+  "fluent": {
+   "ru": "Течение (Fluent)",
+   "page_id": "fluent",
+   "page": "modules/ansys/fluent.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Основной CFD-расчёт: течение, теплообмен, химия, многофазность."
+  },
+  "fluent_meshing": {
+   "ru": "Течение (Fluent + Fluent Meshing)",
+   "page_id": "fluent-meshing",
+   "page": "modules/ansys/fluent-meshing.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Тот же расчёт Fluent, но сетка строится в Fluent Meshing."
+  },
+  "polyflow": {
+   "ru": "Течение (Polyflow)",
+   "page_id": "polyflow",
+   "page": "modules/ansys/polyflow.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Вязкоупругие и неньютоновские течения полимеров."
+  },
+  "polyflow-blow": {
+   "ru": "Выдувное формование (Polyflow)",
+   "page_id": "polyflow-blow",
+   "page": "modules/ansys/polyflow-blow.html",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "note": "Формование заготовки: раздув, контакт со стенкой, толщина."
+  }
+ },
+ "custom_systems": [
+  {
+   "title": "AM DED Process",
+   "ru": "Процесс DED (наплавка)",
+   "icon": "ansys/icon_NewTransientThermal_48x48.png",
+   "note": "Прямой подвод энергии: плавление и кристаллизация при наплавке.",
+   "group": "Custom Systems",
+   "page_id": "custom-systems",
+   "page": "modules/ansys/custom-systems.html",
+   "source": "Framework/bin/Win64/GlobalTemplates.xml"
+  },
+  {
+   "title": "AM LPBF Inherent Strain",
+   "ru": "LPBF, собственная деформация",
+   "icon": "ansys/icon_NewStaticStructural_48x48.png",
+   "note": "Быстрая оценка коробления детали по собственной деформации.",
+   "group": "Custom Systems",
+   "page_id": "custom-systems",
+   "page": "modules/ansys/custom-systems.html",
+   "source": "Framework/bin/Win64/GlobalTemplates.xml"
+  },
+  {
+   "title": "AM LPBF Thermal-Structural",
+   "ru": "LPBF, тепло и прочность",
+   "icon": "ansys/icon_coupled_static_48x48.png",
+   "note": "Полный термомеханический расчёт слоистого спекания.",
+   "group": "Custom Systems",
+   "page_id": "custom-systems",
+   "page": "modules/ansys/custom-systems.html",
+   "source": "Framework/bin/Win64/GlobalTemplates.xml"
+  },
+  {
+   "title": "FSI: Fluid Flow (CFX) -> Static Structural",
+   "ru": "FSI: CFX → прочность",
+   "icon": "ansys/icon_NewStaticStructural_48x48.png",
+   "note": "Связь течения CFX с прочностью: давление жидкости на стенку.",
+   "group": "Custom Systems",
+   "page_id": "custom-systems",
+   "page": "modules/ansys/custom-systems.html",
+   "source": "Framework/bin/Win64/GlobalTemplates.xml"
+  },
+  {
+   "title": "FSI: Fluid Flow (FLUENT) -> Static Structural",
+   "ru": "FSI: Fluent → прочность",
+   "icon": "ansys/icon_NewStaticStructural_48x48.png",
+   "note": "Связь течения Fluent с прочностью: давление жидкости на стенку.",
+   "group": "Custom Systems",
+   "page_id": "custom-systems",
+   "page": "modules/ansys/custom-systems.html",
+   "source": "Framework/bin/Win64/GlobalTemplates.xml"
+  },
+  {
+   "title": "Pre-Stress Modal",
+   "ru": "Модальный с предварительным напряжением",
+   "icon": "ansys/icon_NewModal_48x48.png",
+   "note": "Собственные частоты с учётом напряжённого состояния от статики.",
+   "group": "Custom Systems",
+   "page_id": "custom-systems",
+   "page": "modules/ansys/custom-systems.html",
+   "source": "Framework/bin/Win64/GlobalTemplates.xml"
+  },
+  {
+   "title": "Random Vibration",
+   "ru": "Случайная вибрация, связка",
+   "icon": "ansys/icon_NewRandomVibration_48x48.png",
+   "note": "Готовая связка модального расчёта и спектральной нагрузки.",
+   "group": "Custom Systems",
+   "page_id": "custom-systems",
+   "page": "modules/ansys/custom-systems.html",
+   "source": "Framework/bin/Win64/GlobalTemplates.xml"
+  },
+  {
+   "title": "Response Spectrum",
+   "ru": "Спектр отклика, связка",
+   "icon": "ansys/icon_NewResponseSpectrum_48x48.png",
+   "note": "Готовая связка модального расчёта и спектра отклика.",
+   "group": "Custom Systems",
+   "page_id": "custom-systems",
+   "page": "modules/ansys/custom-systems.html",
+   "source": "Framework/bin/Win64/GlobalTemplates.xml"
+  },
+  {
+   "title": "Thermal-Stress",
+   "ru": "Тепло и напряжение",
+   "icon": "ansys/icon_coupled_static_48x48.png",
+   "note": "Последовательный расчёт: температура, затем термические напряжения.",
+   "group": "Custom Systems",
+   "page_id": "custom-systems",
+   "page": "modules/ansys/custom-systems.html",
+   "source": "Framework/bin/Win64/GlobalTemplates.xml"
+  }
+ ],
+ "design_exploration": [
+  {
+   "title": "Direct Optimization",
+   "ru": "Прямая оптимизация",
+   "icon": "ansys/icon_NewShapeOptimization_48x48.png",
+   "note": "Подбор параметров без суррогатной модели, каждый шаг считает решатель.",
+   "group": "Design Exploration",
+   "page_id": "optimization",
+   "page": "modules/ansys/optimization.html",
+   "source": "Addins/DesignXplorer/Language/en-us/Ans.DesignXplorer.ts"
+  },
+  {
+   "title": "Parameters Correlation",
+   "ru": "Корреляция параметров",
+   "icon": "ansys/icon_comands_options_search_parameters_48x48.png",
+   "note": "Отбор входных параметров, сильнее всего влияющих на отклик.",
+   "group": "Design Exploration",
+   "page_id": "optimization",
+   "page": "modules/ansys/optimization.html",
+   "source": "Addins/DesignXplorer/Language/en-us/Ans.DesignXplorer.ts"
+  },
+  {
+   "title": "Six Sigma Analysis",
+   "ru": "Анализ шесть сигм",
+   "icon": "ansys/icon_solution_results_damage_48x48.png",
+   "note": "Оценка вероятности выхода отклика за допуск при разбросе входов.",
+   "group": "Design Exploration",
+   "page_id": "optimization",
+   "page": "modules/ansys/optimization.html",
+   "source": "Addins/DesignXplorer/Language/en-us/Ans.DesignXplorer.ts"
+  }
+ ],
+ "extra_systems": [
+  {
+   "title": "Engineering Data",
+   "group": "Component Systems",
+   "page_id": "engineering-data",
+   "page": "modules/ansys/engineering-data.html",
+   "ru": "Инженерные данные",
+   "icon": "ansys/icon_material_project_48x48.png",
+   "source": "Addins/EngineeringData/Language/en-us/Ans.EngineeringData.ts"
+  },
+  {
+   "title": "Geometry",
+   "group": "Component Systems",
+   "page_id": "designmodeler",
+   "page": "modules/ansys/designmodeler.html",
+   "ru": "Геометрия",
+   "icon": "ansys/icon_geometry_single_48x48.png",
+   "source": "Addins/DesignModeler/Language/en-us/Ans.DesignModeler.ts"
+  },
+  {
+   "title": "Mechanical APDL",
+   "group": "Component Systems",
+   "page_id": "mechanical-apdl",
+   "page": "modules/ansys/mechanical-apdl.html",
+   "ru": "Mechanical APDL",
+   "icon": "ansys/icon_project_48x48.png",
+   "source": "Addins/Simulation/Language/en-us/Ans.Simulation.ts"
+  },
+  {
+   "title": "ICEM CFD",
+   "group": "Component Systems",
+   "page_id": "icem-cfd",
+   "page": "modules/ansys/icem-cfd.html",
+   "ru": "ICEM CFD",
+   "icon": "ansys/icon_mesh_obj_48x48.png",
+   "source": "Addins/ICEMCFD/Language/en-us/Ans.ICEMCFD.ts"
+  },
+  {
+   "title": "Autodyn",
+   "group": "Component Systems",
+   "page_id": "autodyn",
+   "page": "modules/ansys/autodyn.html",
+   "ru": "Autodyn",
+   "icon": "ansys/icon_NewExplicitDynamics_48x48.png",
+   "source": "Addins/AUTODYN/Language/en-us/Ans.AUTODYN.ts"
+  },
+  {
+   "title": "Discovery",
+   "group": "Component Systems",
+   "page_id": "discovery",
+   "page": "modules/ansys/discovery.html",
+   "ru": "Discovery",
+   "icon": "ansys/icon_Design_Assesment_48x48.png",
+   "source": "Addins/DesignModeler/Language/en-us/Ans.DesignModeler.ts"
+  },
+  {
+   "title": "Material Designer",
+   "group": "Component Systems",
+   "page_id": "material-designer",
+   "page": "modules/ansys/material-designer.html",
+   "ru": "Конструктор материалов",
+   "icon": "ansys/icon_general_materials_48x48.png",
+   "source": "Addins/MaterialDesigner/Language/en-us/Ans.MaterialDesigner.ts"
+  },
+  {
+   "title": "Fluent",
+   "group": "Component Systems",
+   "page_id": "fluent",
+   "page": "modules/ansys/fluent.html",
+   "ru": "Fluent, компонент",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "source": "Addins/Fluent/Language/en-us/Ans.Fluent.ts"
+  },
+  {
+   "title": "Polyflow",
+   "group": "Component Systems",
+   "page_id": "polyflow",
+   "page": "modules/ansys/polyflow.html",
+   "ru": "Polyflow, компонент",
+   "icon": "ansys/icon_fluent_48x48.png",
+   "source": "Addins/Polyflow/Language/en-us/Ans.Polyflow.ts"
+  }
+ ]
+}

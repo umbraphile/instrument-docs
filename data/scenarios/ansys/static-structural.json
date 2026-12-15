@@ -1,0 +1,495 @@
+{
+ "app": "mechanical",
+ "title": "Static Structural: сила выходит на 100 Н за 5 с и держится до 10 с",
+ "task": "Деталь закреплена фланцем. К торцу приложена сила, которая за первые 5 с растёт от 0 до 100 Н и держится до 10 с. Нужны напряжения и перемещения на конце расчёта, то есть на 10 с.",
+ "note": "В Static Structural горизонт расчёта задаёт Step End Time (по умолчанию 1 с), таблица нагрузки описывает силу внутри этого горизонта. Одного шага достаточно: Step End Time = 10 с и строки 0, 5, 10 с. Number of Steps — число сохранённых кадров, а не длина расчёта: добавляя шаги, горизонт не растёт.\n\nСтроки за концом шага помечаются N/A; после роста Step End Time они активны.",
+ "tree": [
+  {
+   "id": "model",
+   "name": "Model",
+   "open": true,
+   "children": [
+    {
+     "id": "geom",
+     "name": "Geometry",
+     "open": true,
+     "children": [
+      {
+       "id": "solid",
+       "name": "Solid"
+      }
+     ]
+    },
+    {
+     "id": "mesh",
+     "name": "Mesh"
+    },
+    {
+     "id": "system",
+     "name": "Static Structural",
+     "open": true,
+     "children": [
+      {
+       "id": "fixed",
+       "name": "Fixed Support"
+      },
+      {
+       "id": "force",
+       "name": "Force"
+      },
+      {
+       "id": "analysis",
+       "name": "Analysis Settings"
+      },
+      {
+       "id": "solution",
+       "name": "Solution",
+       "open": true,
+       "children": [
+        {
+         "id": "deform",
+         "name": "Total Deformation"
+        },
+        {
+         "id": "stress",
+         "name": "Equivalent Stress"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "geometry": {
+   "title": "Details of «Solid»",
+   "node": "solid",
+   "disclaimer": "Состав полей макета условный: в Mechanical на этом шаге Details показывает источник геометрии и единицы импорта.",
+   "fields": [
+    {
+     "id": "source",
+     "label": "Source",
+     "type": "readonly",
+     "value": "Import Geometry · STEP",
+     "expect": "",
+     "hint": "Источник тела: файл, указанный при импорте. Кнопка Import Geometry меняет только этот источник, геометрию в дереве не пересоздаёт."
+    },
+    {
+     "id": "format",
+     "label": "Format",
+     "type": "select",
+     "options": [
+      "STEP",
+      "IGES",
+      "Parasolid"
+     ],
+     "value": "STEP",
+     "expect": "STEP",
+     "hint": "Формат обмена с КОМПАСом. STEP переносит тела и поверхности, IGES — только поверхности."
+    },
+    {
+     "id": "units",
+     "label": "Units",
+     "type": "select",
+     "options": [
+      "Millimeter",
+      "Meter",
+      "Inch"
+     ],
+     "value": "Millimeter",
+     "expect": "Millimeter",
+     "hint": "Единицы импорта. При Millimeter деталь 200 мм приходит как 200, при Meter — как 0,2 и вырастает в 1000 раз."
+    },
+    {
+     "id": "assignment",
+     "label": "Assignment",
+     "type": "select",
+     "options": [
+      "Structural Steel",
+      "Aluminum Alloy",
+      "Gray Cast Iron"
+     ],
+     "value": "Structural Steel",
+     "expect": "Structural Steel",
+     "hint": "Материал тела из Engineering Data. Structural Steel даёт E = 200 ГПа и предел текучести 250 МПа."
+    }
+   ]
+  },
+  "analysis": {
+   "title": "Details of «Analysis Settings»",
+   "node": "analysis",
+   "fields": [
+    {
+     "id": "number_of_steps",
+     "label": "Number of Steps",
+     "type": "number",
+     "unit": "",
+     "value": "1",
+     "expect": "1",
+     "hint": "Оставьте 1. Один шаг с Step End Time = 10 с покрывает всю таблицу 0–10 с; Number of Steps добавляет сохранённые кадры (и каждому свой конец шага), а не время расчёта."
+    },
+    {
+     "id": "current_step",
+     "label": "Current Step Number",
+     "type": "number",
+     "unit": "",
+     "value": "1",
+     "expect": "1",
+     "hint": "Номер правимого шага. При одном шаге всегда 1 — Step End Time ниже относится к нему."
+    },
+    {
+     "id": "step_end_time_1",
+     "label": "Step End Time",
+     "type": "number",
+     "unit": "s",
+     "value": "1",
+     "expect": "10",
+     "hint": "Step End Time задаёт горизонт: по умолчанию 1 с, поэтому расчёт и встаёт на 1 с. Впишите 10 — конец расчёта, где читаются напряжения и перемещения."
+    }
+   ],
+   "graph": {
+    "title": "Сила по времени",
+    "x": "Time [s]",
+    "y": "Force [N]",
+    "points": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "5",
+      "100"
+     ],
+     [
+      "10",
+      "100"
+     ]
+    ]
+   },
+   "graph_marker": "step_end_time_1"
+  },
+  "force": {
+   "title": "Details of «Force»",
+   "node": "force",
+   "fields": [
+    {
+     "id": "define_by",
+     "label": "Define By",
+     "type": "select",
+     "unit": "",
+     "value": "Vector",
+     "expect": "Components",
+     "hint": "Components даёт X, Y, Z по осям глобальной системы координат.",
+     "options": [
+      "Vector",
+      "Components"
+     ]
+    },
+    {
+     "id": "x_component",
+     "label": "X Component",
+     "type": "number",
+     "unit": "N",
+     "value": "0",
+     "expect": "100",
+     "hint": "Значение к концу шага задаётся таблицей: на 5 и 10 с стоит 100 Н, поэтому поле показывает 100."
+    },
+    {
+     "id": "magnitude",
+     "label": "Magnitude",
+     "type": "number",
+     "unit": "N",
+     "value": "0",
+     "expect": "100",
+     "hint": "Поле только для чтения, когда таблица заполнена: 100 Н на 5 с и на 10 с."
+    }
+   ],
+   "table": {
+    "title": "Tabular Data",
+    "cols": [
+     "Time [s]",
+     "Force [N]"
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "5",
+      "100"
+     ],
+     [
+      "10",
+      "100"
+     ]
+    ]
+   }
+  },
+  "result": {
+   "title": "Details of «Equivalent (von-Mises) Stress», σэкв, МПа",
+   "node": "stress",
+   "fields": [
+    {
+     "id": "display_step",
+     "label": "Step",
+     "type": "select",
+     "unit": "",
+     "options": [
+      "1"
+     ],
+     "value": "1",
+     "expect": "1",
+     "hint": "При одном шаге Step 1 — это конец расчёта, 10 с, полная нагрузка. Сверьте время в легенде результата."
+    },
+    {
+     "id": "result_type",
+     "label": "Result Type",
+     "type": "select",
+     "unit": "",
+     "wide": true,
+     "options": [
+      "Equivalent (von-Mises)",
+      "Maximum Principal"
+     ],
+     "value": "Equivalent (von-Mises)",
+     "expect": "Equivalent (von-Mises)",
+     "hint": "Сравнение с пределом текучести делают по Мизесу."
+    }
+   ],
+   "note": "σэкв, МПа — эквивалентное напряжение по Мизесу: одна величина взамен тензора, её и сравнивают с пределом текучести. Поля повторяют Details of Equivalent Stress: Step переключает кадр (при одном шаге он один — на 10 с), Result Type — компоненту тензора."
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "Model",
+   "group": "Prepare",
+   "control": "Geometry",
+   "panel": "geometry",
+   "field": "",
+   "node": "solid",
+   "action": "Нажать Geometry в группе Prepare на вкладке Model. В Details нажать файл геометрии и выбрать Import Geometry, указать STEP из КОМПАСа.",
+   "value": "STEP-файл детали",
+   "expect": "В дереве под Geometry появилось тело Solid, в графическом окне видна деталь.",
+   "error": "Тело не появилось: файл не прочитан или единицы импорта дали деталь размером с дом. Признак — размер в дереве на порядки больше чертёжного."
+  },
+  {
+   "n": 2,
+   "tab": "Home",
+   "group": "Mesh",
+   "control": "Generate",
+   "panel": "",
+   "field": "",
+   "node": "mesh",
+   "action": "Выделить Mesh в дереве, нажать Generate в группе Mesh на вкладке Home.",
+   "value": "Размер по умолчанию",
+   "expect": "В дереве у Mesh появилось число узлов и элементов, в окне видна сетка.",
+   "error": "Generate не сработал: в сообщениях строка о слишком мелком размере или о топологии. Признак — у Mesh нет чисел."
+  },
+  {
+   "n": 3,
+   "tab": "Environment",
+   "group": "Supports",
+   "control": "Fixed Support",
+   "panel": "",
+   "field": "",
+   "node": "fixed",
+   "action": "Выделить в дереве Static Structural, нажать Fixed в группе Structural на вкладке Environment, затем в графическом окне щёлкнуть по торцу крепления и нажать Apply в Details.",
+   "value": "Один торец",
+   "expect": "В дереве появился Fixed Support, на торце — значок закрепления, в Geometry строки Details одна грань.",
+   "error": "Закрепление попало на всю деталь или на грань нагрузки: расчёт даст ноль перемещений либо ошибку о лишних связях."
+  },
+  {
+   "n": 4,
+   "tab": "Environment",
+   "group": "Loads",
+   "control": "Force",
+   "panel": "",
+   "field": "",
+   "node": "force",
+   "action": "Нажать Force в группе Structural на вкладке Environment, щёлкнуть по противоположному торцу, нажать Apply.",
+   "value": "Одна грань",
+   "expect": "В дереве появился Force, в окне — стрелки, в Details открылись Magnitude и Define By.",
+   "error": "Стрелки стоят на закреплённой грани: сила не создаёт нагрузки, напряжения мизерные."
+  },
+  {
+   "n": 5,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "force",
+   "field": "define_by",
+   "node": "force",
+   "action": "В Details of Force переключить Define By с Vector на Components.",
+   "value": "Components",
+   "expect": "В Details появились поля X Component, Y Component, Z Component.",
+   "error": "Осталось Vector: направление задаётся мышью, воспроизвести 100 Н по оси сложно."
+  },
+  {
+   "n": 6,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "force",
+   "field": "tabular_row_0",
+   "node": "force",
+   "action": "В Tabular Data проверить первую строку: Time = 0 s, Force = 0 N. Если строка пустая, вписать нули.",
+   "value": "0 / 0",
+   "expect": "Первая строка таблицы 0 с и 0 Н.",
+   "error": "Первая строка 0 с и 100 Н: сила приложена мгновенно, фронт нагрузки пропал."
+  },
+  {
+   "n": 7,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "force",
+   "field": "tabular_row_1",
+   "node": "force",
+   "action": "В Tabular Data вписать вторую строку: Time = 5 s, Force = 100 N. Если строк нет, щёлкнуть правой кнопкой по таблице и добавить строку.",
+   "value": "5 / 100",
+   "expect": "В таблице две строки, между ними наклонный участок 0–100 Н за 5 с.",
+   "error": "Строка не добавилась, таблица осталась с одной строкой: сила постоянна. Строка может быть помечена N/A — тогда мал Step End Time, а не число строк."
+  },
+  {
+   "n": 8,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "force",
+   "field": "tabular_row_2",
+   "node": "force",
+   "action": "Вписать третью строку: Time = 10 s, Force = 100 N.",
+   "value": "10 / 100",
+   "expect": "Таблица заканчивается на 10 с, участок 5–10 с горизонтальный.",
+   "error": "Строка помечена N/A или график обрывается на 1 с: строки за концом шага не работают. Правка — Step End Time, а не новые шаги."
+  },
+  {
+   "n": 9,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "analysis",
+   "field": "step_end_time_1",
+   "node": "analysis",
+   "action": "Выделить Analysis Settings. В Step Controls проверить Number of Steps = 1 и Current Step Number = 1, затем вписать Step End Time = 10 и нажать Enter.",
+   "value": "10",
+   "expect": "Step End Time 10 s: серая зона за концом расчёта на графике ушла, строки 5 и 10 с из N/A стали активными. Число шагов осталось 1.",
+   "error": "Осталось 1 с: расчёт закончится на 1 с, строки 5 и 10 с останутся N/A. Добавление шагов вместо этой правки горизонт не меняет."
+  },
+  {
+   "n": 10,
+   "tab": "Home",
+   "group": "Solve",
+   "control": "Solve",
+   "panel": "",
+   "field": "",
+   "node": "solution",
+   "action": "Нажать Solve в группе Solve на вкладке Home.",
+   "value": "",
+   "expect": "У Solution зелёная галочка, в Solution Information один шаг и время счёта до 10 с.",
+   "error": "Solve серый или расчёт падает: нет сетки, нет закрепления либо в таблице нагрузки остались пустые ячейки."
+  },
+  {
+   "n": 11,
+   "tab": "Solution",
+   "group": "Results",
+   "control": "Deformation",
+   "panel": "",
+   "field": "",
+   "node": "deform",
+   "action": "Выделить Solution, нажать Deformation в группе Results на вкладке Solution.",
+   "value": "",
+   "expect": "В дереве появился Total Deformation, в окне контур с легендой в мм.",
+   "error": "Контур пустой: результат добавлен в другую систему или решение не обновлено."
+  },
+  {
+   "n": 12,
+   "tab": "Solution",
+   "group": "Results",
+   "control": "Stress",
+   "panel": "",
+   "field": "",
+   "node": "stress",
+   "action": "Нажать Stress в группе Results на вкладке Solution, в Details выбрать Equivalent (von-Mises).",
+   "value": "Equivalent (von-Mises)",
+   "expect": "В окне картина напряжений в МПа, в легенде максимум.",
+   "error": "В Details стоит Maximum Principal: сравнение с пределом текучести по Мизесу некорректно."
+  },
+  {
+   "n": 13,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "result",
+   "field": "display_step",
+   "node": "stress",
+   "action": "В Details of Equivalent Stress проверить Step: при одном шаге он равен 1. Сверить время в заголовке и легенде результата — должно быть 10 с.",
+   "value": "1",
+   "expect": "Step = 1, время в заголовке и в легенде 10 с, максимум соответствует полной нагрузке.",
+   "error": "В заголовке 1 с: значит Step End Time остался 1 с, а Step 1 — это конец шага, а не его начало."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "Решение закончилось на 1 с, в дереве один шаг, хотя в таблице нагрузки есть строка 10 с.",
+   "cause": "Step End Time остался по умолчанию 1 с: таблица нагрузки не задаёт горизонт расчёта, его задаёт конец шага.",
+   "fix": "Analysis Settings → Step Controls → Step End Time = 10, Enter. Number of Steps оставить 1. Solve заново."
+  },
+  {
+   "symptom": "Увеличивал Number of Steps до 10 — расчёт всё равно заканчивается на 1 с.",
+   "cause": "У каждого шага свой Step End Time, а новый шаг получает короткий конец: число шагов добавляет кадры, горизонт от него не растёт. Для одной таблицы нагрузки хватит одного шага.",
+   "fix": "Вернуть Number of Steps = 1 и поставить единственному шагу Step End Time = 10. Если шаги всё-таки нужны, править Step End Time у каждого по возрастанию (5 и 10 с)."
+  },
+  {
+   "symptom": "Строки 5 и 10 с помечены N/A, график силы обрывается на 1 с.",
+   "cause": "Строки таблицы лежат за концом текущего шага: пока Step End Time = 1 с, всё, что дальше, помечается N/A и расчёт не продлевает.",
+   "fix": "Поднять Step End Time до 10. Строки 5 и 10 с станут активными сами, добавлять шаги не нужно."
+  },
+  {
+   "symptom": "Сила приложена мгновенно: на графике вертикальная ступенька в 0 с, напряжения сразу полные.",
+   "cause": "В таблице одна строка 0 с = 100 Н, либо для нагрузки выбран Stepped вместо Ramped, либо пропала строка 0 с = 0 Н.",
+   "fix": "Строки 0 с = 0 Н и 5 с = 100 Н, третья 10 с = 100 Н. Правый клик по Force → для шага должно стоять Ramped, не Stepped."
+  },
+  {
+   "symptom": "Magnitude показывает 0, хотя в таблице стоит 100 Н, и наоборот — вписал 100 в Magnitude, таблица обнулилась.",
+   "cause": "Magnitude и Tabular Data — одно и то же значение в двух видах. При заполненной таблице Magnitude только для чтения и равен последней строке.",
+   "fix": "Заполнять только таблицу. Magnitude не трогать: после строки 10 с = 100 Н он сам покажет 100."
+  },
+  {
+   "symptom": "В Details результата Step = 1, и кажется, что читается напряжение на 1 с.",
+   "cause": "При одном шаге Step 1 — это не 1 с, а конец шага, Step End Time = 10 с. Другого кадра в одном шаге нет.",
+   "fix": "Сверить время в заголовке и легенде результата: там 10 с. Поле Step трогать не нужно."
+  },
+  {
+   "symptom": "Нужен промежуточный кадр на 5 с, а в результате он не выбирается.",
+   "cause": "В одном шаге сохраняется только его конец. Промежуточный кадр — это отдельный шаг, и только ради него число шагов и увеличивают.",
+   "fix": "Только если кадр 5 с действительно нужен: Number of Steps = 2, Step End Time шага 1 = 5, шага 2 = 10, таблица та же 0 / 5 / 10. Иначе оставить один шаг."
+  },
+  {
+   "symptom": "Максимум напряжения одинаков по всей таблице, фронта нагрузки не видно.",
+   "cause": "Во всех строках таблицы стоит 100 Н: нагрузка постоянна, различие только во времени.",
+   "fix": "Первая строка 0 с = 0 Н, вторая 5 с = 100 Н, третья 10 с = 100 Н. Сверить по графику в панели таблицы."
+  },
+  {
+   "symptom": "Напряжения в тысячи МПа, перемещения в метрах при детали в миллиметрах.",
+   "cause": "Единицы модели не совпадают с единицами ввода: геометрия в мм, сила в Н, а расчёт идёт в м.",
+   "fix": "Units в ленте → проверить mm, N, s, MPa. После смены единиц перестроить сетку и решить заново."
+  },
+  {
+   "symptom": "Solve недоступен или падает, перемещения в 10^5 мм; максимум напряжения скачет при повторном счёте.",
+   "cause": "Нет сетки, закрепление и сила стоят на одной грани либо закреплена не та грань; крупная сетка в галтели даёт неустойчивый максимум.",
+   "fix": "Выделить Static Structural, проверить у Mesh число элементов и при необходимости Generate. В Details of Fixed Support в Geometry должна быть одна грань, отличная от грани Force. Затем сгустить сетку в галтели (Mesh → Sizing) и сверить максимум по двум размерам элемента."
+  }
+ ],
+ "result": "На 10 с максимум по Мизесу сравнить с пределом текучести материала: запас равен σт / σmax. Перемещение сравнить с допуском узла. В одном шаге есть только кадр на 10 с; промежуточный кадр на 5 с появится, лишь если добавить второй шаг с концом 5 с — для этой задачи он не обязателен.",
+ "supports": [
+  "Fixed Support"
+ ],
+ "loads": [
+  "Force"
+ ],
+ "field": "Equivalent (von-Mises) Stress"
+}

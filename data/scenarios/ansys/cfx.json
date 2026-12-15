@@ -1,0 +1,667 @@
+{
+ "app": "cfx",
+ "title": "CFX: ступень насоса 3000 об/мин — угловая скорость в рад/с и Stage-интерфейс",
+ "task": "Ступень насоса: рабочее колесо D2 = 200 мм и направляющий аппарат посчитаны отдельными доменами. Вода 20 °C, на входе полное давление 150 кПа и 293,15 K, на выходе массовый расход 9,98 кг/с (36 м³/ч), колесо вращается с частотой 3000 об/мин. Нужны напор, КПД ступени и момент на колесе.",
+ "note": "CFX задаёт вращение угловой скоростью в рад/с, а не частотой в об/мин: 3000 об/мин — это 314,16 рад/с, множитель 2π/60 = 0,1047, обратный — 9,55. Ступень из двух доменов связывают интерфейсом Stage (Mixing Plane): поток осредняется по окружности на границе колеса и аппарата, поэтому полный переходный расчёт ротор-статор здесь не нужен. Вход и выход задаются по одному разу: полное давление на входе, массовый расход на выходе.",
+ "tree": [
+  {
+   "id": "case",
+   "name": "PumpStage: колесо + направляющий аппарат",
+   "open": true,
+   "children": [
+    {
+     "id": "mesh",
+     "name": "Mesh",
+     "open": true,
+     "children": [
+      {
+       "id": "rotor",
+       "name": "rotor (колесо)"
+      },
+      {
+       "id": "stator",
+       "name": "stator (аппарат)"
+      },
+      {
+       "id": "inlet",
+       "name": "inlet"
+      },
+      {
+       "id": "outlet",
+       "name": "outlet"
+      },
+      {
+       "id": "walls",
+       "name": "walls"
+      }
+     ]
+    },
+    {
+     "id": "setup",
+     "name": "CFX-Pre: Setup",
+     "open": true,
+     "children": [
+      {
+       "id": "domains",
+       "name": "Domains"
+      },
+      {
+       "id": "interface",
+       "name": "Interfaces"
+      },
+      {
+       "id": "turbulence",
+       "name": "Turbulence"
+      },
+      {
+       "id": "init",
+       "name": "Global Initialization"
+      },
+      {
+       "id": "solver",
+       "name": "Solver Control"
+      },
+      {
+       "id": "run",
+       "name": "Run Definition"
+      }
+     ]
+    },
+    {
+     "id": "post",
+     "name": "CFX-Post: Results",
+     "open": true,
+     "children": [
+      {
+       "id": "head",
+       "name": "Total Pressure in Stn Frame"
+      },
+      {
+       "id": "eff",
+       "name": "Efficiency"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "domain": {
+   "title": "Details of «rotor» — Domain",
+   "node": "domains",
+   "fields": [
+    {
+     "id": "domain_type",
+     "label": "Domain Type",
+     "type": "select",
+     "options": [
+      "Fluid Domain",
+      "Solid Domain"
+     ],
+     "value": "Fluid Domain",
+     "expect": "Fluid Domain",
+     "hint": "Колесо и аппарат — проточные области; Solid Domain нужен только для сопряжённого теплообмена через стенку."
+    },
+    {
+     "id": "material",
+     "label": "Material",
+     "type": "select",
+     "options": [
+      "Water",
+      "Air at 25 C",
+      "Water Ideal Gas"
+     ],
+     "value": "Water",
+     "expect": "Water",
+     "hint": "Вода из библиотеки CFX: ρ = 997 кг/м³ при 20 °C. Материал задаётся на домене, а не на границе."
+    },
+    {
+     "id": "motion",
+     "label": "Domain Motion",
+     "type": "select",
+     "options": [
+      "Stationary",
+      "Rotating"
+     ],
+     "value": "Stationary",
+     "expect": "Rotating",
+     "hint": "Колесо вращается, аппарат стоит. У stationary-домена поля скоростей считаются в абсолютной системе."
+    },
+    {
+     "id": "axis",
+     "label": "Rotation Axis",
+     "type": "select",
+     "options": [
+      "Global X",
+      "Global Y",
+      "Global Z"
+     ],
+     "value": "Global Z",
+     "expect": "Global Z",
+     "hint": "Ось вала. Ось Z выбрана при построении геометрии: колесо лежит в плоскости XY, вал идёт по Z."
+    },
+    {
+     "id": "omega",
+     "label": "Angular Velocity",
+     "type": "number",
+     "unit": "rad/s",
+     "value": "0",
+     "expect": "314.16",
+     "hint": "3000 об/мин = 3000·2π/60 = 314,16 рад/с. Вписать 3000 сюда — ошибка в 9,55 раза: напор вырастет примерно в 91 раз."
+    }
+   ]
+  },
+  "bc": {
+   "title": "Details of «inlet» / «outlet»",
+   "node": "inlet",
+   "fields": [
+    {
+     "id": "inlet_ptot",
+     "label": "Total Pressure (inlet)",
+     "type": "number",
+     "unit": "Pa",
+     "value": "150000",
+     "expect": "150000",
+     "hint": "Полное давление на входе: 150 кПа абсолютного. Static Pressure дало бы меньшее полное на ρw²/2 и занизило напор."
+    },
+    {
+     "id": "inlet_ttot",
+     "label": "Total Temperature (inlet)",
+     "type": "number",
+     "unit": "K",
+     "value": "293.15",
+     "expect": "293.15",
+     "hint": "20 °C = 293,15 K. Температура нужна и при изотермическом расчёте: по ней берутся свойства воды."
+    },
+    {
+     "id": "inlet_ti",
+     "label": "Turbulence Intensity (inlet)",
+     "type": "number",
+     "unit": "%",
+     "value": "5",
+     "expect": "5",
+     "hint": "5 % для насосной ступени. Вместе с интенсивностью CFX считает k и ω на входе."
+    },
+    {
+     "id": "outlet_type",
+     "label": "Boundary Type (outlet)",
+     "type": "select",
+     "options": [
+      "Mass Flow Rate",
+      "Static Pressure",
+      "Average Static Pressure"
+     ],
+     "value": "Mass Flow Rate",
+     "expect": "Mass Flow Rate",
+     "hint": "Массовый расход на выходе задаёт рабочую точку: 36 м³/ч · 997 кг/м³ / 3600 = 9,98 кг/с."
+    },
+    {
+     "id": "outlet_mdot",
+     "label": "Mass Flow Rate (outlet)",
+     "type": "number",
+     "unit": "kg/s",
+     "value": "9.98",
+     "expect": "9.98",
+     "hint": "Положительное значение — поток из домена. Ноль или минус дают обратное течение и расчёт «в стену»."
+    }
+   ]
+  },
+  "turbulence": {
+   "title": "Details of «Turbulence»",
+   "node": "turbulence",
+   "fields": [
+    {
+     "id": "model",
+     "label": "Option",
+     "type": "select",
+     "options": [
+      "k-Epsilon",
+      "k-Omega",
+      "SST",
+      "BSL Reynolds Stress"
+     ],
+     "value": "k-Epsilon",
+     "expect": "SST",
+     "hint": "SST (k-omega) держит пристеночный слой при y+ около 1 и не теряет ядро потока. k-Epsilon требует y+ > 30 и стеновых функций."
+    },
+    {
+     "id": "wall_fn",
+     "label": "Wall Function",
+     "type": "select",
+     "options": [
+      "Automatic",
+      "Scalable",
+      "No Slip"
+     ],
+     "value": "Automatic",
+     "expect": "Automatic",
+     "hint": "При Automatic CFX сам выбирает пристеночную обработку по y+ на сетке."
+    }
+   ]
+  },
+  "interface": {
+   "title": "Details of «Interface: stator → rotor»",
+   "node": "interface",
+   "fields": [
+    {
+     "id": "itype",
+     "label": "Interface Type",
+     "type": "select",
+     "options": [
+      "None",
+      "Frozen Rotor",
+      "Stage (Mixing Plane)",
+      "Transient Rotor-Stator"
+     ],
+     "value": "None",
+     "expect": "Stage (Mixing Plane)",
+     "hint": "Stage осредняет поток по окружности на границе: один стационарный расчёт вместо десятков оборотов по времени."
+    },
+    {
+     "id": "upstream",
+     "label": "Upstream Domain",
+     "type": "select",
+     "options": [
+      "stator",
+      "rotor"
+     ],
+     "value": "stator",
+     "expect": "stator",
+     "hint": "Порядок доменов задаёт направление передачи: аппарат отдаёт поток колесу, а не наоборот."
+    },
+    {
+     "id": "pitch",
+     "label": "Pitch Ratio",
+     "type": "select",
+     "options": [
+      "Auto",
+      "1.0"
+     ],
+     "value": "Auto",
+     "expect": "Auto",
+     "hint": "Auto считает отношение числа лопаток по секторам доменов. Ручная единица нужна только при равном числе лопаток."
+    }
+   ]
+  },
+  "init": {
+   "title": "Details of «Global Initialization»",
+   "node": "init",
+   "fields": [
+    {
+     "id": "imethod",
+     "label": "Initial Conditions",
+     "type": "select",
+     "options": [
+      "Automatic with Value",
+      "Automatic",
+      "Domain Initial Conditions"
+     ],
+     "value": "Automatic with Value",
+     "expect": "Automatic with Value",
+     "hint": "Старт с полного давления входа даёт устойчивое начало: обратное течение на выходе не появляется на первых итерациях."
+    },
+    {
+     "id": "ipress",
+     "label": "Static Pressure",
+     "type": "number",
+     "unit": "Pa",
+     "value": "150000",
+     "expect": "150000",
+     "hint": "Стартовое статическое давление около входного полного: 150 кПа. Ноль при 150 кПа на входе даёт скачок на первой итерации."
+    }
+   ]
+  },
+  "solver": {
+   "title": "Details of «Solver Control»",
+   "node": "solver",
+   "fields": [
+    {
+     "id": "advection",
+     "label": "Advection Scheme",
+     "type": "select",
+     "options": [
+      "Upwind",
+      "High Resolution",
+      "Blend Factor"
+     ],
+     "value": "Upwind",
+     "expect": "High Resolution",
+     "hint": "High Resolution даёт второй порядок без немонотонности. Upwind размывает поле и занижает напор."
+    },
+    {
+     "id": "residual",
+     "label": "Residual Target",
+     "type": "number",
+     "unit": "",
+     "value": "0.0001",
+     "expect": "0.00001",
+     "hint": "Цель по RMS 1e-5: при 1e-4 баланс массы ещё гуляет на проценты, напор не установился."
+    },
+    {
+     "id": "maxiter",
+     "label": "Max. Iterations",
+     "type": "number",
+     "unit": "",
+     "value": "100",
+     "expect": "500",
+     "hint": "300–500 итераций на такую ступень: сходимость по невязкам и по контрольной точке выхода одновременно."
+    },
+    {
+     "id": "timescale",
+     "label": "Timescale Control",
+     "type": "select",
+     "options": [
+      "Auto Timescale",
+      "Physical Timescale",
+      "Local Timescale Factor"
+     ],
+     "value": "Auto Timescale",
+     "expect": "Auto Timescale",
+     "hint": "Auto Timescale подбирает шаг по сетке и скорости; физический шаг задают, когда нужен переходный процесс."
+    }
+   ]
+  },
+  "run": {
+   "title": "Details of «Run Definition»",
+   "node": "run",
+   "fields": [
+    {
+     "id": "deffile",
+     "label": "Definition File",
+     "type": "readonly",
+     "value": "PumpStage.def",
+     "expect": "PumpStage.def",
+     "hint": "Define Run записывает .def и запускает решатель. Файл читается solver-ом, а не интерфейсом."
+    },
+    {
+     "id": "initfrom",
+     "label": "Initial Values",
+     "type": "select",
+     "options": [
+      "Current Solution",
+      "Previous Results File"
+     ],
+     "value": "Current Solution",
+     "expect": "Current Solution",
+     "hint": "Первый запуск — из инициализации. Повторный перезапуск берут из Previous Results File, чтобы не терять итерации."
+    },
+    {
+     "id": "partitions",
+     "label": "Run Mode",
+     "type": "select",
+     "options": [
+      "Serial",
+      "PVM Local Parallel",
+      "MPI Local Parallel"
+     ],
+     "value": "Serial",
+     "expect": "MPI Local Parallel",
+     "hint": "MPI на 4 процесса сокращает 500 итераций до вечера; на одной машине PVM больше не нужен."
+    }
+   ]
+  },
+  "result": {
+   "title": "Results of «Stage Performance»",
+   "node": "head",
+   "fields": [
+    {
+     "id": "head",
+     "label": "Total Head",
+     "type": "readonly",
+     "unit": "m",
+     "value": "25.1",
+     "expect": "25.1",
+     "hint": "Напор по полному давлению: H = (p2* − p1*)/(ρg) = 245,7 кПа / (997·9,81) = 25,1 м."
+    },
+    {
+     "id": "eff",
+     "label": "Efficiency",
+     "type": "readonly",
+     "unit": "",
+     "value": "0.74",
+     "expect": "0.74",
+     "hint": "Полный КПД 74 %: гидравлическая мощность 2,45 кВт на валу 3,3 кВт."
+    },
+    {
+     "id": "torque",
+     "label": "Torque (rotor)",
+     "type": "readonly",
+     "unit": "N·m",
+     "value": "11.2",
+     "expect": "11.2",
+     "hint": "Момент на колесе 11,2 Н·м при 314,16 рад/с даёт 3,52 кВт — сверять с мощностью на валу."
+    },
+    {
+     "id": "imbalance",
+     "label": "Mass Flow Imbalance",
+     "type": "readonly",
+     "unit": "%",
+     "value": "0.02",
+     "expect": "0.02",
+     "hint": "Баланс массы по домену: на сходимости ниже 0,1 %. Больше 1 % — расчёт не сошёлся, напор читать рано."
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "Physics",
+   "group": "Domain",
+   "control": "Domains",
+   "panel": "domain",
+   "field": "domain_type",
+   "node": "domains",
+   "action": "Открыть CFX-Pre, выделить в дереве rotor. На вкладке Physics нажать Domains, в Details задать Domain Type = Fluid Domain и Material = Water.",
+   "value": "Fluid Domain / Water",
+   "expect": "У домена rotor тип Fluid Domain и материал Water, домен появился в списке Domains без предупреждений.",
+   "error": "Домен остался Solid Domain или без материала: решатель выдаст «no material assigned» и остановится до первой итерации."
+  },
+  {
+   "n": 2,
+   "tab": "Physics",
+   "group": "Models",
+   "control": "Turbulence",
+   "panel": "turbulence",
+   "field": "model",
+   "node": "turbulence",
+   "action": "Нажать Turbulence в группе Models, в Details выбрать Option = SST.",
+   "value": "SST",
+   "expect": "В Details модели стоит SST, в дереве у Turbulence подпись k-omega.",
+   "error": "Осталось k-Epsilon: сетка с первым узлом у стенки (y+ ≈ 1) вырождает стеновую функцию, невязки скачут, напор занижен."
+  },
+  {
+   "n": 3,
+   "tab": "Physics",
+   "group": "Models",
+   "control": "Heat Transfer",
+   "panel": "",
+   "field": "",
+   "node": "turbulence",
+   "action": "Нажать Heat Transfer в группе Models и оставить Option = None (изотермический расчёт).",
+   "value": "None",
+   "expect": "Теплоперенос выключен, в дереве нет Energy Equation, расчёт идёт по постоянной температуре 293,15 K.",
+   "error": "Включён Total Energy без тепловых границ: температура плывёт, свойства воды меняются, сходимость по моменту теряется."
+  },
+  {
+   "n": 4,
+   "tab": "Physics",
+   "group": "Domain",
+   "control": "Boundary Conditions",
+   "panel": "bc",
+   "field": "inlet_ptot",
+   "node": "inlet",
+   "action": "Нажать Boundary Conditions, выделить inlet, тип Inlet, задать Total Pressure = 150000 Pa и Total Temperature = 293.15 K, Turbulence Intensity 5 %.",
+   "value": "150000 Pa / 293.15 K",
+   "expect": "У inlet тип Inlet с полным давлением 150 кПа; в окне на входном сечении стрелки внутрь домена.",
+   "error": "Выбрано Static Pressure: полное давление ниже на ρw²/2, напор и КПД занижены на несколько процентов."
+  },
+  {
+   "n": 5,
+   "tab": "Physics",
+   "group": "Domain",
+   "control": "Boundary Conditions",
+   "panel": "bc",
+   "field": "outlet_mdot",
+   "node": "outlet",
+   "action": "Выделить outlet, тип Outlet, Boundary Type = Mass Flow Rate, Mass Flow Rate = 9.98 kg/s.",
+   "value": "9.98 kg/s",
+   "expect": "У outlet массовый расход 9,98 кг/с, в консоли нет предупреждения о обратном течении.",
+   "error": "Расход задан в м³/ч (36) или со знаком минус: расход в 1000 раз больше либо поток идёт в домен, расчёт расходится."
+  },
+  {
+   "n": 6,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "domain",
+   "field": "omega",
+   "node": "domains",
+   "action": "Выделить домен rotor. В Details включить Domain Motion = Rotating, Rotation Axis = Global Z и вписать Angular Velocity = 314.16 rad/s.",
+   "value": "314.16 rad/s",
+   "expect": "У rotor движение Rotating, ось Global Z, угловая скорость 314,16 рад/с — это 3000 об/мин.",
+   "error": "Вписано 3000: CFX читает значение как рад/с, частота завышена в 9,55 раза, напор примерно в 91 раз, момент в 91 раз."
+  },
+  {
+   "n": 7,
+   "tab": "Physics",
+   "group": "Domain",
+   "control": "Interfaces",
+   "panel": "interface",
+   "field": "itype",
+   "node": "interface",
+   "action": "Нажать Interfaces, создать интерфейс между stator и rotor, Interface Type = Stage (Mixing Plane), Upstream Domain = stator.",
+   "value": "Stage (Mixing Plane)",
+   "expect": "В дереве появился интерфейс Stage, на границе доменов видна пара перекрывающихся поверхностей.",
+   "error": "Интерфейс остался None или Frozen Rotor: области не связаны по потоку, расход на выходе нулевой, либо поле заморожено и КПД неверен."
+  },
+  {
+   "n": 8,
+   "tab": "Physics",
+   "group": "Initialization",
+   "control": "Global Initialization",
+   "panel": "init",
+   "field": "ipress",
+   "node": "init",
+   "action": "Нажать Global Initialization, выбрать Automatic with Value и задать Static Pressure = 150000 Pa.",
+   "value": "150000 Pa",
+   "expect": "Инициализация выполнена: в консоли строка Initial conditions computed, давление старта 150 кПа.",
+   "error": "Старт с нуля при входных 150 кПа: на первых итерациях обратное течение на выходе, невязки уходят вверх, расчёт откатывается."
+  },
+  {
+   "n": 9,
+   "tab": "Solution",
+   "group": "Solver",
+   "control": "Solver Control",
+   "panel": "solver",
+   "field": "advection",
+   "node": "solver",
+   "action": "Перейти на вкладку Solution, нажать Solver Control: Advection Scheme = High Resolution, Residual Target = 1e-5, Max. Iterations = 500, Timescale Control = Auto Timescale.",
+   "value": "High Resolution / 1e-5 / 500",
+   "expect": "В Details Solver Control второй порядок, цель 1e-5 и лимит 500 итераций.",
+   "error": "Осталось Upwind и цель 1e-4: поле размыто, напор занижен, по невязкам расчёт «сошёлся» раньше времени."
+  },
+  {
+   "n": 10,
+   "tab": "Solution",
+   "group": "Run",
+   "control": "Define Run",
+   "panel": "run",
+   "field": "deffile",
+   "node": "run",
+   "action": "Нажать Define Run, проверить имя файла PumpStage.def и запустить запись определения.",
+   "value": "PumpStage.def",
+   "expect": "В рабочей папке появился PumpStage.def, решатель стартовал, в консоли пошли итерации.",
+   "error": "Define Run не запускается: не заданы граничные условия или интерфейс — в сообщениях строка про незаполненные патчи."
+  },
+  {
+   "n": 11,
+   "tab": "Solution",
+   "group": "Run",
+   "control": "Monitor",
+   "panel": "",
+   "field": "",
+   "node": "run",
+   "action": "Нажать Monitor и завести точку контроля полного давления на выходе, цель 245,7 кПа (напор 25 м).",
+   "value": "245.7 кПа",
+   "expect": "На графике Monitor кривая вышла на полку около 245,7 кПа, колебания меньше 0,5 кПа за последние 50 итераций.",
+   "error": "Кривая ушла на 20 кПа или пилит: интерфейс Stage не тот либо осевая скорость на выходе ещё не установилась — невязки не достигли 1e-5."
+  },
+  {
+   "n": 12,
+   "tab": "Solution",
+   "group": "Results",
+   "control": "Open CFD-Post",
+   "panel": "",
+   "field": "",
+   "node": "post",
+   "action": "Нажать Open CFD-Post, загрузить результаты последней итерации.",
+   "value": "",
+   "expect": "CFD-Post открыл .res, в дереве видны домены rotor и stator, доступны переменные Total Pressure и Velocity.",
+   "error": "CFD-Post пуст: .res не записан, потому что Write Results не включён в Output Control."
+  },
+  {
+   "n": 13,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "result",
+   "field": "head",
+   "node": "head",
+   "action": "В CFX-Post вывести Total Pressure in Stn Frame и посчитать напор по разности полных давлений между входом и выходом.",
+   "value": "25.1 м",
+   "expect": "Напор 25,1 м при 9,98 кг/с и 314,16 рад/с; перепад полного давления 245,7 кПа.",
+   "error": "Напор 250 м и больше: угловая скорость введена в об/мин, частота завышена в 9,55 раза, напор в 91 раз."
+  },
+  {
+   "n": 14,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "result",
+   "field": "torque",
+   "node": "eff",
+   "action": "Вывести момент на колесе (Torque) и КПД ступени; сверить баланс массы по домену.",
+   "value": "11.2 Н·м / 0.74",
+   "expect": "Момент 11,2 Н·м, КПД 74 %, дисбаланс расхода 0,02 % — мощность на валу 3,52 кВт.",
+   "error": "КПД выше 1 или момент отрицательный: не учтён момент на втулке либо домен колеса вращается в обратную сторону (ось −Z)."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "Напор 250 м вместо 25 м, момент в 90 раз больше, КПД падает.",
+   "cause": "В Angular Velocity вписаны обороты в минуту (3000) вместо рад/с: CFX всюду работает в рад/с, множитель 2π/60 = 0,1047.",
+   "fix": "Physics → Domains → rotor → Angular Velocity = 314.16 rad/s (3000·2π/60). Проверить по окружной скорости: u2 = ω·0,1 = 31,4 м/с."
+  },
+  {
+   "symptom": "Расход на выходе нулевой или в поле видна замороженная картина на границе колеса и аппарата.",
+   "cause": "Интерфейс между доменами оставлен None либо Frozen Rotor. None рвёт связь по потоку, Frozen Rotor фиксирует относительное положение лопаток и не осредняет поток.",
+   "fix": "Physics → Interfaces: создать интерфейс stator → rotor, Interface Type = Stage (Mixing Plane), Pitch Ratio = Auto. Пересчитать инициализацию и расчёт."
+  },
+  {
+   "symptom": "Невязки стоят на 1e-3, напор и КПД плывут от итерации к итерации.",
+   "cause": "Схема Upwind и цель 1e-4: численная диффузия сглаживает поле, критерий сходимости слишком грубый, автотаймскейл раздут на крупной сетке.",
+   "fix": "Solution → Solver Control: Advection Scheme = High Resolution, Residual Target = 1e-5, Max. Iterations = 500, Timescale Control = Auto Timescale. Затем Define Run заново."
+  },
+  {
+   "symptom": "На входе полное давление 150 кПа, а в поле у входа давление ниже, напор занижен на 2–3 %.",
+   "cause": "На входе выбрано Static Pressure: полное давление меньше статического на ρw²/2, а напор считается именно по полному.",
+   "fix": "Physics → Boundary Conditions → inlet: Boundary Type = Inlet, задать Total Pressure = 150000 Pa и Total Temperature = 293.15 K. Пересчитать."
+  },
+  {
+   "symptom": "КПД ступени 1,2 — больше единицы, момент на колесе положительный при ожидаемом отрицательном.",
+   "cause": "Момент снят только с лопаток колеса без втулки и боковых поверхностей, либо домен вращается вокруг −Z при оси вала +Z.",
+   "fix": "В CFX-Post проинтегрировать Torque по всем стенкам rotor (лопатки, втулка, покрывающий диск). Проверить знак Rotation Axis: Global Z и направление вращения по чертежу."
+  }
+ ],
+ "result": "На сходимости (RMS 1e-5, дисбаланс массы 0,02 %) ступень даёт напор 25,1 м при расходе 9,98 кг/с, КПД 74 % и момент 11,2 Н·м, то есть 3,52 кВт на валу при 314,16 рад/с. Напор сверять с формулой H = (p2* − p1*)/(ρg) = 245,7 кПа / (997·9,81), КПД — как отношение гидравлической мощности ρgQH к моменту на валу. Если угловая скорость введена в об/мин, все три величины вырастают в 9,55 и 91 раз.",
+ "supports": [
+  "Inlet: Total Pressure",
+  "Outlet: Mass Flow Rate"
+ ],
+ "loads": [
+  "Angular Velocity",
+  "Mass Flow Rate"
+ ],
+ "field": "Total Pressure in Stn Frame"
+}

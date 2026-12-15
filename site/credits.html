@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>Источники изображений</title>
+<meta name="description" content="Источники изображений. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="Источники изображений">
+<meta property="og:description" content="Источники изображений. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="assets/content.css?v=r11-40ea6cf0">
+
+
+<link rel="stylesheet" href="assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm"><a href="index.html">Атлас</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-cur"><span>Источники</span></span></nav>
+ 
+ <div class="top-actions">
+  <a class="badge" href="compare.html">Сравнить</a>
+  <a class="badge" href="faq.html">Вопросы</a>
+  <a class="badge" href="glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout" style="grid-template-columns:1fr"><main id="main" tabindex="-1" style="max-width:900px;margin:0 auto">
+ <h1>Источники изображений</h1>
+ <p class="lead">Иконки взяты из установленных программ, права на них принадлежат производителям.
+ Скриншоты заимствованы из Викисклада по свободным лицензиям.</p>
+ <div class="table-wrap"><table><thead><tr><th>Раздел</th><th>Изображение</th><th>Автор</th><th>Лицензия</th><th scope="col"><span class="vh">Иконка</span></th></tr></thead>
+ <tbody><tr><td><a href="products/ansys.html">ANSYS</a></td><td>Fluent: <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчёт</span> центробежного насоса</td><td>cfd.ninja</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Ansys_Fluent.webp" target="_blank" rel="noopener"> Commons</a></td></tr><tr><td><a href="products/ansys.html">ANSYS</a></td><td>MBD for ANSYS: механизм в движении</td><td>Catdman</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:MBD_for_ANSYS-screenshot.jpg" target="_blank" rel="noopener"> Commons</a></td></tr><tr><td><a href="products/ansys.html">ANSYS</a></td><td>Workbench: схема проекта с плагином XCARAT</td><td>Wikimedia Commons, CC BY-SA 4.0</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:XCARAT_Ansys_Plugin.png" target="_blank" rel="noopener"> Commons</a></td></tr><tr><td><a href="products/kicad.html">KiCad</a></td><td>Pcbnew: разводка платы</td><td>Jon Neal</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:KiCad_V6_PCB.png" target="_blank" rel="noopener"> Commons</a></td></tr><tr><td><a href="products/kicad.html">KiCad</a></td><td>Eeschema: схема</td><td>Jon Neal</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:KiCad_V6_SCH.png" target="_blank" rel="noopener"> Commons</a></td></tr><tr><td><a href="products/kicad.html">KiCad</a></td><td>KiCad: 3D Viewer платы RP2350</td><td>Wikimedia Commons, CC BY-SA 4.0</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:KiCad_3D_Viewer_Render_Screenshot_RP2350_Expansion_Card.png" target="_blank" rel="noopener"> Commons</a></td></tr><tr><td><a href="products/knime.html">KNIME</a></td><td>KNIME 5.2: современный интерфейс</td><td>автор не указан, источник knime.com</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Knime_5.2_GUI.png" target="_blank" rel="noopener"> Commons</a></td></tr><tr><td><a href="products/knime.html">KNIME</a></td><td>KNIME: старый интерфейс с выводами</td><td>KNIME AG</td><td><a href="https://www.gnu.org/licenses/gpl-2.0.html" target="_blank" rel="noopener">GPL (скриншот свободной программы)</a></td><td><a href="https://commons.wikimedia.org/wiki/File:KNIME_analytics_platform_user-interface.png" target="_blank" rel="noopener"> Commons</a></td></tr><tr><td><a href="products/knime.html">KNIME</a></td><td>KNIME 5.x: панель Node Repository</td><td>Wikimedia Commons, CC BY-SA 4.0</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></td><td><a href="https://commons.wikimedia.org/wiki/File:Knime_node_repository.png" target="_blank" rel="noopener"> Commons</a></td></tr></tbody></table></div>
+ <p class="small muted">Изменения скриншотов: нет, кадры вставлены целиком.</p>
+</main></div>
+<script src="assets/app.js?v=r11-40ea6cf0" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>

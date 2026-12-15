@@ -1,0 +1,729 @@
+{
+ "questions": [
+  {
+   "id": "load",
+   "q": "Какая нагрузка?",
+   "options": [
+    {
+     "id": "static",
+     "label": "Постоянная",
+     "tags": [
+      "static"
+     ]
+    },
+    {
+     "id": "cyclic",
+     "label": "Вибрация / циклы",
+     "tags": [
+      "cyclic"
+     ]
+    },
+    {
+     "id": "impact",
+     "label": "Удар / взрыв",
+     "tags": [
+      "impact"
+     ]
+    },
+    {
+     "id": "thermal",
+     "label": "Нагрев",
+     "tags": [
+      "thermal"
+     ]
+    },
+    {
+     "id": "flow",
+     "label": "Поток жидкости или газа",
+     "tags": [
+      "flow"
+     ]
+    },
+    {
+     "id": "em",
+     "label": "ЭМ-воздействие",
+     "tags": [
+      "em"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "q": "Что нужно получить?",
+   "options": [
+    {
+     "id": "strength",
+     "label": "Напряжения / запас",
+     "tags": [
+      "strength"
+     ]
+    },
+    {
+     "id": "frequencies",
+     "label": "Частоты и формы",
+     "tags": [
+      "frequencies"
+     ]
+    },
+    {
+     "id": "temps",
+     "label": "Температуры",
+     "tags": [
+      "temps"
+     ]
+    },
+    {
+     "id": "flowrate",
+     "label": "Расход / напор / КПД",
+     "tags": [
+      "flowrate"
+     ]
+    },
+    {
+     "id": "fields",
+     "label": "Распределение по модели",
+     "tags": [
+      "fields"
+     ]
+    },
+    {
+     "id": "life",
+     "label": "Ресурс / надёжность",
+     "tags": [
+      "life"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "limit",
+   "q": "Допущения",
+   "options": [
+    {
+     "id": "linear",
+     "label": "Только линейная",
+     "tags": [
+      "linear"
+     ]
+    },
+    {
+     "id": "contact",
+     "label": "Есть контакт",
+     "tags": [
+      "contact"
+     ]
+    },
+    {
+     "id": "large",
+     "label": "Нелинейность / пластичность",
+     "tags": [
+      "large"
+     ]
+    },
+    {
+     "id": "geometry",
+     "label": "Нужна подготовка сетки",
+     "tags": [
+      "mesh",
+      "geometry"
+     ]
+    },
+    {
+     "id": "none",
+     "label": "Без ограничений",
+     "tags": []
+    }
+   ]
+  }
+ ],
+ "modules": {
+  "ansys/static-structural": {
+   "title": "Static Structural",
+   "tags": [
+    "static",
+    "strength",
+    "contact",
+    "large",
+    "linear"
+   ],
+   "why": "напряжения и перемещения при постоянной нагрузке; держит контакт и большие деформации"
+  },
+  "ansys/modal": {
+   "title": "Modal",
+   "tags": [
+    "frequencies",
+    "linear"
+   ],
+   "why": "собственные частоты и формы колебаний — паспорт динамики детали"
+  },
+  "ansys/transient-structural": {
+   "title": "Transient Structural",
+   "tags": [
+    "impact",
+    "strength",
+    "contact",
+    "large"
+   ],
+   "why": "неявная динамика во времени: удар без разрушения, контакт меняется по ходу движения"
+  },
+  "ansys/harmonic-response": {
+   "title": "Harmonic Response",
+   "tags": [
+    "cyclic",
+    "frequencies"
+   ],
+   "why": "установившийся отклик на синусоидальную нагрузку: амплитуды, фазы, резонансные пики"
+  },
+  "ansys/steady-state-thermal": {
+   "title": "Steady-State Thermal",
+   "tags": [
+    "thermal",
+    "temps",
+    "linear"
+   ],
+   "why": "установившееся поле температуры, тепловые потоки и градиенты"
+  },
+  "ansys/transient-thermal": {
+   "title": "Transient Thermal",
+   "tags": [
+    "thermal",
+    "temps"
+   ],
+   "why": "температура как функция времени: прогрев, остывание, термоцикл"
+  },
+  "ansys/thermal-electric": {
+   "title": "Thermal-Electric",
+   "tags": [
+    "thermal",
+    "em",
+    "temps"
+   ],
+   "why": "джоулев нагрев: ток, сопротивление и температура решаются совместно"
+  },
+  "ansys/electric": {
+   "title": "Electric",
+   "tags": [
+    "em",
+    "fields",
+    "linear"
+   ],
+   "why": "электростатическое поле, ёмкости и запас по пробою изоляции"
+  },
+  "ansys/fluent": {
+   "title": "Fluent",
+   "tags": [
+    "flow",
+    "flowrate",
+    "fields",
+    "thermal"
+   ],
+   "why": "универсальное течение: расход, перепад давления, поля и сопряжённый теплообмен"
+  },
+  "ansys/cfx": {
+   "title": "CFX",
+   "tags": [
+    "flow",
+    "flowrate",
+    "fields"
+   ],
+   "why": "стационарное течение с закруткой и интерфейсами ротор-статор: напор и КПД"
+  },
+  "ansys/polyflow": {
+   "title": "Polyflow",
+   "tags": [
+    "flow",
+    "fields"
+   ],
+   "why": "реология расплава и стекла: экструзия, раздув, вязкоупругое течение"
+  },
+  "ansys/forte": {
+   "title": "Forte",
+   "tags": [
+    "flow",
+    "thermal",
+    "fields"
+   ],
+   "why": "рабочий цикл поршневого двигателя: впрыск, сгорание, давление по углу"
+  },
+  "ansys/fensap-ice": {
+   "title": "FENSAP-ICE",
+   "tags": [
+    "flow",
+    "thermal",
+    "fields"
+   ],
+   "why": "обледенение в потоке: форма льда по времени и тепловой баланс поверхности"
+  },
+  "ansys/aqwa": {
+   "title": "Aqwa",
+   "tags": [
+    "flow",
+    "fields"
+   ],
+   "why": "качка и волны: гидродинамика плавучих объектов и нагрузки на связи"
+  },
+  "ansys/acoustics": {
+   "title": "Acoustics",
+   "tags": [
+    "frequencies",
+    "fields"
+   ],
+   "why": "распространение звука: звуковое давление, резонансы объёма, звукоизоляция"
+  },
+  "ansys/injection-molding": {
+   "title": "Injection Molding Data",
+   "tags": [
+    "strength"
+   ],
+   "why": "перенос полей литья в прочностной расчёт: коробление и анизотропия волокон"
+  },
+  "ansys/polyflow-blow": {
+   "title": "Polyflow: Blow Molding и Extrusion",
+   "tags": [
+    "flow",
+    "fields"
+   ],
+   "why": "раздув и экструзия со свободной поверхностью: толщина стенки и напряжения"
+  },
+  "ansys/turbogrid": {
+   "title": "TurboGrid",
+   "tags": [
+    "mesh"
+   ],
+   "why": "гексаэдрическая сетка межлопаточного канала по геометрии лопатки"
+  },
+  "ansys/icem-cfd": {
+   "title": "ICEM CFD",
+   "tags": [
+    "mesh"
+   ],
+   "why": "ручная блочная сетка там, где автоматика не справляется: сопла, каналы, венцы"
+  },
+  "ansys/meshing": {
+   "title": "Ansys Meshing",
+   "tags": [
+    "mesh"
+   ],
+   "why": "стандартная сетка Workbench для Fluent и Mechanical из одной схемы"
+  },
+  "ansys/fluent-meshing": {
+   "title": "Fluent Meshing",
+   "tags": [
+    "mesh"
+   ],
+   "why": "полиэдральная сетка из грязного CAD: обёртка щелей, size field, пристеночные слои"
+  },
+  "ansys/cfd-post": {
+   "title": "CFD-Post",
+   "tags": [
+    "flow",
+    "flowrate",
+    "fields"
+   ],
+   "why": "расход, перепад и картинки из уже посчитанного течения"
+  },
+  "ansys/ensight": {
+   "title": "EnSight",
+   "tags": [
+    "fields"
+   ],
+   "why": "визуализация больших наборов: поля, частицы, анимация для отчёта"
+  },
+  "ansys/speos": {
+   "title": "Speos",
+   "tags": [
+    "fields"
+   ],
+   "why": "трассировка лучей: освещённость, яркость и паразитные засветки"
+  },
+  "ansys/lumerical-fdtd": {
+   "title": "Lumerical FDTD",
+   "tags": [
+    "em",
+    "fields"
+   ],
+   "why": "волновая оптика: решение уравнений Максвелла во времени, потоки и S-параметры"
+  },
+  "ansys/lumerical-mode": {
+   "title": "Lumerical MODE",
+   "tags": [
+    "em",
+    "fields",
+    "frequencies"
+   ],
+   "why": "моды волновода: профиль поля, neff, число мод и потери на изгибе"
+  },
+  "ansys/lumerical-device": {
+   "title": "Lumerical DEVICE",
+   "tags": [
+    "em",
+    "thermal",
+    "temps",
+    "fields"
+   ],
+   "why": "дрейф-диффузия и нагрев прибора: токи, вольт-амперные кривые, температура кристалла"
+  },
+  "ansys/lumerical-interconnect": {
+   "title": "Lumerical INTERCONNECT",
+   "tags": [
+    "em",
+    "fields"
+   ],
+   "why": "прохождение сигнала в фотонной схеме: глазковая диаграмма, BER, бюджет мощности"
+  },
+  "ansys/designmodeler": {
+   "title": "DesignModeler",
+   "tags": [
+    "geometry"
+   ],
+   "why": "параметрическая геометрия с деревом операций и средней поверхностью"
+  },
+  "ansys/spaceclaim": {
+   "title": "SpaceClaim",
+   "tags": [
+    "geometry"
+   ],
+   "why": "подготовка импорта под сетку: щели, фаски, средняя поверхность, общие границы"
+  },
+  "ansys/discovery": {
+   "title": "Ansys Discovery",
+   "tags": [
+    "geometry",
+    "static",
+    "frequencies",
+    "thermal"
+   ],
+   "why": "живой расчёт на упрощённой модели: сравнить варианты и выбрать направление"
+  },
+  "ansys/system-coupling": {
+   "title": "System Coupling",
+   "tags": [
+    "flow",
+    "static",
+    "fields"
+   ],
+   "why": "FSI: обмен давлением и перемещениями между Fluent и Mechanical по шагам"
+  },
+  "ansys/cad-interop": {
+   "title": "CAD Configuration Manager",
+   "tags": [
+    "geometry"
+   ],
+   "why": "мосты к CAD и параметры импорта геометрии"
+  },
+  "ansys/mechanical-apdl": {
+   "title": "Mechanical APDL",
+   "tags": [
+    "static",
+    "strength",
+    "frequencies",
+    "thermal"
+   ],
+   "why": "тот же решатель текстом команд: параметрические серии и нестандартные элементы"
+  },
+  "ansys/external-data": {
+   "title": "External Data",
+   "tags": [
+    "thermal",
+    "static"
+   ],
+   "why": "поле из файла как граничное условие: температура из CFD, давление, карта толщин"
+  },
+  "ansys/external-model": {
+   "title": "External Model",
+   "tags": [
+    "mesh"
+   ],
+   "why": "передача готовой сетки между системами без повторного импорта геометрии"
+  },
+  "ansys/coupled-field": {
+   "title": "Coupled Field",
+   "tags": [
+    "thermal",
+    "em",
+    "static",
+    "strength",
+    "temps"
+   ],
+   "why": "две физики на одной сетке: температура, напряжения, потенциал и плотность тока"
+  },
+  "ansys/custom-systems": {
+   "title": "Custom Systems",
+   "tags": [
+    "flow",
+    "static",
+    "thermal"
+   ],
+   "why": "готовые цепочки FSI и thermal-stress из GlobalTemplates"
+  },
+  "ansys/acoustics-systems": {
+   "title": "Acoustic systems",
+   "tags": [
+    "frequencies",
+    "fields"
+   ],
+   "why": "акустика в Mechanical: собственные частоты полости, SPL, передача через стенку"
+  },
+  "ansys/aqwa-diffraction": {
+   "title": "Hydrodynamic Diffraction",
+   "tags": [
+    "flow",
+    "fields",
+    "frequencies"
+   ],
+   "why": "RAO и матрицы дифракции на регулярных волнах"
+  },
+  "ansys/aqwa-response": {
+   "title": "Hydrodynamic Response",
+   "tags": [
+    "flow",
+    "fields",
+    "impact"
+   ],
+   "why": "движения и натяжения швартова по спектру волн во времени"
+  },
+  "ansys/magnetostatic": {
+   "title": "Magnetostatic",
+   "tags": [
+    "em",
+    "fields"
+   ],
+   "why": "магнитное поле постоянного тока: поток в сердечнике и сила на якорь"
+  },
+  "ansys/structural-optimization": {
+   "title": "Structural Optimization",
+   "tags": [
+    "static",
+    "strength",
+    "frequencies"
+   ],
+   "why": "топология и форма: минимум массы при ограничении по напряжению или частоте"
+  },
+  "ansys/explicit-dynamics": {
+   "title": "Explicit Dynamics",
+   "tags": [
+    "impact",
+    "large",
+    "strength"
+   ],
+   "why": "удар и смятие явной схемой: пик усилия, ход деформации, разрушение"
+  },
+  "ansys/ls-dyna": {
+   "title": "LS-DYNA",
+   "tags": [
+    "impact",
+    "large",
+    "strength"
+   ],
+   "why": "краш-тест и разрыв связей: большие деформации и материалы Johnson-Cook"
+  },
+  "ansys/autodyn": {
+   "title": "Autodyn",
+   "tags": [
+    "impact",
+    "large",
+    "flow",
+    "fields"
+   ],
+   "why": "взрыв и проникание: ALE и SPH, давление, импульс, осколки"
+  },
+  "ansys/motion": {
+   "title": "Ansys Motion",
+   "tags": [
+    "cyclic",
+    "impact",
+    "strength"
+   ],
+   "why": "динамика машины с податливыми телами: движение и напряжения в звеньях"
+  },
+  "ansys/random-vibration": {
+   "title": "Random Vibration",
+   "tags": [
+    "cyclic",
+    "frequencies"
+   ],
+   "why": "случайная вибрация по PSD: 1σ напряжения и вероятность превышения предела"
+  },
+  "ansys/response-spectrum": {
+   "title": "Response Spectrum",
+   "tags": [
+    "impact",
+    "cyclic",
+    "frequencies"
+   ],
+   "why": "сейсмика и удар по спектру отклика: пиковые значения без истории времени"
+  },
+  "ansys/eigenvalue-buckling": {
+   "title": "Eigenvalue Buckling",
+   "tags": [
+    "static",
+    "strength",
+    "linear"
+   ],
+   "why": "критическая сила и форма выпучивания стойки или оболочки"
+  },
+  "ansys/substructure": {
+   "title": "Substructure Generation",
+   "tags": [
+    "frequencies"
+   ],
+   "why": "суперэлемент Craig-Bampton для повторных модальных и гармонических расчётов"
+  },
+  "ansys/shape-optimization": {
+   "title": "Shape Optimization",
+   "tags": [
+    "static",
+    "strength",
+    "frequencies"
+   ],
+   "why": "снижение концентрации напряжений и уход от резонанса морфингом формы"
+  },
+  "ansys/acp": {
+   "title": "ACP",
+   "tags": [
+    "static",
+    "strength"
+   ],
+   "why": "слоистые композиты: выкладка, ориентации и критерии разрушения по слою"
+  },
+  "ansys/additive": {
+   "title": "Additive",
+   "tags": [
+    "thermal",
+    "large",
+    "strength",
+    "temps"
+   ],
+   "why": "печать металлом: температурная история, остаточные напряжения, коробление"
+  },
+  "ansys/sherlock": {
+   "title": "Sherlock",
+   "tags": [
+    "life",
+    "thermal",
+    "cyclic"
+   ],
+   "why": "ресурс электронных сборок: термоциклы, вибрация, удар"
+  },
+  "ansys/maxwell": {
+   "title": "Maxwell",
+   "tags": [
+    "em",
+    "fields",
+    "thermal"
+   ],
+   "why": "поле, сила и момент машины: индуктивность, потери, противо-ЭДС"
+  },
+  "ansys/hfss": {
+   "title": "HFSS",
+   "tags": [
+    "em",
+    "fields",
+    "frequencies"
+   ],
+   "why": "СВЧ в частотной области: S-параметры, диаграмма направленности, экранирование"
+  },
+  "ansys/siwave": {
+   "title": "SIwave",
+   "tags": [
+    "em",
+    "fields",
+    "frequencies"
+   ],
+   "why": "целостность питания и сигнала платы: импеданс PDN, резонансы плоскостей"
+  },
+  "ansys/q3d": {
+   "title": "Q3D Extractor",
+   "tags": [
+    "em",
+    "fields"
+   ],
+   "why": "паразитные R, L, C проводников и шин с готовой SPICE-моделью"
+  },
+  "ansys/icepak": {
+   "title": "Icepak",
+   "tags": [
+    "thermal",
+    "flow",
+    "temps",
+    "fields"
+   ],
+   "why": "тепло электронного блока: температуры кристаллов, расход воздуха, вентилятор"
+  },
+  "ansys/electronics-reliability": {
+   "title": "Electronics Reliability",
+   "tags": [
+    "life",
+    "thermal",
+    "cyclic"
+   ],
+   "why": "ресурс паяных соединений при термоциклах, вибрации и ударе"
+  },
+  "ansys/turbomachinery": {
+   "title": "Turbomachinery Fluid Flow",
+   "tags": [
+    "flow",
+    "flowrate",
+    "fields"
+   ],
+   "why": "3D расчёт колеса: поле течения, напор и КПД на режиме"
+  },
+  "ansys/throughflow": {
+   "title": "Throughflow (Vista TF)",
+   "tags": [
+    "flow",
+    "flowrate"
+   ],
+   "why": "осесимметричная ступень за секунды: распределение по высоте и КПД"
+  },
+  "ansys/bladegen": {
+   "title": "BladeGen",
+   "tags": [
+    "geometry"
+   ],
+   "why": "поверхность лопатки по сечениям: углы, толщина, закон крутки"
+  },
+  "ansys/performance-map": {
+   "title": "Performance Map",
+   "tags": [
+    "flowrate"
+   ],
+   "why": "карта характеристик по уже посчитанным режимам с выгрузкой в CSV"
+  },
+  "ansys/vista-tf": {
+   "title": "Vista TF",
+   "tags": [
+    "flow",
+    "flowrate"
+   ],
+   "why": "быстрая оценка колеса по корреляциям потерь, погрешность КПД 2–3 пункта"
+  },
+  "ansys/vista-cpd": {
+   "title": "Vista CPD",
+   "tags": [
+    "flow",
+    "flowrate"
+   ],
+   "why": "обратный расчёт насоса: диаметр, число лопаток и углы по расходу и напору"
+  },
+  "ansys/vista-rtd": {
+   "title": "Vista RTD",
+   "tags": [
+    "flow",
+    "flowrate"
+   ],
+   "why": "одномерное проектирование радиальной турбины по расходу и степени расширения"
+  },
+  "ansys/vista-suite": {
+   "title": "Vista CCD и Vista AFD",
+   "tags": [
+    "flow",
+    "flowrate"
+   ],
+   "why": "1D оценка центробежного компрессора и осевого вентилятора до 3D"
+  }
+ },
+ "rule": "По одному варианту в каждом вопросе. Третий вопрос — про допущения, его можно пропустить.",
+ "example": "Например: Удар / взрыв + Напряжения → Explicit Dynamics, «волна доходит за микросекунды»."
+}

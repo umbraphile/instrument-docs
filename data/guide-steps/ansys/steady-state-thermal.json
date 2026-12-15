@@ -1,0 +1,45 @@
+{
+ "title": "Как сделать шаг за шагом",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Workbench: Steady-State Thermal, Geometry — корпус и экраны из КОМПАСа",
+   "button": "Steady-State Thermal"
+  },
+  {
+   "n": 2,
+   "action": "Engineering Data: Al 7075, k = 130 Вт/(м·К)",
+   "button": "Engineering Data"
+  },
+  {
+   "n": 3,
+   "action": "Mesh: тетра, два элемента по толщине стенки, Inflation на поверхностях теплообмена",
+   "button": "Inflation"
+  },
+  {
+   "n": 4,
+   "action": "Internal Heat Generation: 30 Вт на объём нагревателей"
+  },
+  {
+   "n": 5,
+   "action": "Radiation: грань 0,08 м², ε = 0,85, окружение 250 K",
+   "button": "Radiation"
+  },
+  {
+   "n": 6,
+   "action": "Convection: h = 10 Вт/(м²·К) на стойки, среда 293 K",
+   "button": "Convection"
+  },
+  {
+   "n": 7,
+   "action": "Solve, затем Temperature и Total Heat Flux",
+   "button": "Temperature"
+  },
+  {
+   "n": 8,
+   "action": "Проверить баланс: сколько ватт пришло и сколько ушло",
+   "tip": "Баланс тепла: пришло 30 Вт, ушло 30 Вт, расхождение до 1 %."
+  }
+ ],
+ "note": "Частая ошибка: Оставить контакт между деталями идеальным. Признак: перепад между платой и корпусом 1–2 K вместо 5–10, расчёт оптимистичнее опыта."
+}

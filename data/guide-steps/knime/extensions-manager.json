@@ -1,0 +1,38 @@
+{
+ "title": "Менеджер расширений — установка и версии",
+ "note": "Сценарий: Нужны узлы Image Processing на рабочей машине и на стенде.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "File > Install KNIME Extensions",
+   "button": "Install Extensions",
+   "input": "список нужных узлов",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 2,
+   "action": "Выбрать Image Processing, проверить зависимости",
+   "button": "",
+   "input": "URL update site или архив",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "Перезапустить платформу",
+   "button": "",
+   "input": "список зависимостей",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 4,
+   "action": "Повторить на втором стенде по списку версий",
+   "button": "",
+   "input": "версия KNIME",
+   "result": "Одинаковые версии на обеих машинах, поток открывается без ошибок.",
+   "tip": ""
+  }
+ ]
+}

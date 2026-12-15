@@ -1,0 +1,729 @@
+{
+ "diagrams": {
+  "ansys/acoustics": {
+   "caption": "Суть — акустика: излучение, передача, звуковое давление; в примере 1 м",
+   "kind": "block",
+   "svg": "gen/ansys-acoustics.svg"
+  },
+  "ansys/acoustics-systems": {
+   "caption": "Формы колебаний — звук в воздухе и воде, передача через стенку; первые три тона; в примере 429 Гц",
+   "kind": "modal",
+   "svg": "gen/ansys-acoustics-systems.svg"
+  },
+  "ansys/acp": {
+   "caption": "Пакет слоёв — композиты: слои, ориентации, критерии разрушения; углы укладки по толщине",
+   "kind": "stackup",
+   "svg": "gen/ansys-acp.svg"
+  },
+  "ansys/additive": {
+   "caption": "Путь тепла от источника к стоку — печать металлом: остаточные деформации и опоры; R = δ/λ",
+   "kind": "thermal",
+   "svg": "gen/ansys-additive.svg"
+  },
+  "ansys/ansys-viewer": {
+   "caption": "Суть — просмотр результатов без лицензии",
+   "kind": "block",
+   "svg": "gen/ansys-ansys-viewer.svg"
+  },
+  "ansys/aqwa": {
+   "caption": "Течение в канале — гидродинамика судов и платформ: качка, волны; вход, выход и перепад Δp",
+   "kind": "flow",
+   "svg": "gen/ansys-aqwa.svg"
+  },
+  "ansys/aqwa-diffraction": {
+   "caption": "Течение в канале — первая задача Aqwa: коэффициенты и RAO; вход, выход и перепад Δp",
+   "kind": "flow",
+   "svg": "gen/ansys-aqwa-diffraction.svg"
+  },
+  "ansys/aqwa-response": {
+   "caption": "Течение в канале — вторая задача Aqwa: спектр, движения, швартов; вход, выход и перепад Δp",
+   "kind": "flow",
+   "svg": "gen/ansys-aqwa-response.svg"
+  },
+  "ansys/autodyn": {
+   "caption": "Картина поля — взрыв, проникание, гидрокоды и SPH; где концентратор и максимум; в примере 60 Па",
+   "kind": "field",
+   "svg": "gen/ansys-autodyn.svg"
+  },
+  "ansys/bladegen": {
+   "caption": "Решётка профилей — профиль лопатки: углы, толщина, крутка; шаг, углы, поворот потока",
+   "kind": "cascade",
+   "svg": "gen/ansys-bladegen.svg"
+  },
+  "ansys/cad-interop": {
+   "caption": "Суть — мосты к SolidWorks, Inventor, Parasolid",
+   "kind": "block",
+   "svg": "gen/ansys-cad-interop.svg"
+  },
+  "ansys/cfd-post": {
+   "caption": "Картина поля — постобработка: линии тока, плоскости, интегралы; где концентратор и максимум",
+   "kind": "field",
+   "svg": "gen/ansys-cfd-post.svg"
+  },
+  "ansys/cfx": {
+   "caption": "Течение в канале — CFD для турбомашин и стационарных задач с закруткой; вход, выход и перепад Δp",
+   "kind": "flow",
+   "svg": "gen/ansys-cfx.svg"
+  },
+  "ansys/chemkin": {
+   "caption": "Суть — кинетика химии и горения, механизмы реакций",
+   "kind": "block",
+   "svg": "gen/ansys-chemkin.svg"
+  },
+  "ansys/coupled-field": {
+   "caption": "Путь тепла от источника к стоку — две физики в одном решателе Mechanical; R = δ/λ; в примере 85 К",
+   "kind": "thermal",
+   "svg": "gen/ansys-coupled-field.svg"
+  },
+  "ansys/custom-systems": {
+   "caption": "Суть — готовые цепочки систем из GlobalTemplates; в примере 208 МПа",
+   "kind": "block",
+   "svg": "gen/ansys-custom-systems.svg"
+  },
+  "ansys/designmodeler": {
+   "caption": "Суть — параметрическая геометрия с деревом операций",
+   "kind": "block",
+   "svg": "gen/ansys-designmodeler.svg"
+  },
+  "ansys/designxplorer": {
+   "caption": "Суть — DOE, поверхности отклика, оптимизация; в примере 3.6 мм",
+   "kind": "block",
+   "svg": "gen/ansys-designxplorer.svg"
+  },
+  "ansys/discovery": {
+   "caption": "Суть — быстрая геометрия и расчёт на лету; в примере 2 мм",
+   "kind": "block",
+   "svg": "gen/ansys-discovery.svg"
+  },
+  "ansys/eigenvalue-buckling": {
+   "caption": "Формы колебаний — потеря устойчивости, критические силы; первые три тона",
+   "kind": "modal",
+   "svg": "gen/ansys-eigenvalue-buckling.svg"
+  },
+  "ansys/electric": {
+   "caption": "Поле и его величина — электростатическое поле и ёмкости; силовые линии между обкладками; в примере 61 В/мм",
+   "kind": "em",
+   "svg": "gen/ansys-electric.svg"
+  },
+  "ansys/electronics-reliability": {
+   "caption": "Путь тепла от источника к стоку — термоциклы, вибрация, отказы электроники; R = δ/λ",
+   "kind": "thermal",
+   "svg": "gen/ansys-electronics-reliability.svg"
+  },
+  "ansys/engineering-data": {
+   "caption": "Суть — материалы и их кривые; в примере 62 %",
+   "kind": "block",
+   "svg": "gen/ansys-engineering-data.svg"
+  },
+  "ansys/ensight": {
+   "caption": "Суть — научная визуализация больших данных",
+   "kind": "block",
+   "svg": "gen/ansys-ensight.svg"
+  },
+  "ansys/explicit-dynamics": {
+   "caption": "Картина поля — удар, смятие, разрушение; явная схема; где концентратор и максимум",
+   "kind": "field",
+   "svg": "gen/ansys-explicit-dynamics.svg"
+  },
+  "ansys/external-data": {
+   "caption": "Суть — внешние поля из файла как граничное условие; в примере 118 °C",
+   "kind": "block",
+   "svg": "gen/ansys-external-data.svg"
+  },
+  "ansys/external-model": {
+   "caption": "Суть — передача сетки между системами без повторного импорта",
+   "kind": "block",
+   "svg": "gen/ansys-external-model.svg"
+  },
+  "ansys/fensap-ice": {
+   "caption": "Течение в канале — обледенение: капли, нарастание льда, защита; вход, выход и перепад Δp",
+   "kind": "flow",
+   "svg": "gen/ansys-fensap-ice.svg"
+  },
+  "ansys/fluent": {
+   "caption": "Течение в канале — универсальный CFD: течение, тепло, турбулентность; вход, выход и перепад Δp",
+   "kind": "flow",
+   "svg": "gen/ansys-fluent.svg"
+  },
+  "ansys/fluent-meshing": {
+   "caption": "Сетка и размер ячейки — водонепроницаемая полиэдральная сетка из грязного CAD; сгущение к стенке, y⁺",
+   "kind": "mesh",
+   "svg": "gen/ansys-fluent-meshing.svg"
+  },
+  "ansys/forte": {
+   "caption": "Течение в канале — поршневые ДВС: такт, впрыск, химия; вход, выход и перепад Δp",
+   "kind": "flow",
+   "svg": "gen/ansys-forte.svg"
+  },
+  "ansys/harmonic-response": {
+   "caption": "Формы колебаний — отклик на синусоидальную нагрузку; первые три тона; в примере 96 Гц",
+   "kind": "modal",
+   "svg": "gen/ansys-harmonic-response.svg"
+  },
+  "ansys/hfss": {
+   "caption": "Поле и его величина — СВЧ: антенны, S-параметры, излучение; силовые линии между обкладками; в примере 85 МГц",
+   "kind": "em",
+   "svg": "gen/ansys-hfss.svg"
+  },
+  "ansys/icem-cfd": {
+   "caption": "Сетка и размер ячейки — ручная сетка: hexa, блочная топология; сгущение к стенке, y⁺",
+   "kind": "mesh",
+   "svg": "gen/ansys-icem-cfd.svg"
+  },
+  "ansys/icepak": {
+   "caption": "Путь тепла от источника к стоку — тепло электронных блоков: радиаторы, вентиляторы, корпуса; R = δ/λ; в примере 78 °C",
+   "kind": "thermal",
+   "svg": "gen/ansys-icepak.svg"
+  },
+  "ansys/injection-molding": {
+   "caption": "Путь тепла от источника к стоку — данные литья под давлением для структурного расчёта; R = δ/λ",
+   "kind": "thermal",
+   "svg": "gen/ansys-injection-molding.svg"
+  },
+  "ansys/ls-dyna": {
+   "caption": "Картина поля — промышленный явный решатель, краш-тесты; где концентратор и максимум",
+   "kind": "field",
+   "svg": "gen/ansys-ls-dyna.svg"
+  },
+  "ansys/lumerical-device": {
+   "caption": "Ход луча — полупроводники: заряд, ток, тепло; линза и фокус",
+   "kind": "optics",
+   "svg": "gen/ansys-lumerical-device.svg"
+  },
+  "ansys/lumerical-fdtd": {
+   "caption": "Поле и его величина — волновая оптика: решение Максвелла во времени; силовые линии между обкладками",
+   "kind": "em",
+   "svg": "gen/ansys-lumerical-fdtd.svg"
+  },
+  "ansys/lumerical-interconnect": {
+   "caption": "Ход луча — фотонные интегральные схемы: сигнал во времени; линза и фокус",
+   "kind": "optics",
+   "svg": "gen/ansys-lumerical-interconnect.svg"
+  },
+  "ansys/lumerical-mode": {
+   "caption": "Ход луча — волноводы: моды, neff, распространение; линза и фокус; в примере 10 мкм",
+   "kind": "optics",
+   "svg": "gen/ansys-lumerical-mode.svg"
+  },
+  "ansys/magnetostatic": {
+   "caption": "Поле и его величина — поле постоянного тока, насыщение, сила; силовые линии между обкладками; в примере 1.23 Тл",
+   "kind": "em",
+   "svg": "gen/ansys-magnetostatic.svg"
+  },
+  "ansys/material-designer": {
+   "caption": "Суть — микроструктура в гомогенизированные свойства; в примере 22 ГПа",
+   "kind": "block",
+   "svg": "gen/ansys-material-designer.svg"
+  },
+  "ansys/maxwell": {
+   "caption": "Поле и его величина — низкочастотный электромагнетизм: поле, сила, индуктивность; силовые линии между обкладками; в примере 1.62 Тл",
+   "kind": "em",
+   "svg": "gen/ansys-maxwell.svg"
+  },
+  "ansys/mechanical-apdl": {
+   "caption": "Суть — классический решатель и язык команд",
+   "kind": "block",
+   "svg": "gen/ansys-mechanical-apdl.svg"
+  },
+  "ansys/meshing": {
+   "caption": "Сетка и размер ячейки — сетка по умолчанию в Workbench: тетра, hex-dominant, inflation; сгущение к стенке, y⁺",
+   "kind": "mesh",
+   "svg": "gen/ansys-meshing.svg"
+  },
+  "ansys/modal": {
+   "caption": "Формы колебаний — собственные частоты и формы; первые три тона; в примере 340 Гц",
+   "kind": "modal",
+   "svg": "gen/ansys-modal.svg"
+  },
+  "ansys/motion": {
+   "caption": "Картина поля — динамика машин, подсистемы, гибкие тела; где концентратор и максимум",
+   "kind": "field",
+   "svg": "gen/ansys-motion.svg"
+  },
+  "ansys/optimization": {
+   "caption": "Суть — параметры, DOE, поверхность отклика; в примере 152 МПа",
+   "kind": "block",
+   "svg": "gen/ansys-optimization.svg"
+  },
+  "ansys/optislang": {
+   "caption": "Суть — многодисциплинарная оптимизация и метамодели; в примере 8,6 кН",
+   "kind": "block",
+   "svg": "gen/ansys-optislang.svg"
+  },
+  "ansys/performance-map": {
+   "caption": "Течение в канале — напор и КПД по расходу и оборотам; вход, выход и перепад Δp",
+   "kind": "flow",
+   "svg": "gen/ansys-performance-map.svg"
+  },
+  "ansys/polyflow": {
+   "caption": "Течение в канале — реология: экструзия, стекло, вязкоупругость; вход, выход и перепад Δp",
+   "kind": "flow",
+   "svg": "gen/ansys-polyflow.svg"
+  },
+  "ansys/polyflow-blow": {
+   "caption": "Течение в канале — вязкоупругое течение расплава со свободной поверхностью; вход, выход и перепад Δp",
+   "kind": "flow",
+   "svg": "gen/ansys-polyflow-blow.svg"
+  },
+  "ansys/q3d": {
+   "caption": "Поле и его величина — паразитные R, L, C проводников и шин; силовые линии между обкладками; в примере 3.6 В",
+   "kind": "em",
+   "svg": "gen/ansys-q3d.svg"
+  },
+  "ansys/random-vibration": {
+   "caption": "Формы колебаний — случайная вибрация по PSD-спектру; первые три тона; в примере 340 Гц",
+   "kind": "modal",
+   "svg": "gen/ansys-random-vibration.svg"
+  },
+  "ansys/response-spectrum": {
+   "caption": "Формы колебаний — сейсмика, спектр отклика; первые три тона",
+   "kind": "modal",
+   "svg": "gen/ansys-response-spectrum.svg"
+  },
+  "ansys/rigid-dynamics": {
+   "caption": "Картина поля — механизм как система твёрдых тел; где концентратор и максимум",
+   "kind": "field",
+   "svg": "gen/ansys-rigid-dynamics.svg"
+  },
+  "ansys/rsm": {
+   "caption": "Суть — очередь расчётов на кластер",
+   "kind": "block",
+   "svg": "gen/ansys-rsm.svg"
+  },
+  "ansys/shape-optimization": {
+   "caption": "Картина поля — оптимизация формы по напряжениям; где концентратор и максимум; в примере 132 МПа",
+   "kind": "field",
+   "svg": "gen/ansys-shape-optimization.svg"
+  },
+  "ansys/sherlock": {
+   "caption": "Путь тепла от источника к стоку — надёжность электроники: термоциклы и вибрация; R = δ/λ",
+   "kind": "thermal",
+   "svg": "gen/ansys-sherlock.svg"
+  },
+  "ansys/siwave": {
+   "caption": "Поле и его величина — целостность сигнала и питания печатных плат; силовые линии между обкладками; в примере 45 МГц",
+   "kind": "em",
+   "svg": "gen/ansys-siwave.svg"
+  },
+  "ansys/spaceclaim": {
+   "caption": "Суть — прямое редактирование и подготовка под сетку",
+   "kind": "block",
+   "svg": "gen/ansys-spaceclaim.svg"
+  },
+  "ansys/speos": {
+   "caption": "Ход луча — светотехника: лучи, освещённость, камеры; линза и фокус",
+   "kind": "optics",
+   "svg": "gen/ansys-speos.svg"
+  },
+  "ansys/static-structural": {
+   "caption": "Картина поля — статика: напряжения и перемещения; где концентратор и максимум; в примере 190 МПа",
+   "kind": "field",
+   "svg": "gen/ansys-static-structural.svg"
+  },
+  "ansys/steady-state-thermal": {
+   "caption": "Путь тепла от источника к стоку — стационарное тепловое поле; R = δ/λ; в примере 29.3 Вт",
+   "kind": "thermal",
+   "svg": "gen/ansys-steady-state-thermal.svg"
+  },
+  "ansys/structural-optimization": {
+   "caption": "Суть — топология и форма внутри Mechanical; в примере 12 %",
+   "kind": "block",
+   "svg": "gen/ansys-structural-optimization.svg"
+  },
+  "ansys/substructure": {
+   "caption": "Картина поля — суперэлементы, сжатие модели; где концентратор и максимум",
+   "kind": "field",
+   "svg": "gen/ansys-substructure.svg"
+  },
+  "ansys/system-coupling": {
+   "caption": "Суть — связь решателей по шагам",
+   "kind": "block",
+   "svg": "gen/ansys-system-coupling.svg"
+  },
+  "ansys/thermal-electric": {
+   "caption": "Путь тепла от источника к стоку — джоулев нагрев от тока; R = δ/λ; в примере 27.4 Вт",
+   "kind": "thermal",
+   "svg": "gen/ansys-thermal-electric.svg"
+  },
+  "ansys/throughflow": {
+   "caption": "Решётка профилей — осесимметричный расчёт ступени за секунды; шаг, углы, поворот потока; в примере 157 м/с",
+   "kind": "cascade",
+   "svg": "gen/ansys-throughflow.svg"
+  },
+  "ansys/transient-structural": {
+   "caption": "Картина поля — нестационарная динамика, неявная схема; где концентратор и максимум",
+   "kind": "field",
+   "svg": "gen/ansys-transient-structural.svg"
+  },
+  "ansys/transient-thermal": {
+   "caption": "Путь тепла от источника к стоку — нагрев и остывание во времени; R = δ/λ",
+   "kind": "thermal",
+   "svg": "gen/ansys-transient-thermal.svg"
+  },
+  "ansys/turbo-setup": {
+   "caption": "Сетка и размер ячейки — режимы и карта в одном окне; сгущение к стенке, y⁺",
+   "kind": "mesh",
+   "svg": "gen/ansys-turbo-setup.svg"
+  },
+  "ansys/turbogrid": {
+   "caption": "Сетка и размер ячейки — структурированные сетки для лопаток; сгущение к стенке, y⁺",
+   "kind": "mesh",
+   "svg": "gen/ansys-turbogrid.svg"
+  },
+  "ansys/turbomachinery": {
+   "caption": "Решётка профилей — система Workbench: колесо, сетка, течение; шаг, углы, поворот потока; в примере 314 м/с",
+   "kind": "cascade",
+   "svg": "gen/ansys-turbomachinery.svg"
+  },
+  "ansys/vista-cpd": {
+   "caption": "Течение в канале — 1D-проектирование центробежного насоса; вход, выход и перепад Δp",
+   "kind": "flow",
+   "svg": "gen/ansys-vista-cpd.svg"
+  },
+  "ansys/vista-rtd": {
+   "caption": "Течение в канале — 1D-проектирование радиальной турбины; вход, выход и перепад Δp",
+   "kind": "flow",
+   "svg": "gen/ansys-vista-rtd.svg"
+  },
+  "ansys/vista-suite": {
+   "caption": "Течение в канале — 1D: центробежный компрессор и осевой вентилятор; вход, выход и перепад Δp; в примере 210 Па",
+   "kind": "flow",
+   "svg": "gen/ansys-vista-suite.svg"
+  },
+  "ansys/vista-tf": {
+   "caption": "Решётка профилей — throughflow отдельной системой; шаг, углы, поворот потока; в примере 47 м/с",
+   "kind": "cascade",
+   "svg": "gen/ansys-vista-tf.svg"
+  },
+  "ansys/workbench": {
+   "caption": "Суть — оболочка проекта: схема, ячейки, параметры",
+   "kind": "block",
+   "svg": "gen/ansys-workbench.svg"
+  },
+  "kicad/3dviewer": {
+   "caption": "Разрез по слоям — объём платы: посадка, столкновения, STEP; медь, диэлектрик, переход; в примере 1 мм",
+   "kind": "stackup",
+   "svg": "gen/kicad-3dviewer.svg"
+  },
+  "kicad/board-setup": {
+   "caption": "Разрез по слоям — слои, стек, правила DRC, net classes; медь, диэлектрик, переход",
+   "kind": "stackup",
+   "svg": "gen/kicad-board-setup.svg"
+  },
+  "kicad/calculator": {
+   "caption": "Цепь включения — ширина дорожки, зазор, импеданс, витая пара; элементы, узлы, земля",
+   "kind": "circuit",
+   "svg": "gen/kicad-calculator.svg"
+  },
+  "kicad/eeschema": {
+   "caption": "Цепь включения — схемный редактор: соединения и netlist; элементы, узлы, земля",
+   "kind": "circuit",
+   "svg": "gen/kicad-eeschema.svg"
+  },
+  "kicad/fpeditor": {
+   "caption": "Разрез по слоям — редактор посадочных мест: площадки и courtyard; медь, диэлектрик, переход; в примере 1 мм",
+   "kind": "stackup",
+   "svg": "gen/kicad-fpeditor.svg"
+  },
+  "kicad/gerbview": {
+   "caption": "Разрез по слоям — просмотр Gerber и сверления как у фабрики; медь, диэлектрик, переход",
+   "kind": "stackup",
+   "svg": "gen/kicad-gerbview.svg"
+  },
+  "kicad/kicad-cli": {
+   "caption": "Суть — командная строка: экспорт, DRC, ERC",
+   "kind": "block",
+   "svg": "gen/kicad-kicad-cli.svg"
+  },
+  "kicad/library-tables": {
+   "caption": "Суть — fp-lib-table и sym-lib-table: имена и пути",
+   "kind": "block",
+   "svg": "gen/kicad-library-tables.svg"
+  },
+  "kicad/pcbnew": {
+   "caption": "Разрез по слоям — редактор платы: медь, правила, DRC; медь, диэлектрик, переход",
+   "kind": "stackup",
+   "svg": "gen/kicad-pcbnew.svg"
+  },
+  "kicad/plot-export": {
+   "caption": "Разрез по слоям — Gerber, сверление, STEP, PDF для фабрики; медь, диэлектрик, переход",
+   "kind": "stackup",
+   "svg": "gen/kicad-plot-export.svg"
+  },
+  "kicad/plugin-manager": {
+   "caption": "Суть — установка плагинов, библиотек и тем",
+   "kind": "block",
+   "svg": "gen/kicad-plugin-manager.svg"
+  },
+  "kicad/project-manager": {
+   "caption": "Суть — окно проекта: связь схемы, платы и проверок",
+   "kind": "block",
+   "svg": "gen/kicad-project-manager.svg"
+  },
+  "kicad/python-api": {
+   "caption": "Суть — pcbnew из скрипта: пакетные правки платы",
+   "kind": "block",
+   "svg": "gen/kicad-python-api.svg"
+  },
+  "kicad/spice-simulator": {
+   "caption": "Цепь включения — аналоговая схема как модель ngspice; элементы, узлы, земля; в примере 995 Гц",
+   "kind": "circuit",
+   "svg": "gen/kicad-spice-simulator.svg"
+  },
+  "kicad/symeditor": {
+   "caption": "Суть — редактор символов: выводы, типы, несколько секций",
+   "kind": "block",
+   "svg": "gen/kicad-symeditor.svg"
+  },
+  "knime/bar-chart": {
+   "caption": "Таблица и график — столбцы по категориям и агрегатам; данные те же, представление другое",
+   "kind": "df_chart",
+   "svg": "gen/knime-bar-chart.svg"
+  },
+  "knime/binner": {
+   "caption": "Поток данных — числовая колонка в интервалы; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-binner.svg"
+  },
+  "knime/column-filter": {
+   "caption": "Отбор — выбор колонок по имени, шаблону, типу; что уходит дальше, что остаётся",
+   "kind": "df_filter",
+   "svg": "gen/knime-column-filter.svg"
+  },
+  "knime/csv-reader": {
+   "caption": "Файл и таблица — текстовый файл в таблицу: разделитель, кодировка, типы; что читается и что пишется",
+   "kind": "df_io",
+   "svg": "gen/knime-csv-reader.svg"
+  },
+  "knime/database": {
+   "caption": "Файл и таблица — JDBC, SQL-запрос, чтение и запись; что читается и что пишется",
+   "kind": "df_io",
+   "svg": "gen/knime-database.svg"
+  },
+  "knime/datetime-nodes": {
+   "caption": "Поток данных — парсинг, извлечение полей, окна; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-datetime-nodes.svg"
+  },
+  "knime/db-query": {
+   "caption": "Файл и таблица — SQL-запрос к базе; что читается и что пишется",
+   "kind": "df_io",
+   "svg": "gen/knime-db-query.svg"
+  },
+  "knime/decision-tree-learner": {
+   "caption": "Дерево решений — дерево решений, правила на признаках; проверка в узле, класс в листе; в примере 2.1 %",
+   "kind": "df_tree",
+   "svg": "gen/knime-decision-tree-learner.svg"
+  },
+  "knime/excel-reader": {
+   "caption": "Файл и таблица — листы, диапазоны, заголовки; что читается и что пишется",
+   "kind": "df_io",
+   "svg": "gen/knime-excel-reader.svg"
+  },
+  "knime/excel-writer": {
+   "caption": "Файл и таблица — выгрузка таблицы в книгу; что читается и что пишется",
+   "kind": "df_io",
+   "svg": "gen/knime-excel-writer.svg"
+  },
+  "knime/extensions-manager": {
+   "caption": "Суть — установка, версии, совместимость",
+   "kind": "block",
+   "svg": "gen/knime-extensions-manager.svg"
+  },
+  "knime/groupby": {
+   "caption": "Поток данных — группировка и агрегаты; узлы, связи, таблица на выходе; в примере 6 %",
+   "kind": "dataflow",
+   "svg": "gen/knime-groupby.svg"
+  },
+  "knime/hub-deploy": {
+   "caption": "Суть — публикация, расписания, вызов извне",
+   "kind": "block",
+   "svg": "gen/knime-hub-deploy.svg"
+  },
+  "knime/image-processing": {
+   "caption": "Поток данных — загрузка, сегментация, признаки, обучение; узлы, связи, таблица на выходе; в примере 1.8 %",
+   "kind": "dataflow",
+   "svg": "gen/knime-image-processing.svg"
+  },
+  "knime/io-nodes": {
+   "caption": "Файл и таблица — CSV, Excel, Table Creator, файлы; что читается и что пишется",
+   "kind": "df_io",
+   "svg": "gen/knime-io-nodes.svg"
+  },
+  "knime/java-snippet": {
+   "caption": "Поток данных — Column Expressions, своя логика в узле; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-java-snippet.svg"
+  },
+  "knime/joiner": {
+   "caption": "Две таблицы — соединение таблиц по ключу; ключ, дубли, потерянные строки",
+   "kind": "df_join",
+   "svg": "gen/knime-joiner.svg"
+  },
+  "knime/kmeans": {
+   "caption": "Точки в признаках — разбиение на k кластеров; кластеры и метки классов",
+   "kind": "df_scatter",
+   "svg": "gen/knime-kmeans.svg"
+  },
+  "knime/knime-ai": {
+   "caption": "Поток данных — LLM, эмбеддинги, векторный поиск; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-knime-ai.svg"
+  },
+  "knime/knime-hub": {
+   "caption": "Суть — поиск workflow, публикация, версии",
+   "kind": "block",
+   "svg": "gen/knime-knime-hub.svg"
+  },
+  "knime/knn": {
+   "caption": "Точки в признаках — классификация по ближайшим соседям; кластеры и метки классов",
+   "kind": "df_scatter",
+   "svg": "gen/knime-knn.svg"
+  },
+  "knime/manipulation-nodes": {
+   "caption": "Поток данных — фильтры, join, groupby, pivot, сортировка; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-manipulation-nodes.svg"
+  },
+  "knime/metanodes-components": {
+   "caption": "Поток данных — свёртка потока, входы и выходы, версии; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-metanodes-components.svg"
+  },
+  "knime/missing-value": {
+   "caption": "Отбор — обработка пропусков; что уходит дальше, что остаётся",
+   "kind": "df_filter",
+   "svg": "gen/knime-missing-value.svg"
+  },
+  "knime/missing-values": {
+   "caption": "Отбор — диагностика, фильтр, заполнение; что уходит дальше, что остаётся",
+   "kind": "df_filter",
+   "svg": "gen/knime-missing-values.svg"
+  },
+  "knime/ml-nodes": {
+   "caption": "Дерево решений — деревья, лес, кластеры, регрессия, кросс-валидация; проверка в узле, класс в листе",
+   "kind": "df_tree",
+   "svg": "gen/knime-ml-nodes.svg"
+  },
+  "knime/modern-ui": {
+   "caption": "Суть — вкладки, панели, поиск узлов",
+   "kind": "block",
+   "svg": "gen/knime-modern-ui.svg"
+  },
+  "knime/node-dialog": {
+   "caption": "Поток данных — конфигурация, предпросмотр, переменные flow; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-node-dialog.svg"
+  },
+  "knime/node-repository": {
+   "caption": "Суть — категории, поиск, описание узла",
+   "kind": "block",
+   "svg": "gen/knime-node-repository.svg"
+  },
+  "knime/number-normalizer": {
+   "caption": "Точки в признаках — масштабирование числовых признаков; кластеры и метки классов",
+   "kind": "df_scatter",
+   "svg": "gen/knime-number-normalizer.svg"
+  },
+  "knime/partition": {
+   "caption": "Отбор — деление на обучение и проверку; что уходит дальше, что остаётся",
+   "kind": "df_filter",
+   "svg": "gen/knime-partition.svg"
+  },
+  "knime/pca": {
+   "caption": "Точки в признаках — главные компоненты, снижение размерности; кластеры и метки классов; в примере 94 %",
+   "kind": "df_scatter",
+   "svg": "gen/knime-pca.svg"
+  },
+  "knime/pivot": {
+   "caption": "Поток данных — длинная таблица в широкую; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-pivot.svg"
+  },
+  "knime/python-r": {
+   "caption": "Поток данных — скриптовые узлы, окружения, расширения; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-python-r.svg"
+  },
+  "knime/python-script": {
+   "caption": "Поток данных — свой код внутри узла; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-python-script.svg"
+  },
+  "knime/random-forest-learner": {
+   "caption": "Дерево решений — ансамбль деревьев; проверка в узле, класс в листе",
+   "kind": "df_tree",
+   "svg": "gen/knime-random-forest-learner.svg"
+  },
+  "knime/rest-api": {
+   "caption": "Файл и таблица — GET, POST, JSON, импорт из API; что читается и что пишется",
+   "kind": "df_io",
+   "svg": "gen/knime-rest-api.svg"
+  },
+  "knime/row-filter": {
+   "caption": "Отбор — отбор строк по условию; что уходит дальше, что остаётся",
+   "kind": "df_filter",
+   "svg": "gen/knime-row-filter.svg"
+  },
+  "knime/scatter-plot": {
+   "caption": "Точки в признаках — диаграмма рассеяния на JavaScript; кластеры и метки классов",
+   "kind": "df_scatter",
+   "svg": "gen/knime-scatter-plot.svg"
+  },
+  "knime/scorer": {
+   "caption": "Точки в признаках — метрики качества классификации; кластеры и метки классов",
+   "kind": "df_scatter",
+   "svg": "gen/knime-scorer.svg"
+  },
+  "knime/streaming": {
+   "caption": "Файл и таблица — непрерывный поток с датчиков; что читается и что пишется",
+   "kind": "df_io",
+   "svg": "gen/knime-streaming.svg"
+  },
+  "knime/string-nodes": {
+   "caption": "Поток данных — выражения, regex, переименование, разбиение; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-string-nodes.svg"
+  },
+  "knime/table-creator": {
+   "caption": "Поток данных — таблица вручную: колонки, типы, строки; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-table-creator.svg"
+  },
+  "knime/text-processing": {
+   "caption": "Поток данных — токены, мешок слов, теги, поиск; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-text-processing.svg"
+  },
+  "knime/time-series": {
+   "caption": "Таблица и график — окна, сглаживание, прогноз, автокорреляция; данные те же, представление другое",
+   "kind": "df_chart",
+   "svg": "gen/knime-time-series.svg"
+  },
+  "knime/unpivot": {
+   "caption": "Поток данных — широкая таблица в длинную; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-unpivot.svg"
+  },
+  "knime/visualization": {
+   "caption": "Таблица и график — точечные, столбчатые, ящики, параллельные координаты; данные те же, представление другое",
+   "kind": "df_chart",
+   "svg": "gen/knime-visualization.svg"
+  },
+  "knime/workbench": {
+   "caption": "Поток данных — рабочее пространство, проекты, перспективы; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-workbench.svg"
+  },
+  "knime/workflow-editor": {
+   "caption": "Поток данных — узлы, порты, связи, поток данных; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-workflow-editor.svg"
+  },
+  "knime/workflow-testing": {
+   "caption": "Поток данных — тестовые потоки, проверка данных; узлы, связи, таблица на выходе",
+   "kind": "dataflow",
+   "svg": "gen/knime-workflow-testing.svg"
+  }
+ }
+}

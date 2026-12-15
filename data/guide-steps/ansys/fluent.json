@@ -1,0 +1,39 @@
+{
+ "title": "Как сделать шаг за шагом",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Открыть Workbench, перетащить Fluid Flow (Fluent) в окно проекта",
+   "button": "Fluent"
+  },
+  {
+   "n": 2,
+   "action": "Geometry: импорт STEP из КОМПАСа, в SpaceClaim оставить только объём потока"
+  },
+  {
+   "n": 3,
+   "action": "Mesh: тетра-сетка, Inflation на стенки, 8 слоёв",
+   "button": "Inflation"
+  },
+  {
+   "n": 4,
+   "action": "Setup: запустить Fluent, проверить масштаб в миллиметрах, включить k-omega SST"
+  },
+  {
+   "n": 5,
+   "action": "Boundary Conditions: Velocity Inlet на входе, Pressure Outlet на выходе",
+   "button": "Boundary Conditions"
+  },
+  {
+   "n": 6,
+   "action": "Initialize, затем Run Calculation: 500 итераций, смотреть график невязок",
+   "button": "Initialize",
+   "tip": "Невязки: упали на три порядка и держатся, расход на входе и выходе сходится в 0,5 %."
+  },
+  {
+   "n": 7,
+   "action": "Results: контур давления, интеграл massflow на входе и на выходе"
+  }
+ ],
+ "note": "Частая ошибка: Оставить голую тетра-сетку без призматического слоя у стенки. Признак: y+ в сотнях, перепад давления на 20–30 % выше опыта, поле у стенки неровное."
+}

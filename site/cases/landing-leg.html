@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>Опора мягкой посадки</title>
+<meta name="description" content="Опора мягкой посадки. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="Опора мягкой посадки">
+<meta property="og:description" content="Опора мягкой посадки. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../assets/content.css?v=r11-40ea6cf0">
+
+
+<link rel="stylesheet" href="../assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="../index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm"><a href="../index.html">Атлас</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm"><a href="../index.html#cases">Применения</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-cur"><span>Опора мягкой посадки</span></span></nav>
+ 
+ <div class="top-actions">
+  <a class="badge" href="../compare.html">Сравнить</a>
+  <a class="badge" href="../faq.html">Вопросы</a>
+  <a class="badge" href="../glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout" style="grid-template-columns:1fr">
+<main id="main" tabindex="-1" style="max-width:860px;margin:0 auto">
+ <div class="eyebrow">Применение</div>
+ <h1>Опора мягкой посадки</h1>
+ <p class="lead">Смятие сотового энергопоглотителя при ударе и проверка штока.</p>
+ <h2>Порядок работы</h2>
+ <a class="card pad-sm" href="../modules/ansys/static-structural.html" style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><div class="icon-block" style="width:40px;height:40px"><img src="../assets/icons/ansys/icon_NewStaticStructural_48x48.png" width="26" height="26" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Static Structural</div><div class="card-sub">первая оценка штока на <span class="fx aw grad-word fx-data fx-num" data-fx="data" title="данные" aria-label="данные">8 кН</span>, найти концентратор</div></div></a><a class="card pad-sm" href="../modules/ansys/explicit-dynamics.html" style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><div class="icon-block" style="width:40px;height:40px"><img src="../assets/icons/ansys/icon_NewExplicitDynamics_48x48.png" width="26" height="26" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">Explicit Dynamics</div><div class="card-sub">удар <span class="fx aw grad-word fx-flow fx-num" data-fx="flow" title="поток" aria-label="поток">3 м/с</span>: пик усилия и ход смятия</div></div></a><a class="card pad-sm" href="../modules/ansys/optislang.html" style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><div class="icon-block" style="width:40px;height:40px"><img src="../assets/icons/ansys/icon_environment_optimization_objective_48x48.png" width="26" height="26" alt="" loading="lazy"></div><div><div class="card-title" style="font-size:14px">optiSLang</div><div class="card-sub"><span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщина</span> стенки и число сот как <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">параметры</span> оптимизации</div></div></a>
+ <div class="result-line"><b>Что получается на выходе.</b> Пик усилия, ход смятия, запас по текучести штока, толщина стенки под заданную энергию.</div>
+ <div class="pager"><a href="../index.html#cases"><div class="p-dir">Назад</div><div class="p-name">Все применения</div></a></div>
+</main>
+</div>
+<script src="../assets/app.js?v=r11-40ea6cf0" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="../assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="../assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="../assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>

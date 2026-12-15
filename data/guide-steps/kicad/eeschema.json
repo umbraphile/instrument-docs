@@ -1,0 +1,54 @@
+{
+ "title": "Eeschema — схемный редактор: соединения и netlist",
+ "note": "Сценарий: Плата датчика: STM32F411, BME280 по I2C, USB-C для питания и прошивки, разъём SWD.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Разложить символы по листам: МК, питание, датчик",
+   "button": "Place Symbol",
+   "input": "библиотеки символов",
+   "result": "",
+   "tip": "скрытые выводы питания создают неявные цепи, искать их в свойствах символа"
+  },
+  {
+   "n": 2,
+   "action": "Соединить SDA/SCL с подтяжкой 4.7 кОм к 3.3 В",
+   "button": "Draw Wires",
+   "input": "библиотеки символов / символы и их поля (Value, Footprint, Datasheet)",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "Поставить power-флаги на 3.3 В и GND",
+   "button": "Place Power Symbols",
+   "input": "библиотеки символов / символы и их поля (Value, Footprint, Datasheet)",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 4,
+   "action": "Заполнить поле Footprint у каждого символа",
+   "button": "Assign Footprints",
+   "input": "символы и их поля (Value, Footprint, Datasheet)",
+   "result": "",
+   "tip": "скрытые выводы питания создают неявные цепи, искать их в свойствах символа"
+  },
+  {
+   "n": 5,
+   "action": "ERC: устранить выводы без драйвера",
+   "button": "Electrical Rules Checker",
+   "input": "библиотеки символов / символы и их поля (Value, Footprint, Datasheet)",
+   "result": "",
+   "tip": "ERC проверяет типы выводов, а не целостность сигнала: 3.3 В на входе 5-вольтовой микросхемы он пропустит"
+  },
+  {
+   "n": 6,
+   "action": "Annotate, затем экспорт netlist",
+   "button": "Annotate Schematic",
+   "input": "библиотеки символов / символы и их поля (Value, Footprint, Datasheet)",
+   "result": "Схема без ошибок ERC, netlist с именами цепей. При обновлении платы pcbnew получает 34 компонента и связи, ratsnest показывает неразведённые цепи.",
+   "tip": "нумерация компонентов обязательна до netlist, иначе `?` в именах"
+  }
+ ]
+}

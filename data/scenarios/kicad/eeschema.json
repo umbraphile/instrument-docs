@@ -1,0 +1,475 @@
+{
+ "app": "kicad-sch",
+ "title": "Eeschema: схема датчика с I2C доводится до ERC 0 и уходит в плату",
+ "task": "Плата датчика: МК STM32F411, датчик BME280 по I2C, разъём USB-C для питания и прошивки, разъём SWD 2x05. Нужна схема, в которой ERC не даёт нарушений по питанию, все обозначения пронумерованы, у каждого символа есть посадочное место, а Update PCB from Schematic ставит на плату 8 посадочных мест без строк «no footprint assigned».",
+ "note": "Eeschema рисует только соединения: меди, зазоров и ширин дорожек здесь нет, они появляются в Pcbnew. Поэтому критерий готовности схемы — не картинка, а отчёт ERC и netlist: 8 компонентов, 11 цепей, ни одного обозначения со знаком вопроса и ни одного символа без поля Footprint. Питание +3V3 и GND приходит на выводы типа Power Input, и без символа PWR_FLAG ERC считает такие цепи неподключёнными — это не ошибка схемы, а отсутствующая пометка источника.",
+ "tree": [
+  {
+   "id": "board",
+   "name": "board.kicad_sch",
+   "open": true,
+   "children": [
+    {
+     "id": "sheet_pwr",
+     "name": "Лист «Питание»",
+     "open": true,
+     "children": [
+      {
+       "id": "sym_j1",
+       "name": "J1 · USB_C_Receptacle"
+      },
+      {
+       "id": "sym_c1",
+       "name": "C1 · 100n"
+      },
+      {
+       "id": "pwr_3v3",
+       "name": "+3V3 / GND / PWR_FLAG"
+      }
+     ]
+    },
+    {
+     "id": "sheet_mcu",
+     "name": "Лист «МК»",
+     "open": true,
+     "children": [
+      {
+       "id": "sym_u1",
+       "name": "U1 · STM32F411"
+      },
+      {
+       "id": "sym_r1",
+       "name": "R1 · R2 · 4.7k"
+      },
+      {
+       "id": "net_i2c",
+       "name": "Цепи SDA, SCL"
+      }
+     ]
+    },
+    {
+     "id": "sheet_sensor",
+     "name": "Лист «Датчик»",
+     "children": [
+      {
+       "id": "sym_u2",
+       "name": "U2 · BME280"
+      },
+      {
+       "id": "sym_j2",
+       "name": "J2 · SWD 2x05"
+      }
+     ]
+    },
+    {
+     "id": "checks",
+     "name": "Проверки",
+     "children": [
+      {
+       "id": "erc",
+       "name": "ERC"
+      },
+      {
+       "id": "netlist",
+       "name": "Netlist → плата"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "sym_u1": {
+   "title": "Symbol Properties — U1",
+   "node": "sym_u1",
+   "fields": [
+    {
+     "id": "reference",
+     "label": "Reference",
+     "type": "text",
+     "value": "U?",
+     "expect": "U1",
+     "hint": "До Annotate Schematic здесь стоит U?. Знак вопроса в netlist означает, что обозначение не присвоено и плата получит безымянный компонент."
+    },
+    {
+     "id": "value",
+     "label": "Value",
+     "type": "text",
+     "value": "STM32F411",
+     "expect": "STM32F411",
+     "hint": "Точное имя из datasheet. По Value собирается BOM и подписывается символ на схеме."
+    },
+    {
+     "id": "footprint",
+     "label": "Footprint",
+     "type": "text",
+     "wide": true,
+     "value": "",
+     "expect": "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+     "hint": "Пустое поле — самая частая причина строки «no footprint assigned» при Update PCB. Имя берётся из библиотеки посадочных мест, шаг 0,5 мм у LQFP-48."
+    },
+    {
+     "id": "datasheet",
+     "label": "Datasheet",
+     "type": "text",
+     "value": "https://www.st.com/resource/en/datasheet/stm32f411ce.pdf",
+     "expect": "",
+     "hint": "Ссылка на документ, по которому проверяли цоколёвку. На плату не влияет, но нужна на ревью."
+    },
+    {
+     "id": "library",
+     "label": "Library",
+     "type": "readonly",
+     "value": "MCU_ST_STM32F4",
+     "expect": "",
+     "hint": "Библиотека символа. Правка символа в библиотеке не переписывает уже расставленные экземпляры — для этого есть Update Symbols from Library."
+    }
+   ]
+  },
+  "res_pullup": {
+   "title": "Symbol Properties — R1, R2",
+   "node": "sym_r1",
+   "fields": [
+    {
+     "id": "reference",
+     "label": "Reference",
+     "type": "text",
+     "value": "R1",
+     "expect": "R1",
+     "hint": "Второй резистор подтяжки получает R2 автоматически при аннотации."
+    },
+    {
+     "id": "value",
+     "label": "Value",
+     "type": "text",
+     "value": "4.7k",
+     "expect": "4.7k",
+     "hint": "Пишется 4.7k, а не 4k7: KiCad не разбирает вторую форму, в BOM уедет строка с неверным номиналом."
+    },
+    {
+     "id": "footprint",
+     "label": "Footprint",
+     "type": "text",
+     "wide": true,
+     "value": "",
+     "expect": "Resistor_SMD:R_0402_1005Metric",
+     "hint": "Обе подтяжки на 0402. Символ общий на все номиналы, отличаются они только полями."
+    }
+   ]
+  },
+  "assign": {
+   "title": "Assign Footprints",
+   "node": "sym_u1",
+   "fields": [
+    {
+     "id": "missing",
+     "label": "Символов без посадочного места",
+     "type": "number",
+     "value": "6",
+     "expect": "0",
+     "hint": "Список слева — символы, справа — библиотека посадочных мест. Счётчик должен дойти до нуля до Update PCB, иначе плата придёт с пустыми местами."
+    },
+    {
+     "id": "f_u1",
+     "label": "Footprint для U1",
+     "type": "text",
+     "wide": true,
+     "value": "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+     "expect": "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+     "hint": "Корпус LQFP-48, шаг выводов 0,5 мм, корпус 7×7 мм."
+    },
+    {
+     "id": "f_j1",
+     "label": "Footprint для J1",
+     "type": "text",
+     "wide": true,
+     "value": "Connector_USB:USB_C_Receptacle_16P",
+     "expect": "Connector_USB:USB_C_Receptacle_16P",
+     "hint": "Розетка USB-C на 16 контактов. Если такого посадочного места нет в стандартной библиотеке, его делают в Footprint Editor."
+    }
+   ]
+  },
+  "erc": {
+   "title": "Electrical Rules Checker",
+   "node": "erc",
+   "fields": [
+    {
+     "id": "violations",
+     "label": "Нарушений",
+     "type": "number",
+     "value": "7",
+     "expect": "0",
+     "hint": "Счётчик отчёта ERC. Каждая строка отчёта — пара выводов и тип правила: питание без драйвера, два выхода на одной цепи, вывод без соединения."
+    },
+    {
+     "id": "power_pin",
+     "label": "Power Input без драйвера",
+     "type": "select",
+     "options": [
+      "Error",
+      "Warning",
+      "Ignore"
+     ],
+     "value": "Error",
+     "expect": "Error",
+     "hint": "Оставить Error: молчащий ERC по питанию — это непроверенная схема. Лечится не понижением важности правила, а символом PWR_FLAG на цепь."
+    }
+   ]
+  },
+  "netlist": {
+   "title": "Netlist → плата",
+   "node": "netlist",
+   "fields": [
+    {
+     "id": "components",
+     "label": "Компонентов",
+     "type": "number",
+     "value": "8",
+     "expect": "8",
+     "hint": "U1, U2, R1, R2, C1, C2, J1, J2. Число берётся из netlist, а не из вида схемы: невидимый символ питания PWR_FLAG компонентом платы не считается."
+    },
+    {
+     "id": "nets",
+     "label": "Цепей",
+     "type": "number",
+     "value": "11",
+     "expect": "11",
+     "hint": "SDA, SCL, +3V3, GND, VBUS, D+, D-, SWDIO, SWCLK, NRST, BOOT0."
+    },
+    {
+     "id": "unassigned",
+     "label": "Обозначений с «?»",
+     "type": "number",
+     "value": "0",
+     "expect": "0",
+     "hint": "Знак вопроса на конце обозначения — символ добавлен после аннотации. В netlist такие строки ломают сверку с платой."
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "Schematic Editor",
+   "group": "Place",
+   "control": "Place Symbol",
+   "panel": "sym_u1",
+   "field": "reference",
+   "node": "sym_u1",
+   "action": "Открыть board.kicad_sch, затем меню Place → Place Symbol, в диалоге Choose Symbol найти STM32F411 в библиотеке MCU_ST_STM32F4 и поставить на лист «МК».",
+   "value": "STM32F411",
+   "expect": "На листе появился прямоугольник МК, в Properties Reference = U?, Value = STM32F411, в диалоге видно, что символ взят из MCU_ST_STM32F4.",
+   "error": "Символ не встал: библиотека MCU_ST_STM32F4 не подключена в Manage Symbol Libraries, и Choose Symbol пуст. Признак — в списке библиотек нет имени, в котором искали деталь."
+  },
+  {
+   "n": 2,
+   "tab": "Schematic Editor",
+   "group": "Place",
+   "control": "Place Symbol",
+   "panel": "",
+   "field": "",
+   "node": "sym_u2",
+   "action": "Снова Place → Place Symbol, поставить BME280 из библиотеки Sensor на лист «Датчик». Выводы SDA, SCL, VDDIO, GND пока ни к чему не подключены.",
+   "value": "BME280",
+   "expect": "Второй прямоугольник на листе «Датчик», Reference = U?, Value = BME280, на выводах видны кружки — значит выводы электрически свободны.",
+   "error": "Датчик встал зеркально и выводы питания оказались справа: читаемость ломается, при соединении легко перепутать VDDIO и GND. Правка — Mirror по Y или поворот на 180°."
+  },
+  {
+   "n": 3,
+   "tab": "Schematic Editor",
+   "group": "Place",
+   "control": "Draw Wires",
+   "panel": "",
+   "field": "",
+   "node": "net_i2c",
+   "action": "Place → Draw Wires: соединить SDA МК с SDA датчика, SCL МК с SCL датчика. Провода вести без пересечений, каждый вывод — отдельной линией.",
+   "value": "SDA, SCL",
+   "expect": "Две отдельные цепи. Наведение на провод подсвечивает всю цепь целиком, и в подсветке ровно два вывода.",
+   "error": "Два провода слиплись в один узел: подсветка цепи охватывает SDA и SCL сразу. Признак — в netlist вместо двух цепей одна с четырьмя выводами."
+  },
+  {
+   "n": 4,
+   "tab": "Schematic Editor",
+   "group": "Place",
+   "control": "Place Power Symbols",
+   "panel": "",
+   "field": "",
+   "node": "pwr_3v3",
+   "action": "Place → Place Power Symbols: поставить +3V3 на VDD и VDDIO обоих приборов, GND — на выводы земли и на экран разъёмов.",
+   "value": "+3V3, GND",
+   "expect": "Одноимённые символы питания образовали общие цепи: подсветка +3V3 показывает все точки сразу на трёх листах.",
+   "error": "Цепь питания разорвана: на одном листе стоит +3V3, на другом 3V3 — имена разные, цепи разные. Признак — в netlist две цепи питания вместо одной."
+  },
+  {
+   "n": 5,
+   "tab": "Schematic Editor",
+   "group": "Place",
+   "control": "Place Symbol",
+   "panel": "res_pullup",
+   "field": "value",
+   "node": "sym_r1",
+   "action": "Place → Place Symbol, поставить два резистора R из библиотеки Device, в Properties каждого вписать Value = 4.7k и соединить их с SDA и SCL к +3V3.",
+   "value": "4.7k",
+   "expect": "Две подтяжки 4.7k висят между линиями I2C и +3V3, подсветка +3V3 по-прежнему одна на всю схему.",
+   "error": "Подтяжка стоит на GND, а не на +3V3: линия I2C притянута к земле, обмен не пойдёт, а ERC этого не покажет — он проверяет типы выводов, не смысл."
+  },
+  {
+   "n": 6,
+   "tab": "Schematic Editor",
+   "group": "Tools",
+   "control": "Annotate Schematic",
+   "panel": "sym_u1",
+   "field": "reference",
+   "node": "sym_u1",
+   "action": "Tools → Annotate Schematic, в диалоге оставить порядок «по X, затем по Y» и нажать Annotate.",
+   "value": "U1, R1, R2, C1, C2, J1, J2",
+   "expect": "Все знаки вопроса исчезли: на листах U1, U2, R1, R2, C1, C2, J1, J2. В панели Reference у МК стоит U1.",
+   "error": "Часть обозначений осталась с «?»: аннотацию сделали до добавления символов. Признак — U? рядом с уже пронумерованными U1, U2. Повторить Annotate, номера старых символов сохранятся."
+  },
+  {
+   "n": 7,
+   "tab": "Schematic Editor",
+   "group": "Tools",
+   "control": "Assign Footprints",
+   "panel": "assign",
+   "field": "missing",
+   "node": "sym_u1",
+   "action": "Tools → Assign Footprints: для каждого символа выбрать посадочное место из библиотеки, для U1 — LQFP-48 с шагом 0,5 мм, для J1 — USB-C на 16 контактов.",
+   "value": "0",
+   "expect": "Счётчик «символов без посадочного места» равен 0, в колонке Footprint у всех восьми строк стоит имя из библиотеки.",
+   "error": "Счётчик не дошёл до нуля: у части символов поле Footprint пустое. Признак — при Update PCB в дереве появляются строки «no footprint assigned» и на плате нет площадок."
+  },
+  {
+   "n": 8,
+   "tab": "Schematic Editor",
+   "group": "Inspect",
+   "control": "Electrical Rules Checker",
+   "panel": "erc",
+   "field": "violations",
+   "node": "erc",
+   "action": "Inspect → Electrical Rules Checker, нажать Run ERC и прочитать отчёт: каждая строка — два вывода и тип правила.",
+   "value": "7",
+   "expect": "Первые нарушения — «Input Power pin not driven by any Output Power pins» на цепях +3V3 и GND: схема нарисована верно, но у питания нет пометки источника.",
+   "error": "ERC молчит или отчёт пуст: проверялись не те листы (галочка «проверять вложенные листы» снята). Признак — нарушений 0 при явно неподключённых выводах."
+  },
+  {
+   "n": 9,
+   "tab": "Schematic Editor",
+   "group": "Place",
+   "control": "Place Power Symbols",
+   "panel": "",
+   "field": "",
+   "node": "pwr_3v3",
+   "action": "Place → Place Power Symbols: поставить PWR_FLAG на +3V3 и на GND, а при питании от USB — ещё и на VBUS.",
+   "value": "PWR_FLAG ×3",
+   "expect": "На цепях питания появились ромбы PWR_FLAG. Нарушения «Power pin not driven» в отчёте больше не появляются.",
+   "error": "PWR_FLAG поставлен рядом, но не на провод: символ висит в воздухе, цепь не помечена, нарушения остались. Признак — у ромба нет подсветки общей цепи."
+  },
+  {
+   "n": 10,
+   "tab": "Schematic Editor",
+   "group": "Inspect",
+   "control": "Run ERC",
+   "panel": "erc",
+   "field": "violations",
+   "node": "erc",
+   "action": "Inspect → Run ERC: прогнать проверку ещё раз после PWR_FLAG и разобрать остаток отчёта.",
+   "value": "0",
+   "expect": "Нарушений 0. В отчёте пусто, в строке состояния схемы нет значка предупреждения.",
+   "error": "Остались нарушения по питанию: PWR_FLAG стоит не на всех цепях питания (забыт VBUS или земля разъёма). Признак — в отчёте та же строка про Power Input."
+  },
+  {
+   "n": 11,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "netlist",
+   "field": "components",
+   "node": "netlist",
+   "action": "Открыть netlist (Tools → Generate Netlist) и сверить числа: компоненты, цепи, обозначения со знаком вопроса.",
+   "value": "8",
+   "expect": "8 компонентов, 11 цепей, 0 обозначений с «?». SDA и SCL — разные цепи, +3V3 одна на всю схему.",
+   "error": "Компонентов меньше 8: часть символов — PWR_FLAG и символы питания, они в плату не идут. Если же меньше из-за отсутствующего прибора, он остался на непроверенном листе."
+  },
+  {
+   "n": 12,
+   "tab": "Schematic Editor",
+   "group": "Tools",
+   "control": "Update PCB from Schematic",
+   "panel": "netlist",
+   "field": "components",
+   "node": "netlist",
+   "action": "Tools → Update PCB from Schematic: плата получает связи и посадочные места из netlist.",
+   "value": "8",
+   "expect": "В диалоге Update PCB 8 посадочных мест, 0 «no footprint assigned», 0 новых цепей без меди. На плате появились 8 контуров деталей.",
+   "error": "Появилась строка «no footprint assigned» для U1: поле Footprint пустое. Признак — на плате контур без площадок, и это не лечится трассировкой."
+  },
+  {
+   "n": 13,
+   "tab": "Schematic Editor",
+   "group": "File",
+   "control": "Generate a Bill of Materials (BOM)",
+   "panel": "netlist",
+   "field": "unassigned",
+   "node": "netlist",
+   "action": "File → Generate a Bill of Materials (BOM), открыть полученный CSV и проверить строки: обозначение, номинал, корпус, количество.",
+   "value": "0",
+   "expect": "В BOM 8 строк без знаков вопроса; у подтяжек Value = 4.7k, у МК корпус LQFP-48, количества по 1, кроме резисторов и конденсаторов.",
+   "error": "В BOM строка 4k7 или пустой номинал: поле Value записано не по правилам KiCad. Признак — та же деталь в схеме выглядит верно, а в заказе номинал не читается."
+  },
+  {
+   "n": 14,
+   "tab": "Schematic Editor",
+   "group": "File",
+   "control": "Save",
+   "panel": "",
+   "field": "",
+   "node": "board",
+   "action": "File → Save: записать схему в .kicad_sch до перехода в Pcbnew.",
+   "value": "board.kicad_sch",
+   "expect": "В заголовке окна нет звёздочки изменений, файл board.kicad_sch на диске новее предыдущей версии.",
+   "error": "Схема не сохранена, а плата уже обновлена: следующее открытие даст старую схему и расхождение с .kicad_pcb. Признак — Update PCB предлагает удалить только что поставленные детали."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "При Update PCB from Schematic для U1 появляется строка «no footprint assigned», на плате контур без площадок.",
+   "cause": "У символа пустое поле Footprint: символ задаёт только условное обозначение, физическую посадку даёт библиотека посадочных мест.",
+   "fix": "Tools → Assign Footprints, выбрать U1 и назначить Package_QFP:LQFP-48_7x7mm_P0.5mm из библиотеки. Повторить Update PCB from Schematic."
+  },
+  {
+   "symptom": "ERC даёт «Input Power pin not driven by any Output Power pins» на +3V3 и GND, хотя провода и символы питания стоят правильно.",
+   "cause": "В схеме есть только потребители питания: выводы Power Input есть, источника с типом Power Output нет. PWR_FLAG как раз помечает цепь источником.",
+   "fix": "Place → Place Power Symbols → PWR_FLAG на +3V3, GND и VBUS, затем Inspect → Run ERC. Понижать важность правила до Warning не нужно."
+  },
+  {
+   "symptom": "В netlist и на плате часть компонентов называются U?, R?, C?.",
+   "cause": "Символы добавлены после последней аннотации, либо аннотация выполнялась с другим порядком и номера сдвинулись.",
+   "fix": "Tools → Annotate Schematic, оставить «по X, затем по Y» и нажать Annotate. Старые номера сохраняются, знаки вопроса исчезают. После аннотации повторить Update PCB."
+  },
+  {
+   "symptom": "В BOM у резистора пустой или неверный номинал, хотя на схеме подписано 4k7.",
+   "cause": "Value записано в форме 4k7, которую KiCad не разбирает: номинал — это текст поля, а не вычисляемое значение.",
+   "fix": "Открыть Properties резистора и записать Value = 4.7k, затем заново сгенерировать BOM. Проверить остальные номиналы на ту же форму записи."
+  },
+  {
+   "symptom": "Подсветка цепи SDA охватывает и SCL, в netlist вместо двух цепей одна с четырьмя выводами.",
+   "cause": "Провода SDA и SCL слиплись в одной точке, либо на обоих проводах стоит одна и та же метка.",
+   "fix": "Удалить лишний сегмент в точке касания, развести провода, при необходимости поставить Place Global Labels с разными именами SDA и SCL. Проверить подсветкой: у каждой цепи ровно два вывода."
+  },
+  {
+   "symptom": "ERC чист, а плата приходит с цепью, которой нет в схеме, или с оборванной землёй.",
+   "cause": "ERC проверяет типы выводов и питание, но не смысл соединений и не совпадение имён цепей между листами; 3V3 и +3V3 — разные цепи.",
+   "fix": "Сверить имена символов питания на всех листах, прогнать Inspect → Run ERC ещё раз и сравнить netlist с ожидаемым списком цепей: 11 имён, ни одного дубля по смыслу."
+  }
+ ],
+ "result": "Схема готова, если ERC даёт 0 нарушений при важности Power Input = Error, в netlist 8 компонентов, 11 цепей и 0 обозначений со знаком вопроса, а Update PCB from Schematic ставит на плату 8 посадочных мест без строк «no footprint assigned». Дальше — медь и зазоры, это уже Pcbnew: в Eeschema ни ширины дорожек, ни DRC нет.",
+ "supports": [
+  "Механическое крепление разъёмов на корпус"
+ ],
+ "loads": [
+  "Питание +3V3 от USB-C",
+  "I2C с подтяжками 4.7k"
+ ],
+ "field": "ERC: нарушений"
+}

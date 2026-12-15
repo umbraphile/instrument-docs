@@ -1,0 +1,497 @@
+{
+ "app": "workbench",
+ "title": "Три расчёта на одной геометрии: тепло 80 °C, статика 8 кН, 10 форм",
+ "task": "Опора посадки — сборка из двух тел. Нужны три расчёта от одной геометрии: Steady-State Thermal с нагревом 80 °C, Static Structural с силой 8 кН и Modal на 10 форм. Температурное поле из теплового расчёта должно стать нагрузкой в статике, проект — обновляться одной кнопкой и переноситься одним архивом.",
+ "note": "Системы в Project Schematic не делят данные сами: связь — это стрелка между ячейками. Общая Geometry даёт одну геометрию на три ветки, связь Setup → Setup передаёт температуру. Правка геометрии помечает жёлтой молнией все три ветки, обновлять нужно сверху вниз. Единицы задаются в каждой системе отдельно, Workbench их не сверяет.",
+ "tree": [
+  {
+   "id": "proj",
+   "name": "Project Schematic",
+   "open": true,
+   "children": [
+    {
+     "id": "a_sys",
+     "name": "A: Static Structural",
+     "open": true,
+     "children": [
+      {
+       "id": "engdata",
+       "name": "Engineering Data"
+      },
+      {
+       "id": "geom",
+       "name": "Geometry"
+      },
+      {
+       "id": "model",
+       "name": "Model"
+      },
+      {
+       "id": "a_setup",
+       "name": "Setup"
+      },
+      {
+       "id": "solution",
+       "name": "Solution"
+      },
+      {
+       "id": "results",
+       "name": "Results"
+      }
+     ]
+    },
+    {
+     "id": "b_sys",
+     "name": "B: Modal",
+     "open": true,
+     "children": [
+      {
+       "id": "b_geom",
+       "name": "Geometry"
+      },
+      {
+       "id": "b_setup",
+       "name": "Setup"
+      }
+     ]
+    },
+    {
+     "id": "c_sys",
+     "name": "C: Steady-State Thermal",
+     "open": true,
+     "children": [
+      {
+       "id": "c_geom",
+       "name": "Geometry"
+      },
+      {
+       "id": "c_setup",
+       "name": "Setup"
+      }
+     ]
+    },
+    {
+     "id": "params",
+     "name": "Parameter Set"
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "units": {
+   "title": "Properties of Schematic A",
+   "node": "a_setup",
+   "disclaimer": "Состав полей макета условный: в Workbench единицы видны в Properties of Schematic, а не в одной ячейке.",
+   "fields": [
+    {
+     "id": "analysis_type",
+     "label": "Analysis Type",
+     "type": "readonly",
+     "value": "Static Structural",
+     "expect": "Static Structural",
+     "hint": "Тип системы. Он же определяет набор нагрузок и результатов."
+    },
+    {
+     "id": "solver",
+     "label": "Solver",
+     "type": "readonly",
+     "value": "ANSYS MAPDL",
+     "expect": "ANSYS MAPDL",
+     "hint": "Решатель системы. Для статики, мод и тепла это MAPDL."
+    },
+    {
+     "id": "units",
+     "label": "Units",
+     "type": "select",
+     "value": "m, kg, Pa",
+     "expect": "mm, N, MPa",
+     "hint": "Единицы этой системы. При mm, N, MPa сила 8000 задаётся как 8000, при m, N, Pa — как 8000, но геометрия приходит в метрах.",
+     "options": [
+      "mm, N, MPa",
+      "m, kg, Pa",
+      "mm, t, MPa"
+     ],
+     "wide": true
+    }
+   ]
+  },
+  "link": {
+   "title": "Связь C Setup → A Setup",
+   "node": "c_setup",
+   "fields": [
+    {
+     "id": "link_type",
+     "label": "Link Type",
+     "type": "select",
+     "value": "Solution → Setup",
+     "expect": "Setup → Setup",
+     "hint": "Setup → Setup передаёт заданное поле и не ждёт решения; Solution → Setup передаёт готовое решение и блокирует правку нагрузки в A.",
+     "options": [
+      "Setup → Setup",
+      "Solution → Setup"
+     ],
+     "wide": true
+    },
+    {
+     "id": "transfer",
+     "label": "Transfer",
+     "type": "select",
+     "value": "Temperature",
+     "expect": "Temperature",
+     "hint": "Из тепловой системы в статику переносят Temperature: поле температур становится нагрузкой.",
+     "options": [
+      "Temperature",
+      "Heat Flow",
+      "Convection"
+     ],
+     "wide": true
+    }
+   ]
+  },
+  "loads": {
+   "title": "Details of «Static Structural»",
+   "node": "a_setup",
+   "fields": [
+    {
+     "id": "force",
+     "label": "Force Magnitude",
+     "type": "number",
+     "unit": "N",
+     "value": "0",
+     "expect": "8000",
+     "hint": "Сила на торец. 8 кН в системе mm, N, MPa — это число 8000, единица N."
+    },
+    {
+     "id": "fixed",
+     "label": "Fixed Support",
+     "type": "readonly",
+     "value": "0 граней",
+     "expect": "1 грань",
+     "hint": "Закрепление ставится на противоположный торец; ноль граней — расчёт улетит."
+    }
+   ]
+  },
+  "thermal": {
+   "title": "Details of «Steady-State Thermal»",
+   "node": "c_setup",
+   "fields": [
+    {
+     "id": "temp",
+     "label": "Temperature",
+     "type": "number",
+     "unit": "°C",
+     "value": "22",
+     "expect": "80",
+     "hint": "Температура на греющейся грани. 80 °C при системе в °C — число 80."
+    },
+    {
+     "id": "convection",
+     "label": "Convection",
+     "type": "number",
+     "unit": "W/(m²·K)",
+     "value": "0",
+     "expect": "12",
+     "hint": "Коэффициент теплоотдачи на свободных гранях, Вт/(м²·К). Без него поле выходит равномерным."
+    }
+   ]
+  },
+  "modal": {
+   "title": "Details of «Modal»",
+   "node": "b_setup",
+   "fields": [
+    {
+     "id": "modes",
+     "label": "Max Modes to Find",
+     "type": "number",
+     "value": "6",
+     "expect": "10",
+     "hint": "Число форм. 10 форм при 8 кН статики хватает, чтобы увидеть первые изгибные."
+    },
+    {
+     "id": "search",
+     "label": "Limit Search to Range",
+     "type": "select",
+     "value": "No",
+     "expect": "No",
+     "hint": "Диапазон частот не ограничиваем: первая форма может оказаться ниже 1 Гц.",
+     "options": [
+      "No",
+      "Yes"
+     ]
+    }
+   ]
+  },
+  "params": {
+   "title": "Parameter Set",
+   "node": "params",
+   "fields": [
+    {
+     "id": "count",
+     "label": "Parameters",
+     "type": "number",
+     "value": "0",
+     "expect": "3",
+     "hint": "Столбцов в Parameter Set: толщина, сила, температура. Метка P появляется у помеченного поля."
+    },
+    {
+     "id": "linked",
+     "label": "Linked to",
+     "type": "readonly",
+     "value": "—",
+     "expect": "A, B, C",
+     "hint": "Параметр обязан быть связан с системой, иначе он не попадёт в DesignXplorer."
+    }
+   ]
+  },
+  "project": {
+   "title": "Состояние проекта",
+   "node": "proj",
+   "fields": [
+    {
+     "id": "systems",
+     "label": "Systems",
+     "type": "number",
+     "value": "1",
+     "expect": "3",
+     "hint": "Число вертикальных цепочек в поле Project Schematic."
+    },
+    {
+     "id": "cells",
+     "label": "Cells Up to Date",
+     "type": "readonly",
+     "value": "0 / 6",
+     "expect": "18 / 18",
+     "hint": "Готовые ячейки: три системы по шесть. Жёлтая молния — ячейка устарела, красный — ошибка.",
+     "wide": true
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "Toolbox",
+   "group": "Analysis Systems",
+   "control": "Static Structural",
+   "panel": "",
+   "field": "",
+   "node": "proj",
+   "action": "Перетащить Static Structural из Toolbox в поле Project Schematic. Проверить, что появилась одна вертикальная цепочка, а не набор отдельных ячеек.",
+   "value": "A: Static Structural",
+   "expect": "В поле стоит A: Static Structural из шести ячеек: Engineering Data, Geometry, Model, Setup, Solution, Results. Ячейки белые, ещё не считаны.",
+   "error": "Система встала внутрь чужой ячейки или рядом с ней: Workbench спросит, куда вставить. Признак — цепочка из пяти ячеек без Engineering Data."
+  },
+  {
+   "n": 2,
+   "tab": "Toolbox",
+   "group": "Component Systems",
+   "control": "Engineering Data",
+   "panel": "",
+   "field": "",
+   "node": "engdata",
+   "action": "Перетащить Engineering Data из Toolbox на свободное место, затем дважды кликнуть по ячейке A2. Проверить, что открылась таблица материалов с колонками A, B, C.",
+   "value": "Engineering Data",
+   "expect": "Открылась таблица материалов: колонки A, B, C, строка Structural Steel с плотностью 7850 кг/м³.",
+   "error": "Двойной клик открыл Mechanical вместо таблицы материалов: кликнули по Model. Ячейка Engineering Data всегда открывает таблицу свойств."
+  },
+  {
+   "n": 3,
+   "tab": "Toolbox",
+   "group": "Component Systems",
+   "control": "Geometry",
+   "panel": "",
+   "field": "",
+   "node": "geom",
+   "action": "Дважды кликнуть по ячейке Geometry, в вопросе о редакторе выбрать DesignModeler. В нём File → Import External Geometry File, указать STEP из КОМПАСа, нажать Generate, затем закрыть редактор.",
+   "value": "STEP сборки",
+   "expect": "В ячейке Geometry зелёная галочка, в дереве модели два тела Solid. Размер детали совпадает с чертёжным в мм.",
+   "error": "После закрытия редактора галочка осталась жёлтой: импорт не выполнен или нажат Cancel вместо Generate. Тело размером с дом — при импорте выбраны дюймы."
+  },
+  {
+   "n": 4,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "units",
+   "field": "units",
+   "node": "a_setup",
+   "action": "Выделить систему A, в Properties of Schematic проверить Units. Поставить mm, N, MPa и нажать Enter.",
+   "value": "mm, N, MPa",
+   "expect": "В строке Units стоит mm, N, MPa. В той же строке Solver — ANSYS MAPDL.",
+   "error": "Осталось m, kg, Pa: геометрия 200 мм приходит как 0,2 м, сила 8000 читается как 8000 Н, а напряжения выходят в паскалях — числа отличаются в 10⁶ раз."
+  },
+  {
+   "n": 5,
+   "tab": "Home",
+   "group": "Solve",
+   "control": "Update All",
+   "panel": "",
+   "field": "",
+   "node": "model",
+   "action": "Нажать Update All в группе Solve на вкладке Home. Дождаться окончания импорта и проверить состояния ячеек.",
+   "value": "",
+   "expect": "У Engineering Data, Geometry, Model зелёные галочки, у Setup жёлтая молния: он ждёт граничных условий.",
+   "error": "Update All серый: в проекте нет ни одной системы или открыт модальный диалог. Красный крест у Geometry — STEP не прочитан, смотреть Messages."
+  },
+  {
+   "n": 6,
+   "tab": "Toolbox",
+   "group": "Analysis Systems",
+   "control": "Modal",
+   "panel": "",
+   "field": "",
+   "node": "b_geom",
+   "action": "Перетащить Modal в поле так, чтобы его ячейка Geometry легла на ячейку Geometry системы A. Проверить, что появилась общая ячейка с двумя ветками.",
+   "value": "B: Modal",
+   "expect": "Появилась система B: Modal, её Geometry связана с A: стрелка и общая ячейка. В B пять ячеек вместо шести — Engineering Data наследуется.",
+   "error": "Modal встал отдельной системой со своей пустой Geometry: перетащили мимо ячейки. Признак — в B своя Geometry без зелёной галочки."
+  },
+  {
+   "n": 7,
+   "tab": "Toolbox",
+   "group": "Analysis Systems",
+   "control": "Steady-State Thermal",
+   "panel": "",
+   "field": "",
+   "node": "c_geom",
+   "action": "Перетащить Steady-State Thermal на ячейку Geometry системы A, отпустить, когда подсветится именно Geometry. Проверить связь.",
+   "value": "C: Steady-State Thermal",
+   "expect": "Система C: Steady-State Thermal с общей Geometry. В поле три цепочки: A — шесть ячеек, B — пять, C — пять.",
+   "error": "Связь легла на Model: Workbench разрешает C ← A:Model, и тогда тепловая система получает уже посчитанную сетку с нагрузками. Нужна связь именно по Geometry."
+  },
+  {
+   "n": 8,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "link",
+   "field": "link_type",
+   "node": "c_setup",
+   "action": "Потянуть Setup системы C на Setup системы A. В деталях связи проверить тип: должно быть Setup → Setup, а не Solution → Setup.",
+   "value": "Setup → Setup",
+   "expect": "Между C и A появилась линия связи Setup → Setup, в деталях доступна передача Temperature.",
+   "error": "Стоит Solution → Setup: связь ждёт решения C и запрещает менять сетку и нагрузки в A. Правка геометрии после такой связи требует пересборки проекта."
+  },
+  {
+   "n": 9,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "link",
+   "field": "transfer",
+   "node": "c_setup",
+   "action": "В деталях связи выбрать перенос Temperature и подтвердить. Проверить, что в дереве A появилась Imported Load.",
+   "value": "Temperature",
+   "expect": "В Setup системы A появилась Imported Body Temperature, источник — C: Steady-State Thermal.",
+   "error": "Перенесли Heat Flow вместо температуры: в статике появится тепловой поток как нагрузка, поле температур не придёт."
+  },
+  {
+   "n": 10,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "loads",
+   "field": "force",
+   "node": "a_setup",
+   "action": "Открыть Setup системы A, в Details of Force вписать 8000 Н на торец, закрепить противоположный торец Fixed Support. Проверить, что Magnitude показывает 8000.",
+   "value": "8000 N",
+   "expect": "В дереве A есть Fixed Support на одном торце и Force 8000 Н на другом. Стрелки силы стоят на свободном торце.",
+   "error": "Сила и закрепление на одной грани: перемещения нулевые, напряжения мизерные. Fixed Support с нулём граней — расчёт улетает на сотни миллиметров."
+  },
+  {
+   "n": 11,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "thermal",
+   "field": "temp",
+   "node": "c_setup",
+   "action": "Открыть Setup системы C, задать Temperature 80 °C на греющейся грани и Convection 12 Вт/(м²·К) на свободных. Проверить единицу температуры в строке.",
+   "value": "80 °C",
+   "expect": "На грани значок температуры 80 °C, на остальных — конвекция. В Units системы стоит Celsius.",
+   "error": "В системе стоят кельвины, а в поле вписано 80: это 80 К, то есть −193 °C. Тепловой расчёт даст охлаждение вместо нагрева."
+  },
+  {
+   "n": 12,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "modal",
+   "field": "modes",
+   "node": "b_setup",
+   "action": "Открыть Setup системы B, поставить Max Modes to Find = 10, Limit Search to Range = No.",
+   "value": "10",
+   "expect": "В дереве B десять строк Mode, после решения у каждой своя частота в Гц.",
+   "error": "Осталось 6 форм по умолчанию: часть изгибных форм не попадёт в результат. Ограничение диапазона частот оставит пустое дерево, если первая форма ниже границы."
+  },
+  {
+   "n": 13,
+   "tab": "Home",
+   "group": "Solve",
+   "control": "Update All",
+   "panel": "",
+   "field": "",
+   "node": "proj",
+   "action": "Нажать Update All. Дождаться, пока отработают все три ветки, и проверить каждую ячейку в поле.",
+   "value": "",
+   "expect": "Все 18 ячеек зелёные: A — 6, B — 5, C — 5 плюс общая связь. Жёлтых молний и красных крестов нет.",
+   "error": "Одна ветка осталась жёлтой: у неё не хватает граничного условия. Красный крест в C — не задана конвекция или температура, смотреть Messages."
+  },
+  {
+   "n": 14,
+   "tab": "Home",
+   "group": "Project",
+   "control": "Archive",
+   "panel": "project",
+   "field": "cells",
+   "node": "proj",
+   "action": "Нажать Archive в группе Project, сохранить файл .wbpz рядом с исходниками. Проверить размер архива: он должен быть больше одного .wbpj.",
+   "value": ".wbpz",
+   "expect": "Получен один файл .wbpz, внутри .wbpj и папка _files. Число готовых ячеек в Properties — 18 / 18.",
+   "error": "Архив весит килобайты: попали только .wbpj и связи, без _files. На другой машине проект откроется без геометрии и материалов."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "После правки геометрии зелёными остались только верхние ячейки, ниже жёлтые молнии, а результаты прежние.",
+   "cause": "Обновление идёт сверху вниз: изменилась Geometry, значит Model, Setup и Solution устарели, но сами не пересчитываются.",
+   "fix": "Нажать Update All на вкладке Home и дождаться конца. Обновлять по одной ячейке снизу вверх бессмысленно: результат посчитается от старой сетки."
+  },
+  {
+   "symptom": "Modal и Steady-State Thermal считаются, но по своей геометрии: числа расходятся с системой A.",
+   "cause": "Систему перетащили в свободное место, а не на ячейку Geometry: связь не создалась, у каждой ветки своя копия геометрии.",
+   "fix": "Удалить лишние системы и перетащить их заново на ячейку Geometry системы A, пока она не подсветится. Признак правильной связи — общая ячейка и стрелка."
+  },
+  {
+   "symptom": "Связь C → A есть, но в A нельзя изменить сетку, а после правки геометрии связь рвётся.",
+   "cause": "Выбран тип Solution → Setup: он передаёт готовое решение и блокирует вход системы A.",
+   "fix": "Удалить связь и создать Setup → Setup, в деталях выбрать Temperature. Тогда A получает поле температур как нагрузку и остаётся редактируемой."
+  },
+  {
+   "symptom": "Тепловой расчёт даёт 353 вместо 80, статика считает при комнатной температуре.",
+   "cause": "Температура задана в кельвинах, а число вписано по Цельсию: 80 К — это −193 °C. Workbench не сверяет единицы между системами.",
+   "fix": "В каждой системе проверить Units. Для этой задачи во всех трёх: mm, N, MPa, Celsius. После смены единиц обновить систему целиком."
+  },
+  {
+   "symptom": "Архив .wbpz весит несколько килобайт и на другой машине открывается пустым.",
+   "cause": "Сохранили только .wbpj: материалы и геометрия лежат в папке <проект>_files, без неё проект теряет данные.",
+   "fix": "Переносить только через File → Archive. Если проект копируют вручную, копировать .wbpj и папку _files парой."
+  },
+  {
+   "symptom": "В Parameter Set пусто, хотя толщина и сила помечены как параметры.",
+   "cause": "Параметр не связан с системой: метка P ставится в поле системы, а не в отдельной таблице.",
+   "fix": "Открыть поле в Setup или Geometry, нажать квадрат слева от значения до появления P, затем Refresh у Parameter Set."
+  }
+ ],
+ "result": "Проект принят, если: готовых ячеек 18 из 18 (три системы по шесть, допуск 0), параметров с меткой P ровно 3 ± 0, в статике сила 8,00 кН ± 0,01, в тепловой температуре 80,0 °C ± 0,5, число форм 10 ± 0. Архив .wbpz после распаковки на чистой машине даёт те же 18 зелёных ячеек: расхождение означает потерянную папку _files.",
+ "supports": [
+  "Fixed Support",
+  "Imported Body Temperature"
+ ],
+ "loads": [
+  "Force",
+  "Temperature",
+  "Convection"
+ ],
+ "field": "Project Schematic · ячейки и параметры"
+}

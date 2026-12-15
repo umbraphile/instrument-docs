@@ -1,0 +1,46 @@
+{
+ "title": "Project Manager — окно проекта: связь схемы, платы и проверок",
+ "note": "Сценарий: Плата STM32: собрать проект из схемы и платы, проверить и передать.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Новый проект в папке, имя board",
+   "button": "New Project",
+   "input": "настройки проекта и библиотек",
+   "result": "согласованный проект",
+   "tip": ""
+  },
+  {
+   "n": 2,
+   "action": "Нарисовать схему в eeschema",
+   "button": "",
+   "input": ".kicad_pro / файлы схем и платы",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "Update PCB from Schematic, развести в pcbnew",
+   "button": "Update PCB from Schematic",
+   "input": ".kicad_pro / файлы схем и платы",
+   "result": "",
+   "tip": "Связь: Update PCB from Schematic, F8"
+  },
+  {
+   "n": 4,
+   "action": "ERC в схеме, DRC на плате",
+   "button": "Run ERC",
+   "input": ".kicad_pro / файлы схем и платы",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 5,
+   "action": "Архив проекта и git commit",
+   "button": "Archive Project",
+   "input": "настройки проекта и библиотек",
+   "result": "Проект из четырёх файлов, ERC и DRC чистые, история в git. Передача коллеге идёт одним архивом с библиотеками проекта.",
+   "tip": "git-панель базовая: commit и diff, сложные операции в консоли"
+  }
+ ]
+}

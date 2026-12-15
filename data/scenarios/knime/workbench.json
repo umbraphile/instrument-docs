@@ -1,0 +1,562 @@
+{
+ "app": "knime",
+ "title": "Workflow опоры: сводный CSV → среднее по серии → .knwf",
+ "task": "Стенд сброса опоры дал четыре серии по 12 опытов. Нужен один поток, который читает сводный CSV, отбрасывает строки тары (усилие 0), считает среднее усилие по каждой серии и сохраняется в .knwf так, чтобы каталог с потоком переносился на другой компьютер без правки путей.",
+ "note": "Поток в KNIME — это узлы на полотне Workflow Editor и связи по портам; порядок узлов и задаёт порядок обработки таблицы. Путь к данным задают относительно потока (knime://knime.workflow/...), иначе после переноса CSV Reader встанет с красным крестом. Число строк и столбцов в Preview — единственное дешёвое доказательство, что настройки узла применились.",
+ "tree": [
+  {
+   "id": "wf",
+   "name": "03-опора-сравнение",
+   "open": true,
+   "children": [
+    {
+     "id": "csv",
+     "name": "CSV Reader"
+    },
+    {
+     "id": "colfilter",
+     "name": "Column Filter"
+    },
+    {
+     "id": "missing",
+     "name": "Missing Value"
+    },
+    {
+     "id": "rowfilter",
+     "name": "Row Filter"
+    },
+    {
+     "id": "groupby",
+     "name": "GroupBy"
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "project": {
+   "title": "Workflow: имя и расположение",
+   "fields": [
+    {
+     "id": "name",
+     "label": "Name",
+     "type": "text",
+     "value": "03-опора-сравнение",
+     "expect": "03-опора-сравнение",
+     "wide": true,
+     "hint": "Имя потока из диалога New Workflow. Спецсимволы и пробелы в конце ломают путь .knwf."
+    },
+    {
+     "id": "location",
+     "label": "Location",
+     "type": "readonly",
+     "value": "D:\\tests\\knime\\03-опора\\03-опора-сравнение",
+     "expect": "D:\\tests\\knime\\03-опора\\03-опора-сравнение",
+     "wide": true,
+     "hint": "Путь внутри workspace. Облачная синхронизация каталога портит <workspace>/.metadata."
+    }
+   ],
+   "note": "Поток лежит каталогом в проекте workspace; .knwf — упаковка этого каталога для переноса."
+  },
+  "csv": {
+   "title": "Node Description: CSV Reader",
+   "node": "csv",
+   "fields": [
+    {
+     "id": "file",
+     "label": "File",
+     "type": "text",
+     "value": "",
+     "expect": "knime://knime.workflow/../raw/opora-all.csv",
+     "wide": true,
+     "hint": "Относительный адрес: ../raw от каталога потока. Абсолютный D:\\tests\\raw\\... после переноса станет недействительным."
+    },
+    {
+     "id": "delimiter",
+     "label": "Delimiter",
+     "type": "select",
+     "options": [
+      ";",
+      ",",
+      "Tab"
+     ],
+     "value": ",",
+     "expect": ";",
+     "hint": "Выгрузка стенда идёт с точкой с запятой. При запятой вся строка попадёт в один столбец."
+    },
+    {
+     "id": "has_header",
+     "label": "Has Column Header",
+     "type": "select",
+     "options": [
+      "true",
+      "false"
+     ],
+     "value": "true",
+     "expect": "true",
+     "hint": "Первая строка — имена столбцов; иначе KNIME назовёт их Col0…Col4."
+    },
+    {
+     "id": "preview",
+     "label": "Preview",
+     "type": "readonly",
+     "value": "5 columns · 48 rows",
+     "expect": "5 columns · 48 rows",
+     "wide": true,
+     "hint": "Пять столбцов и 48 строк: четыре серии по 12 опытов."
+    }
+   ]
+  },
+  "colfilter": {
+   "title": "Node Description: Column Filter",
+   "node": "colfilter",
+   "fields": [
+    {
+     "id": "mode",
+     "label": "Mode",
+     "type": "select",
+     "options": [
+      "Enforce exclusion",
+      "Enforce inclusion"
+     ],
+     "value": "Enforce exclusion",
+     "expect": "Enforce inclusion",
+     "hint": "Enforce inclusion оставляет только перечисленные столбцы; exclusion, наоборот, прячет их."
+    },
+    {
+     "id": "columns",
+     "label": "Included columns",
+     "type": "text",
+     "value": "",
+     "expect": "opora_id, seriya, hod_mm, usilie_kN, temperatura_C",
+     "wide": true,
+     "hint": "Пять рабочих столбцов; служебные поля стенда (timestamp, operator) в расчёт не идут."
+    }
+   ]
+  },
+  "missing": {
+   "title": "Node Description: Missing Value",
+   "node": "missing",
+   "fields": [
+    {
+     "id": "columns",
+     "label": "Columns",
+     "type": "text",
+     "value": "usilie_kN",
+     "expect": "usilie_kN",
+     "wide": true,
+     "hint": "Проверяем только силовой столбец: пропуск в нём означает сбой записи опыта."
+    },
+    {
+     "id": "treatment",
+     "label": "Treatment",
+     "type": "select",
+     "options": [
+      "Remove row",
+      "Default value",
+      "Previous value"
+     ],
+     "value": "Default value",
+     "expect": "Remove row",
+     "hint": "Строку с пустым усилием удаляем: подставлять среднее в эксперимент нельзя."
+    }
+   ]
+  },
+  "rowfilter": {
+   "title": "Node Description: Row Filter",
+   "node": "rowfilter",
+   "fields": [
+    {
+     "id": "column",
+     "label": "Column",
+     "type": "select",
+     "options": [
+      "usilie_kN",
+      "hod_mm",
+      "seriya"
+     ],
+     "value": "usilie_kN",
+     "expect": "usilie_kN",
+     "hint": "Фильтр по усилию."
+    },
+    {
+     "id": "operator",
+     "label": "Operator",
+     "type": "select",
+     "options": [
+      ">",
+      ">=",
+      "<",
+      "="
+     ],
+     "value": ">=",
+     "expect": ">",
+     "hint": "Строгое больше отсекает и нули тары, и граничные значения."
+    },
+    {
+     "id": "value",
+     "label": "Value",
+     "type": "number",
+     "step": "0.1",
+     "value": "0",
+     "expect": "0",
+     "hint": "Ноль отсекает строки тары: узел ещё не нагружен, усилие 0."
+    }
+   ]
+  },
+  "groupby": {
+   "title": "Node Description: GroupBy",
+   "node": "groupby",
+   "fields": [
+    {
+     "id": "group_col",
+     "label": "Group column",
+     "type": "select",
+     "options": [
+      "seriya",
+      "opora_id",
+      "hod_mm"
+     ],
+     "value": "seriya",
+     "expect": "seriya",
+     "hint": "Группировка по номеру серии: на выходе одна строка на серию."
+    },
+    {
+     "id": "aggregation",
+     "label": "Aggregation",
+     "type": "select",
+     "options": [
+      "Mean",
+      "Median",
+      "Max",
+      "Count"
+     ],
+     "value": "Max",
+     "expect": "Mean",
+     "hint": "Среднее усилие по серии — Mean. Max даст пик, а не средний уровень."
+    },
+    {
+     "id": "value_col",
+     "label": "Aggregated column",
+     "type": "select",
+     "options": [
+      "usilie_kN",
+      "hod_mm"
+     ],
+     "value": "usilie_kN",
+     "expect": "usilie_kN",
+     "hint": "Столбец усилия — то, что сравниваем между сериями."
+    }
+   ]
+  },
+  "export": {
+   "title": "Export Workflow: параметры .knwf",
+   "fields": [
+    {
+     "id": "format",
+     "label": "Format",
+     "type": "readonly",
+     "value": ".knwf",
+     "expect": ".knwf",
+     "hint": "Один файл вместо каталога: удобно переслать и открыть двойным щелчком."
+    },
+    {
+     "id": "include_data",
+     "label": "Include data",
+     "type": "select",
+     "options": [
+      "No",
+      "Yes"
+     ],
+     "value": "Yes",
+     "expect": "No",
+     "hint": "Данные опытов лежат в D:\\tests\\raw и в поток не входят: с Yes архив распухает на гигабайты."
+    }
+   ]
+  },
+  "result": {
+   "title": "Результат: таблица сравнения серий",
+   "node": "groupby",
+   "fields": [
+    {
+     "id": "rows",
+     "label": "Rows after filter",
+     "type": "number",
+     "value": "44",
+     "expect": "44",
+     "hint": "48 строк исходно, 4 строки тары с нулевым усилием отсеяны."
+    },
+    {
+     "id": "groups",
+     "label": "Groups",
+     "type": "number",
+     "value": "4",
+     "expect": "4",
+     "hint": "Четыре серии — четыре строки на выходе GroupBy."
+    },
+    {
+     "id": "mean",
+     "label": "Mean force",
+     "type": "number",
+     "unit": "кН",
+     "value": "8.6",
+     "expect": "8.6",
+     "hint": "Среднее по всем четырём сериям."
+    },
+    {
+     "id": "spread",
+     "label": "Spread between series",
+     "type": "number",
+     "unit": "%",
+     "value": "5.9",
+     "expect": "5.9",
+     "hint": "Разброс средних от 8,4 до 8,9 кН — 5,9 % от общего среднего."
+    }
+   ],
+   "note": "Средние по сериям: 8,4 / 8,5 / 8,6 / 8,9 кН. Пустых ячеек на выходе 0."
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "Workbench",
+   "group": "File",
+   "control": "New Workflow",
+   "panel": "project",
+   "field": "",
+   "node": "",
+   "action": "Запустить KNIME с workspace D:\\tests\\knime. Нажать New Workflow в группе File на вкладке Workbench; в диалоге выбрать проект 03-опора и вписать имя 03-опора-сравнение.",
+   "value": "03-опора-сравнение",
+   "expect": "Открылся пустой Workflow Editor, в заголовке имя потока, в Outline один корневой узел без ошибок.",
+   "error": "Поток создался в другом проекте: в Outline пусто, а путь в заголовке ведёт в чужой каталог. Проверить проект в диалоге, а не после создания."
+  },
+  {
+   "n": 2,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "project",
+   "field": "location",
+   "node": "",
+   "action": "Проверить Location в свойствах потока: путь должен лежать внутри workspace D:\\tests\\knime.",
+   "value": "D:\\tests\\knime\\03-опора\\03-опора-сравнение",
+   "expect": "Путь начинается с D:\\tests\\knime и не содержит папки облачной синхронизации.",
+   "error": "Поток сохранён в OneDrive: <workspace>/.metadata синхронизируется и через день даёт конфликт версий."
+  },
+  {
+   "n": 3,
+   "tab": "Workbench",
+   "group": "View",
+   "control": "Node Repository",
+   "panel": "",
+   "field": "",
+   "node": "wf",
+   "action": "Нажать Node Repository в группе View на вкладке Workbench, чтобы открыть каталог узлов слева.",
+   "value": "",
+   "expect": "Слева видна панель Node Repository с категориями IO, Manipulation, Analytics и строкой поиска.",
+   "error": "Панель закрыта и перекрыта вкладкой Outline: узел некуда перетащить. Вернуть панель тем же пунктом View."
+  },
+  {
+   "n": 4,
+   "tab": "Nodes",
+   "group": "Repository",
+   "control": "Search",
+   "panel": "",
+   "field": "",
+   "node": "csv",
+   "action": "Нажать Search в группе Repository на вкладке Nodes и набрать CSV Reader.",
+   "value": "CSV Reader",
+   "expect": "В списке остался один узел CSV Reader из категории IO.",
+   "error": "Поиск ничего не нашёл из-за раскладки: ищите CSV, а не «CSV-ридер». Расширенный CSV Reader — отдельный узел другого расширения."
+  },
+  {
+   "n": 5,
+   "tab": "IO",
+   "group": "Read",
+   "control": "CSV Reader",
+   "panel": "csv",
+   "field": "",
+   "node": "csv",
+   "action": "Перетащить CSV Reader с панели на полотно Workflow Editor. Соединять пока нечего: узел первый.",
+   "value": "",
+   "expect": "На полотне узел CSV Reader с жёлтым кругом (не выполнен) и подписью «no data».",
+   "error": "Узел встал поверх другого: KNIME молча наложил узлы, связи читаются неверно. Развести узлы по горизонтали."
+  },
+  {
+   "n": 6,
+   "tab": "Nodes",
+   "group": "Node Dialog",
+   "control": "Configure",
+   "panel": "csv",
+   "field": "",
+   "node": "csv",
+   "action": "Выделить CSV Reader и нажать Configure в группе Node Dialog на вкладке Nodes.",
+   "value": "",
+   "expect": "Открылся диалог узла с вкладками Settings, Preview и File Encoding; кнопки OK/Apply активны.",
+   "error": "Диалог не открылся: узел не выделен, а Configure открывает последний выделенный. Щёлкнуть по узлу и повторить."
+  },
+  {
+   "n": 7,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "csv",
+   "field": "file",
+   "node": "csv",
+   "action": "В поле File диалога вписать путь относительно потока: knime://knime.workflow/../raw/opora-all.csv. Вкладка Preview должна показать таблицу.",
+   "value": "knime://knime.workflow/../raw/opora-all.csv",
+   "expect": "Preview: 5 столбцов (opora_id, seriya, hod_mm, usilie_kN, temperatura_C) и 48 строк.",
+   "error": "Preview пуст или один столбец: путь абсолютный и не существует либо неверный разделитель. Проверить Delimiter на вкладке Settings."
+  },
+  {
+   "n": 8,
+   "tab": "Manipulation",
+   "group": "Column",
+   "control": "Column Filter",
+   "panel": "colfilter",
+   "field": "",
+   "node": "colfilter",
+   "action": "Нажать Column Filter в группе Column на вкладке Manipulation, поставить узел справа от CSV Reader и соединить выход CSV Reader со входом фильтра.",
+   "value": "",
+   "expect": "Column Filter стоит справа, связь видна линией, в диалоге узла слева список столбцов входа.",
+   "error": "Связь не встала: порт выхода CSV Reader занят или узел стоит левее источника. Тянуть от правого порта к левому."
+  },
+  {
+   "n": 9,
+   "tab": "Manipulation",
+   "group": "Missing",
+   "control": "Missing Value",
+   "panel": "missing",
+   "field": "",
+   "node": "missing",
+   "action": "Нажать Missing Value в группе Missing на вкладке Manipulation и соединить с выходом Column Filter.",
+   "value": "",
+   "expect": "Узел Missing Value встал в цепочку третьим, в диалоге доступен выбор столбцов.",
+   "error": "Узел добавлен в стороне и не соединён: Execute All выполнит его отдельно, а не в цепочке."
+  },
+  {
+   "n": 10,
+   "tab": "Manipulation",
+   "group": "Row",
+   "control": "Row Filter",
+   "panel": "rowfilter",
+   "field": "",
+   "node": "rowfilter",
+   "action": "Нажать Row Filter в группе Row на вкладке Manipulation и соединить с выходом Missing Value.",
+   "value": "",
+   "expect": "Row Filter четвёртый в цепочке, в диалоге три поля: Column, Operator, Value.",
+   "error": "Фильтр стоит до Missing Value: пропуски попадут в сравнение и среднее поедет."
+  },
+  {
+   "n": 11,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "rowfilter",
+   "field": "value",
+   "node": "rowfilter",
+   "action": "В диалоге Row Filter выбрать столбец usilie_kN, оператор > и вписать 0.",
+   "value": "usilie_kN > 0",
+   "expect": "В Preview фильтра 44 строки: четыре строки тары с нулевым усилием отсеяны.",
+   "error": "Осталось 48 строк: оператор >= или фильтр по другому столбцу. Ноль тары должен уйти строгим больше."
+  },
+  {
+   "n": 12,
+   "tab": "Manipulation",
+   "group": "Transform",
+   "control": "GroupBy",
+   "panel": "groupby",
+   "field": "",
+   "node": "groupby",
+   "action": "Нажать GroupBy в группе Transform на вкладке Manipulation и соединить с выходом Row Filter.",
+   "value": "",
+   "expect": "GroupBy последний в цепочке, в диалоге два списка: Group column и Available columns.",
+   "error": "GroupBy поставлен вместо Row Filter: средние считаются по таре, число серий то же, значения занижены."
+  },
+  {
+   "n": 13,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "groupby",
+   "field": "aggregation",
+   "node": "groupby",
+   "action": "В диалоге GroupBy выбрать Group column = seriya, в агрегатах для usilie_kN поставить Mean и нажать OK.",
+   "value": "Mean",
+   "expect": "На выходе GroupBy 4 строки — по одной на серию, столбец Mean(usilie_kN).",
+   "error": "Стоит Max или Count: в таблице пик либо число опытов, а не среднее усилие."
+  },
+  {
+   "n": 14,
+   "tab": "Workbench",
+   "group": "Run",
+   "control": "Execute All",
+   "panel": "",
+   "field": "",
+   "node": "groupby",
+   "action": "Нажать Execute All в группе Run на вкладке Workbench.",
+   "value": "",
+   "expect": "Все пять узлов зелёные, в строке состояния число выполненных узлов, у последнего узла появилась таблица.",
+   "error": "Часть узлов осталась жёлтой: поток разорван или узел не сконфигурирован. Красный крест — ошибка в Console."
+  },
+  {
+   "n": 15,
+   "tab": "Workbench",
+   "group": "View",
+   "control": "Console",
+   "panel": "",
+   "field": "",
+   "node": "groupby",
+   "action": "Нажать Console в группе View на вкладке Workbench и прочитать последние строки выполнения.",
+   "value": "",
+   "expect": "В Console нет строк ERROR, есть сообщение о выполнении потока; предупреждений о пропусках не осталось.",
+   "error": "В Console ERROR о чтении файла: путь не разрешился. Строка «WARN: missing values» означает, что Missing Value не применился."
+  },
+  {
+   "n": 16,
+   "tab": "Workbench",
+   "group": "File",
+   "control": "Export Workflow",
+   "panel": "export",
+   "field": "",
+   "node": "wf",
+   "action": "Нажать Export Workflow в группе File на вкладке Workbench, указать D:\\tests\\knwf\\03-опора-сравнение.knwf и снять галочку Include data.",
+   "value": ".knwf без данных",
+   "expect": "Файл .knwf создан, его размер десятки килобайт; при открытии двойным щелчком поток видит CSV по относительному пути.",
+   "error": "Архив сотни мегабайт: данные попали внутрь. Включить No и сохранить заново; исходные CSV оставить в D:\\tests\\raw."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "После переноса каталога CSV Reader стоит с красным крестом, в Console «File does not exist».",
+   "cause": "В узле записан абсолютный путь D:\\tests\\raw\\... — он привязан к машине стенда.",
+   "fix": "Открыть Configure у CSV Reader и заменить путь на knime://knime.workflow/../raw/opora-all.csv. Данные держать рядом с потоком, но не внутри его каталога."
+  },
+  {
+   "symptom": "Preview показывает один столбец, все значения слиплись в одну строку.",
+   "cause": "Разделитель не совпал: выгрузка стенда с точкой с запятой, в узле стоит запятая.",
+   "fix": "Settings → Delimiter = «;», нажать Apply и перечитать Preview. Число столбцов должно стать 5."
+  },
+  {
+   "symptom": "После Missing Value строк стало 0 или, наоборот, 48 с пустыми ячейками.",
+   "cause": "Выбран режим Remove row для всех столбцов либо пропуски не обрабатываются вовсе.",
+   "fix": "Ограничить столбец usilie_kN и поставить Remove row: строка без усилия в расчёт не годится. Проверить Preview — 44 строки."
+  },
+  {
+   "symptom": "GroupBy даёт 4 строки, но среднее втрое ниже ожидаемого 8,6 кН.",
+   "cause": "В цепочке нет Row Filter либо он стоит после GroupBy: в среднее попали строки тары с нулевым усилием.",
+   "fix": "Поставить Row Filter до GroupBy с условием usilie_kN > 0. Порядок узлов на полотне и есть порядок обработки."
+  },
+  {
+   "symptom": "Все узлы зелёные, но таблица в GroupBy не обновилась после правки Row Filter.",
+   "cause": "Execute All выполнил только изменённый узел, нижестоящие остались с прежними данными.",
+   "fix": "Нажать Execute All ещё раз после правки: KNIME пересчитывает поток сверху вниз. Смотреть на цвет всех узлов, а не только последнего."
+  },
+  {
+   "symptom": "Экспорт .knwf идёт минутами, файл весит сотни мегабайт.",
+   "cause": "Include data = Yes: внутрь архива попали первичные CSV и фото опытов, лежащие в каталоге потока.",
+   "fix": "Экспортировать с Include data = No, а сырые данные держать в D:\\tests\\raw. Каталог потока — только XML и настройки узлов."
+  }
+ ],
+ "result": "На выходе GroupBy 4 строки: средние 8,4 / 8,5 / 8,6 / 8,9 кН, общее среднее 8,6 кН, разброс между сериями 5,9 % при норме не больше 10 %. Строк после фильтра 44 из 48, пустых ячеек 0. Поток сохранён в .knwf без данных и открывается на другой машине без правки путей.",
+ "field": "Mean(usilie_kN)"
+}

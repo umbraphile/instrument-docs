@@ -1,0 +1,684 @@
+{
+ "product": "kicad",
+ "apps": {
+  "kicad-pcb": {
+   "title": "KiCad 9.0.3 — PCB Editor",
+   "source": "D:\\KiCad\\share\\kicad\\internat\\en\\kicad.mo (метки меню и команд); D:\\KiCad\\bin\\pcbnew.exe",
+   "tabs": [
+    {
+     "name": "PCB Editor",
+     "groups": [
+      {
+       "name": "File",
+       "buttons": [
+        {
+         "label": "Open Board File",
+         "icon": "kicad/open_project_32.png",
+         "what": "открыть файл платы"
+        },
+        {
+         "label": "Save Board File As",
+         "icon": "kicad/save_as_32.png",
+         "what": "сохранить плату под новым именем"
+        },
+        {
+         "label": "Export Gerbers",
+         "icon": "kicad/post_gerber_32.png",
+         "what": "выпуск Gerber-файлов для производства"
+        },
+        {
+         "label": "Export 3D Model",
+         "icon": "kicad/export3d_32.png",
+         "what": "экспорт платы в STEP или VRML"
+        },
+        {
+         "label": "Plot",
+         "icon": "kicad/plot_32.png",
+         "what": "вывод слоёв на печать или в файл"
+        }
+       ]
+      },
+      {
+       "name": "Edit",
+       "buttons": [
+        {
+         "label": "Undo",
+         "icon": "kicad/undo_32.png",
+         "what": "отменить последнее действие"
+        },
+        {
+         "label": "Redo",
+         "icon": "kicad/redo_32.png",
+         "what": "повторить отменённое действие"
+        },
+        {
+         "label": "Copy",
+         "icon": "kicad/copy_32.png",
+         "what": "скопировать выбранные объекты"
+        },
+        {
+         "label": "Paste",
+         "icon": "kicad/paste_32.png",
+         "what": "вставить объекты из буфера"
+        },
+        {
+         "label": "Delete",
+         "icon": "kicad/delete_cursor_32.png",
+         "what": "удалить выбранные объекты"
+        }
+       ]
+      },
+      {
+       "name": "View",
+       "buttons": [
+        {
+         "label": "Zoom In",
+         "icon": "kicad/zoom_area_32.png",
+         "what": "увеличить масштаб области"
+        },
+        {
+         "label": "Flip Board View",
+         "icon": "kicad/flip_board_32.png",
+         "what": "показать плату с обратной стороны"
+        },
+        {
+         "label": "3D Viewer",
+         "icon": "kicad/axis3d_front_32.png",
+         "what": "открыть трёхмерный просмотр платы"
+        },
+        {
+         "label": "Show Board Statistics",
+         "icon": "kicad/spreadsheet_32.png",
+         "what": "показать статистику платы"
+        }
+       ]
+      },
+      {
+       "name": "Place",
+       "buttons": [
+        {
+         "label": "Place Footprint",
+         "icon": "kicad/show_footprint_32.png",
+         "what": "поставить корпус из библиотеки"
+        },
+        {
+         "label": "Place Through Via",
+         "icon": "kicad/add_via_32.png",
+         "what": "поставить сквозной переход"
+        },
+        {
+         "label": "Draw Zone",
+         "icon": "kicad/add_zone_32.png",
+         "what": "нарисовать медную зону"
+        },
+        {
+         "label": "Fill Zone",
+         "icon": "kicad/fill_zone_32.png",
+         "what": "залить медные зоны"
+        },
+        {
+         "label": "Draw Text",
+         "icon": "kicad/text_32.png",
+         "what": "добавить текст на слой"
+        },
+        {
+         "label": "Draw Dimensions",
+         "icon": "kicad/add_orthogonal_dimension_32.png",
+         "what": "поставить размеры"
+        },
+        {
+         "label": "Draw Rule Area",
+         "icon": "kicad/add_zone_cutout_32.png",
+         "what": "нарисовать зону правил"
+        }
+       ]
+      },
+      {
+       "name": "Route",
+       "buttons": [
+        {
+         "label": "Route Single Track",
+         "icon": "kicad/add_tracks_32.png",
+         "what": "провести одиночную трассу"
+        },
+        {
+         "label": "Route Differential Pair",
+         "icon": "kicad/ps_diff_pair_tune_length_32.png",
+         "what": "провести дифференциальную пару"
+        },
+        {
+         "label": "Tune Length of a Single Track",
+         "icon": "kicad/ps_tune_length_32.png",
+         "what": "подогнать длину трассы"
+        },
+        {
+         "label": "Switch Track Posture",
+         "icon": "kicad/auto_track_width_32.png",
+         "what": "сменить угол излома трассы"
+        },
+        {
+         "label": "Break Track",
+         "icon": "kicad/delete_cursor_32.png",
+         "what": "разорвать трассу в точке"
+        }
+       ]
+      },
+      {
+       "name": "Inspect",
+       "buttons": [
+        {
+         "label": "Design Rules Checker",
+         "icon": "kicad/drc_32.png",
+         "what": "проверка правил проектирования"
+        },
+        {
+         "label": "3D Viewer",
+         "icon": "kicad/axis3d_front_32.png",
+         "what": "трёхмерный просмотр платы"
+        },
+        {
+         "label": "Show Board Statistics",
+         "icon": "kicad/spreadsheet_32.png",
+         "what": "сводка по слоям, трассам и переходам"
+        }
+       ]
+      },
+      {
+       "name": "Tools",
+       "buttons": [
+        {
+         "label": "Update PCB from Schematic",
+         "icon": "kicad/update_pcb_from_sch_32.png",
+         "what": "перенести изменения из схемы"
+        },
+        {
+         "label": "Board Setup",
+         "icon": "kicad/options_board_32.png",
+         "what": "слои, правила и параметры платы"
+        },
+        {
+         "label": "Cleanup Tracks and Vias",
+         "icon": "kicad/cleanup_tracks_and_vias_32.png",
+         "what": "чистка трасс и переходов"
+        },
+        {
+         "label": "Import Non KiCad Board File",
+         "icon": "kicad/import_brd_file_32.png",
+         "what": "импорт платы из другого формата"
+        },
+        {
+         "label": "Footprint Editor",
+         "icon": "kicad/icon_footprint_browser_32.png",
+         "what": "редактор посадочных мест"
+        }
+       ]
+      },
+      {
+       "name": "Help",
+       "buttons": [
+        {
+         "label": "Help",
+         "icon": "kicad/help_32.png",
+         "what": "справка KiCad"
+        },
+        {
+         "label": "Report Bug",
+         "icon": "kicad/bug_32.png",
+         "what": "сообщить об ошибке"
+        },
+        {
+         "label": "About KiCad",
+         "icon": "kicad/about_32.png",
+         "what": "версия и сведения о сборке"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "kicad-sch": {
+   "title": "KiCad 9.0.3 — Schematic Editor",
+   "source": "D:\\KiCad\\share\\kicad\\internat\\en\\kicad.mo (метки меню и команд); D:\\KiCad\\bin\\eeschema.exe",
+   "tabs": [
+    {
+     "name": "Schematic Editor",
+     "groups": [
+      {
+       "name": "File",
+       "buttons": [
+        {
+         "label": "Save",
+         "icon": "kicad/save_32.png",
+         "what": "сохранить схему"
+        },
+        {
+         "label": "Save As...",
+         "icon": "kicad/save_as_32.png",
+         "what": "сохранить схему под новым именем"
+        },
+        {
+         "label": "Plot",
+         "icon": "kicad/plot_32.png",
+         "what": "вывод листов схемы на печать"
+        },
+        {
+         "label": "Generate a Bill of Materials (BOM)",
+         "icon": "kicad/file_bom_32.png",
+         "what": "сформировать спецификацию"
+        }
+       ]
+      },
+      {
+       "name": "Edit",
+       "buttons": [
+        {
+         "label": "Undo",
+         "icon": "kicad/undo_32.png",
+         "what": "отменить последнее действие"
+        },
+        {
+         "label": "Redo",
+         "icon": "kicad/redo_32.png",
+         "what": "повторить отменённое действие"
+        },
+        {
+         "label": "Copy",
+         "icon": "kicad/copy_32.png",
+         "what": "скопировать выбранные объекты"
+        },
+        {
+         "label": "Paste",
+         "icon": "kicad/paste_32.png",
+         "what": "вставить объекты из буфера"
+        },
+        {
+         "label": "Delete",
+         "icon": "kicad/delete_cursor_32.png",
+         "what": "удалить выбранные объекты"
+        }
+       ]
+      },
+      {
+       "name": "View",
+       "buttons": [
+        {
+         "label": "Zoom In",
+         "icon": "kicad/zoom_area_32.png",
+         "what": "увеличить масштаб области"
+        },
+        {
+         "label": "Show ERC Errors",
+         "icon": "kicad/ercerr_32.png",
+         "what": "показать ошибки электрических правил"
+        },
+        {
+         "label": "Zoom Fit in Page",
+         "icon": "kicad/zoom_fit_in_page_32.png",
+         "what": "вписать лист в окно"
+        }
+       ]
+      },
+      {
+       "name": "Place",
+       "buttons": [
+        {
+         "label": "Place Symbol",
+         "icon": "kicad/add_symbol_to_schematic_32.png",
+         "what": "вставить символ из библиотеки"
+        },
+        {
+         "label": "Draw Wires",
+         "icon": "kicad/add_tracks_32.png",
+         "what": "провести проводник"
+        },
+        {
+         "label": "Add Label",
+         "icon": "kicad/add_label_32.png",
+         "what": "поставить локальную метку цепи"
+        },
+        {
+         "label": "Place Global Labels",
+         "icon": "kicad/add_glabel_32.png",
+         "what": "поставить глобальную метку"
+        },
+        {
+         "label": "Add Hierarchical Label",
+         "icon": "kicad/add_hierarchical_label_32.png",
+         "what": "поставить иерархическую метку"
+        },
+        {
+         "label": "Add Sheet Pin",
+         "icon": "kicad/add_hierarchical_subsheet_32.png",
+         "what": "добавить вывод иерархического листа"
+        },
+        {
+         "label": "Place Power Symbols",
+         "icon": "kicad/add_power_32.png",
+         "what": "поставить символ питания"
+        }
+       ]
+      },
+      {
+       "name": "Tools",
+       "buttons": [
+        {
+         "label": "Annotate Schematic",
+         "icon": "kicad/annotate_32.png",
+         "what": "расставить позиционные обозначения"
+        },
+        {
+         "label": "Assign Footprints",
+         "icon": "kicad/edit_comp_footprint_32.png",
+         "what": "назначить корпуса символам"
+        },
+        {
+         "label": "Update PCB from Schematic",
+         "icon": "kicad/update_pcb_from_sch_32.png",
+         "what": "передать изменения на плату"
+        },
+        {
+         "label": "Generate a Bill of Materials (BOM)",
+         "icon": "kicad/post_bom_32.png",
+         "what": "выгрузить спецификацию"
+        },
+        {
+         "label": "Run Simulation",
+         "icon": "kicad/sim_run_32.png",
+         "what": "запустить SPICE-моделирование"
+        }
+       ]
+      },
+      {
+       "name": "Inspect",
+       "buttons": [
+        {
+         "label": "Electrical Rules Checker",
+         "icon": "kicad/erc_32.png",
+         "what": "проверка электрических правил"
+        },
+        {
+         "label": "Run ERC",
+         "icon": "kicad/erc_green_32.png",
+         "what": "запустить ERC"
+        },
+        {
+         "label": "Perform ERC",
+         "icon": "kicad/erc_32.png",
+         "what": "выполнить проверку схемы"
+        },
+        {
+         "label": "Symbol Checker",
+         "icon": "kicad/show_footprint_32.png",
+         "what": "проверка символов библиотеки"
+        }
+       ]
+      },
+      {
+       "name": "Help",
+       "buttons": [
+        {
+         "label": "Help",
+         "icon": "kicad/help_32.png",
+         "what": "справка KiCad"
+        },
+        {
+         "label": "Report Bug",
+         "icon": "kicad/bug_32.png",
+         "what": "сообщить об ошибке"
+        },
+        {
+         "label": "About KiCad",
+         "icon": "kicad/about_32.png",
+         "what": "версия и сведения о сборке"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "kicad-utils": {
+   "title": "KiCad 9.0.3 — служебные окна",
+   "source": "https://docs.kicad.org/9.0/en/",
+   "tabs": [
+    {
+     "name": "Utilities",
+     "source": "https://docs.kicad.org/9.0/en/",
+     "groups": [
+      {
+       "name": "Calculator",
+       "source": "https://docs.kicad.org/9.0/en/",
+       "buttons": [
+        {
+         "label": "Track Width",
+         "icon": "kicad/width_track_dark_24.png",
+         "what": "ширина дорожки по току и перегреву"
+        },
+        {
+         "label": "Electrical Spacing",
+         "icon": "",
+         "what": "зазоры по напряжению"
+        },
+        {
+         "label": "Via Size",
+         "icon": "kicad/via_diameter_dark_24.png",
+         "what": "размер переходного отверстия"
+        },
+        {
+         "label": "Transmission Line",
+         "icon": "",
+         "what": "параметры линии передачи"
+        },
+        {
+         "label": "Color Code",
+         "icon": "",
+         "what": "код цвета резистора"
+        }
+       ]
+      },
+      {
+       "name": "Libraries",
+       "source": "https://docs.kicad.org/9.0/en/",
+       "buttons": [
+        {
+         "label": "Manage Symbol Libraries",
+         "icon": "kicad/library_dark_24.png",
+         "what": "таблица библиотек символов"
+        },
+        {
+         "label": "Manage Footprint Libraries",
+         "icon": "kicad/library_dark_24.png",
+         "what": "таблица библиотек посадочных мест"
+        },
+        {
+         "label": "Configure Paths",
+         "icon": "kicad/path_dark_24.png",
+         "what": "пути к библиотекам и 3D-моделям"
+        }
+       ]
+      },
+      {
+       "name": "Tools",
+       "source": "https://docs.kicad.org/9.0/en/",
+       "buttons": [
+        {
+         "label": "Plugin and Content Manager",
+         "icon": "",
+         "what": "установка плагинов и библиотек"
+        },
+        {
+         "label": "Scripting Console",
+         "icon": "kicad/py_script_dark_24.png",
+         "what": "окно Python для работы с платой"
+        },
+        {
+         "label": "Preferences",
+         "icon": "kicad/preference_dark_24.png",
+         "what": "общие настройки KiCad"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Project Manager",
+     "source": "https://docs.kicad.org/9.0/en/",
+     "groups": [
+      {
+       "name": "File",
+       "source": "https://docs.kicad.org/9.0/en/",
+       "buttons": [
+        {
+         "label": "New Project",
+         "icon": "kicad/new_project_dark_24.png",
+         "what": "новый проект KiCad"
+        },
+        {
+         "label": "Open Project",
+         "icon": "kicad/open_project_dark_24.png",
+         "what": "открытие проекта"
+        },
+        {
+         "label": "Save Project",
+         "icon": "kicad/save_dark_24.png",
+         "what": "сохранение проекта"
+        },
+        {
+         "label": "Archive Project",
+         "icon": "",
+         "what": "архив проекта одним файлом"
+        },
+        {
+         "label": "Close Project",
+         "icon": "kicad/project_close_dark_24.png",
+         "what": "закрытие проекта"
+        }
+       ]
+      },
+      {
+       "name": "Tools",
+       "source": "https://docs.kicad.org/9.0/en/",
+       "buttons": [
+        {
+         "label": "Manage Symbol Libraries",
+         "icon": "kicad/library_dark_24.png",
+         "what": "библиотеки символов проекта"
+        },
+        {
+         "label": "Manage Footprint Libraries",
+         "icon": "kicad/library_dark_24.png",
+         "what": "библиотеки посадочных мест"
+        },
+        {
+         "label": "Plugin and Content Manager",
+         "icon": "",
+         "what": "плагины и внешние библиотеки"
+        },
+        {
+         "label": "Board Setup",
+         "icon": "kicad/options_board_dark_24.png",
+         "what": "правила и слои платы"
+        }
+       ]
+      },
+      {
+       "name": "Help",
+       "source": "https://docs.kicad.org/9.0/en/",
+       "buttons": [
+        {
+         "label": "Documentation",
+         "icon": "",
+         "what": "открытие документации KiCad"
+        },
+        {
+         "label": "Report a Bug",
+         "icon": "kicad/bug_dark_24.png",
+         "what": "сообщение об ошибке"
+        },
+        {
+         "label": "About",
+         "icon": "kicad/about_dark_24.png",
+         "what": "версия и лицензия"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Command Line",
+     "source": "https://docs.kicad.org/9.0/en/cli/cli.html",
+     "groups": [
+      {
+       "name": "PCB",
+       "source": "https://docs.kicad.org/9.0/en/cli/cli.html",
+       "buttons": [
+        {
+         "label": "DRC",
+         "icon": "kicad/drc_dark_24.png",
+         "what": "проверка правил проектирования из командной строки"
+        },
+        {
+         "label": "Gerbers",
+         "icon": "kicad/post_gerber_dark_24.png",
+         "what": "экспорт файлов Gerber"
+        },
+        {
+         "label": "Drill Files",
+         "icon": "kicad/post_drill_dark_24.png",
+         "what": "экспорт сверловки"
+        },
+        {
+         "label": "SVG Plot",
+         "icon": "kicad/export_svg_dark_24.png",
+         "what": "экспорт слоёв в SVG"
+        },
+        {
+         "label": "STEP Export",
+         "icon": "kicad/export_step_dark_24.png",
+         "what": "экспорт модели в STEP"
+        },
+        {
+         "label": "Render",
+         "icon": "kicad/render_mode_dark_24.png",
+         "what": "рендер платы в картинку"
+        }
+       ]
+      },
+      {
+       "name": "Schematic",
+       "source": "https://docs.kicad.org/9.0/en/cli/cli.html",
+       "buttons": [
+        {
+         "label": "ERC",
+         "icon": "kicad/erc_dark_24.png",
+         "what": "проверка электрических правил"
+        },
+        {
+         "label": "Netlist",
+         "icon": "kicad/netlist_dark_24.png",
+         "what": "экспорт списка цепей"
+        },
+        {
+         "label": "PDF Plot",
+         "icon": "kicad/file_pdf_dark_24.png",
+         "what": "экспорт схемы в PDF"
+        },
+        {
+         "label": "BOM",
+         "icon": "kicad/file_bom_dark_24.png",
+         "what": "экспорт перечня элементов"
+        },
+        {
+         "label": "SVG",
+         "icon": "kicad/export_svg_dark_24.png",
+         "what": "экспорт схемы в SVG"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

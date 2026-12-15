@@ -1,0 +1,38 @@
+{
+ "ansys": [
+  {"file": "fluent_pump.webp", "title": "Fluent: расчёт центробежного насоса",
+   "note": "Поле в рабочем колесе и улитке. Чужая работа, показывает вид результата, не вашу модель.",
+   "author": "cfd.ninja", "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Ansys_Fluent.webp"},
+  {"file": "mbd_motion.jpg", "title": "MBD for ANSYS: механизм в движении",
+   "note": "Многотельная модель, версия 18.2. Раскладка панелей близка к Ansys Motion.",
+   "author": "Catdman", "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:MBD_for_ANSYS-screenshot.jpg"}
+ ],
+ "kicad": [
+  {"file": "KiCad_V6_PCB.png", "title": "Pcbnew: разводка платы",
+   "note": "Версия 6, проект Glasgow. Слои, дорожки и посадочные места выглядят так же, как в 9.0.",
+   "author": "Jon Neal", "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:KiCad_V6_PCB.png"},
+  {"file": "KiCad_V6_SCH.png", "title": "Eeschema: схема",
+   "note": "Тот же проект на этапе схемы: символы, цепи, рамка листа.",
+   "author": "Jon Neal", "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:KiCad_V6_SCH.png"}
+ ],
+ "knime": [
+  {"file": "Knime_5.2_GUI.png", "title": "KNIME 5.2: современный интерфейс",
+   "note": "Холст workflow с узлами и панель описания. Версия 5.2, установлена 5.12: раскладка та же.",
+   "author": "автор не указан, источник knime.com", "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Knime_5.2_GUI.png"},
+  {"file": "KNIME_analytics_platform_user-interface.png", "title": "KNIME: старый интерфейс с выводами",
+   "note": "Пример 2017 года: поток слева, таблица и график справа.",
+   "author": "KNIME AG", "license": "GPL (скриншот свободной программы)",
+   "license_url": "https://www.gnu.org/licenses/gpl-2.0.html",
+   "source": "https://commons.wikimedia.org/wiki/File:KNIME_analytics_platform_user-interface.png"}
+ ]
+}

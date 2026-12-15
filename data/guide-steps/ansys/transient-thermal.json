@@ -1,0 +1,38 @@
+{
+ "title": "Как сделать шаг за шагом",
+ "note": "Частая ошибка: Поставить шаг 200 с, чтобы посчитать быстрее. Признак: кривая T(t) идёт ступеньками, пик занижен на 5–10 K, время выхода на режим сдвинуто влево.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Workbench: Transient Thermal, Geometry — тот же корпус"
+  },
+  {
+   "n": 2,
+   "action": "Engineering Data: k, ρ = 2810 кг/м³, c_p = 960 Дж/(кг·К)"
+  },
+  {
+   "n": 3,
+   "action": "Initial Temperature: 293 K на всё тело",
+   "button": "Temperature"
+  },
+  {
+   "n": 4,
+   "action": "Heat Generation: 30 Вт ступенькой 0–900 с, дальше ноль",
+   "button": "Heat"
+  },
+  {
+   "n": 5,
+   "action": "Radiation и Convection как в стационарной задаче",
+   "button": "Convection"
+  },
+  {
+   "n": 6,
+   "action": "Analysis Settings: шаг 5 с, конец 3000 с, сохранение каждые 10 шагов"
+  },
+  {
+   "n": 7,
+   "action": "Solve, затем Temperature по времени в точке на стенке",
+   "button": "Temperature"
+  }
+ ]
+}

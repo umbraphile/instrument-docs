@@ -1,0 +1,268 @@
+{
+ "schema": "overlay-v1",
+ "note": "Надстройки к автосценарию по приложению ANSYS (кроме Mechanical: у него классы в _overlays.json). Подписи и единицы — из установленного интерфейса, числа условные.",
+ "apps": {
+  "fluent": {
+   "name": "CFD",
+   "tree": ["Inlet", "Outlet", "Walls", "Solution"],
+   "support": "Walls",
+   "loads": ["Inlet", "Outlet"],
+   "field": "Velocity Magnitude",
+   "fields": [
+    {"id": "inlet_v", "label": "Velocity Magnitude", "type": "number", "value": "12", "unit": "м/с", "hint": "Скорость на входе; для давления вход задаётся через Gauge Total Pressure."},
+    {"id": "outlet_p", "label": "Gauge Pressure", "type": "number", "value": "0", "unit": "Па", "hint": "На выходе давление обычно 0 Па — отсчёт от атмосферы."},
+    {"id": "turb", "label": "Turbulence Model", "type": "select", "options": ["k-epsilon", "k-omega SST", "Spalart-Allmaras"], "value": "k-omega SST", "hint": "k-omega SST устойчивее у стенок, k-epsilon дешевле в свободном потоке."},
+    {"id": "iter", "label": "Number of Iterations", "type": "number", "value": "500", "hint": "Расчёт останавливается по сходимости или по числу итераций."}
+   ],
+   "table": {
+    "title": "Tabular Data · Residuals",
+    "cols": ["Итерация", "continuity", "velocity"],
+    "rows": [["1", "1,0e+00", "1,0e+00"], ["100", "3,2e-03", "1,1e-03"], ["300", "4,1e-05", "6,0e-06"]]
+   },
+   "chart": {
+    "title": "Невязки по итерациям",
+    "x": "Итерация",
+    "y": "Невязка",
+    "points": [[1, 1], [50, 0.05], [150, 0.004], [300, 0.0001]]
+   }
+  },
+  "cfx": {
+   "name": "CFX",
+   "tree": ["Inlet", "Outlet", "Domain", "Solution"],
+   "support": "Walls",
+   "loads": ["Inlet", "Outlet"],
+   "field": "Velocity",
+   "fields": [
+    {"id": "domain", "label": "Domain Type", "type": "select", "options": ["Fluid Domain", "Solid Domain"], "value": "Fluid Domain", "hint": "Домен задаёт материал и уравнения; стенки между доменами — интерфейсы."},
+    {"id": "massflow", "label": "Mass Flow Rate", "type": "number", "value": "0,5", "unit": "кг/с", "hint": "Расход на входе; на выходе задаётся давление, иначе задача переопределена."},
+    {"id": "timescale", "label": "Timescale Control", "type": "select", "options": ["Auto Timescale", "Physical Timescale"], "value": "Auto Timescale", "hint": "Автомасштаб времени устойчивее; физический нужен для нестационарной задачи."}
+   ],
+   "table": {
+    "title": "Tabular Data · Boundary",
+    "cols": ["Граница", "Тип", "Значение"],
+    "rows": [["Inlet", "Mass Flow", "0,5 кг/с"], ["Outlet", "Pressure", "0 Па"], ["Walls", "No Slip", "—"]]
+   },
+   "chart": {
+    "title": "Сходимость по итерациям",
+    "x": "Итерация", "y": "RMS",
+    "points": [[1, 1], [40, 0.02], [120, 0.0008], [250, 0.00004]]
+   }
+  },
+  "turbo": {
+   "name": "турбомашины",
+   "tree": ["Blade", "Blade Rows", "Mesh", "Solution"],
+   "support": "Hub",
+   "loads": ["Blade Row", "Rotational Speed"],
+   "field": "Relative Mach Number",
+   "fields": [
+    {"id": "rpm", "label": "Rotational Speed", "type": "number", "value": "12 000", "unit": "об/мин", "hint": "Частота вращения ротора; от неё зависит число Маха на конце лопатки."},
+    {"id": "blades", "label": "Number of Blades", "type": "number", "value": "24", "hint": "Число лопаток в венце; для секторной модели задаётся шаг сектора."},
+    {"id": "inlet", "label": "Inlet Total Pressure", "type": "number", "value": "101 325", "unit": "Па", "hint": "Полное давление на входе; статическое ниже на скоростной напор."}
+   ],
+   "table": {
+    "title": "Tabular Data · Blade Rows",
+    "cols": ["Венец", "Лопаток", "об/мин"],
+    "rows": [["Rotor 1", "24", "12 000"], ["Stator 1", "32", "0"]]
+   },
+   "chart": {
+    "title": "Число Маха по высоте лопатки",
+    "x": "Высота, %", "y": "M",
+    "points": [[10, 0.42], [50, 0.68], [90, 0.91], [100, 0.97]]
+   }
+  },
+  "electronics": {
+   "name": "электроника",
+   "tree": ["Design", "Excitations", "Mesh", "Solution"],
+   "support": "Radiation",
+   "loads": ["Wave Port", "Current"],
+   "field": "S-Parameter S21",
+   "fields": [
+    {"id": "freq", "label": "Solution Frequency", "type": "number", "value": "2,4", "unit": "ГГц", "hint": "Рабочая частота; сетка должна разрешать среду на этой частоте."},
+    {"id": "sweep", "label": "Sweep Type", "type": "select", "options": ["Interpolating", "Fast", "Discrete"], "value": "Interpolating", "hint": "Interpolating даёт гладкую АЧХ по нескольким точкам."},
+    {"id": "port", "label": "Port Impedance", "type": "number", "value": "50", "unit": "Ом", "hint": "Волновое сопротивление порта; для тракта 50 Ом."}
+   ],
+   "table": {
+    "title": "Tabular Data · S-Parameters",
+    "cols": ["Частота, ГГц", "S11, дБ", "S21, дБ"],
+    "rows": [["2,0", "-12,4", "-0,6"], ["2,4", "-24,1", "-0,2"], ["2,8", "-9,8", "-1,1"]]
+   },
+   "chart": {
+    "title": "АЧХ тракта",
+    "x": "Частота, ГГц", "y": "S21, дБ",
+    "points": [[1.8, -1.4], [2.2, -0.5], [2.4, -0.2], [2.6, -0.7], [3.0, -2.1]]
+   }
+  },
+  "workbench": {
+   "name": "схема проекта",
+   "tree": ["Engineering Data", "Geometry", "Model", "Setup", "Solution", "Results"],
+   "support": "Project Schematic",
+   "loads": ["Update"],
+   "field": "Cell State",
+   "fields": [
+    {"id": "units", "label": "Unit System", "type": "select", "options": ["Metric (mm, kg, N, s)", "Metric (m, kg, N, s)", "U.S. Customary"], "value": "Metric (mm, kg, N, s)", "hint": "Единицы проекта задаются до импорта геометрии."},
+    {"id": "update", "label": "Update Order", "type": "select", "options": ["Automatic", "Manual"], "value": "Automatic", "hint": "При автоматическом обновлении ячейки пересчитываются по зависимостям."},
+    {"id": "state", "label": "Cell State", "type": "readonly", "value": "Model — обновляется", "hint": "Жёлтая молния — ячейка устарела; зелёная галочка — расчёт актуален."}
+   ],
+   "table": {
+    "title": "Project Schematic · ячейки",
+    "cols": ["Ячейка", "Состояние"],
+    "rows": [["Engineering Data", "готово"], ["Geometry", "готово"], ["Model", "обновляется"], ["Setup", "ожидает"]]
+   },
+   "chart": {
+    "title": "Время обновления ячеек",
+    "x": "Ячейка", "y": "Время, с",
+    "points": [[1, 4], [2, 18], [3, 96], [4, 240]]
+   }
+  },
+  "optics": {
+   "name": "оптика",
+   "tree": ["Optical System", "Source", "Detector", "Solution"],
+   "support": "Aperture",
+   "loads": ["Source"],
+   "field": "Irradiance",
+   "fields": [
+    {"id": "lambda", "label": "Wavelength", "type": "number", "value": "550", "unit": "нм", "hint": "Длина волны; для белого света задаётся спектр, а не одно число."},
+    {"id": "power", "label": "Source Power", "type": "number", "value": "1", "unit": "Вт", "hint": "Мощность источника; облучённость зависит ещё и от площади пятна."},
+    {"id": "rays", "label": "Number of Rays", "type": "number", "value": "1 000 000", "hint": "Больше лучей — меньше шум на приёмнике, но дольше трассировка."}
+   ],
+   "table": {
+    "title": "Tabular Data · Detector",
+    "cols": ["Зона", "Облучённость, Вт/м²"],
+    "rows": [["Центр", "184"], ["Край", "96"], ["Вне пятна", "≤1"]]
+   },
+   "chart": {
+    "title": "Профиль пятна",
+    "x": "Смещение, мм", "y": "E, Вт/м²",
+    "points": [[-6, 4], [-3, 96], [0, 184], [3, 96], [6, 4]]
+   }
+  },
+  "icepak": {
+   "name": "тепло электроники",
+   "tree": ["Cabinet", "Blocks", "Fans", "Solution"],
+   "support": "Cabinet Walls",
+   "loads": ["Heat Source", "Fan"],
+   "field": "Temperature",
+   "fields": [
+    {"id": "power", "label": "Total Power", "type": "number", "value": "45", "unit": "Вт", "hint": "Суммарное тепловыделение блоков в корпусе."},
+    {"id": "fan", "label": "Fan Flow", "type": "number", "value": "0,03", "unit": "м³/с", "hint": "Расход вентилятора; кривая вентилятора задаётся производителем."},
+    {"id": "ambient", "label": "Ambient", "type": "number", "value": "25", "unit": "°C", "hint": "Температура окружающей среды вне корпуса."}
+   ],
+   "table": {
+    "title": "Tabular Data · Blocks",
+    "cols": ["Блок", "Мощность, Вт", "Tmax, °C"],
+    "rows": [["CPU", "35", "78"], ["VRM", "6", "91"], ["SSD", "4", "63"]]
+   },
+   "chart": {
+    "title": "Температура по блокам",
+    "x": "Блок", "y": "T, °C",
+    "points": [[1, 78], [2, 91], [3, 63]]
+   }
+  },
+  "designxplorer": {
+   "name": "исследование проекта",
+   "tree": ["Parameters", "Design of Experiments", "Response Surface"],
+   "support": "Design of Experiments",
+   "loads": ["Optimization"],
+   "field": "Output Parameter",
+   "fields": [
+    {"id": "samples", "label": "Number of Samples", "type": "number", "value": "30", "hint": "Число расчётных точек DOE."},
+    {"id": "param", "label": "Input Parameter", "type": "select", "options": ["P1 — толщина", "P2 — радиус", "P3 — материал"], "value": "P1 — толщина", "hint": "Входной параметр должен быть помечен как параметр в Mechanical."}
+   ],
+   "table": {
+    "title": "Tabular Data · Design Points",
+    "cols": ["Точка", "P1, мм", "Масса, кг"],
+    "rows": [["1", "4", "2,41"], ["2", "6", "2,88"], ["3", "8", "3,36"]]
+   },
+   "chart": {
+    "title": "Масса от толщины",
+    "x": "Толщина, мм", "y": "Масса, кг",
+    "points": [[4, 2.41], [6, 2.88], [8, 3.36]]
+   }
+  },
+  "cfd-post": {
+   "name": "постобработка CFD",
+   "tree": ["Variables", "Locations", "Plots"],
+   "support": "Boundary",
+   "loads": ["Contour"],
+   "field": "Pressure",
+   "fields": [
+    {"id": "var", "label": "Variable", "type": "select", "options": ["Pressure", "Velocity", "Temperature"], "value": "Pressure", "hint": "Переменная контура; диапазон лучше задавать вручную, а не Auto."},
+    {"id": "range", "label": "Range", "type": "select", "options": ["Local", "Global"], "value": "Global", "hint": "Global держит одну шкалу между кадрами и плоскостями."}
+   ],
+   "table": {
+    "title": "Tabular Data · Contour",
+    "cols": ["Зона", "Pmin, кПа", "Pmax, кПа"],
+    "rows": [["Inlet", "101,3", "101,9"], ["Throat", "88,1", "92,4"]]
+   },
+   "chart": {
+    "title": "Давление по линии",
+    "x": "Координата, м", "y": "P, кПа",
+    "points": [[0, 101.3], [0.2, 94.1], [0.4, 88.2], [0.6, 90.4]]
+   }
+  },
+  "acp": {
+   "name": "композиты",
+   "tree": ["Model", "Rosettes", "Oriented Selection Sets", "Solution"],
+   "support": "Edge Set",
+   "loads": ["Layup"],
+   "field": "Failure Criteria",
+   "fields": [
+    {"id": "ply", "label": "Ply Material", "type": "select", "options": ["Carbon UD", "Glass Fabric"], "value": "Carbon UD", "hint": "Материал слоя берётся из Engineering Data с модулями E1/E2/G12."},
+    {"id": "angle", "label": "Orientation Angle", "type": "number", "value": "45", "unit": "°", "hint": "Угол слоя относительно розетки; укладка [0/45/-45/90] даёт квазиизотропию."},
+    {"id": "thickness", "label": "Ply Thickness", "type": "number", "value": "0,125", "unit": "мм", "hint": "Толщина монослоя; суммарная толщина = число слоёв × толщина."}
+   ],
+   "table": {
+    "title": "Tabular Data · Layup",
+    "cols": ["Слой", "Угол", "Толщина, мм"],
+    "rows": [["1", "0", "0,125"], ["2", "45", "0,125"], ["3", "-45", "0,125"], ["4", "90", "0,125"]]
+   },
+   "chart": {
+    "title": "Запас по критерию Tsai-Wu",
+    "x": "Слой", "y": "Запас",
+    "points": [[1, 2.4], [2, 1.7], [3, 1.6], [4, 2.1]]
+   }
+  },
+  "autodyn": {
+   "name": "явная динамика",
+   "tree": ["Parts", "Materials", "Boundaries", "Solution"],
+   "support": "Fixed Boundary",
+   "loads": ["Velocity", "Pressure"],
+   "field": "Pressure",
+   "fields": [
+    {"id": "eos", "label": "Equation of State", "type": "select", "options": ["Shock", "Ideal Gas", "Mie-Gruneisen"], "value": "Shock", "hint": "Уравнение состояния задаёт связь давления и плотности при ударе."},
+    {"id": "velocity", "label": "Initial Velocity", "type": "number", "value": "800", "unit": "м/с", "hint": "Скорость ударника; для металлов выше 500 м/с уже нужна EOS."}
+   ],
+   "table": {
+    "title": "Tabular Data · Parts",
+    "cols": ["Часть", "Материал", "v, м/с"],
+    "rows": [["Impact", "Steel", "800"], ["Target", "Steel", "0"]]
+   },
+   "chart": {
+    "title": "Давление в контакте",
+    "x": "Время, мкс", "y": "P, ГПа",
+    "points": [[0, 0], [2, 12], [5, 18], [9, 6]]
+   }
+  },
+  "geometry": {
+   "name": "геометрия",
+   "tree": ["XYPlane", "Sketch 1", "Extrude 1", "Body"],
+   "support": "Plane",
+   "loads": ["Sketch"],
+   "field": "Body",
+   "fields": [
+    {"id": "units", "label": "Units", "type": "select", "options": ["Millimeter", "Meter", "Inch"], "value": "Millimeter", "hint": "Единицы эскиза; при импорте проверяются отдельно."},
+    {"id": "length", "label": "Length", "type": "number", "value": "200", "unit": "мм", "hint": "Длина выдавливания; отрицательное значение меняет направление."}
+   ],
+   "table": {
+    "title": "Tabular Data · Bodies",
+    "cols": ["Тело", "Объём, мм³"],
+    "rows": [["Solid", "240 000"]]
+   },
+   "chart": {
+    "title": "Проверка геометрии",
+    "x": "Тело", "y": "Объём, см³",
+    "points": [[1, 240]]
+   }
+  }
+ }
+}

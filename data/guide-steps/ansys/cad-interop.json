@@ -1,0 +1,31 @@
+{
+ "title": "Как сделать шаг за шагом",
+ "note": "Частая ошибка: Ждать от КОМПАСа ассоциативного импорта, как от SolidWorks. Признак: в списке CAD нет КОМПАСа, а после правки модели в Workbench ничего не меняется.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Пуск, Ansys 2024 R1, CAD Configuration Manager",
+   "button": "CAD Configuration Manager"
+  },
+  {
+   "n": 2,
+   "action": "Выбрать Workbench и нужный CAD, например SolidWorks"
+  },
+  {
+   "n": 3,
+   "action": "Нажать Next: мастер проверяет, установлен ли этот CAD"
+  },
+  {
+   "n": 4,
+   "action": "Отметить Associate with CAD: связь станет двусторонней"
+  },
+  {
+   "n": 5,
+   "action": "Нажать Configure Selected: появляется сообщение об успешной настройке"
+  },
+  {
+   "n": 6,
+   "action": "Открыть Workbench: в ячейке Geometry теперь есть пункт SolidWorks"
+  }
+ ]
+}

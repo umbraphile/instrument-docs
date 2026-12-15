@@ -1,0 +1,1037 @@
+{
+ "product": "knime",
+ "apps": {
+  "knime": {
+   "title": "KNIME Analytics Platform 5.12.1",
+   "source": "https://docs.knime.com/",
+   "tabs": [
+    {
+     "name": "Workbench",
+     "source": "https://docs.knime.com/",
+     "groups": [
+      {
+       "name": "File",
+       "source": "https://docs.knime.com/",
+       "buttons": [
+        {
+         "label": "New Workflow",
+         "icon": "knime/icons_new_knime16_png.png",
+         "what": "новый рабочий процесс"
+        },
+        {
+         "label": "Open Workflow",
+         "icon": "knime/icons_server_space_open_in_web_png.png",
+         "what": "открытие процесса"
+        },
+        {
+         "label": "Save Workflow",
+         "icon": "",
+         "what": "сохранение процесса"
+        },
+        {
+         "label": "Save As",
+         "icon": "",
+         "what": "сохранение под новым именем"
+        },
+        {
+         "label": "Import Workflow",
+         "icon": "",
+         "what": "импорт процесса из файла"
+        },
+        {
+         "label": "Export Workflow",
+         "icon": "",
+         "what": "экспорт процесса в архив"
+        }
+       ]
+      },
+      {
+       "name": "Edit",
+       "source": "https://docs.knime.com/",
+       "buttons": [
+        {
+         "label": "Undo",
+         "icon": "",
+         "what": "отмена последнего действия"
+        },
+        {
+         "label": "Redo",
+         "icon": "",
+         "what": "повтор отменённого действия"
+        },
+        {
+         "label": "Copy",
+         "icon": "knime/icons_copymovefiles_png.png",
+         "what": "копирование узлов"
+        },
+        {
+         "label": "Paste",
+         "icon": "",
+         "what": "вставка узлов"
+        },
+        {
+         "label": "Delete",
+         "icon": "knime/icons_delete_png.png",
+         "what": "удаление узлов"
+        }
+       ]
+      },
+      {
+       "name": "View",
+       "source": "https://docs.knime.com/",
+       "buttons": [
+        {
+         "label": "Node Repository",
+         "icon": "knime/icons_meta_nodes_metanode_template_repository_png.png",
+         "what": "список доступных узлов"
+        },
+        {
+         "label": "Description",
+         "icon": "knime/description.gif",
+         "what": "описание выбранного узла"
+        },
+        {
+         "label": "Outline",
+         "icon": "knime/icons_info_outline_png.png",
+         "what": "структура процесса"
+        },
+        {
+         "label": "Console",
+         "icon": "",
+         "what": "сообщения и ошибки"
+        }
+       ]
+      },
+      {
+       "name": "Run",
+       "source": "https://docs.knime.com/",
+       "buttons": [
+        {
+         "label": "Execute All",
+         "icon": "knime/icons_actions_execute_gif.gif",
+         "what": "запуск всего процесса"
+        },
+        {
+         "label": "Execute Selected",
+         "icon": "knime/icons_execute_png.png",
+         "what": "запуск выбранных узлов"
+        },
+        {
+         "label": "Cancel Execution",
+         "icon": "knime/icons_actions_cancel_gif.gif",
+         "what": "остановка выполнения"
+        }
+       ]
+      },
+      {
+       "name": "Deploy",
+       "source": "https://docs.knime.com/",
+       "buttons": [
+        {
+         "label": "Upload to KNIME Hub",
+         "icon": "knime/icons_upload_png.png",
+         "what": "публикация процесса на KNIME Hub"
+        },
+        {
+         "label": "Download from KNIME Hub",
+         "icon": "knime/icons_download_png.png",
+         "what": "загрузка процесса с KNIME Hub"
+        }
+       ]
+      },
+      {
+       "name": "Help",
+       "source": "https://docs.knime.com/",
+       "buttons": [
+        {
+         "label": "Documentation",
+         "icon": "knime/icons_help_png.png",
+         "what": "открытие документации KNIME"
+        },
+        {
+         "label": "Report a Bug",
+         "icon": "",
+         "what": "сообщение об ошибке"
+        },
+        {
+         "label": "About KNIME",
+         "icon": "",
+         "what": "версия платформы"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Nodes",
+     "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+     "groups": [
+      {
+       "name": "Repository",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Node Repository",
+         "icon": "knime/icons_meta_nodes_metanode_template_repository_png.png",
+         "what": "список узлов по категориям"
+        },
+        {
+         "label": "Search",
+         "icon": "knime/icons_search_gif.gif",
+         "what": "поиск узла по имени"
+        },
+        {
+         "label": "Favorites",
+         "icon": "",
+         "what": "избранные узлы"
+        },
+        {
+         "label": "Filter",
+         "icon": "knime/icons_filter_png.png",
+         "what": "фильтр по расширению"
+        }
+       ]
+      },
+      {
+       "name": "Node Dialog",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Configure",
+         "icon": "knime/icons_actions_configure_gif.gif",
+         "what": "настройка узла"
+        },
+        {
+         "label": "Apply",
+         "icon": "",
+         "what": "применение настроек"
+        },
+        {
+         "label": "OK",
+         "icon": "knime/icons_ok_png.png",
+         "what": "применение и закрытие окна"
+        },
+        {
+         "label": "Cancel",
+         "icon": "knime/icons_cancel_png.png",
+         "what": "отмена правки"
+        }
+       ]
+      },
+      {
+       "name": "Metanodes",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Create Metanode",
+         "icon": "",
+         "what": "объединение узлов в метаузел"
+        },
+        {
+         "label": "Create Component",
+         "icon": "",
+         "what": "компонент с собственным интерфейсом"
+        },
+        {
+         "label": "Expand Metanode",
+         "icon": "",
+         "what": "раскрытие метаузла"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "IO",
+     "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+     "groups": [
+      {
+       "name": "Read",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "CSV Reader",
+         "icon": "",
+         "what": "чтение CSV с настройкой разделителя"
+        },
+        {
+         "label": "Excel Reader",
+         "icon": "knime/org_knime_ext_poi3_node_io_filehandling_excel_reader_excel_reader_png.png",
+         "what": "чтение листов Excel"
+        },
+        {
+         "label": "Table Reader",
+         "icon": "",
+         "what": "чтение таблицы из файла KNIME"
+        },
+        {
+         "label": "ARFF Reader",
+         "icon": "",
+         "what": "чтение формата ARFF"
+        },
+        {
+         "label": "XML Reader",
+         "icon": "knime/org_knime_xml_node_reader_xmlread_png.png",
+         "what": "чтение XML"
+        }
+       ]
+      },
+      {
+       "name": "Write",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "CSV Writer",
+         "icon": "",
+         "what": "запись таблицы в CSV"
+        },
+        {
+         "label": "Excel Writer",
+         "icon": "knime/org_knime_ext_poi3_node_io_filehandling_excel_writer_excel_writer_png.png",
+         "what": "запись в Excel"
+        },
+        {
+         "label": "Table Writer",
+         "icon": "",
+         "what": "запись таблицы KNIME"
+        },
+        {
+         "label": "ARFF Writer",
+         "icon": "",
+         "what": "запись в ARFF"
+        }
+       ]
+      },
+      {
+       "name": "Other",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Table Creator",
+         "icon": "",
+         "what": "таблица, заданная вручную"
+        },
+        {
+         "label": "Table Row to Variable",
+         "icon": "",
+         "what": "строка таблицы в переменные"
+        },
+        {
+         "label": "Variable to Table Column",
+         "icon": "",
+         "what": "переменная в колонку"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Manipulation",
+     "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+     "groups": [
+      {
+       "name": "Column",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Column Filter",
+         "icon": "knime/org_knime_base_node_preproc_filter_column_columnfilter_png.png",
+         "what": "оставить нужные колонки"
+        },
+        {
+         "label": "Column Rename",
+         "icon": "",
+         "what": "переименование колонок"
+        },
+        {
+         "label": "Column Resizer",
+         "icon": "",
+         "what": "смена типа колонки"
+        },
+        {
+         "label": "Column Aggregator",
+         "icon": "",
+         "what": "агрегаты по колонкам"
+        },
+        {
+         "label": "Column Expressions",
+         "icon": "",
+         "what": "выражения над колонками"
+        },
+        {
+         "label": "String Manipulation",
+         "icon": "",
+         "what": "строковые функции над колонкой"
+        }
+       ]
+      },
+      {
+       "name": "Row",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Row Filter",
+         "icon": "",
+         "what": "отбор строк по условию"
+        },
+        {
+         "label": "Row Splitter",
+         "icon": "",
+         "what": "разделение строк на две таблицы"
+        },
+        {
+         "label": "Row Sampling",
+         "icon": "",
+         "what": "случайная выборка строк"
+        },
+        {
+         "label": "Reference Row Filter",
+         "icon": "",
+         "what": "отбор строк по второй таблице"
+        }
+       ]
+      },
+      {
+       "name": "Transform",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Joiner",
+         "icon": "knime/org_knime_base_node_preproc_join_joiner_png.png",
+         "what": "соединение двух таблиц по ключу"
+        },
+        {
+         "label": "GroupBy",
+         "icon": "",
+         "what": "группировка и агрегаты"
+        },
+        {
+         "label": "Pivot",
+         "icon": "knime/org_knime_base_node_preproc_pivot_pivot_png.png",
+         "what": "широкий формат из длинного"
+        },
+        {
+         "label": "Unpivot",
+         "icon": "knime/org_knime_base_node_preproc_unpivot_unpivot_png.png",
+         "what": "длинный формат из широкого"
+        },
+        {
+         "label": "Cell Splitter",
+         "icon": "",
+         "what": "деление ячейки по разделителю"
+        }
+       ]
+      },
+      {
+       "name": "Missing",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Missing Value",
+         "icon": "",
+         "what": "заполнение или удаление пропусков"
+        },
+        {
+         "label": "Missing Value Column Filter",
+         "icon": "",
+         "what": "колонки без пропусков"
+        }
+       ]
+      },
+      {
+       "name": "Normalize",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Normalizer",
+         "icon": "",
+         "what": "приведение величин к одному масштабу"
+        },
+        {
+         "label": "Numeric Binner",
+         "icon": "",
+         "what": "разбиение числа на интервалы"
+        },
+        {
+         "label": "One to Many",
+         "icon": "",
+         "what": "одна колонка в несколько"
+        },
+        {
+         "label": "Many to One",
+         "icon": "",
+         "what": "несколько колонок в одну"
+        }
+       ]
+      },
+      {
+       "name": "Sampling",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Partitioning",
+         "icon": "",
+         "what": "деление на обучающую и проверочную выборки"
+        },
+        {
+         "label": "Equal Size Sampling",
+         "icon": "",
+         "what": "равные по размеру выборки"
+        },
+        {
+         "label": "Stratified Sampling",
+         "icon": "",
+         "what": "стратифицированная выборка"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Analytics",
+     "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+     "groups": [
+      {
+       "name": "Decision Tree",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Decision Tree Learner",
+         "icon": "",
+         "what": "дерево решений по таблице"
+        },
+        {
+         "label": "Decision Tree Predictor",
+         "icon": "",
+         "what": "предсказание деревом"
+        },
+        {
+         "label": "Gradient Boosted Trees Learner",
+         "icon": "",
+         "what": "градиентный бустинг над деревьями"
+        }
+       ]
+      },
+      {
+       "name": "Ensemble",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Random Forest Learner",
+         "icon": "",
+         "what": "случайный лес"
+        },
+        {
+         "label": "Random Forest Predictor",
+         "icon": "",
+         "what": "предсказание лесом"
+        },
+        {
+         "label": "Gradient Boosted Trees Predictor",
+         "icon": "",
+         "what": "предсказание бустингом"
+        }
+       ]
+      },
+      {
+       "name": "Clustering",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "k-Means",
+         "icon": "",
+         "what": "разбиение на k кластеров"
+        },
+        {
+         "label": "Hierarchical Clustering",
+         "icon": "",
+         "what": "иерархическая кластеризация"
+        },
+        {
+         "label": "DBSCAN",
+         "icon": "",
+         "what": "кластеры по плотности"
+        }
+       ]
+      },
+      {
+       "name": "Nearest Neighbor",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "k-Nearest Neighbor",
+         "icon": "",
+         "what": "обучение по ближайшим соседям"
+        },
+        {
+         "label": "k-Nearest Neighbor Predictor",
+         "icon": "",
+         "what": "предсказание по соседям"
+        }
+       ]
+      },
+      {
+       "name": "Dimensionality",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "PCA",
+         "icon": "",
+         "what": "главные компоненты"
+        },
+        {
+         "label": "PCA Apply",
+         "icon": "",
+         "what": "проекция на компоненты"
+        },
+        {
+         "label": "MDS",
+         "icon": "knime/org_knime_base_node_mine_mds_mds_png.png",
+         "what": "многомерное шкалирование"
+        }
+       ]
+      },
+      {
+       "name": "Scoring",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Scorer",
+         "icon": "knime/org_knime_base_node_mine_scorer_scorer_png.png",
+         "what": "матрица ошибок и точность"
+        },
+        {
+         "label": "ROC Curve",
+         "icon": "",
+         "what": "кривая ошибок"
+        },
+        {
+         "label": "Lift Chart",
+         "icon": "",
+         "what": "график выигрыша модели"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Views",
+     "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+     "groups": [
+      {
+       "name": "Property",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Color Manager",
+         "icon": "",
+         "what": "цвет по значению"
+        },
+        {
+         "label": "Shape Manager",
+         "icon": "",
+         "what": "форма точки по значению"
+        },
+        {
+         "label": "Size Manager",
+         "icon": "",
+         "what": "размер точки по значению"
+        }
+       ]
+      },
+      {
+       "name": "Legacy",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Scatter Plot",
+         "icon": "",
+         "what": "диаграмма рассеяния"
+        },
+        {
+         "label": "Bar Chart",
+         "icon": "",
+         "what": "столбчатая диаграмма"
+        },
+        {
+         "label": "Line Plot",
+         "icon": "",
+         "what": "линейный график"
+        },
+        {
+         "label": "Pie Chart",
+         "icon": "",
+         "what": "круговая диаграмма"
+        }
+       ]
+      },
+      {
+       "name": "Statistics",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Statistics",
+         "icon": "knime/org_knime_base_node_viz_statistics_statistics_png.png",
+         "what": "описательные статистики колонок"
+        },
+        {
+         "label": "Data Explorer",
+         "icon": "",
+         "what": "интерактивный обзор таблицы"
+        },
+        {
+         "label": "Frequency Table",
+         "icon": "",
+         "what": "таблица частот"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Scripting",
+     "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+     "groups": [
+      {
+       "name": "Python",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Python Script",
+         "icon": "",
+         "what": "код Python в узле"
+        },
+        {
+         "label": "Python View",
+         "icon": "",
+         "what": "график из Python"
+        },
+        {
+         "label": "Python Edit Variable",
+         "icon": "",
+         "what": "переменная из Python"
+        }
+       ]
+      },
+      {
+       "name": "R",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "R Snippet",
+         "icon": "",
+         "what": "код R в узле"
+        },
+        {
+         "label": "R View",
+         "icon": "",
+         "what": "график из R"
+        },
+        {
+         "label": "R Source",
+         "icon": "",
+         "what": "общий источник R"
+        }
+       ]
+      },
+      {
+       "name": "Java",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Java Snippet",
+         "icon": "",
+         "what": "код Java в узле"
+        },
+        {
+         "label": "Java Snippet Row Filter",
+         "icon": "",
+         "what": "отбор строк на Java"
+        },
+        {
+         "label": "Java Snippet (simple)",
+         "icon": "",
+         "what": "короткий фрагмент Java"
+        }
+       ]
+      },
+      {
+       "name": "Web",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "GET Request",
+         "icon": "",
+         "what": "запрос GET к веб-сервису"
+        },
+        {
+         "label": "POST Request",
+         "icon": "",
+         "what": "запрос POST"
+        },
+        {
+         "label": "URL to File Path",
+         "icon": "",
+         "what": "путь из адреса"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Extensions",
+     "source": "https://docs.knime.com/",
+     "groups": [
+      {
+       "name": "Manager",
+       "source": "https://docs.knime.com/",
+       "buttons": [
+        {
+         "label": "Install Extensions",
+         "icon": "",
+         "what": "установка расширений KNIME"
+        },
+        {
+         "label": "Update Extensions",
+         "icon": "",
+         "what": "обновление установленных расширений"
+        },
+        {
+         "label": "Extension Preferences",
+         "icon": "",
+         "what": "настройки расширений"
+        }
+       ]
+      },
+      {
+       "name": "AI",
+       "source": "https://docs.knime.com/",
+       "buttons": [
+        {
+         "label": "KNIME AI Assistant",
+         "icon": "",
+         "what": "встроенный помощник по сборке процесса"
+        },
+        {
+         "label": "OpenAI LLM Selector",
+         "icon": "",
+         "what": "подключение к модели OpenAI"
+        },
+        {
+         "label": "LLM Prompter",
+         "icon": "",
+         "what": "запрос к языковой модели"
+        }
+       ]
+      },
+      {
+       "name": "Text",
+       "source": "https://docs.knime.com/",
+       "buttons": [
+        {
+         "label": "Strings to Document",
+         "icon": "",
+         "what": "строка как документ"
+        },
+        {
+         "label": "Document Vector",
+         "icon": "",
+         "what": "вектор документа"
+        },
+        {
+         "label": "Bag Of Words Creator",
+         "icon": "",
+         "what": "мешок слов"
+        }
+       ]
+      },
+      {
+       "name": "Image",
+       "source": "https://docs.knime.com/",
+       "buttons": [
+        {
+         "label": "Image Reader",
+         "icon": "",
+         "what": "чтение изображения"
+        },
+        {
+         "label": "Image Viewer",
+         "icon": "",
+         "what": "показ изображения"
+        },
+        {
+         "label": "Image Resizer",
+         "icon": "",
+         "what": "изменение размера изображения"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Data & Time",
+     "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+     "groups": [
+      {
+       "name": "Date&Time",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "String to Date&Time",
+         "icon": "",
+         "what": "разбор даты из строки"
+        },
+        {
+         "label": "Date&Time to String",
+         "icon": "",
+         "what": "запись даты строкой"
+        },
+        {
+         "label": "Extract Date&Time Fields",
+         "icon": "",
+         "what": "год, месяц, день из даты"
+        },
+        {
+         "label": "Date&Time Shift",
+         "icon": "knime/org_knime_time_node_manipulate_datetimeshift_date_shift_png.png",
+         "what": "сдвиг даты на интервал"
+        },
+        {
+         "label": "Date&Time Difference",
+         "icon": "knime/org_knime_time_node_calculate_datetimedifference_date_time_difference_png.png",
+         "what": "разница между датами"
+        }
+       ]
+      },
+      {
+       "name": "Time Series",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Moving Average",
+         "icon": "",
+         "what": "скользящее среднее"
+        },
+        {
+         "label": "Lag Column",
+         "icon": "",
+         "what": "сдвиг колонки по времени"
+        },
+        {
+         "label": "Difference",
+         "icon": "knime/org_knime_timeseries_node_diff_time_difference_png.png",
+         "what": "разность соседних значений"
+        }
+       ]
+      },
+      {
+       "name": "Databases",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "DB Connector",
+         "icon": "",
+         "what": "подключение к базе"
+        },
+        {
+         "label": "DB Query Reader",
+         "icon": "",
+         "what": "запрос SQL с результатом в таблицу"
+        },
+        {
+         "label": "DB Table Selector",
+         "icon": "",
+         "what": "выбор таблицы базы"
+        },
+        {
+         "label": "DB Writer",
+         "icon": "",
+         "what": "запись таблицы в базу"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Flow Control",
+     "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+     "groups": [
+      {
+       "name": "Loops",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Counting Loop Start",
+         "icon": "",
+         "what": "цикл с заданным числом шагов"
+        },
+        {
+         "label": "Chunk Loop Start",
+         "icon": "",
+         "what": "цикл по блокам строк"
+        },
+        {
+         "label": "Group Loop Start",
+         "icon": "",
+         "what": "цикл по группам"
+        },
+        {
+         "label": "Loop End",
+         "icon": "",
+         "what": "конец цикла"
+        }
+       ]
+      },
+      {
+       "name": "Switches",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Case Switch Start",
+         "icon": "",
+         "what": "ветвление по варианту"
+        },
+        {
+         "label": "Case Switch End",
+         "icon": "",
+         "what": "сборка ветвей"
+        },
+        {
+         "label": "IF Switch",
+         "icon": "",
+         "what": "ветвление по условию"
+        }
+       ]
+      },
+      {
+       "name": "Variables",
+       "source": "https://docs.knime.com/latest/analytics_platform_node_guide/index.html",
+       "buttons": [
+        {
+         "label": "Table Row to Variable",
+         "icon": "",
+         "what": "строка в переменные"
+        },
+        {
+         "label": "Variable Expressions",
+         "icon": "",
+         "what": "выражение над переменными"
+        },
+        {
+         "label": "Variable to Table Row",
+         "icon": "",
+         "what": "переменные в строку"
+        },
+        {
+         "label": "Flow Variable IF",
+         "icon": "",
+         "what": "условие по переменной"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

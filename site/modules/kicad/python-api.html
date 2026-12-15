@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>Python API — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов</title>
+<meta name="description" content="Python API — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="Python API — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов">
+<meta property="og:description" content="Python API — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../../assets/content.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../../assets/taskmock.css?v=r11-40ea6cf0"><link rel="stylesheet" href="../../assets/uimock.css?v=r11-40ea6cf0"><link rel="stylesheet" href="../../assets/errors.css?v=r11-40ea6cf0">
+<script src="../../assets/fidget-kicad.js" defer></script>
+<link rel="stylesheet" href="../../assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="../../index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm"><a href="../../index.html">Атлас</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm"><a href="../../products/kicad.html">KiCad</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-mid"><a href="../../products/kicad.html">Утилиты</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-cur"><span>Python API</span><a class="to-mock" href="#mock" aria-label="Перейти к макету"><span aria-hidden="true">↓</span>К макету</a></span></nav>
+ <div class="fid-strip" data-fid-strip data-fid="kicad" role="group" aria-label="Сетка дорожек: проведи по ячейкам"><div class="fidget fidget-kicad" data-fid="kicad" title="Проведи по ячейкам"><canvas width="128" height="64" aria-label="Сетка дорожек: проведи по ячейкам"></canvas></div></div>
+ <div class="top-actions">
+  <a class="badge" href="../../compare.html">Сравнить</a>
+  <a class="badge" href="../../faq.html">Вопросы</a>
+  <a class="badge" href="../../glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-group"><div class="side-title">Продукты</div><a class="side-link side-prod" href="../../products/ansys.html">ANSYS 2024 R1</a><a class="side-link side-prod active" href="../../products/kicad.html">KiCad 9.0.3</a><a class="side-link side-prod" href="../../products/knime.html">KNIME 5.12.1</a></div><div class="side-group"><div class="side-title">Редакторы</div><a class="side-link" href="../../modules/kicad/eeschema.html"><img src="../../assets/icons/kicad/icon_eeschema_48.png" width="18" height="18" alt="" loading="lazy"><span>Eeschema</span></a><a class="side-link" href="../../modules/kicad/symeditor.html"><img src="../../assets/icons/kicad/icon_libedit_48.png" width="18" height="18" alt="" loading="lazy"><span>Symbol Editor</span></a><a class="side-link" href="../../modules/kicad/pcbnew.html"><img src="../../assets/icons/kicad/icon_pcbnew_48.png" width="18" height="18" alt="" loading="lazy"><span>Pcbnew</span></a><a class="side-link" href="../../modules/kicad/fpeditor.html"><img src="../../assets/icons/kicad/icon_modedit_48.png" width="18" height="18" alt="" loading="lazy"><span>Footprint Editor</span></a><a class="side-link" href="../../modules/kicad/3dviewer.html"><img src="../../assets/icons/kicad/icon_3d_48.png" width="18" height="18" alt="" loading="lazy"><span>3D Viewer</span></a><a class="side-link" href="../../modules/kicad/gerbview.html"><img src="../../assets/icons/kicad/icon_gerbview_48.png" width="18" height="18" alt="" loading="lazy"><span>GerbView</span></a></div><div class="side-group"><div class="side-title">Утилиты</div><a class="side-link" href="../../modules/kicad/calculator.html"><img src="../../assets/icons/kicad/icon_pcbcalculator_48.png" width="18" height="18" alt="" loading="lazy"><span>PCB Calculator</span></a><a class="side-link" href="../../modules/kicad/plugin-manager.html"><img src="../../assets/icons/kicad/icon_pcm_48.png" width="18" height="18" alt="" loading="lazy"><span>Plugin and Content Manager</span></a><a class="side-link" href="../../modules/kicad/kicad-cli.html"><img src="../../assets/icons/kicad/config_48.png" width="18" height="18" alt="" loading="lazy"><span>kicad-cli</span></a><a class="side-link active" href="../../modules/kicad/python-api.html"><img src="../../assets/icons/kicad/py_script_48.png" width="18" height="18" alt="" loading="lazy"><span>Python API</span></a><a class="side-link" href="../../modules/kicad/board-setup.html"><img src="../../assets/icons/kicad/layers_manager_48.png" width="18" height="18" alt="" loading="lazy"><span>Board Setup</span></a><a class="side-link" href="../../modules/kicad/plot-export.html"><img src="../../assets/icons/kicad/plot_48.png" width="18" height="18" alt="" loading="lazy"><span>Plot / Export</span></a><a class="side-link" href="../../modules/kicad/library-tables.html"><img src="../../assets/icons/kicad/library_table_48.png" width="18" height="18" alt="" loading="lazy"><span>Library Tables</span></a><a class="side-link" href="../../modules/kicad/project-manager.html"><img src="../../assets/icons/kicad/project_kicad_48.png" width="18" height="18" alt="" loading="lazy"><span>Project Manager</span></a><a class="side-link" href="../../modules/kicad/spice-simulator.html"><img src="../../assets/icons/kicad/simulator_48.png" width="18" height="18" alt="" loading="lazy"><span>SPICE-симулятор</span></a></div></aside>
+<main id="main" tabindex="-1">
+ <div style="display:flex;gap:16px;align-items:flex-start">
+  <div class="icon-block" style="width:64px;height:64px"><img src="../../assets/icons/kicad/py_script_48.png" width="40" height="40" alt="" loading="lazy"></div>
+  <div>
+   <div class="chips" style="margin-bottom:8px"><span class="badge accent">KiCad</span><a class="badge" style="text-decoration:none" href="../../products/kicad.html#utilities">Утилиты</a><span class="badge">python</span><span class="badge">api</span><span class="badge">автоматизация</span><span class="badge">pcbnew</span></div>
+   <h1>Python API</h1>
+   <div class="muted">pcbnew из скрипта: пакетные правки платы</div>
+  </div>
+ </div>
+ <section class="tk-bar" data-tk-module="kicad/python-api" data-tk-title="Python API"><style>
+.tk-bar{margin:14px 0 6px;padding:12px 14px;border:1px solid var(--line);
+border-radius:var(--radius,10px);background:var(--panel,#161c24);
+display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.tk-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tk-btn{font:inherit;font-size:13px;line-height:1.2;padding:7px 12px;
+border:1px solid var(--line);border-radius:8px;background:var(--panel-2,#1b222c);
+color:var(--text);cursor:pointer}
+.tk-btn:hover{border-color:var(--accent)}
+.tk-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tk-btn[aria-pressed="true"]{border-color:var(--accent);
+background:var(--accent-soft,rgba(255,165,61,.13));color:var(--text);font-weight:600}
+.tk-hint{margin:0;font-size:12px;color:var(--muted)}
+.tk-panel{margin:18px 0 4px;padding:16px 18px 14px;border:1px solid var(--line);
+border-left:3px solid var(--accent);border-radius:var(--radius,10px);
+background:var(--panel,#161c24)}
+.tk-h{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.tk-h-gap{margin-top:16px}
+.tk-prog{margin:0 0 10px}
+.tk-prog-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;
+color:var(--text);margin-bottom:5px}
+.tk-prog-name{color:var(--muted)}
+.tk-count{font-variant-numeric:tabular-nums}
+.tk-bar-track{height:7px;border-radius:999px;background:var(--panel-2,#1b222c);overflow:hidden}
+.tk-fill{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
+.tk-marks{font-size:14px;line-height:1.5;color:var(--text)}
+.tk-marks ul{margin:0;padding-left:18px}
+.tk-marks li{margin:3px 0}
+.tk-marks a{color:var(--accent)}
+.tk-io{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.tk-msg{margin:8px 0 0;font-size:13px;color:var(--muted);min-height:1.2em}
+.tk-link{color:var(--accent);font-size:13px;text-decoration:none}
+.tk-link:hover{text-decoration:underline}
+@media (max-width:560px){.tk-bar{padding:10px 12px}.tk-panel{padding:14px 12px 12px}}
+</style><div class="tk-actions"><button type="button" class="tk-btn" data-tk-done aria-pressed="false">Изучено</button><button type="button" class="tk-btn" data-tk-mark aria-pressed="false">В закладки</button></div><p class="tk-hint">Отметка живёт в этом браузере</p><a class="tk-link" data-tk-conspect href="../../conspect.html">Конспект по закладкам</a></section>
+ <section class="fit" id="fit"><style>
+.fit{margin:18px 0 4px;padding:16px 18px 14px;border:1px solid var(--line);
+border-left:3px solid var(--accent);border-radius:var(--radius,10px);
+background:var(--panel,#161c24)}
+.fit-title{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.fit-list{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.fit-line{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5;
+color:var(--text)}
+.fit-ico{flex:0 0 18px;width:18px;height:18px;margin-top:2px;border-radius:5px;
+display:inline-flex;align-items:center;justify-content:center;font-size:11px;
+font-weight:700;line-height:1;border:1px solid currentColor}
+.fit-fit{color:var(--text)}
+.fit-fit .fit-ico{color:var(--ok,#3fb950);background:color-mix(in srgb,var(--ok,#3fb950) 14%,transparent)}
+.fit-no{color:var(--text)}
+.fit-no .fit-ico{color:var(--bad,#f85149);background:color-mix(in srgb,var(--bad,#f85149) 14%,transparent)}
+.fit-check{color:var(--text)}
+.fit-check .fit-ico{color:var(--warn,#d29922);background:color-mix(in srgb,var(--warn,#d29922) 14%,transparent)}
+.fit-body{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:baseline}
+.fit-word{font-weight:600;white-space:nowrap}
+.fit-text{min-width:0}
+.fit-fit .fit-word{color:var(--ok,#3fb950)}
+.fit-no .fit-word{color:var(--bad,#f85149)}
+.fit-check .fit-word{color:var(--warn,#d29922)}
+.fit-note{margin:11px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+@media (max-width:560px){.fit-line{font-size:13.5px}.fit-word{white-space:normal}.fit-body{grid-template-columns:1fr;gap:1px}}
+</style><h2 class="fit-title">Подходит ли мне</h2><ul class="fit-list"><li class="fit-line fit-fit"><span class="fit-ico fit-ico-fit" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fit-body"><span class="fit-word">подходит</span><span class="fit-text">переименовать 200 компонентов, проверить пасту у всех площадок</span></span></li><li class="fit-line fit-no"><span class="fit-ico fit-ico-no" aria-hidden="true">✗</span><span class="fit-body"><span class="fit-word">не подходит</span><span class="fit-text">править схему: отдельного Python API для eeschema нет</span></span></li><li class="fit-line fit-check"><span class="fit-ico fit-ico-check" aria-hidden="true">?</span><span class="fit-body"><span class="fit-word">проверить</span><span class="fit-text">нет транзакций и отката: сохранять копию до прогона</span></span></li></ul><p class="fit-note">Внутренние единицы нанометры, перевод через pcbnew.FromMM.</p></section>
+ <p class="lead" style="margin-top:18px"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Модуль</span> pcbnew даёт доступ к файлу платы из Python: перебор компонентов, дорожек, площадок, правка <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойств</span>, сохранение. Подходит для повторяемых операций, которые руками делать долго. Схема через этот API недоступна, только плата.</p>
+ <div class="hero-stats" style="margin:6px 0 18px"><div class="hero-stat"><div class="n" style="font-size:15px">import pcbnew</div><div class="l">Модуль</div></div><div class="hero-stat"><div class="n" style="font-size:15px">нанометры, pcbnew.FromMM</div><div class="l">Единицы</div></div><div class="hero-stat"><div class="n" style="font-size:15px">SWIG, версия KiCad</div><div class="l">Привязки</div></div></div>
+ <figure class="diagram" data-kind="block" data-title="Суть — pcbnew из скрипта: пакетные правки платы"><div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="kicad/python-api">
+<title>kicad/python-api</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Python API</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">pcbnew из скрипта: пакетные правки платы</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<rect x="64" y="76" width="512" height="146" rx="10" fill="none" stroke="#3a4a5c" stroke-dasharray="6 5"/>
+<rect x="88" y="96" width="120" height="90" rx="8" fill="#1b2430" stroke="#4c86b8" stroke-width="1.4"/>
+<text x="148" y="118" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-weight="600">вход</text>
+<text x="148" y="138" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">файл .kicad_pcb</text>
+<text x="148" y="88" font-size="11" fill="#7f8c99" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">1</text>
+<rect x="260" y="96" width="120" height="90" rx="8" fill="#1b2430" stroke="#4c86b8" stroke-width="1.4"/>
+<text x="320" y="118" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-weight="600">обработка</text>
+<text x="320" y="138" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">pcbnew из скрипта:</text>
+<text x="320" y="150" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">пакетные правки</text>
+<text x="320" y="162" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">платы</text>
+<text x="320" y="88" font-size="11" fill="#7f8c99" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">2</text>
+<rect x="432" y="96" width="120" height="90" rx="8" fill="#1b2430" stroke="#4c86b8" stroke-width="1.4"/>
+<text x="492" y="118" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-weight="600">выход</text>
+<text x="492" y="138" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">изменённая плата</text>
+<text x="492" y="88" font-size="11" fill="#7f8c99" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">3</text>
+<line x1="212" y1="136" x2="250" y2="136" stroke="#8fb6d6" stroke-width="2"/>
+<polygon points="250,136 240,131 240,141" fill="#8fb6d6"/>
+<line x1="384" y1="136" x2="422" y2="136" stroke="#8fb6d6" stroke-width="2"/>
+<polygon points="422,136 412,131 412,141" fill="#8fb6d6"/>
+<text x="320" y="212" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">Утилиты</text>
+<text x="24" y="268" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Модуль pcbnew даёт доступ к файлу платы из Python</text>
+</svg></div><figcaption>Суть — pcbnew из скрипта: пакетные правки платы</figcaption><div class="diagram-hint">Нажмите, чтобы открыть схему целиком</div></figure><section class="dg-acc" aria-label="Пояснения к схеме"><div class="dg-item"><button type="button" class="dg-head" id="dg-b-kicad-python-api" aria-expanded="false" aria-controls="dg-a-kicad-python-api"><span class="dg-chev" aria-hidden="true"></span><span class="dg-ht">Что на схеме</span><span class="dg-n">15 подписей</span></button><div class="dg-panel" id="dg-a-kicad-python-api" role="region" aria-labelledby="dg-b-kicad-python-api"><div class="dg-body"><ol class="dg-list"><li>Python API</li><li>pcbnew из скрипта: пакетные правки платы</li><li>вход</li><li>файл .kicad_pcb</li><li>1</li><li>обработка</li><li>pcbnew из скрипта:</li><li>пакетные правки</li><li>платы</li><li>2</li><li>выход</li><li>изменённая плата</li><li>3</li><li>Утилиты</li><li><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Модуль</span> pcbnew даёт доступ к файлу платы из Python</li></ol></div></div></div><div class="dg-item"><button type="button" class="dg-head" id="dg-b-kicad-python-api-read" aria-expanded="false" aria-controls="dg-a-kicad-python-api-read"><span class="dg-chev" aria-hidden="true"></span><span class="dg-ht">Как читать</span></button><div class="dg-panel" id="dg-a-kicad-python-api-read" role="region" aria-labelledby="dg-b-kicad-python-api-read"><div class="dg-body"><p class="dg-cap">Суть — pcbnew из скрипта: пакетные правки платы</p><p class="dg-note"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Модуль</span> pcbnew даёт доступ к файлу платы из Python: перебор компонентов, дорожек, площадок, правка <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойств</span>, сохранение. Подходит для повторяемых операций, которые руками делать долго.</p></div></div></div></section>
+ <div class="small muted" style="margin:14px 0 4px">Входы</div>
+ <div class="chips" style="margin-bottom:2px">
+  <span class="badge">→ файл .kicad_pcb</span><span class="badge">→ Python, встроенный в KiCad</span><span class="badge">→ объекты pcbnew: BOARD, FOOTPRINT, PAD, TRACK</span>
+ </div>
+ <div class="small muted" style="margin:10px 0 4px">Выходы</div>
+ <div class="chips" style="margin-bottom:6px">
+  <span class="badge accent">← изменённая плата</span><span class="badge accent">← CSV или отчёт</span><span class="badge accent">← картинки и <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблицы</span> размещения</span>
+ </div>
+
+ <section class="explain">
+ <h2>Простыми словами</h2>
+ <p class="lead" style="margin-bottom:6px"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Модуль</span> pcbnew открывает файл платы из Python: перебрать <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">детали</span>, площадки, дорожки, поменять <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойства</span> и сохранить. Нужен для повторяемой работы, которую руками делать долго. Схему этот API не трогает, только плату.</p>
+ <blockquote class="assoc">Как макрос в SolidWorks, только для меди и посадочных мест.</blockquote>
+ <div class="two-col">
+  <div><h3>По шагам</h3><ol class="steps"><li>Pcbnew: Tools → Scripting Console, откроется окно Python внизу.</li><li>Ввести import pcbnew и board = pcbnew.LoadBoard(&#x27;board.kicad_pcb&#x27;).</li><li>Перебрать board.GetFootprints() и взять у каждой рамку courtyard.</li><li>Сравнить рамки courtyard с габаритом платы.</li><li>Записать нарушения в CSV через обычный open().</li><li>Сохранить копию платы до правок: board.Save(&#x27;board_copy.kicad_pcb&#x27;).</li><li>Перезапустить скрипт и убедиться, что список пуст.</li></ol></div>
+  <div><h3>На что смотреть</h3><ul class="clean ok"><li>Единицы: нанометры, перевод через pcbnew.FromMM(0,25).</li><li>Число <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">деталей</span> в скрипте 34, как в схеме.</li><li>Нарушений courtyard за контуром: 1 до правки, 0 после.</li><li>Копия платы сделана, откатов в API нет.</li></ul></div>
+ </div>
+ <div class="panel note" style="margin-top:14px"><h3>Частая ошибка</h3><p style="margin:0">Править плату скриптом без копии. <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Признак</span>: после <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">ошибки</span> в цикле позиции и связи изменены, вернуться нечем.</p></div>
+</section>
+
+ 
+
+ 
+
+ <div class="two-col" style="margin-top:22px">
+  <div class="panel good"><h3>Когда брать</h3><ul class="clean ok"><li>переименовать 200 компонентов по схеме нумерации</li><li>проверить, что у всех площадок есть паста</li><li>собрать <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблицу</span> позиций с поворотами</li><li>панелизация и повторяющиеся блоки</li></ul></div>
+  <div class="panel bad"><h3>Когда нельзя</h3><ul class="clean bad"><li><b>править схему через pcbnew</b><br><span class="muted">отдельного Python API для eeschema в 9.0 нет, изменения схемы делают вручную или через файл</span></li><li><b>перебирать 10 000 площадок в цикле на скорость</b><br><span class="muted">объекты SWIG тяжёлые, каждая операция идёт через мост C++, на больших платах скрипт заметно медленнее C++</span></li><li><b>полагаться на неизменность API между версиями</b><br><span class="muted">привязки SWIG меняются от мажорной версии к мажорной, скрипт проверяют на той версии, где он работает</span></li><li><b>делать долгую работу внутри плагина без прогресса</b><br><span class="muted">скрипт выполняется в процессе редактора и блокирует интерфейс</span></li></ul></div>
+ </div>
+
+ <h2>Пример</h2>
+ <div class="panel">
+  <p><b>Задача.</b> Перед выпуском проверить все посадочные места платы STM32: попадание в контур и нахлёст courtyard.</p>
+  <p class="small muted">Числа примера условные и показывают порядок величин.</p>
+  <ol class="steps"><li>открыть плату через pcbnew.LoadBoard</li><li>взять список footprint и их courtyard</li><li>сравнить с bbox платы и между собой</li><li>записать нарушения в CSV</li><li>сохранить отчёт, плату не менять</li></ol>
+  <div class="result-line"><b>Результат.</b> Скрипт находит разъём SWD, чей courtyard выходит за Edge.Cuts на 0.4 мм. Разъём сдвинут, повторный прогон даёт пустой список.</div>
+ </div>
+
+ <h2 id="window">Как выглядит окно модуля</h2><p class="muted">Раскладка повторяет окно программы: лента с вкладками и группами, дерево, поле, панель <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойств</span>, строка состояния. Подписи и иконки взяты из установленной версии, содержимое полей условное.</p><div id="mock" class="uw-anchor"></div><div class="uw uw-win-gen" role="group" aria-label="Макет окна KiCad 9.0.3 — служебные окна · Python API"><div class="uw-title"><img src="../../assets/icons/kicad/py_script_48.png" width="16" height="16" alt=""><b>KiCad 9.0.3</b><span class="uw-app">· Python API</span><span class="uw-mock">макет</span><span class="uw-win-btns" aria-hidden="true">— □ ×</span></div><div class="uw-menubar" role="menubar"><span role="menuitem">File</span><span role="menuitem">Edit</span><span role="menuitem">View</span><span role="menuitem">Units</span><span role="menuitem">Tools</span><span role="menuitem">Help</span></div><div class="uw-ribbon" data-uw-ribbon="0"><div class="uw-tabs" role="tablist"><span class="uw-tab on" role="tab" aria-selected="true">Utilities</span><span class="uw-tab" role="tab" aria-selected="false">Project Manager</span><span class="uw-tab" role="tab" aria-selected="false">Command Line</span></div><div class="uw-groups" tabindex="0" role="group" aria-label="Команды ленты"><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="ширина дорожки по току и перегреву"><img src="../../assets/icons/kicad/width_track_dark_24.png" width="16" height="16" alt=""><span>Track Width</span></span><span class="uw-btn" title="зазоры по напряжению"><span class="uw-ico-ph" aria-hidden="true" title="Electrical Spacing — иконка не извлечена из установленной версии" style="width:16px;height:16px">ES</span><span>Electrical Spacing</span></span><span class="uw-btn" title="размер переходного отверстия"><img src="../../assets/icons/kicad/via_diameter_dark_24.png" width="16" height="16" alt=""><span>Via Size</span></span><span class="uw-btn" title="параметры линии передачи"><span class="uw-ico-ph" aria-hidden="true" title="Transmission Line — иконка не извлечена из установленной версии" style="width:16px;height:16px">TL</span><span>Transmission Line</span></span></div><div class="uw-glabel">Calculator</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="таблица библиотек символов"><img src="../../assets/icons/kicad/library_dark_24.png" width="16" height="16" alt=""><span>Manage Symbol Libraries</span></span><span class="uw-btn" title="таблица библиотек посадочных мест"><img src="../../assets/icons/kicad/library_dark_24.png" width="16" height="16" alt=""><span>Manage Footprint Libraries</span></span><span class="uw-btn" title="пути к библиотекам и 3D-моделям"><img src="../../assets/icons/kicad/path_dark_24.png" width="16" height="16" alt=""><span>Configure Paths</span></span></div><div class="uw-glabel">Libraries</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="установка плагинов и библиотек"><span class="uw-ico-ph" aria-hidden="true" title="Plugin and Content Manager — иконка не извлечена из установленной версии" style="width:16px;height:16px">PC</span><span>Plugin and Content Manager</span></span><span class="uw-btn on" aria-current="true" title="окно Python для работы с платой"><img src="../../assets/icons/kicad/py_script_dark_24.png" width="16" height="16" alt=""><span>Scripting Console</span></span><span class="uw-btn" title="общие настройки KiCad"><img src="../../assets/icons/kicad/preference_dark_24.png" width="16" height="16" alt=""><span>Preferences</span></span></div><div class="uw-glabel">Tools</div></div></div><template data-uw-set="0"><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="ширина дорожки по току и перегреву"><img src="../../assets/icons/kicad/width_track_dark_24.png" width="16" height="16" alt=""><span>Track Width</span></span><span class="uw-btn" title="зазоры по напряжению"><span class="uw-ico-ph" aria-hidden="true" title="Electrical Spacing — иконка не извлечена из установленной версии" style="width:16px;height:16px">ES</span><span>Electrical Spacing</span></span><span class="uw-btn" title="размер переходного отверстия"><img src="../../assets/icons/kicad/via_diameter_dark_24.png" width="16" height="16" alt=""><span>Via Size</span></span><span class="uw-btn" title="параметры линии передачи"><span class="uw-ico-ph" aria-hidden="true" title="Transmission Line — иконка не извлечена из установленной версии" style="width:16px;height:16px">TL</span><span>Transmission Line</span></span></div><div class="uw-glabel">Calculator</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="таблица библиотек символов"><img src="../../assets/icons/kicad/library_dark_24.png" width="16" height="16" alt=""><span>Manage Symbol Libraries</span></span><span class="uw-btn" title="таблица библиотек посадочных мест"><img src="../../assets/icons/kicad/library_dark_24.png" width="16" height="16" alt=""><span>Manage Footprint Libraries</span></span><span class="uw-btn" title="пути к библиотекам и 3D-моделям"><img src="../../assets/icons/kicad/path_dark_24.png" width="16" height="16" alt=""><span>Configure Paths</span></span></div><div class="uw-glabel">Libraries</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="установка плагинов и библиотек"><span class="uw-ico-ph" aria-hidden="true" title="Plugin and Content Manager — иконка не извлечена из установленной версии" style="width:16px;height:16px">PC</span><span>Plugin and Content Manager</span></span><span class="uw-btn on" aria-current="true" title="окно Python для работы с платой"><img src="../../assets/icons/kicad/py_script_dark_24.png" width="16" height="16" alt=""><span>Scripting Console</span></span><span class="uw-btn" title="общие настройки KiCad"><img src="../../assets/icons/kicad/preference_dark_24.png" width="16" height="16" alt=""><span>Preferences</span></span></div><div class="uw-glabel">Tools</div></div></template><template data-uw-set="1"><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="новый проект KiCad"><img src="../../assets/icons/kicad/new_project_dark_24.png" width="16" height="16" alt=""><span>New Project</span></span><span class="uw-btn" title="открытие проекта"><img src="../../assets/icons/kicad/open_project_dark_24.png" width="16" height="16" alt=""><span>Open Project</span></span><span class="uw-btn" title="сохранение проекта"><img src="../../assets/icons/kicad/save_dark_24.png" width="16" height="16" alt=""><span>Save Project</span></span><span class="uw-btn" title="архив проекта одним файлом"><span class="uw-ico-ph" aria-hidden="true" title="Archive Project — иконка не извлечена из установленной версии" style="width:16px;height:16px">AP</span><span>Archive Project</span></span></div><div class="uw-glabel">File</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="библиотеки символов проекта"><img src="../../assets/icons/kicad/library_dark_24.png" width="16" height="16" alt=""><span>Manage Symbol Libraries</span></span><span class="uw-btn" title="библиотеки посадочных мест"><img src="../../assets/icons/kicad/library_dark_24.png" width="16" height="16" alt=""><span>Manage Footprint Libraries</span></span><span class="uw-btn" title="плагины и внешние библиотеки"><span class="uw-ico-ph" aria-hidden="true" title="Plugin and Content Manager — иконка не извлечена из установленной версии" style="width:16px;height:16px">PC</span><span>Plugin and Content Manager</span></span><span class="uw-btn" title="правила и слои платы"><img src="../../assets/icons/kicad/options_board_dark_24.png" width="16" height="16" alt=""><span>Board Setup</span></span></div><div class="uw-glabel">Tools</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="открытие документации KiCad"><span class="uw-ico-ph" aria-hidden="true" title="Documentation — иконка не извлечена из установленной версии" style="width:16px;height:16px">DO</span><span>Documentation</span></span><span class="uw-btn" title="сообщение об ошибке"><img src="../../assets/icons/kicad/bug_dark_24.png" width="16" height="16" alt=""><span>Report a Bug</span></span><span class="uw-btn" title="версия и лицензия"><img src="../../assets/icons/kicad/about_dark_24.png" width="16" height="16" alt=""><span>About</span></span></div><div class="uw-glabel">Help</div></div></template><template data-uw-set="2"><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="проверка правил проектирования из командной строки"><img src="../../assets/icons/kicad/drc_dark_24.png" width="16" height="16" alt=""><span>DRC</span></span><span class="uw-btn" title="экспорт файлов Gerber"><img src="../../assets/icons/kicad/post_gerber_dark_24.png" width="16" height="16" alt=""><span>Gerbers</span></span><span class="uw-btn" title="экспорт сверловки"><img src="../../assets/icons/kicad/post_drill_dark_24.png" width="16" height="16" alt=""><span>Drill Files</span></span><span class="uw-btn" title="экспорт слоёв в SVG"><img src="../../assets/icons/kicad/export_svg_dark_24.png" width="16" height="16" alt=""><span>SVG Plot</span></span></div><div class="uw-glabel">PCB</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="проверка электрических правил"><img src="../../assets/icons/kicad/erc_dark_24.png" width="16" height="16" alt=""><span>ERC</span></span><span class="uw-btn" title="экспорт списка цепей"><img src="../../assets/icons/kicad/netlist_dark_24.png" width="16" height="16" alt=""><span>Netlist</span></span><span class="uw-btn" title="экспорт схемы в PDF"><img src="../../assets/icons/kicad/file_pdf_dark_24.png" width="16" height="16" alt=""><span>PDF Plot</span></span><span class="uw-btn" title="экспорт перечня элементов"><img src="../../assets/icons/kicad/file_bom_dark_24.png" width="16" height="16" alt=""><span>BOM</span></span></div><div class="uw-glabel">Schematic</div></div></template></div><div class="uw-loc"><span>Где кнопка модуля:</span> Utilities → Tools → <b>Scripting Console</b> · окно Python для работы с платой</div><div class="uw-body uw-cols-gen"><div class="uw-pane"><div class="uw-pane-h">Outline</div><div class="uw-node" style="padding-left:4px"><i aria-hidden="true">▾</i><span>Python API</span></div><div class="uw-node" style="padding-left:16px"><i aria-hidden="true">·</i><span>Geometry</span></div><div class="uw-node sel" style="padding-left:16px"><i aria-hidden="true">·</i><span>Model</span></div><div class="uw-node" style="padding-left:28px"><i aria-hidden="true">·</i><span>Mesh</span></div><div class="uw-node" style="padding-left:28px"><i aria-hidden="true">·</i><span>Setup</span></div><div class="uw-node" style="padding-left:16px"><i aria-hidden="true">·</i><span>Solution</span></div><div class="uw-node" style="padding-left:16px"><i aria-hidden="true">·</i><span>Results</span></div></div><div class="uw-gen-field"><div class="uw-gen-title">Python API</div><div class="uw-gen-sub">поле модели · макет, числа условные</div><div class="uw-gen-frame"></div></div><div class="uw-pane"><div class="uw-pane-h">Свойства</div><div class="uw-kv"><span>Пакет</span><b>KiCad 9.0.3 — служебные окна</b></div><div class="uw-kv"><span>Раздел</span><b>Utilities</b></div><div class="uw-kv"><span>Группа</span><b>Tools</b></div><div class="uw-kv"><span>Что делает</span><b>окно Python для работы с платой</b></div><div class="uw-kv"><span>Входы</span><b>файл .kicad_pcb, Python, встроенный в KiCad, объекты pcbnew:</b></div><div class="uw-kv"><span>Выходы</span><b>изменённая плата, CSV или отчёт, картинки и таблицы размещен</b></div></div></div><div class="uw-status"><span>Utilities · Tools · Scripting Console</span><span class="uw-sp">макет</span><span class="uw-sp">готово</span></div></div>
+
+ 
+
+ <h2 id="shots">Скриншоты программы</h2><figure class="shot" style="margin:0" data-title="Pcbnew: разводка платы"><img src="../../assets/shots/KiCad_V6_PCB.png" alt="Pcbnew: разводка платы" width="1919" height="1050" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="small muted" style="margin-top:6px">Окно программы, общий вид: Pcbnew: разводка платы. Не отдельный <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуль</span> — <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуль</span> показан макетом ниже. <a href="https://commons.wikimedia.org/wiki/File:KiCad_V6_PCB.png" target="_blank" rel="noopener">источник</a> · CC BY-SA 4.0</figcaption></figure>
+
+ <section class="guide" id="guide"><h2>Python API — pcbnew из скрипта: пакетные правки платы</h2><p class="guide-note"><small>Сценарий: Перед выпуском проверить все посадочные места платы STM32: попадание в контур и нахлёст courtyard.</small></p><ol class="guide-steps"><li class="guide-step"><div class="guide-num">1</div><div class="guide-body"><div class="guide-action">Открыть плату через pcbnew.LoadBoard <button class="guide-btn" type="button" data-btn="Scripting Console">Scripting Console</button></div><div class="guide-input">вход: <code>объекты pcbnew: BOARD, FOOTPRINT, PAD, TRACK</code></div><div class="guide-tip"><small>внутренние единицы нанометры, перевод через pcbnew.FromMM</small></div></div></li><li class="guide-step"><div class="guide-num">2</div><div class="guide-body"><div class="guide-action">Взять список footprint и их courtyard</div><div class="guide-input">вход: <code>объекты pcbnew: BOARD, FOOTPRINT, PAD, TRACK</code></div></div></li><li class="guide-step"><div class="guide-num">3</div><div class="guide-body"><div class="guide-action">Сравнить с bbox платы и между собой</div><div class="guide-input">вход: <code>файл .kicad_pcb / Python, встроенный в KiCad</code></div><div class="guide-tip"><small>API платы не знает правил DRC, проверки пишутся вручную</small></div></div></li><li class="guide-step"><div class="guide-num">4</div><div class="guide-body"><div class="guide-action">Записать нарушения в CSV</div><div class="guide-input">вход: <code>файл .kicad_pcb / Python, встроенный в KiCad</code></div></div></li><li class="guide-step"><div class="guide-num">5</div><div class="guide-body"><div class="guide-action">Сохранить отчёт, плату не менять</div><div class="guide-input">вход: <code>файл .kicad_pcb / Python, встроенный в KiCad</code></div><div class="guide-result">→ Скрипт находит разъём SWD, чей courtyard выходит за Edge.Cuts на 0.4 мм. Разъём сдвинут, повторный прогон даёт пустой список.</div><div class="guide-tip"><small>нет транзакций и отката: сохранять копию до прогона</small></div></div></li></ol><div class="guide-foot"><button class="guide-route" type="button">Показать весь маршрут</button></div><div class="guide-io"><div class="guide-io-col"><div class="guide-io-head">На входе</div><ul><li>файл .kicad_pcb</li><li>Python, встроенный в KiCad</li><li>объекты pcbnew: BOARD, FOOTPRINT, PAD, TRACK</li></ul></div><div class="guide-io-col"><div class="guide-io-head">На выходе</div><ul><li>изменённая плата</li><li>CSV или отчёт</li><li>картинки и <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблицы</span> размещения</li></ul></div></div><script>
+(function () {
+  var root = document.getElementById("guide");
+  if (!root || root.getAttribute("data-ready")) return;
+  root.setAttribute("data-ready", "1");
+
+  function norm(s) {
+    s = (s || "").replace(/Шаг\s*\d+\s*:\s*/, "");
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function pick(name) {
+    if (!name) return null;
+    var els = document.querySelectorAll(".rb-btn");
+    for (var i = 0; i < els.length; i++) {
+      // Подпись берём из .rb-cap: у кнопки-шага в textContent ещё номер-бейдж.
+      var capEl = els[i].querySelector(".rb-cap");
+      var cap = norm(capEl ? capEl.textContent : els[i].textContent);
+      var title = norm(els[i].getAttribute("title"));
+      if (cap === name) return els[i];
+      if (title.indexOf(name + " ·") === 0) return els[i];
+      if (title.indexOf(name + " —") === 0) return els[i];
+      if (title.indexOf(name) === 0 && title.charAt(name.length) === " ") return els[i];
+    }
+    return null;
+  }
+
+  function flash(el, ms) {
+    if (!el) return;
+    var had = el.classList.contains("is-step");
+    var outline = el.style.outline;
+    var offset = el.style.outlineOffset;
+    el.classList.add("is-step");
+    el.style.outline = "2px solid var(--accent)";
+    el.style.outlineOffset = "1px";
+    window.setTimeout(function () {
+      if (!had) el.classList.remove("is-step");
+      el.style.outline = outline;
+      el.style.outlineOffset = offset;
+    }, ms);
+  }
+
+  function route() {
+    var names = [];
+    var btns = root.querySelectorAll(".guide-btn");
+    for (var i = 0; i < btns.length; i++) {
+      names.push(btns[i].getAttribute("data-btn"));
+    }
+    var k = 0;
+    function next() {
+      if (k >= names.length) return;
+      var el = pick(names[k]);
+      k += 1;
+      if (el) {
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        flash(el, 600);
+      }
+      window.setTimeout(next, 600);
+    }
+    next();
+  }
+
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".guide-btn") : null;
+    if (b) {
+      flash(pick(b.getAttribute("data-btn")), 1500);
+      return;
+    }
+    var r = e.target.closest ? e.target.closest(".guide-route") : null;
+    if (r) route();
+  });
+})();
+</script></section>
+
+ <section class="errbox"><h2 id="errors">Что обычно идёт не так</h2><p class="muted"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Признаки</span> в окне, причина и правка — 3 разборов по <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шагам</span> этой задачи.</p><details class="err"><summary><span class="err-n">1</span><span class="err-s">После скрипта площадки и дорожки уехали далеко или стали невидимо малы на плате.</span></summary><div class="err-b"><p><b>Причина.</b> Внутренние единицы pcbnew это нанометры, и числа в мм попадают в <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойства</span> без перевода через pcbnew.FromMM.</p><p><b>Что сделать.</b> Пересчитывать размеры и координаты через pcbnew.FromMM перед записью, проверить пару объектов и только потом сохранять плату.</p></div></details><details class="err"><summary><span class="err-n">2</span><span class="err-s">Скрипт переименовал компоненты с ошибкой в нумерации, а откатить правку уже нечем.</span></summary><div class="err-b"><p><b>Причина.</b> В API платы нет транзакций и отката, поэтому сохранение сразу перезаписывает файл .kicad_pcb.</p><p><b>Что сделать.</b> Перед прогоном сохранить копию .kicad_pcb, а скрипт сначала пишет нарушения в CSV и проверяет их до записи платы.</p></div></details><details class="err"><summary><span class="err-n">3</span><span class="err-s">Скрипт не находит модуль pcbnew на машине коллеги, хотя у вас он работает.</span></summary><div class="err-b"><p><b>Причина.</b> <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Модуль</span> доступен только там, где стоит KiCad с Python, а привязки SWIG меняются от мажорной версии к мажорной.</p><p><b>Что сделать.</b> Запускать скрипт через Python, встроенный в KiCad, сверить версию с той, где он проверялся, и вынести список зависимостей в отчёт.</p></div></details><div class="err-result"><b>Задача закрыта, когда.</b> Задача закрыта, когда скрипт пишет нарушения в CSV, координаты переведены через pcbnew.FromMM, а повторный прогон на исправленной плате даёт пустой список.</div></section>
+
+ <h2>Что выбрать вместо</h2>
+ <div class="grid cols-3"><a class="card pad-sm" href="../../modules/kicad/kicad-cli.html"><div class="card-title">kicad-cli</div><div class="card-sub">CLI даёт готовые операции, скрипт нужен для своей логики и проверок</div></a><a class="card pad-sm" href="../../modules/kicad/plugin-manager.html"><div class="card-title">Plugin and Content Manager</div><div class="card-sub">плагин это упакованный скрипт с кнопкой, API тот же</div></a></div>
+
+ <h2>Связь с вашим опытом</h2>
+ <blockquote class="assoc">как макрос в SolidWorks, только для меди и посадочных мест</blockquote><blockquote class="assoc">как скрипт обработки DXF перед резкой: пакетная работа без ручных кликов</blockquote>
+
+ 
+
+ <h2>Ограничения</h2>
+ <ul class="clean"><li>внутренние <abbr class="term-tip" title="ANSYS не проверяет размерности. Смешение мм и м даёт ошибку в 1000 раз в напряжениях и массах; единицы задаются один раз до импорта.">единицы</abbr> нанометры, перевод через pcbnew.FromMM</li><li>нет транзакций и отката: сохранять копию до прогона</li><li>API платы не знает правил DRC, проверки пишутся вручную</li><li><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуль</span> доступен только там, где установлен KiCad с Python</li></ul>
+
+ <p class="small" style="margin-top:18px"><a href="../../compare.html?a=python-api">Открыть сравнение с соседними модулями</a></p>
+
+ <h2>Где применяется</h2>
+ <ul class="clean"><li class="muted">Отдельных сценариев с этим <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модулем</span> нет.</li></ul>
+
+ <h2>Документация</h2>
+ <ul class="clean"><li><a href="https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#python_script_locations" target="_blank" rel="noopener">KiCad Docs: Python scripting</a></li><li><a href="https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html" target="_blank" rel="noopener">KiCad Docs: PCB Editor</a></li></ul>
+
+ <div class="pager"><a href="../../modules/kicad/kicad-cli.html"><div class="p-dir">Предыдущий</div><div class="p-name">kicad-cli</div></a><a href="../../modules/kicad/board-setup.html" style="text-align:right"><div class="p-dir">Следующий</div><div class="p-name">Board Setup</div></a></div>
+</main>
+</div>
+
+<script src="../../assets/taskmock.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/app.js?v=r11-40ea6cf0" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="../../assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>

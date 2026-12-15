@@ -1,0 +1,32 @@
+# Рабочие каталоги и песочницы
+scratch/
+out/
+__pycache__/
+*.pyc
+
+# Архивы сборок
+*.zip
+*.zip.txt
+*.zip.sha256
+
+# Служебные заметки ночных сессий
+NIGHT-*.md
+HANDOFF-*.md
+PLAN-*.md
+REPORT-*.md
+TASK-*.md
+ACCEPTANCE-*.md
+NIGHT-CONTRACT*.md
+FINDINGS-FOR-WORKER.md
+NEXT-SESSION.md
+NEW-QUESTIONS-*.md
+OPEN-QUESTIONS-*.md
+SESSION-SUMMARY-*.md
+SUPERVISOR-*.md
+WAVE-F1.md
+night-clock.json
+night-log.jsonl
+scratch_numbers.json
+
+# Персональный профиль для генерации текстов
+data/persona.md

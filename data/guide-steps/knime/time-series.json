@@ -1,0 +1,38 @@
+{
+ "title": "Time Series — окна, сглаживание, ARIMA",
+ "note": "Сценарий: Тензодатчик на стенде опоры, 10 кГц, удар длится 40 мс.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Table Reader, сортировка по времени",
+   "button": "Table Reader",
+   "input": "таблица с меткой времени",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 2,
+   "action": "Moving Average, окно 20 отсчётов",
+   "button": "Moving Average",
+   "input": "канал датчика",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "Moving Aggregation: std и max по окну 0.1 с",
+   "button": "",
+   "input": "размер окна",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 4,
+   "action": "Autocorrelation и ARIMA на медленном канале температуры",
+   "button": "",
+   "input": "порядок модели",
+   "result": "Кривая усилия без шума 50 Гц, момент удара и пик 8.2 кН.",
+   "tip": ""
+  }
+ ]
+}

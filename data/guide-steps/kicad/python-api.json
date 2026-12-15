@@ -1,0 +1,46 @@
+{
+ "title": "Python API — pcbnew из скрипта: пакетные правки платы",
+ "note": "Сценарий: Перед выпуском проверить все посадочные места платы STM32: попадание в контур и нахлёст courtyard.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Открыть плату через pcbnew.LoadBoard",
+   "button": "Scripting Console",
+   "input": "объекты pcbnew: BOARD, FOOTPRINT, PAD, TRACK",
+   "result": "",
+   "tip": "внутренние единицы нанометры, перевод через pcbnew.FromMM"
+  },
+  {
+   "n": 2,
+   "action": "Взять список footprint и их courtyard",
+   "button": "",
+   "input": "объекты pcbnew: BOARD, FOOTPRINT, PAD, TRACK",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "Сравнить с bbox платы и между собой",
+   "button": "",
+   "input": "файл .kicad_pcb / Python, встроенный в KiCad",
+   "result": "",
+   "tip": "API платы не знает правил DRC, проверки пишутся вручную"
+  },
+  {
+   "n": 4,
+   "action": "Записать нарушения в CSV",
+   "button": "",
+   "input": "файл .kicad_pcb / Python, встроенный в KiCad",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 5,
+   "action": "Сохранить отчёт, плату не менять",
+   "button": "",
+   "input": "файл .kicad_pcb / Python, встроенный в KiCad",
+   "result": "Скрипт находит разъём SWD, чей courtyard выходит за Edge.Cuts на 0.4 мм. Разъём сдвинут, повторный прогон даёт пустой список.",
+   "tip": "нет транзакций и отката: сохранять копию до прогона"
+  }
+ ]
+}

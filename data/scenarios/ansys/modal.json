@@ -1,0 +1,577 @@
+{
+ "app": "mechanical",
+ "title": "Modal: первая частота кронштейна выше полосы возбуждения на 20 %",
+ "task": "Кронштейн привода крепится к станине одной опорной плоскостью, на нём стоит двигатель массой 0,42 кг. Рабочее возбуждение — 100 Гц. Нужно найти десять собственных частот до 2000 Гц и доказать, что первая форма отстроена от 100 Гц не меньше чем на 20 %, а участвующая масса по вертикали не меньше 80 %.",
+ "note": "Modal считает частоты и формы линейной системы; горизонт времени и нагрузка здесь не задаются. Число форм и полосу поиска задают в Analysis Settings: по умолчанию 6 форм, и этого мало, если нужны формы до 1,5 верхней частоты интереса. Масса двигателя входит в модель только как Point Mass — без неё частота завышается, иногда вдвое. Первая форма — не обязательно первая изгибная: свободные формы с нулевой частотой означают, что закрепление не сработало.",
+ "tree": [
+  {
+   "id": "model",
+   "name": "Model",
+   "open": true,
+   "children": [
+    {
+     "id": "geom",
+     "name": "Geometry",
+     "open": true,
+     "children": [
+      {
+       "id": "solid",
+       "name": "Solid"
+      },
+      {
+       "id": "pmass",
+       "name": "Point Mass (двигатель)"
+      }
+     ]
+    },
+    {
+     "id": "mesh",
+     "name": "Mesh"
+    },
+    {
+     "id": "system",
+     "name": "Modal",
+     "open": true,
+     "children": [
+      {
+       "id": "fixed",
+       "name": "Fixed Support"
+      },
+      {
+       "id": "analysis",
+       "name": "Analysis Settings"
+      },
+      {
+       "id": "solution",
+       "name": "Solution",
+       "open": true,
+       "children": [
+        {
+         "id": "deform",
+         "name": "Total Deformation"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "geometry": {
+   "title": "Details of «Solid»",
+   "node": "solid",
+   "disclaimer": "Состав полей макета условный: в Mechanical здесь источник геометрии, материал и единицы.",
+   "fields": [
+    {
+     "id": "source",
+     "label": "Source",
+     "type": "readonly",
+     "value": "Import Geometry · STEP",
+     "expect": "",
+     "wide": true,
+     "hint": "Источник тела. Reload перечитывает STEP, но не меняет материал и закрепления."
+    },
+    {
+     "id": "material",
+     "label": "Assignment",
+     "type": "select",
+     "options": [
+      "Structural Steel",
+      "Aluminum Alloy",
+      "Gray Cast Iron"
+     ],
+     "value": "Aluminum Alloy",
+     "expect": "Structural Steel",
+     "hint": "Structural Steel: E = 200 ГПа, ρ = 7850 кг/м³. У алюминия E втрое ниже, и все частоты падают примерно на 40 %."
+    },
+    {
+     "id": "units",
+     "label": "Units",
+     "type": "select",
+     "options": [
+      "Millimeter",
+      "Meter",
+      "Inch"
+     ],
+     "value": "Millimeter",
+     "expect": "Millimeter",
+     "hint": "Единицы импорта. При Meter деталь 180 мм приходит как 0,18 и частоты уезжают на порядки."
+    }
+   ]
+  },
+  "pmass": {
+   "title": "Details of «Point Mass»",
+   "node": "pmass",
+   "fields": [
+    {
+     "id": "mass",
+     "label": "Mass",
+     "type": "number",
+     "unit": "kg",
+     "value": "0",
+     "expect": "0.42",
+     "hint": "Масса двигателя сосредоточена в точке крепления. Без неё кронштейн считается пустым и первая частота завышается."
+    },
+    {
+     "id": "location",
+     "label": "Location",
+     "type": "readonly",
+     "value": "Верхняя площадка, центр",
+     "expect": "Верхняя площадка, центр",
+     "wide": true,
+     "hint": "Точка ставится на площадку крепления двигателя, а не в центр масс кронштейна."
+    }
+   ],
+   "note": "Point Mass добавляет только массу и инерцию: жёсткости узел не даёт, контакт двигателя с площадкой считается абсолютным."
+  },
+  "fixed": {
+   "title": "Details of «Fixed Support»",
+   "node": "fixed",
+   "fields": [
+    {
+     "id": "scope",
+     "label": "Geometry",
+     "type": "readonly",
+     "value": "Одна грань",
+     "expect": "Одна грань",
+     "wide": true,
+     "hint": "Закрепляется опорная плоскость к станине. Если в Geometry несколько граней или всё тело — постановка другая."
+    },
+    {
+     "id": "method",
+     "label": "Define By",
+     "type": "select",
+     "options": [
+      "Geometry",
+      "Remote Point"
+     ],
+     "value": "Geometry",
+     "expect": "Geometry",
+     "hint": "Geometry — закрепление по выбранной грани; Remote Point — через удалённую точку с податливостью."
+    }
+   ]
+  },
+  "analysis": {
+   "title": "Details of «Analysis Settings»",
+   "node": "analysis",
+   "fields": [
+    {
+     "id": "max_modes",
+     "label": "Max Modes to Find",
+     "type": "number",
+     "value": "6",
+     "expect": "10",
+     "hint": "По умолчанию 6. Для полосы до 2000 Гц и запаса по формам ставят 10: иначе часть форм просто не считается."
+    },
+    {
+     "id": "search_range",
+     "label": "Limit Search to Range",
+     "type": "select",
+     "options": [
+      "No",
+      "Yes"
+     ],
+     "value": "No",
+     "expect": "Yes",
+     "hint": "Yes включает полосу поиска; No ищет низшие формы на всей оси, и часть из них может оказаться мусором."
+    },
+    {
+     "id": "range_min",
+     "label": "Range Minimum",
+     "type": "number",
+     "unit": "Hz",
+     "value": "0",
+     "expect": "20",
+     "hint": "Нижняя граница полосы интереса — 20 Гц, как у испытаний. Ноль оставляет в таблице формы от 0,01 Гц."
+    },
+    {
+     "id": "range_max",
+     "label": "Range Maximum",
+     "type": "number",
+     "unit": "Hz",
+     "value": "2000",
+     "expect": "2000",
+     "hint": "Верхняя граница — 2000 Гц, верх испытательной полосы."
+    },
+    {
+     "id": "solver",
+     "label": "Solver Type",
+     "type": "readonly",
+     "value": "Block Lanczos",
+     "expect": "Block Lanczos",
+     "hint": "Блочный Lanczos — решатель по умолчанию: находит низшие формы без полного разложения матриц."
+    }
+   ],
+   "note": "Число форм считается сверху вниз от низшей частоты в полосе. Max Modes и полоса работают вместе: при 6 формах и полосе до 2000 Гц таблица обрывается раньше верхней границы."
+  },
+  "result": {
+   "title": "Details of «Total Deformation»",
+   "node": "deform",
+   "fields": [
+    {
+     "id": "mode",
+     "label": "Mode",
+     "type": "select",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "value": "2",
+     "expect": "1",
+     "hint": "Форма выбирается номером. Первая изгибная — Mode 1, с ней и сравнивают полосу возбуждения."
+    },
+    {
+     "id": "frequency",
+     "label": "Frequency",
+     "type": "readonly",
+     "unit": "Hz",
+     "value": "132.6",
+     "expect": "132.6",
+     "hint": "Частота выбранной формы из таблицы решения. У Mode 1 — 132,6 Гц."
+    },
+    {
+     "id": "scale",
+     "label": "Scale Factor",
+     "type": "select",
+     "options": [
+      "Auto",
+      "1.0",
+      "10.0"
+     ],
+     "value": "Auto",
+     "expect": "Auto",
+     "hint": "Масштаб только для картинки: перемещения формы условны, физической амплитуды модальный анализ не даёт."
+    }
+   ]
+  },
+  "frequencies": {
+   "title": "Tabular Data: частоты, Гц",
+   "node": "deform",
+   "table": {
+    "title": "Mode · Frequency [Hz] · Участвующая масса Z, %",
+    "cols": [
+     "Mode",
+     "Frequency [Hz]",
+     "Участвующая масса Z, %"
+    ],
+    "rows": [
+     [
+      "1",
+      "132.6",
+      "71.4"
+     ],
+     [
+      "2",
+      "141.9",
+      "0.8"
+     ],
+     [
+      "3",
+      "486.2",
+      "5.6"
+     ],
+     [
+      "4",
+      "703.4",
+      "2.1"
+     ],
+     [
+      "5",
+      "921.7",
+      "0.4"
+     ],
+     [
+      "6",
+      "1184.5",
+      "3.2"
+     ],
+     [
+      "7",
+      "1402.8",
+      "0.3"
+     ],
+     [
+      "8",
+      "1631.0",
+      "1.1"
+     ],
+     [
+      "9",
+      "1810.6",
+      "0.2"
+     ],
+     [
+      "10",
+      "1974.3",
+      "0.6"
+     ]
+    ]
+   },
+   "note": "Десять форм до 2000 Гц. Сумма участвующих масс по Z — 86 %: этого хватает, чтобы первая изгибная форма считалась доминирующей."
+  },
+  "mass": {
+   "title": "Solution Information: участвующие массы",
+   "node": "solution",
+   "fields": [
+    {
+     "id": "mass_z",
+     "label": "Effective Mass · Z",
+     "type": "number",
+     "unit": "%",
+     "value": "71.4",
+     "expect": "71.4",
+     "hint": "Вклад первой формы в массу по вертикали. По одной форме 71 %, суммарно по десяти — 86 %."
+    },
+    {
+     "id": "mass_total",
+     "label": "Sum over 10 modes · Z",
+     "type": "number",
+     "unit": "%",
+     "value": "86",
+     "expect": "86",
+     "hint": "Норма — не меньше 80 % по направлению возбуждения; иначе число форм мало и часть отклика потеряна."
+    },
+    {
+     "id": "source",
+     "label": "Источник",
+     "type": "readonly",
+     "value": "Worksheet · PARTICIPATION FACTOR",
+     "expect": "",
+     "wide": true,
+     "hint": "Таблица участвующих масс лежит в Worksheet узла Solution Information, а не в графе модели."
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "Model",
+   "group": "Prepare",
+   "control": "Geometry",
+   "panel": "geometry",
+   "field": "",
+   "node": "solid",
+   "action": "Нажать Geometry в группе Prepare на вкладке Model, в Details выбрать файл и Import Geometry, указать STEP кронштейна из КОМПАСа.",
+   "value": "STEP-файл кронштейна",
+   "expect": "Под Geometry появилось тело Solid, в окне видна деталь в масштабе чертежа.",
+   "error": "Тело не появилось или выросло в 1000 раз: файл не прочитан либо Units = Meter при геометрии в миллиметрах."
+  },
+  {
+   "n": 2,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "geometry",
+   "field": "material",
+   "node": "solid",
+   "action": "В Details of Solid проверить Assignment: должен стоять Structural Steel, Units — Millimeter.",
+   "value": "Structural Steel",
+   "expect": "Material = Structural Steel, Units = Millimeter, деталь 180 мм по длине.",
+   "error": "Стоит Aluminum Alloy: E втрое ниже, первая частота падает до 80 Гц и формально попадает в полосу возбуждения."
+  },
+  {
+   "n": 3,
+   "tab": "Model",
+   "group": "Prepare",
+   "control": "Geometry",
+   "panel": "pmass",
+   "field": "",
+   "node": "pmass",
+   "action": "Правый клик по Geometry → Insert → Point Mass, указать верхнюю площадку крепления двигателя.",
+   "value": "0,42 кг",
+   "expect": "В дереве под Geometry появился Point Mass, на площадке — значок сосредоточенной массы.",
+   "error": "Point Mass попал в центр кронштейна или не создан: масса двигателя не учтена, частота завышена почти вдвое."
+  },
+  {
+   "n": 4,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "pmass",
+   "field": "mass",
+   "node": "pmass",
+   "action": "В Details of Point Mass вписать Mass = 0,42 кг.",
+   "value": "0.42",
+   "expect": "Mass 0,42 кг, Location — верхняя площадка; в Solution позже появится вклад массы двигателя.",
+   "error": "Масса осталась 0: узел есть, но в расчёт не входит. Признак — первая частота совпадает с расчётом без двигателя."
+  },
+  {
+   "n": 5,
+   "tab": "Home",
+   "group": "Mesh",
+   "control": "Generate",
+   "panel": "",
+   "field": "",
+   "node": "mesh",
+   "action": "Выделить Mesh и нажать Generate в группе Mesh на вкладке Home. Размер элемента оставить по умолчанию: на частоты он влияет слабее, чем на напряжения.",
+   "value": "Размер по умолчанию",
+   "expect": "У Mesh появились число узлов и элементов, в окне видна сетка, ошибок топологии нет.",
+   "error": "Generate не сработал: в сообщениях строка о топологии или о слишком мелком элементе. У Mesh нет чисел."
+  },
+  {
+   "n": 6,
+   "tab": "Environment",
+   "group": "Supports",
+   "control": "Fixed Support",
+   "panel": "fixed",
+   "field": "",
+   "node": "fixed",
+   "action": "Выделить Modal, нажать Supports в группе Structural на вкладке Environment и выбрать Fixed Support.",
+   "value": "Fixed Support",
+   "expect": "В дереве появился Fixed Support, в окне на опорной плоскости значок закрепления.",
+   "error": "Выбран Frictionless: плоскость скользит по нормали, появляются почти нулевые формы."
+  },
+  {
+   "n": 7,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "fixed",
+   "field": "scope",
+   "node": "fixed",
+   "action": "В Details of Fixed Support нажать Geometry, щёлкнуть по опорной плоскости к станине и нажать Apply.",
+   "value": "Одна грань",
+   "expect": "В Geometry одна грань, отличная от площадки двигателя; в окне одна метка закрепления.",
+   "error": "Закреплено всё тело или ни одной грани: первые шесть частот около нуля, формы — свободное болтание."
+  },
+  {
+   "n": 8,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "analysis",
+   "field": "max_modes",
+   "node": "analysis",
+   "action": "Выделить Analysis Settings и вписать Max Modes to Find = 10 вместо 6.",
+   "value": "10",
+   "expect": "Max Modes = 10; после решения в таблице десять строк, а не шесть.",
+   "error": "Осталось 6: таблица обрывается на шестой форме, часть полосы до 2000 Гц не посчитана."
+  },
+  {
+   "n": 9,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "analysis",
+   "field": "search_range",
+   "node": "analysis",
+   "action": "Переключить Limit Search to Range на Yes и задать Range Minimum = 20 Гц, Range Maximum = 2000 Гц.",
+   "value": "20…2000 Гц",
+   "expect": "Полоса поиска 20–2000 Гц активна, поля Minimum и Maximum доступны для ввода.",
+   "error": "Полоса 0–100 Гц: в решение попадает одна форма, остальные отбрасываются с предупреждением."
+  },
+  {
+   "n": 10,
+   "tab": "Home",
+   "group": "Solve",
+   "control": "Solve",
+   "panel": "",
+   "field": "",
+   "node": "solution",
+   "action": "Нажать Solve в группе Solve на вкладке Home.",
+   "value": "",
+   "expect": "У Solution зелёная галочка, в Solution Information десять найденных форм, время счёта — минуты.",
+   "error": "Solve серый: нет сетки, нет закрепления либо полоса поиска пуста. В сообщениях — «No modes found in range»."
+  },
+  {
+   "n": 11,
+   "tab": "Solution",
+   "group": "Results",
+   "control": "Deformation",
+   "panel": "result",
+   "field": "",
+   "node": "deform",
+   "action": "Выделить Solution и нажать Deformation в группе Results на вкладке Solution.",
+   "value": "",
+   "expect": "В дереве появился Total Deformation, в окне форма колебаний с легендой в мм.",
+   "error": "Контур пустой: результат добавлен в другую систему или решение не обновлено после правки настроек."
+  },
+  {
+   "n": 12,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "result",
+   "field": "mode",
+   "node": "deform",
+   "action": "В Details of Total Deformation переключить Mode на 1 и проверить Frequency.",
+   "value": "1",
+   "expect": "Mode = 1, Frequency = 132,6 Гц, форма — первый изгиб кронштейна с двигателем.",
+   "error": "Стоит Mode 2: сравнивается вторая форма 141,9 Гц, а первая изгибная остаётся непроверенной."
+  },
+  {
+   "n": 13,
+   "tab": "Solution",
+   "group": "Views",
+   "control": "Tabular Data",
+   "panel": "frequencies",
+   "field": "",
+   "node": "deform",
+   "action": "Нажать Tabular Data в группе Views на вкладке Solution, чтобы открыть таблицу форм.",
+   "value": "",
+   "expect": "Таблица из десяти строк: от 132,6 до 1974,3 Гц, последняя форма ниже 2000 Гц.",
+   "error": "Строк шесть: Max Modes остался 6. Строк больше десяти при полосе 20–2000 Гц быть не должно."
+  },
+  {
+   "n": 14,
+   "tab": "Solution",
+   "group": "Views",
+   "control": "Worksheet",
+   "panel": "mass",
+   "field": "",
+   "node": "solution",
+   "action": "Выделить Solution, нажать Worksheet в группе Views и открыть вкладку PARTICIPATION FACTOR.",
+   "value": "",
+   "expect": "Сумма участвующих масс по Z = 86 % при норме не меньше 80 %; вклад первой формы 71,4 %.",
+   "error": "Сумма 54 %: число форм мало или полоса обрезана, часть отклика по вертикали потеряна."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "Первые шесть частот около 0,002 Гц, формы выглядят как свободное болтание детали.",
+   "cause": "Закрепление не приложено: Fixed Support создан, но Geometry пуст, либо выбрана грань, которой нет в модели после Reload.",
+   "fix": "Открыть Details of Fixed Support, заново указать одну опорную грань и Apply. Пересчитать: первая частота должна стать сотнями герц."
+  },
+  {
+   "symptom": "В таблице шесть форм, последняя 1400 Гц, а нужны формы до 2000 Гц.",
+   "cause": "Max Modes to Find остался по умолчанию 6 — число форм ограничивает таблицу сильнее, чем полоса поиска.",
+   "fix": "Analysis Settings → Max Modes to Find = 10, Solve заново. Проверить, что последняя частота ниже Range Maximum 2000 Гц."
+  },
+  {
+   "symptom": "Решение выдало одну форму и предупреждение «Only 1 mode found in range».",
+   "cause": "Включён Limit Search to Range с узкой полосой (например, 0–100 Гц), либо Max Modes меньше числа форм внутри полосы.",
+   "fix": "Поставить полосу 20–2000 Гц и Max Modes = 10. Полоса и число форм должны покрывать один и тот же диапазон."
+  },
+  {
+   "symptom": "Первая частота 268 Гц вместо ожидаемых 130–140 Гц, хотя геометрия и закрепление верные.",
+   "cause": "Масса двигателя не учтена: Point Mass не создан, стоит с нулевой массой или приложен не к той площадке.",
+   "fix": "Добавить Point Mass 0,42 кг на площадку крепления двигателя. Проверить по вкладу массы: доля двигателя должна быть видна в таблице."
+  },
+  {
+   "symptom": "Частота меняется на 10–15 % от расчёта к расчёту при неизменной геометрии.",
+   "cause": "В модели нелинейный контакт: модальный анализ линеаризует его в одном состоянии, и жёсткость зависит от того, какое состояние застал решатель.",
+   "fix": "Заменить Nonlinear/Frictionless на Bonded или No Separation в зонах, которые не должны проскальзывать, и решить заново."
+  },
+  {
+   "symptom": "В Details of Total Deformation у первой формы участвующая масса 71,4 %, и кажется, что норма 80 % нарушена.",
+   "cause": "71,4 % — вклад только первой формы. Норма 80 % относится к сумме по всем посчитанным формам по направлению возбуждения.",
+   "fix": "Открыть Solution → Worksheet → PARTICIPATION FACTOR и сложить столбец Z по десяти формам: получается 86 %. Одну форму с нормой не сравнивают."
+  }
+ ],
+ "result": "Первая собственная частота 132,6 Гц при возбуждении 100 Гц: отстройка 32,6 % при норме не меньше 20 %, то есть первая форма выше рабочей частоты с запасом. Десять форм посчитаны до 1974,3 Гц, участвующая масса по вертикали 86 % при норме 80 %. Если первая частота опускается ниже 120 Гц, крепление или толщину стенки пересматривают.",
+ "supports": [
+  "Fixed Support"
+ ],
+ "loads": [],
+ "field": "Total Deformation · Frequency, Гц"
+}

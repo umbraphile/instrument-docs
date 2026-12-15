@@ -1,0 +1,44 @@
+{
+ "title": "Как сделать шаг за шагом",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Сделать Modal, затем перетащить Harmonic Response и связать Solution",
+   "button": "Harmonic Response"
+  },
+  {
+   "n": 2,
+   "action": "Analysis Settings, Solution Method: Mode Superposition",
+   "button": "Analysis Settings"
+  },
+  {
+   "n": 3,
+   "action": "Range Minimum 20 Гц, Maximum 500 Гц, Solution Intervals 240",
+   "button": "Minimum"
+  },
+  {
+   "n": 4,
+   "action": "Force 200 Н на кронштейн, направление по вращению ротора",
+   "input": "Force 200 Н на кронштейн, направление по вращению ротора"
+  },
+  {
+   "n": 5,
+   "action": "Damping: Constant Damping Ratio 2 %",
+   "input": "Constant Damping Ratio 2 %"
+  },
+  {
+   "n": 6,
+   "action": "Solve: дождаться, считать будет дольше статики"
+  },
+  {
+   "n": 7,
+   "action": "Solution, Frequency Response: график амплитуды по частоте"
+  },
+  {
+   "n": 8,
+   "action": "Найти пик и его частоту, сравнить с рабочей",
+   "tip": "Частота пика против рабочей: пик на 96 Гц при работе 100 Гц — это отказ."
+  }
+ ],
+ "note": "Частая ошибка: Задать демпфирование 0 или забыть его. Признак: пики в сотни миллиметров и изломы на графике."
+}

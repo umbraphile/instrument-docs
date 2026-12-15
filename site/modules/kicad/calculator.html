@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>PCB Calculator — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов</title>
+<meta name="description" content="PCB Calculator — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="PCB Calculator — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов">
+<meta property="og:description" content="PCB Calculator — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../../assets/content.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../../assets/taskmock.css?v=r11-40ea6cf0"><link rel="stylesheet" href="../../assets/uimock.css?v=r11-40ea6cf0"><link rel="stylesheet" href="../../assets/errors.css?v=r11-40ea6cf0">
+<script src="../../assets/fidget-kicad.js" defer></script>
+<link rel="stylesheet" href="../../assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="../../index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm"><a href="../../index.html">Атлас</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm"><a href="../../products/kicad.html">KiCad</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-mid"><a href="../../products/kicad.html">Утилиты</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-cur"><span>PCB Calculator</span><a class="to-mock" href="#mock" aria-label="Перейти к макету"><span aria-hidden="true">↓</span>К макету</a></span></nav>
+ <div class="fid-strip" data-fid-strip data-fid="kicad" role="group" aria-label="Сетка дорожек: проведи по ячейкам"><div class="fidget fidget-kicad" data-fid="kicad" title="Проведи по ячейкам"><canvas width="128" height="64" aria-label="Сетка дорожек: проведи по ячейкам"></canvas></div></div>
+ <div class="top-actions">
+  <a class="badge" href="../../compare.html">Сравнить</a>
+  <a class="badge" href="../../faq.html">Вопросы</a>
+  <a class="badge" href="../../glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-group"><div class="side-title">Продукты</div><a class="side-link side-prod" href="../../products/ansys.html">ANSYS 2024 R1</a><a class="side-link side-prod active" href="../../products/kicad.html">KiCad 9.0.3</a><a class="side-link side-prod" href="../../products/knime.html">KNIME 5.12.1</a></div><div class="side-group"><div class="side-title">Редакторы</div><a class="side-link" href="../../modules/kicad/eeschema.html"><img src="../../assets/icons/kicad/icon_eeschema_48.png" width="18" height="18" alt="" loading="lazy"><span>Eeschema</span></a><a class="side-link" href="../../modules/kicad/symeditor.html"><img src="../../assets/icons/kicad/icon_libedit_48.png" width="18" height="18" alt="" loading="lazy"><span>Symbol Editor</span></a><a class="side-link" href="../../modules/kicad/pcbnew.html"><img src="../../assets/icons/kicad/icon_pcbnew_48.png" width="18" height="18" alt="" loading="lazy"><span>Pcbnew</span></a><a class="side-link" href="../../modules/kicad/fpeditor.html"><img src="../../assets/icons/kicad/icon_modedit_48.png" width="18" height="18" alt="" loading="lazy"><span>Footprint Editor</span></a><a class="side-link" href="../../modules/kicad/3dviewer.html"><img src="../../assets/icons/kicad/icon_3d_48.png" width="18" height="18" alt="" loading="lazy"><span>3D Viewer</span></a><a class="side-link" href="../../modules/kicad/gerbview.html"><img src="../../assets/icons/kicad/icon_gerbview_48.png" width="18" height="18" alt="" loading="lazy"><span>GerbView</span></a></div><div class="side-group"><div class="side-title">Утилиты</div><a class="side-link active" href="../../modules/kicad/calculator.html"><img src="../../assets/icons/kicad/icon_pcbcalculator_48.png" width="18" height="18" alt="" loading="lazy"><span>PCB Calculator</span></a><a class="side-link" href="../../modules/kicad/plugin-manager.html"><img src="../../assets/icons/kicad/icon_pcm_48.png" width="18" height="18" alt="" loading="lazy"><span>Plugin and Content Manager</span></a><a class="side-link" href="../../modules/kicad/kicad-cli.html"><img src="../../assets/icons/kicad/config_48.png" width="18" height="18" alt="" loading="lazy"><span>kicad-cli</span></a><a class="side-link" href="../../modules/kicad/python-api.html"><img src="../../assets/icons/kicad/py_script_48.png" width="18" height="18" alt="" loading="lazy"><span>Python API</span></a><a class="side-link" href="../../modules/kicad/board-setup.html"><img src="../../assets/icons/kicad/layers_manager_48.png" width="18" height="18" alt="" loading="lazy"><span>Board Setup</span></a><a class="side-link" href="../../modules/kicad/plot-export.html"><img src="../../assets/icons/kicad/plot_48.png" width="18" height="18" alt="" loading="lazy"><span>Plot / Export</span></a><a class="side-link" href="../../modules/kicad/library-tables.html"><img src="../../assets/icons/kicad/library_table_48.png" width="18" height="18" alt="" loading="lazy"><span>Library Tables</span></a><a class="side-link" href="../../modules/kicad/project-manager.html"><img src="../../assets/icons/kicad/project_kicad_48.png" width="18" height="18" alt="" loading="lazy"><span>Project Manager</span></a><a class="side-link" href="../../modules/kicad/spice-simulator.html"><img src="../../assets/icons/kicad/simulator_48.png" width="18" height="18" alt="" loading="lazy"><span>SPICE-симулятор</span></a></div></aside>
+<main id="main" tabindex="-1">
+ <div style="display:flex;gap:16px;align-items:flex-start">
+  <div class="icon-block" style="width:64px;height:64px"><img src="../../assets/icons/kicad/icon_pcbcalculator_48.png" width="40" height="40" alt="" loading="lazy"></div>
+  <div>
+   <div class="chips" style="margin-bottom:8px"><span class="badge accent">KiCad</span><a class="badge" style="text-decoration:none" href="../../products/kicad.html#utilities">Утилиты</a><span class="badge"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчёт</span></span><span class="badge">ширина</span><span class="badge"><span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">импеданс</span></span><span class="badge">зазор</span></div>
+   <h1>PCB Calculator</h1>
+   <div class="muted">ширина дорожки, зазор, <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">импеданс</span>, витая пара</div>
+  </div>
+ </div>
+ <section class="tk-bar" data-tk-module="kicad/calculator" data-tk-title="PCB Calculator"><style>
+.tk-bar{margin:14px 0 6px;padding:12px 14px;border:1px solid var(--line);
+border-radius:var(--radius,10px);background:var(--panel,#161c24);
+display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.tk-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tk-btn{font:inherit;font-size:13px;line-height:1.2;padding:7px 12px;
+border:1px solid var(--line);border-radius:8px;background:var(--panel-2,#1b222c);
+color:var(--text);cursor:pointer}
+.tk-btn:hover{border-color:var(--accent)}
+.tk-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tk-btn[aria-pressed="true"]{border-color:var(--accent);
+background:var(--accent-soft,rgba(255,165,61,.13));color:var(--text);font-weight:600}
+.tk-hint{margin:0;font-size:12px;color:var(--muted)}
+.tk-panel{margin:18px 0 4px;padding:16px 18px 14px;border:1px solid var(--line);
+border-left:3px solid var(--accent);border-radius:var(--radius,10px);
+background:var(--panel,#161c24)}
+.tk-h{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.tk-h-gap{margin-top:16px}
+.tk-prog{margin:0 0 10px}
+.tk-prog-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;
+color:var(--text);margin-bottom:5px}
+.tk-prog-name{color:var(--muted)}
+.tk-count{font-variant-numeric:tabular-nums}
+.tk-bar-track{height:7px;border-radius:999px;background:var(--panel-2,#1b222c);overflow:hidden}
+.tk-fill{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
+.tk-marks{font-size:14px;line-height:1.5;color:var(--text)}
+.tk-marks ul{margin:0;padding-left:18px}
+.tk-marks li{margin:3px 0}
+.tk-marks a{color:var(--accent)}
+.tk-io{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.tk-msg{margin:8px 0 0;font-size:13px;color:var(--muted);min-height:1.2em}
+.tk-link{color:var(--accent);font-size:13px;text-decoration:none}
+.tk-link:hover{text-decoration:underline}
+@media (max-width:560px){.tk-bar{padding:10px 12px}.tk-panel{padding:14px 12px 12px}}
+</style><div class="tk-actions"><button type="button" class="tk-btn" data-tk-done aria-pressed="false">Изучено</button><button type="button" class="tk-btn" data-tk-mark aria-pressed="false">В закладки</button></div><p class="tk-hint">Отметка живёт в этом браузере</p><a class="tk-link" data-tk-conspect href="../../conspect.html">Конспект по закладкам</a></section>
+ <section class="fit" id="fit"><style>
+.fit{margin:18px 0 4px;padding:16px 18px 14px;border:1px solid var(--line);
+border-left:3px solid var(--accent);border-radius:var(--radius,10px);
+background:var(--panel,#161c24)}
+.fit-title{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.fit-list{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.fit-line{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5;
+color:var(--text)}
+.fit-ico{flex:0 0 18px;width:18px;height:18px;margin-top:2px;border-radius:5px;
+display:inline-flex;align-items:center;justify-content:center;font-size:11px;
+font-weight:700;line-height:1;border:1px solid currentColor}
+.fit-fit{color:var(--text)}
+.fit-fit .fit-ico{color:var(--ok,#3fb950);background:color-mix(in srgb,var(--ok,#3fb950) 14%,transparent)}
+.fit-no{color:var(--text)}
+.fit-no .fit-ico{color:var(--bad,#f85149);background:color-mix(in srgb,var(--bad,#f85149) 14%,transparent)}
+.fit-check{color:var(--text)}
+.fit-check .fit-ico{color:var(--warn,#d29922);background:color-mix(in srgb,var(--warn,#d29922) 14%,transparent)}
+.fit-body{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:baseline}
+.fit-word{font-weight:600;white-space:nowrap}
+.fit-text{min-width:0}
+.fit-fit .fit-word{color:var(--ok,#3fb950)}
+.fit-no .fit-word{color:var(--bad,#f85149)}
+.fit-check .fit-word{color:var(--warn,#d29922)}
+.fit-note{margin:11px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+@media (max-width:560px){.fit-line{font-size:13.5px}.fit-word{white-space:normal}.fit-body{grid-template-columns:1fr;gap:1px}}
+</style><h2 class="fit-title">Подходит ли мне</h2><ul class="fit-list"><li class="fit-line fit-fit"><span class="fit-ico fit-ico-fit" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fit-body"><span class="fit-word">подходит</span><span class="fit-text">питание 1 А: какую ширину брать, линия 50 Ом на 4 слоях</span></span></li><li class="fit-line fit-no"><span class="fit-ico fit-ico-no" aria-hidden="true">✗</span><span class="fit-body"><span class="fit-word">не подходит</span><span class="fit-text">брать расчёт как приговор для 1 ГГц и выше: модели квазистатические</span></span></li><li class="fit-line fit-check"><span class="fit-ico fit-ico-check" aria-hidden="true">?</span><span class="fit-body"><span class="fit-word">проверить</span><span class="fit-text">IPC-2221 — эмпирические кривые для постоянного тока, минимумы фабрики свои</span></span></li></ul><p class="fit-note">Даёт стартовые числа для правил платы.</p></section>
+ <p class="lead" style="margin-top:18px">Набор <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчётов</span> для платы: ширина дорожки по <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">току</span>, электрический зазор по <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжению</span>, размер переходного отверстия, волновое <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">сопротивление</span> линий, <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">параметры</span> витой пары, стабилизаторы и аттенюаторы. Считает по <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">моделям</span> IPC-2221 и формулам линий передач. <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Результат</span> — стартовые числа для правил платы.</p>
+ <div class="hero-stats" style="margin:6px 0 18px"><div class="hero-stat"><div class="n" style="font-size:15px">IPC-2221, microstrip, stripline, coplanar</div><div class="l">Модели</div></div><div class="hero-stat"><div class="n" style="font-size:15px">track width, electrical spacing, via size, transline</div><div class="l">Разделы</div></div><div class="hero-stat"><div class="n" style="font-size:15px">мм и mil</div><div class="l">Единицы</div></div></div>
+ <figure class="diagram" data-kind="circuit" data-title="Цепь включения — ширина дорожки, зазор, импеданс, витая пара; элементы, узлы, земля"><div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="kicad/calculator">
+<title>kicad/calculator</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">PCB Calculator</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">ширина дорожки, зазор, импеданс, витая пара</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<circle cx="56" cy="150" r="11" fill="none" stroke="#8fb6d6" stroke-width="1.8"/>
+<path d="M51,146 q5,8 10,0" fill="none" stroke="#8fb6d6" stroke-width="1.4"/>
+<line x1="67" y1="150" x2="150" y2="150" stroke="#dbe6f2" stroke-width="1.8"/>
+<polyline points="150,150 162,136 174,164 186,136 198,164 210,136 222,164 234,150" fill="none" stroke="#dbe6f2" stroke-width="1.8"/>
+<line x1="234" y1="150" x2="320" y2="150" stroke="#dbe6f2" stroke-width="1.8"/>
+<circle cx="150" cy="150" r="4" fill="#ffb71b"/>
+<circle cx="320" cy="150" r="4" fill="#ffb71b"/>
+<line x1="320" y1="150" x2="320" y2="188" stroke="#dbe6f2" stroke-width="1.8"/>
+<line x1="292" y1="188" x2="348" y2="188" stroke="#dbe6f2" stroke-width="2.4"/>
+<line x1="292" y1="204" x2="348" y2="204" stroke="#dbe6f2" stroke-width="2.4"/>
+<line x1="320" y1="204" x2="320" y2="228" stroke="#dbe6f2" stroke-width="1.8"/>
+<line x1="307" y1="228" x2="333" y2="228" stroke="#dbe6f2" stroke-width="1.8"/>
+<line x1="312" y1="234" x2="328" y2="234" stroke="#dbe6f2" stroke-width="1.8"/>
+<line x1="316" y1="240" x2="324" y2="240" stroke="#dbe6f2" stroke-width="1.8"/>
+<line x1="320" y1="150" x2="520" y2="150" stroke="#dbe6f2" stroke-width="1.8"/>
+<polygon points="470,150 458,145 458,155" fill="#dbe6f2"/>
+<text x="300" y="132" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">R1</text>
+<text x="356" y="200" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">C1</text>
+<text x="52" y="124" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" font-weight="600">Uвх</text>
+<text x="540" y="144" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Uвых</text>
+<text x="150" y="180" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">узел A</text>
+<text x="320" y="256" font-size="12" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">0</text>
+<text x="520" y="116" font-size="12" fill="#ffd79a" font-family="Segoe UI, Arial, sans-serif" text-anchor="end" font-weight="600">частота среза</text>
+<text x="24" y="284" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Цепь включения: узлы, элементы, земля — то, что уходит в netlist и на плату</text>
+</svg></div><figcaption>Цепь включения — ширина дорожки, зазор, <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">импеданс</span>, витая пара; <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">элементы</span>, узлы, земля</figcaption><div class="diagram-hint">Нажмите, чтобы открыть схему целиком</div></figure><section class="dg-acc" aria-label="Пояснения к схеме"><div class="dg-item"><button type="button" class="dg-head" id="dg-b-kicad-calculator" aria-expanded="false" aria-controls="dg-a-kicad-calculator"><span class="dg-chev" aria-hidden="true"></span><span class="dg-ht">Что на схеме</span><span class="dg-n">10 подписей</span></button><div class="dg-panel" id="dg-a-kicad-calculator" role="region" aria-labelledby="dg-b-kicad-calculator"><div class="dg-body"><ol class="dg-list"><li>PCB Calculator</li><li>ширина дорожки, зазор, <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">импеданс</span>, витая пара</li><li>R1</li><li>C1</li><li>Uвх</li><li>Uвых</li><li><span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">узел</span> A</li><li>0</li><li>частота среза</li><li>Цепь включения: узлы, <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">элементы</span>, земля — то, что уходит в netlist и на плату</li></ol></div></div></div><div class="dg-item"><button type="button" class="dg-head" id="dg-b-kicad-calculator-read" aria-expanded="false" aria-controls="dg-a-kicad-calculator-read"><span class="dg-chev" aria-hidden="true"></span><span class="dg-ht">Как читать</span></button><div class="dg-panel" id="dg-a-kicad-calculator-read" role="region" aria-labelledby="dg-b-kicad-calculator-read"><div class="dg-body"><p class="dg-cap">Цепь включения — ширина дорожки, зазор, <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">импеданс</span>, витая пара; <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">элементы</span>, узлы, земля</p><p class="dg-note">Набор <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчётов</span> для платы: ширина дорожки по <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">току</span>, электрический зазор по <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжению</span>, размер переходного отверстия, волновое <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">сопротивление</span> линий, <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">параметры</span> витой пары, стабилизаторы и аттенюаторы. Считает по <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">моделям</span> IPC-2221 и формулам линий передач.</p></div></div></div></section>
+ <div class="small muted" style="margin:14px 0 4px">Входы</div>
+ <div class="chips" style="margin-bottom:2px">
+  <span class="badge">→ <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">ток</span>, <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщина</span> меди, допустимый <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">перегрев</span></span><span class="badge">→ <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжение</span> и класс загрязнения</span><span class="badge">→ εr и <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщина</span> диэлектрика</span><span class="badge">→ тип линии: microstrip, stripline, coplanar, diff pair</span><span class="badge">→ частота</span>
+ </div>
+ <div class="small muted" style="margin:10px 0 4px">Выходы</div>
+ <div class="chips" style="margin-bottom:6px">
+  <span class="badge accent">← ширина дорожки</span><span class="badge accent">← зазор между цепями</span><span class="badge accent">← размер площадки и отверстия переходного</span><span class="badge accent">← волновое <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">сопротивление</span> и ширина линии</span>
+ </div>
+
+ <section class="explain">
+ <h2>Простыми словами</h2>
+ <p class="lead" style="margin-bottom:6px">Калькулятор платы считает числа для правил: ширину дорожки под <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">ток</span>, зазор под <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжение</span>, размер переходного отверстия, волновое <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">сопротивление</span>. Это стартовые значения, а не окончательные. Найденные числа потом вписывают в Board Setup.</p>
+ <blockquote class="assoc">Как <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчёт</span> сечения провода по <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">току</span> в курсовой, только для медной фольги на плате.</blockquote>
+ <div class="two-col">
+  <div><h3>По шагам</h3><ol class="steps"><li>Pcbnew: Tools → PCB Calculator.</li><li>Вкладка Track Width: 1 А, медь <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">35 мкм</span>, <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">перегрев</span> <span class="fx aw grad-word fx-temp fx-num" data-fx="temp" title="температура" aria-label="температура">10 °C</span>.</li><li>Прочитать минимум около <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">0,3 мм</span> и взять <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">0,8 мм</span> с запасом.</li><li>Вкладка Electrical Spacing: 5 В и класс загрязнения 2.</li><li>Вкладка TransLine: microstrip, εr 4,3, высота <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">0,2 мм</span>, цель <span class="fx aw grad-word fx-current fx-num" data-fx="current" title="ток и поле" aria-label="ток и поле">50 Ом</span>.</li><li>Переключить единицы на мм и переписать числа.</li><li>Перенести ширину и зазор в Board Setup → Net Classes.</li></ol></div>
+  <div><h3>На что смотреть</h3><ul class="clean ok"><li>Минимум по <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">току</span> <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">0,3 мм</span>, в проекте <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">0,8 мм</span>: запас больше двух раз.</li><li>Для <span class="fx aw grad-word fx-current fx-num" data-fx="current" title="ток и поле" aria-label="ток и поле">50 Ом</span> ширина около <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">0,35 мм</span> при h <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">0,2 мм</span> и εr 4.3.</li><li>Единицы мм или mil: проверить до переноса в правила.</li><li>Для сети зазор в миллиметрах, а не в десятых долях.</li></ul></div>
+ </div>
+ <div class="panel note" style="margin-top:14px"><h3>Частая ошибка</h3><p style="margin:0">Взять <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчётный</span> минимум без запаса. <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Признак</span>: дорожка <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">0,3 мм</span> проходит DRC, но греется на <span class="fx aw grad-word fx-temp fx-num" data-fx="temp" title="температура" aria-label="температура">10 °C</span>, а травление съедает ещё <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">0,05 мм</span>.</p></div>
+</section>
+
+ 
+
+ 
+
+ <div class="two-col" style="margin-top:22px">
+  <div class="panel good"><h3>Когда брать</h3><ul class="clean ok"><li>питание 1 А: какую ширину брать</li><li>линия <span class="fx aw grad-word fx-current fx-num" data-fx="current" title="ток и поле" aria-label="ток и поле">50 Ом</span> на 4 слоях</li><li>дифференциальная пара USB <span class="fx aw grad-word fx-current fx-num" data-fx="current" title="ток и поле" aria-label="ток и поле">90 Ом</span></li><li>зазор для 48 В или сетевого входа</li><li>переходное отверстие под 1 А</li></ul></div>
+  <div class="panel bad"><h3>Когда нельзя</h3><ul class="clean bad"><li><b>брать расчёт как приговор для 1 ГГц и выше</b><br><span class="muted"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модели</span> квазистатические, без дисперсии и потерь; выше сотен МГц нужен полевой <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">решатель</span> или <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модель</span> фабрики</span></li><li><b>игнорировать толщину меди</b><br><span class="muted">35 и <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">70 мкм</span> отличаются вдвое по сечению, ширина под тот же <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">ток</span> падает почти вдвое</span></li><li><b>ставить расчётный минимум без запаса</b><br><span class="muted">IPC-2221 даёт кривые на границе допустимого <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">перегрева</span>, плюс минус травление и <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщина</span> фольги</span></li><li><b>считать зазор только по воздуху</b><br><span class="muted">для сетевого <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжения</span> важна длина пути утечки по поверхности и класс загрязнения, а не только искровой промежуток</span></li></ul></div>
+ </div>
+
+ <h2>Пример</h2>
+ <div class="panel">
+  <p><b>Задача.</b> Питание 5 В, 1 А, медь <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">35 мкм</span>, внешний слой; отдельно пара USB <span class="fx aw grad-word fx-current fx-num" data-fx="current" title="ток и поле" aria-label="ток и поле">90 Ом</span> на 4 слоях.</p>
+  <p class="small muted">Числа примера условные и показывают порядок величин.</p>
+  <ol class="steps"><li>Track Width: 1 А, <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">35 мкм</span>, ΔT <span class="fx aw grad-word fx-temp fx-num" data-fx="temp" title="температура" aria-label="температура">10 °C</span></li><li>получить минимум около <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">0.3 мм</span>, взять <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">0.8 мм</span> с запасом</li><li>TransLine: microstrip, εr 4.3, h <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">0.2 мм</span>, цель <span class="fx aw grad-word fx-current fx-num" data-fx="current" title="ток и поле" aria-label="ток и поле">50 Ом</span></li><li>для дифпары задать <span class="fx aw grad-word fx-current fx-num" data-fx="current" title="ток и поле" aria-label="ток и поле">90 Ом</span>, получить ширину и зазор</li></ol>
+  <div class="result-line"><b>Результат.</b> Дорожка питания 0.8 мм, сигнальная 0.25 мм. Для USB на слое над полигоном ширину и зазор переносят в board setup как diff pair net class.</div>
+ </div>
+
+ <h2 id="window">Как выглядит окно модуля</h2><p class="muted">Раскладка повторяет окно программы: лента с вкладками и группами, дерево, поле, панель <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойств</span>, строка состояния. Подписи и иконки взяты из установленной версии, содержимое полей условное.</p><div id="mock" class="uw-anchor"></div><div class="uw uw-win-gen" role="group" aria-label="Макет окна KiCad 9.0.3 — служебные окна · PCB Calculator"><div class="uw-title"><img src="../../assets/icons/kicad/icon_pcbcalculator_48.png" width="16" height="16" alt=""><b>KiCad 9.0.3</b><span class="uw-app">· PCB Calculator</span><span class="uw-mock">макет</span><span class="uw-win-btns" aria-hidden="true">— □ ×</span></div><div class="uw-menubar" role="menubar"><span role="menuitem">File</span><span role="menuitem">Edit</span><span role="menuitem">View</span><span role="menuitem">Units</span><span role="menuitem">Tools</span><span role="menuitem">Help</span></div><div class="uw-ribbon" data-uw-ribbon="0"><div class="uw-tabs" role="tablist"><span class="uw-tab on" role="tab" aria-selected="true">Utilities</span><span class="uw-tab" role="tab" aria-selected="false">Project Manager</span><span class="uw-tab" role="tab" aria-selected="false">Command Line</span></div><div class="uw-groups" tabindex="0" role="group" aria-label="Команды ленты"><div class="uw-group"><div class="uw-btns"><span class="uw-btn on" aria-current="true" title="ширина дорожки по току и перегреву"><img src="../../assets/icons/kicad/width_track_dark_24.png" width="16" height="16" alt=""><span>Track Width</span></span><span class="uw-btn" title="зазоры по напряжению"><span class="uw-ico-ph" aria-hidden="true" title="Electrical Spacing — иконка не извлечена из установленной версии" style="width:16px;height:16px">ES</span><span>Electrical Spacing</span></span><span class="uw-btn" title="размер переходного отверстия"><img src="../../assets/icons/kicad/via_diameter_dark_24.png" width="16" height="16" alt=""><span>Via Size</span></span><span class="uw-btn" title="параметры линии передачи"><span class="uw-ico-ph" aria-hidden="true" title="Transmission Line — иконка не извлечена из установленной версии" style="width:16px;height:16px">TL</span><span>Transmission Line</span></span></div><div class="uw-glabel">Calculator</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="таблица библиотек символов"><img src="../../assets/icons/kicad/library_dark_24.png" width="16" height="16" alt=""><span>Manage Symbol Libraries</span></span><span class="uw-btn" title="таблица библиотек посадочных мест"><img src="../../assets/icons/kicad/library_dark_24.png" width="16" height="16" alt=""><span>Manage Footprint Libraries</span></span><span class="uw-btn" title="пути к библиотекам и 3D-моделям"><img src="../../assets/icons/kicad/path_dark_24.png" width="16" height="16" alt=""><span>Configure Paths</span></span></div><div class="uw-glabel">Libraries</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="установка плагинов и библиотек"><span class="uw-ico-ph" aria-hidden="true" title="Plugin and Content Manager — иконка не извлечена из установленной версии" style="width:16px;height:16px">PC</span><span>Plugin and Content Manager</span></span><span class="uw-btn" title="окно Python для работы с платой"><img src="../../assets/icons/kicad/py_script_dark_24.png" width="16" height="16" alt=""><span>Scripting Console</span></span><span class="uw-btn" title="общие настройки KiCad"><img src="../../assets/icons/kicad/preference_dark_24.png" width="16" height="16" alt=""><span>Preferences</span></span></div><div class="uw-glabel">Tools</div></div></div><template data-uw-set="0"><div class="uw-group"><div class="uw-btns"><span class="uw-btn on" aria-current="true" title="ширина дорожки по току и перегреву"><img src="../../assets/icons/kicad/width_track_dark_24.png" width="16" height="16" alt=""><span>Track Width</span></span><span class="uw-btn" title="зазоры по напряжению"><span class="uw-ico-ph" aria-hidden="true" title="Electrical Spacing — иконка не извлечена из установленной версии" style="width:16px;height:16px">ES</span><span>Electrical Spacing</span></span><span class="uw-btn" title="размер переходного отверстия"><img src="../../assets/icons/kicad/via_diameter_dark_24.png" width="16" height="16" alt=""><span>Via Size</span></span><span class="uw-btn" title="параметры линии передачи"><span class="uw-ico-ph" aria-hidden="true" title="Transmission Line — иконка не извлечена из установленной версии" style="width:16px;height:16px">TL</span><span>Transmission Line</span></span></div><div class="uw-glabel">Calculator</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="таблица библиотек символов"><img src="../../assets/icons/kicad/library_dark_24.png" width="16" height="16" alt=""><span>Manage Symbol Libraries</span></span><span class="uw-btn" title="таблица библиотек посадочных мест"><img src="../../assets/icons/kicad/library_dark_24.png" width="16" height="16" alt=""><span>Manage Footprint Libraries</span></span><span class="uw-btn" title="пути к библиотекам и 3D-моделям"><img src="../../assets/icons/kicad/path_dark_24.png" width="16" height="16" alt=""><span>Configure Paths</span></span></div><div class="uw-glabel">Libraries</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="установка плагинов и библиотек"><span class="uw-ico-ph" aria-hidden="true" title="Plugin and Content Manager — иконка не извлечена из установленной версии" style="width:16px;height:16px">PC</span><span>Plugin and Content Manager</span></span><span class="uw-btn" title="окно Python для работы с платой"><img src="../../assets/icons/kicad/py_script_dark_24.png" width="16" height="16" alt=""><span>Scripting Console</span></span><span class="uw-btn" title="общие настройки KiCad"><img src="../../assets/icons/kicad/preference_dark_24.png" width="16" height="16" alt=""><span>Preferences</span></span></div><div class="uw-glabel">Tools</div></div></template><template data-uw-set="1"><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="новый проект KiCad"><img src="../../assets/icons/kicad/new_project_dark_24.png" width="16" height="16" alt=""><span>New Project</span></span><span class="uw-btn" title="открытие проекта"><img src="../../assets/icons/kicad/open_project_dark_24.png" width="16" height="16" alt=""><span>Open Project</span></span><span class="uw-btn" title="сохранение проекта"><img src="../../assets/icons/kicad/save_dark_24.png" width="16" height="16" alt=""><span>Save Project</span></span><span class="uw-btn" title="архив проекта одним файлом"><span class="uw-ico-ph" aria-hidden="true" title="Archive Project — иконка не извлечена из установленной версии" style="width:16px;height:16px">AP</span><span>Archive Project</span></span></div><div class="uw-glabel">File</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="библиотеки символов проекта"><img src="../../assets/icons/kicad/library_dark_24.png" width="16" height="16" alt=""><span>Manage Symbol Libraries</span></span><span class="uw-btn" title="библиотеки посадочных мест"><img src="../../assets/icons/kicad/library_dark_24.png" width="16" height="16" alt=""><span>Manage Footprint Libraries</span></span><span class="uw-btn" title="плагины и внешние библиотеки"><span class="uw-ico-ph" aria-hidden="true" title="Plugin and Content Manager — иконка не извлечена из установленной версии" style="width:16px;height:16px">PC</span><span>Plugin and Content Manager</span></span><span class="uw-btn" title="правила и слои платы"><img src="../../assets/icons/kicad/options_board_dark_24.png" width="16" height="16" alt=""><span>Board Setup</span></span></div><div class="uw-glabel">Tools</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="открытие документации KiCad"><span class="uw-ico-ph" aria-hidden="true" title="Documentation — иконка не извлечена из установленной версии" style="width:16px;height:16px">DO</span><span>Documentation</span></span><span class="uw-btn" title="сообщение об ошибке"><img src="../../assets/icons/kicad/bug_dark_24.png" width="16" height="16" alt=""><span>Report a Bug</span></span><span class="uw-btn" title="версия и лицензия"><img src="../../assets/icons/kicad/about_dark_24.png" width="16" height="16" alt=""><span>About</span></span></div><div class="uw-glabel">Help</div></div></template><template data-uw-set="2"><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="проверка правил проектирования из командной строки"><img src="../../assets/icons/kicad/drc_dark_24.png" width="16" height="16" alt=""><span>DRC</span></span><span class="uw-btn" title="экспорт файлов Gerber"><img src="../../assets/icons/kicad/post_gerber_dark_24.png" width="16" height="16" alt=""><span>Gerbers</span></span><span class="uw-btn" title="экспорт сверловки"><img src="../../assets/icons/kicad/post_drill_dark_24.png" width="16" height="16" alt=""><span>Drill Files</span></span><span class="uw-btn" title="экспорт слоёв в SVG"><img src="../../assets/icons/kicad/export_svg_dark_24.png" width="16" height="16" alt=""><span>SVG Plot</span></span></div><div class="uw-glabel">PCB</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="проверка электрических правил"><img src="../../assets/icons/kicad/erc_dark_24.png" width="16" height="16" alt=""><span>ERC</span></span><span class="uw-btn" title="экспорт списка цепей"><img src="../../assets/icons/kicad/netlist_dark_24.png" width="16" height="16" alt=""><span>Netlist</span></span><span class="uw-btn" title="экспорт схемы в PDF"><img src="../../assets/icons/kicad/file_pdf_dark_24.png" width="16" height="16" alt=""><span>PDF Plot</span></span><span class="uw-btn" title="экспорт перечня элементов"><img src="../../assets/icons/kicad/file_bom_dark_24.png" width="16" height="16" alt=""><span>BOM</span></span></div><div class="uw-glabel">Schematic</div></div></template></div><div class="uw-loc"><span>Где кнопка модуля:</span> Utilities → Calculator → <b>Track Width</b> · ширина дорожки по току и перегреву</div><div class="uw-body uw-cols-gen"><div class="uw-pane"><div class="uw-pane-h">Outline</div><div class="uw-node" style="padding-left:4px"><i aria-hidden="true">▾</i><span>PCB Calculator</span></div><div class="uw-node" style="padding-left:16px"><i aria-hidden="true">·</i><span>Geometry</span></div><div class="uw-node sel" style="padding-left:16px"><i aria-hidden="true">·</i><span>Model</span></div><div class="uw-node" style="padding-left:28px"><i aria-hidden="true">·</i><span>Mesh</span></div><div class="uw-node" style="padding-left:28px"><i aria-hidden="true">·</i><span>Setup</span></div><div class="uw-node" style="padding-left:16px"><i aria-hidden="true">·</i><span>Solution</span></div><div class="uw-node" style="padding-left:16px"><i aria-hidden="true">·</i><span>Results</span></div></div><div class="uw-gen-field"><div class="uw-gen-title">PCB Calculator</div><div class="uw-gen-sub">поле модели · макет, числа условные</div><div class="uw-gen-frame"></div></div><div class="uw-pane"><div class="uw-pane-h">Свойства</div><div class="uw-kv"><span>Пакет</span><b>KiCad 9.0.3 — служебные окна</b></div><div class="uw-kv"><span>Раздел</span><b>Utilities</b></div><div class="uw-kv"><span>Группа</span><b>Calculator</b></div><div class="uw-kv"><span>Что делает</span><b>ширина дорожки по току и перегреву</b></div><div class="uw-kv"><span>Входы</span><b>ток, толщина меди, допустимый перегрев, напряжение и класс з</b></div><div class="uw-kv"><span>Выходы</span><b>ширина дорожки, зазор между цепями, размер площадки и отверс</b></div></div></div><div class="uw-status"><span>Utilities · Calculator · Track Width</span><span class="uw-sp">макет</span><span class="uw-sp">готово</span></div></div>
+
+ 
+
+ <h2 id="shots">Скриншоты программы</h2><figure class="shot" style="margin:0" data-title="Pcbnew: разводка платы"><img src="../../assets/shots/KiCad_V6_PCB.png" alt="Pcbnew: разводка платы" width="1919" height="1050" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="small muted" style="margin-top:6px">Окно программы, общий вид: Pcbnew: разводка платы. Не отдельный <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуль</span> — <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуль</span> показан макетом ниже. <a href="https://commons.wikimedia.org/wiki/File:KiCad_V6_PCB.png" target="_blank" rel="noopener">источник</a> · CC BY-SA 4.0</figcaption></figure>
+
+ <section class="guide" id="guide"><h2>PCB Calculator — ширина дорожки, зазор, импеданс, витая пара</h2><p class="guide-note"><small>Сценарий: Питание 5 В, 1 А, медь 35 мкм, внешний слой; отдельно пара USB 90 Ом на 4 слоях.</small></p><ol class="guide-steps"><li class="guide-step"><div class="guide-num">1</div><div class="guide-body"><div class="guide-action">Track Width: 1 А, 35 мкм, ΔT 10 °C <button class="guide-btn" type="button" data-btn="Track Width">Track Width</button></div><div class="guide-input">вход: <code>ток, толщина меди, допустимый перегрев / напряжение и класс загрязнения</code></div><div class="guide-tip"><small>Разделы: track width, electrical spacing, via size, transline</small></div></div></li><li class="guide-step"><div class="guide-num">2</div><div class="guide-body"><div class="guide-action">Получить минимум около 0.3 мм, взять 0.8 мм с запасом <button class="guide-btn" type="button" data-btn="Track Width">Track Width</button></div><div class="guide-input">вход: <code>ток, толщина меди, допустимый перегрев / напряжение и класс загрязнения</code></div><div class="guide-tip"><small>калькулятор не знает вашу фабрику: минимальная ширина и зазор у неё свои</small></div></div></li><li class="guide-step"><div class="guide-num">3</div><div class="guide-body"><div class="guide-action">TransLine: microstrip, εr 4.3, h 0.2 мм, цель 50 Ом <button class="guide-btn" type="button" data-btn="Transmission Line">Transmission Line</button></div><div class="guide-input">вход: <code>тип линии: microstrip, stripline, coplanar, diff pair</code></div></div></li><li class="guide-step"><div class="guide-num">4</div><div class="guide-body"><div class="guide-action">Для дифпары задать 90 Ом, получить ширину и зазор <button class="guide-btn" type="button" data-btn="Transmission Line">Transmission Line</button></div><div class="guide-input">вход: <code>ток, толщина меди, допустимый перегрев / напряжение и класс загрязнения</code></div><div class="guide-result">→ Дорожка питания 0.8 мм, сигнальная 0.25 мм. Для USB на слое над полигоном ширину и зазор переносят в board setup как diff pair net class.</div><div class="guide-tip"><small>калькулятор не знает вашу фабрику: минимальная ширина и зазор у неё свои</small></div></div></li></ol><div class="guide-foot"><button class="guide-route" type="button">Показать весь маршрут</button></div><div class="guide-io"><div class="guide-io-col"><div class="guide-io-head">На входе</div><ul><li><span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">ток</span>, <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщина</span> меди, допустимый <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">перегрев</span></li><li><span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">напряжение</span> и класс загрязнения</li><li>εr и <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщина</span> диэлектрика</li><li>тип линии: microstrip, stripline, coplanar, diff pair</li><li>частота</li></ul></div><div class="guide-io-col"><div class="guide-io-head">На выходе</div><ul><li>ширина дорожки</li><li>зазор между цепями</li><li>размер площадки и отверстия переходного</li><li>волновое <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">сопротивление</span> и ширина линии</li></ul></div></div><script>
+(function () {
+  var root = document.getElementById("guide");
+  if (!root || root.getAttribute("data-ready")) return;
+  root.setAttribute("data-ready", "1");
+
+  function norm(s) {
+    s = (s || "").replace(/Шаг\s*\d+\s*:\s*/, "");
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function pick(name) {
+    if (!name) return null;
+    var els = document.querySelectorAll(".rb-btn");
+    for (var i = 0; i < els.length; i++) {
+      // Подпись берём из .rb-cap: у кнопки-шага в textContent ещё номер-бейдж.
+      var capEl = els[i].querySelector(".rb-cap");
+      var cap = norm(capEl ? capEl.textContent : els[i].textContent);
+      var title = norm(els[i].getAttribute("title"));
+      if (cap === name) return els[i];
+      if (title.indexOf(name + " ·") === 0) return els[i];
+      if (title.indexOf(name + " —") === 0) return els[i];
+      if (title.indexOf(name) === 0 && title.charAt(name.length) === " ") return els[i];
+    }
+    return null;
+  }
+
+  function flash(el, ms) {
+    if (!el) return;
+    var had = el.classList.contains("is-step");
+    var outline = el.style.outline;
+    var offset = el.style.outlineOffset;
+    el.classList.add("is-step");
+    el.style.outline = "2px solid var(--accent)";
+    el.style.outlineOffset = "1px";
+    window.setTimeout(function () {
+      if (!had) el.classList.remove("is-step");
+      el.style.outline = outline;
+      el.style.outlineOffset = offset;
+    }, ms);
+  }
+
+  function route() {
+    var names = [];
+    var btns = root.querySelectorAll(".guide-btn");
+    for (var i = 0; i < btns.length; i++) {
+      names.push(btns[i].getAttribute("data-btn"));
+    }
+    var k = 0;
+    function next() {
+      if (k >= names.length) return;
+      var el = pick(names[k]);
+      k += 1;
+      if (el) {
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        flash(el, 600);
+      }
+      window.setTimeout(next, 600);
+    }
+    next();
+  }
+
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".guide-btn") : null;
+    if (b) {
+      flash(pick(b.getAttribute("data-btn")), 1500);
+      return;
+    }
+    var r = e.target.closest ? e.target.closest(".guide-route") : null;
+    if (r) route();
+  });
+})();
+</script></section>
+
+ <section class="errbox"><h2 id="errors">Что обычно идёт не так</h2><p class="muted"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Признаки</span> в окне, причина и правка — 3 разборов по <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шагам</span> этой задачи.</p><details class="err"><summary><span class="err-n">1</span><span class="err-s">Ширина дорожки для питания выходит больше сантиметра, хотя ток введён как в задании.</span></summary><div class="err-b"><p><b>Причина.</b> <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">Ток</span> и размеры введены в разных единицах, а <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">результат</span> выдаётся в мм или mil по переключателю Единицы.</p><p><b>Что сделать.</b> Переключить Единицы в мм, ввести <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">ток</span>, <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщину</span> меди и допустимый <span class="fx aw grad-word fx-temp" data-fx="temp" title="температура" aria-label="температура">перегрев</span> в одной системе и повторить <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчёт</span> ширины дорожки.</p></div></details><details class="err"><summary><span class="err-n">2</span><span class="err-s">Ширина под тот же ток вышла вдвое меньше прошлого расчёта, и дорожка на плате греется.</span></summary><div class="err-b"><p><b>Причина.</b> Не учтена <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщина</span> меди: фольга 35 и <span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">70 мкм</span> даёт разное сечение, и кривая IPC-2221 считает ширину иначе.</p><p><b>Что сделать.</b> Задать <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщину</span> меди по стеку платы, пересчитать ширину дорожки с запасом и перенести число в класс Power.</p></div></details><details class="err"><summary><span class="err-n">3</span><span class="err-s">Для линии USB сопротивление вышло далеко от цели, ширина и зазор не сходятся с ожиданием.</span></summary><div class="err-b"><p><b>Причина.</b> В разделе TransLine выбран не тот тип линии либо неверные εr и <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщина</span> диэлектрика, а <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модель</span> считает квазистатику.</p><p><b>Что сделать.</b> Выбрать в TransLine тип diff pair, задать εr и <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщину</span> диэлектрика по стеку, ввести цель и снять ширину с зазором.</p></div></details><div class="err-result"><b>Задача закрыта, когда.</b> Задача закрыта, когда ширина дорожки, зазор и волновое сопротивление посчитаны в одних единицах и перенесены в board setup.</div></section>
+
+ <h2>Что выбрать вместо</h2>
+ <div class="grid cols-3"><a class="card pad-sm" href="../../modules/kicad/board-setup.html"><div class="card-title">Board Setup</div><div class="card-sub"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчётные</span> числа переносят в правила и net classes, иначе DRC их не увидит</div></a><a class="card pad-sm" href="../../modules/kicad/plot-export.html"><div class="card-title">Plot / Export</div><div class="card-sub">после выпуска <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">геометрию</span> проверяют в Gerber, а не в калькуляторе</div></a></div>
+
+ <h2>Связь с вашим опытом</h2>
+ <blockquote class="assoc">как <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">расчёт</span> сечения провода по <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">току</span> в курсовой, только для медной фольги</blockquote><blockquote class="assoc">как проверка кабеля витой пары: те же формулы линии передачи</blockquote>
+
+ <h2 id="practice">Практика</h2><p class="small muted">Производственные примеры, где участвует этот <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуль</span>; числа и порядок операций — на <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">странице</span> практики.</p><ul class="clean" style="list-style:none;padding:0"><li style="margin:8px 0"><span class="lvl" title="уровень 4 из 5 — четыре операции" style="display:inline-flex;align-items:center;vertical-align:middle"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;background:var(--accent);border:1px solid var(--accent)"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;background:var(--accent);border:1px solid var(--accent)"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;background:var(--accent);border:1px solid var(--accent)"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;background:var(--accent);border:1px solid var(--accent)"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;background:transparent;border:1px solid var(--dim)"></span></span> <a href="../../practice.html#case-board-thermal-path"><b>Тепловой путь чип → радиатор → воздух</b></a><div class="small muted">Плата 100×<span class="fx aw grad-word fx-mesh fx-num" data-fx="mesh" title="сетка" aria-label="сетка">80 мм</span> с процессором <span class="fx aw grad-word fx-data fx-num" data-fx="data" title="данные" aria-label="данные">25 Вт</span> на радиаторе: переход <span class="fx aw grad-word fx-temp fx-num" data-fx="temp" title="температура" aria-label="температура">1,2 К</span>/Вт, термопаста <span class="fx aw grad-word fx-temp fx-num" data-fx="temp" title="температура" aria-label="температура">0,8 К</span>/Вт, радиатор <span class="fx aw grad-word fx-temp fx-num" data-fx="temp" title="температура" aria-label="температура">3,5 К</span>/Вт, воздух <span class="fx aw grad-word fx-temp fx-num" data-fx="temp" title="температура" aria-label="температура">25 °C</span>. Нужно проверить Tj ≤ <span class="fx aw grad-word fx-temp fx-num" data-fx="temp" title="температура" aria-label="температура">105 °C</span> и, если не проходит, переделать теплоотвод.</div><div class="copy-params-bar"><button type="button" class="copy-params" data-case="board-thermal-path" data-payload="{&quot;case&quot;:&quot;board-thermal-path&quot;,&quot;title&quot;:&quot;Тепловой путь чип → радиатор → воздух&quot;,&quot;inputs&quot;:[&quot;мощность чипа = 25 Вт&quot;,&quot;R переход-корпус = 1,2 К/Вт&quot;,&quot;R термоинтерфейс = 0,8 К/Вт&quot;,&quot;R радиатор-воздух = 3,5 К/Вт&quot;,&quot;T воздуха = 25 °C&quot;,&quot;предел Tj = 105 °C&quot;,&quot;плата = 100×80 мм&quot;],&quot;numbers&quot;:[{&quot;name&quot;:&quot;Полное тепловое сопротивление&quot;,&quot;value&quot;:&quot;5,5&quot;,&quot;unit&quot;:&quot;К/Вт&quot;,&quot;basis&quot;:&quot;1,2 + 0,8 + 3,5&quot;},{&quot;name&quot;:&quot;Перегрев&quot;,&quot;value&quot;:&quot;137,5&quot;,&quot;unit&quot;:&quot;K&quot;,&quot;basis&quot;:&quot;25 Вт · 5,5 К/Вт&quot;},{&quot;name&quot;:&quot;Температура перехода (базовый вариант)&quot;,&quot;value&quot;:&quot;162,5&quot;,&quot;unit&quot;:&quot;°C&quot;,&quot;basis&quot;:&quot;25 + 137,5&quot;},{&quot;name&quot;:&quot;Требуемое сопротивление&quot;,&quot;value&quot;:&quot;3,2&quot;,&quot;unit&quot;:&quot;К/Вт&quot;,&quot;basis&quot;:&quot;(105 − 25)/25&quot;},{&quot;name&quot;:&quot;Сопротивление нового радиатора&quot;,&quot;value&quot;:&quot;1,0&quot;,&quot;unit&quot;:&quot;К/Вт&quot;,&quot;basis&quot;:&quot;обдув 1,5 м/с, 40 рёбер 1,5 мм&quot;},{&quot;name&quot;:&quot;Новое полное сопротивление&quot;,&quot;value&quot;:&quot;3,0&quot;,&quot;unit&quot;:&quot;К/Вт&quot;,&quot;basis&quot;:&quot;1,2 + 0,8 + 1,0&quot;},{&quot;name&quot;:&quot;Tj после замены&quot;,&quot;value&quot;:&quot;100,0&quot;,&quot;unit&quot;:&quot;°C&quot;,&quot;basis&quot;:&quot;25 + 25·3,0&quot;},{&quot;name&quot;:&quot;Запас до предела&quot;,&quot;value&quot;:&quot;5&quot;,&quot;unit&quot;:&quot;K&quot;,&quot;basis&quot;:&quot;105 − 100&quot;},{&quot;name&quot;:&quot;Tj в шкафу 45 °C&quot;,&quot;value&quot;:&quot;120&quot;,&quot;unit&quot;:&quot;°C&quot;,&quot;basis&quot;:&quot;45 + 75&quot;},{&quot;name&quot;:&quot;Rsa для шкафа 45 °C&quot;,&quot;value&quot;:&quot;0,4&quot;,&quot;unit&quot;:&quot;К/Вт&quot;,&quot;basis&quot;:&quot;(105 − 45)/25 − 2,0&quot;}],&quot;tools&quot;:[&quot;icepak&quot;,&quot;steady-state-thermal&quot;,&quot;sherlock&quot;,&quot;pcbnew&quot;,&quot;calculator&quot;]}">Копировать параметры</button><span class="copy-params-live" role="status" aria-live="polite"></span></div></li></ul><script>
+(function () {
+  if (window.__copyParamsReady) return;
+  window.__copyParamsReady = true;
+  var RESET_MS = 1500;
+
+  /* Скрытая textarea: и как буфер для execCommand на file://, и как место,
+     куда можно перевести пользователя, если браузер не дал скопировать. */
+  function buffer() {
+    var ta = document.getElementById('copy-params-buffer');
+    if (!ta) {
+      ta = document.createElement('textarea');
+      ta.id = 'copy-params-buffer';
+      ta.className = 'copy-params-buffer';
+      ta.setAttribute('aria-hidden', 'true');
+      ta.setAttribute('tabindex', '-1');
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      ta.style.width = '1px';
+      ta.style.height = '1px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+    }
+    return ta;
+  }
+
+  function hideBuffer(ta) {
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.bottom = 'auto';
+    ta.style.top = '0';
+    ta.style.width = '1px';
+    ta.style.height = '1px';
+    ta.style.opacity = '0';
+    ta.style.zIndex = '';
+    ta.style.background = '';
+    ta.style.border = '0';
+    ta.style.padding = '0';
+    ta.style.font = '';
+  }
+
+  function showManual(ta) {
+    ta.style.left = '12px';
+    ta.style.bottom = '12px';
+    ta.style.top = 'auto';
+    ta.style.width = 'min(560px, 90vw)';
+    ta.style.height = '96px';
+    ta.style.opacity = '1';
+    ta.style.zIndex = '9999';
+    ta.style.background = 'var(--panel, #111)';
+    ta.style.color = 'inherit';
+    ta.style.border = '1px solid var(--line, #555)';
+    ta.style.borderRadius = '8px';
+    ta.style.padding = '8px';
+    ta.style.font = '12px monospace';
+  }
+
+  /* file:// и старые браузеры: navigator.clipboard недоступен или отклоняет
+     запись — копируем через выделение textarea и execCommand('copy'). */
+  function legacyCopy(text) {
+    var ta = buffer();
+    hideBuffer(ta);
+    ta.value = text;
+    ta.removeAttribute('readonly');
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    ta.setAttribute('readonly', 'readonly');
+    if (ok) {
+      ta.blur();
+      hideBuffer(ta);
+    } else {
+      showManual(ta);
+    }
+    return ok;
+  }
+
+  function say(btn, msg) {
+    var bar = btn.parentNode;
+    var live = bar ? bar.querySelector('.copy-params-live') : null;
+    if (live) live.textContent = msg;
+  }
+
+  function flash(btn) {
+    if (btn.__copyTimer) clearTimeout(btn.__copyTimer);
+    if (!btn.__copyLabel) btn.__copyLabel = btn.textContent;
+    btn.textContent = 'Скопировано';
+    btn.setAttribute('data-copied', 'true');
+    btn.__copyTimer = setTimeout(function () {
+      btn.textContent = btn.__copyLabel;
+      btn.removeAttribute('data-copied');
+      btn.__copyTimer = null;
+    }, RESET_MS);
+  }
+
+  function done(btn, ok) {
+    if (ok) {
+      flash(btn);
+      say(btn, 'Параметры кейса скопированы в буфер обмена');
+    } else {
+      say(btn, 'Скопировать не удалось — текст выделен ниже, нажмите Ctrl+C');
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var btn = (t && t.closest) ? t.closest('.copy-params') : null;
+    if (!btn) return;
+    e.preventDefault();
+    var raw = btn.getAttribute('data-payload') || '';
+    var text = raw;
+    try { text = JSON.stringify(JSON.parse(raw)); } catch (err) { text = raw; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        done(btn, true);
+      }, function () {
+        done(btn, legacyCopy(text));
+      });
+    } else {
+      done(btn, legacyCopy(text));
+    }
+  });
+})();
+</script>
+
+ <h2>Ограничения</h2>
+ <ul class="clean"><li>IPC-2221 это эмпирические кривые для постоянного <span class="fx aw grad-word fx-current" data-fx="current" title="ток и поле" aria-label="ток и поле">тока</span>, импульсный режим считается иначе</li><li>формулы линий передач не учитывают шероховатость меди и частотную зависимость εr</li><li><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">результат</span> в мм или mil, <abbr class="term-tip" title="ANSYS не проверяет размерности. Смешение мм и м даёт ошибку в 1000 раз в напряжениях и массах; единицы задаются один раз до импорта.">единицы</abbr> нужно сверять перед переносом</li><li>калькулятор не знает вашу фабрику: минимальная ширина и зазор у неё свои</li></ul>
+
+ <p class="small" style="margin-top:18px"><a href="../../compare.html?a=calculator">Открыть сравнение с соседними модулями</a></p>
+
+ <h2>Где применяется</h2>
+ <ul class="clean"><li class="muted">Отдельных сценариев с этим <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модулем</span> нет.</li></ul>
+
+ <h2>Документация</h2>
+ <ul class="clean"><li><a href="https://docs.kicad.org/9.0/en/pcb_calculator/pcb_calculator.html" target="_blank" rel="noopener">KiCad Docs: PCB Calculator</a></li><li><a href="https://docs.kicad.org/9.0/en/pcb_calculator/pcb_calculator.html#track-width" target="_blank" rel="noopener">KiCad Docs: Track width</a></li></ul>
+
+ <div class="pager"><a href="../../modules/kicad/gerbview.html"><div class="p-dir">Предыдущий</div><div class="p-name">GerbView</div></a><a href="../../modules/kicad/plugin-manager.html" style="text-align:right"><div class="p-dir">Следующий</div><div class="p-name">Plugin and Content Manager</div></a></div>
+</main>
+</div>
+
+<script src="../../assets/taskmock.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/app.js?v=r11-40ea6cf0" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="../../assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>

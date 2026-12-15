@@ -1,0 +1,651 @@
+{
+ "app": "fluent",
+ "title": "Внезапное расширение 1:4: перепад 1,8 кПа при входе 3 м/с",
+ "task": "Плоский канал h → 4h, воздух 20 °C, вход 3 м/с, выход в атмосферу. Нужны перепад полного давления между сечениями 1-1 и 2-2, поле скорости за уступом и точка присоединения струи x/h.",
+ "note": "Fluent считает в СИ: STEP приходит в миллиметрах, поэтому Scale переводит сетку в метры до включения моделей. k-omega SST держит пристеночный слой при y+ около 1, для этого нужен призматический слой 8–10 рядов. Сходимость читают по двум признакам: невязки ниже 1e-4 и баланс массы по домену.",
+ "tree": [
+  {
+   "id": "case",
+   "name": "Case: расширение 1:4",
+   "open": true,
+   "children": [
+    {
+     "id": "mesh",
+     "name": "Mesh",
+     "open": true,
+     "children": [
+      {
+       "id": "walls",
+       "name": "walls"
+      },
+      {
+       "id": "inlet",
+       "name": "inlet"
+      },
+      {
+       "id": "outlet",
+       "name": "outlet"
+      }
+     ]
+    },
+    {
+     "id": "setup",
+     "name": "Setup",
+     "open": true,
+     "children": [
+      {
+       "id": "general",
+       "name": "General"
+      },
+      {
+       "id": "models",
+       "name": "Models"
+      },
+      {
+       "id": "material",
+       "name": "air"
+      },
+      {
+       "id": "methods",
+       "name": "Solution Methods"
+      },
+      {
+       "id": "controls",
+       "name": "Controls"
+      },
+      {
+       "id": "init",
+       "name": "Initialization"
+      },
+      {
+       "id": "run",
+       "name": "Run Calculation"
+      },
+      {
+       "id": "report",
+       "name": "Report Definitions"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "mesh": {
+   "title": "Mesh Info",
+   "node": "mesh",
+   "fields": [
+    {
+     "id": "cells",
+     "label": "Cells",
+     "type": "readonly",
+     "value": "184320",
+     "expect": "184320",
+     "hint": "Число ячеек после чтения сетки. Плоская задача 2D даёт это число на один слой по толщине."
+    },
+    {
+     "id": "min_quality",
+     "label": "Minimum Orthogonal Quality",
+     "type": "readonly",
+     "value": "0.21",
+     "expect": "0.21",
+     "hint": "Минимум ортогонального качества. Ниже 0,1 Fluent ругается на вырожденные ячейки и перепад плывёт."
+    },
+    {
+     "id": "scale",
+     "label": "Mesh Was Created In",
+     "type": "select",
+     "options": [
+      "mm",
+      "m",
+      "cm"
+     ],
+     "value": "mm",
+     "expect": "mm",
+     "hint": "Единица, в которой построена сетка. Scale пересчитывает координаты в метры: 1 мм → 0,001 м."
+    }
+   ]
+  },
+  "viscous": {
+   "title": "Viscous Model",
+   "node": "models",
+   "fields": [
+    {
+     "id": "model",
+     "label": "Model",
+     "type": "select",
+     "options": [
+      "k-epsilon",
+      "k-omega",
+      "k-omega SST",
+      "Spalart-Allmaras"
+     ],
+     "value": "k-epsilon",
+     "expect": "k-omega SST",
+     "hint": "k-omega SST: k-omega у стенки, k-epsilon в ядре. Для отрыва за уступом и y+ около 1 берут её."
+    },
+    {
+     "id": "near_wall",
+     "label": "Near-Wall Treatment",
+     "type": "select",
+     "options": [
+      "Standard Wall Functions",
+      "Enhanced Wall Treatment",
+      "Menter-Lechner"
+     ],
+     "value": "Standard Wall Functions",
+     "expect": "Enhanced Wall Treatment",
+     "hint": "Призматический слой с y+ около 1 требует пристеночного разрешения, а не стеновой функции."
+    }
+   ]
+  },
+  "material": {
+   "title": "Create/Edit Materials: air",
+   "node": "material",
+   "fields": [
+    {
+     "id": "density",
+     "label": "Density",
+     "type": "number",
+     "unit": "kg/m³",
+     "value": "1.225",
+     "expect": "1.225",
+     "hint": "Плотность воздуха при 20 °C и 101325 Па. Для несжимаемой задачи постоянна."
+    },
+    {
+     "id": "viscosity",
+     "label": "Viscosity",
+     "type": "number",
+     "unit": "kg/(m·s)",
+     "value": "1.789e-05",
+     "expect": "1.789e-05",
+     "hint": "Динамическая вязкость воздуха при 20 °C: вместе с плотностью даёт Re около 4000 на высоте h = 20 мм."
+    }
+   ]
+  },
+  "inlet": {
+   "title": "Boundary Conditions: inlet",
+   "node": "inlet",
+   "fields": [
+    {
+     "id": "type",
+     "label": "Type",
+     "type": "select",
+     "options": [
+      "velocity-inlet",
+      "pressure-inlet",
+      "mass-flow-inlet"
+     ],
+     "value": "velocity-inlet",
+     "expect": "velocity-inlet",
+     "hint": "Скорость на входе задана, давление на выходе — тип velocity-inlet."
+    },
+    {
+     "id": "velocity",
+     "label": "Velocity Magnitude",
+     "type": "number",
+     "unit": "m/s",
+     "value": "3",
+     "expect": "3",
+     "hint": "Средняя скорость в сечении 1-1. В метрах в секунду: при сетке в миллиметрах 3 даст Re в 1000 раз больше."
+    },
+    {
+     "id": "intensity",
+     "label": "Turbulence Intensity",
+     "type": "number",
+     "unit": "%",
+     "value": "5",
+     "expect": "5",
+     "hint": "5 % для канала с насосом. Вместе с гидравлическим диаметром задаёт k и omega на входе."
+    },
+    {
+     "id": "hyd_diam",
+     "label": "Hydraulic Diameter",
+     "type": "number",
+     "unit": "m",
+     "value": "0.04",
+     "expect": "0.04",
+     "hint": "Для плоского канала высотой h = 20 мм гидравлический диаметр 2h = 0.04 м."
+    }
+   ]
+  },
+  "outlet": {
+   "title": "Boundary Conditions: outlet",
+   "node": "outlet",
+   "fields": [
+    {
+     "id": "type",
+     "label": "Type",
+     "type": "select",
+     "options": [
+      "pressure-outlet",
+      "outflow",
+      "pressure-far-field"
+     ],
+     "value": "pressure-outlet",
+     "expect": "pressure-outlet",
+     "hint": "Давление на выходе задано, расход ищется. outflow не годится для сжимаемой постановки и обратного тока."
+    },
+    {
+     "id": "gauge",
+     "label": "Gauge Pressure",
+     "type": "number",
+     "unit": "Pa",
+     "value": "0",
+     "expect": "0",
+     "hint": "Ноль — выход в атмосферу. Тогда перепад полного давления читается прямо как разность полных давлений."
+    }
+   ]
+  },
+  "methods": {
+   "title": "Solution Methods",
+   "node": "methods",
+   "fields": [
+    {
+     "id": "scheme",
+     "label": "Pressure-Velocity Coupling",
+     "type": "select",
+     "options": [
+      "SIMPLE",
+      "SIMPLEC",
+      "Coupled",
+      "PISO"
+     ],
+     "value": "SIMPLE",
+     "expect": "SIMPLE",
+     "hint": "SIMPLE для стационарной несжимаемой задачи. Coupled быстрее, но требует больше памяти."
+    },
+    {
+     "id": "gradient",
+     "label": "Gradient",
+     "type": "select",
+     "options": [
+      "Least Squares Cell Based",
+      "Green-Gauss Node Based",
+      "Green-Gauss Cell Based"
+     ],
+     "value": "Least Squares Cell Based",
+     "expect": "Least Squares Cell Based",
+     "hint": "Least Squares точнее на тетра-сетке и на полиэдральной."
+    },
+    {
+     "id": "momentum",
+     "label": "Momentum",
+     "type": "select",
+     "options": [
+      "First Order Upwind",
+      "Second Order Upwind",
+      "QUICK"
+     ],
+     "value": "First Order Upwind",
+     "expect": "Second Order Upwind",
+     "hint": "Первый порядок размывает отрыв за уступом. Второй порядок включают после 100 итераций первого."
+    }
+   ]
+  },
+  "controls": {
+   "title": "Residual Monitors",
+   "node": "controls",
+   "fields": [
+    {
+     "id": "continuity",
+     "label": "Continuity",
+     "type": "number",
+     "unit": "",
+     "value": "0.001",
+     "expect": "1e-04",
+     "hint": "Порог невязки сплошности. 1e-4 — рабочий уровень для внешней аэродинамики и каналов."
+    },
+    {
+     "id": "momentum",
+     "label": "x-velocity",
+     "type": "number",
+     "unit": "",
+     "value": "0.001",
+     "expect": "1e-04",
+     "hint": "Порог по импульсу. Невязки должны выйти на полку, а не провалиться разово."
+    }
+   ],
+   "graph": {
+    "title": "Невязки по итерациям",
+    "x": "Iteration",
+    "y": "Residual",
+    "points": [
+     [
+      "1",
+      "1e-01"
+     ],
+     [
+      "100",
+      "1e-03"
+     ],
+     [
+      "250",
+      "1e-04"
+     ],
+     [
+      "500",
+      "1e-04"
+     ]
+    ]
+   }
+  },
+  "init": {
+   "title": "Solution Initialization",
+   "node": "init",
+   "fields": [
+    {
+     "id": "method",
+     "label": "Initialization Methods",
+     "type": "select",
+     "options": [
+      "Hybrid",
+      "Standard"
+     ],
+     "value": "Standard",
+     "expect": "Hybrid",
+     "hint": "Hybrid заполняет домен по интерполяции границ и сокращает первые итерации."
+    },
+    {
+     "id": "x_velocity",
+     "label": "X Velocity",
+     "type": "number",
+     "unit": "m/s",
+     "value": "0",
+     "expect": "3",
+     "hint": "При Standard задают начальное поле вручную; при Hybrid поле считается из границ."
+    }
+   ]
+  },
+  "run": {
+   "title": "Run Calculation",
+   "node": "run",
+   "fields": [
+    {
+     "id": "iterations",
+     "label": "Number of Iterations",
+     "type": "number",
+     "unit": "",
+     "value": "100",
+     "expect": "500",
+     "hint": "500 итераций хватает на полку невязок 1e-4. Число вводят порциями по 100, чтобы видеть ход решения."
+    },
+    {
+     "id": "report_interval",
+     "label": "Reporting Interval",
+     "type": "number",
+     "unit": "",
+     "value": "1",
+     "expect": "10",
+     "hint": "10 — график невязок не забивается точками и остаётся читаемым."
+    }
+   ]
+  },
+  "report": {
+   "title": "Report Definitions",
+   "node": "report",
+   "fields": [
+    {
+     "id": "mass_in",
+     "label": "massflow-in",
+     "type": "readonly",
+     "unit": "kg/s",
+     "value": "0.0735",
+     "expect": "0.0735",
+     "hint": "Интеграл массового расхода по входу: ρ·U·h·1 м = 1.225·3·0.02."
+    },
+    {
+     "id": "mass_out",
+     "label": "massflow-out",
+     "type": "readonly",
+     "unit": "kg/s",
+     "value": "0.0732",
+     "expect": "0.0735",
+     "hint": "На сходимости расходится с входом меньше чем на 0,5 %: 0,0732 против 0,0735 — 0,4 %."
+    },
+    {
+     "id": "dp",
+     "label": "Δp полное, 1-1 → 2-2",
+     "type": "readonly",
+     "unit": "Pa",
+     "value": "1800",
+     "expect": "1800",
+     "hint": "Разность полных давлений между сечениями. Сверять со стендом: расхождение до 10 % нормально."
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "Domain",
+   "group": "Mesh",
+   "control": "Check",
+   "panel": "",
+   "field": "",
+   "node": "mesh",
+   "action": "Нажать Check в группе Mesh на вкладке Domain. Результат читать в консоли под деревом.",
+   "value": "",
+   "expect": "В консоли нет строк об отрицательных объёмах; минимальное ортогональное качество 0,21.",
+   "error": "Check выдал negative cell volume или failed: сетка вывернута, расчёт разойдётся на первой итерации."
+  },
+  {
+   "n": 2,
+   "tab": "Domain",
+   "group": "Mesh",
+   "control": "Scale",
+   "panel": "mesh",
+   "field": "scale",
+   "node": "mesh",
+   "action": "Нажать Scale, в списке Mesh Was Created In выбрать mm и нажать Scale.",
+   "value": "mm → m",
+   "expect": "В заголовке Domain Extents длины в метрах: высота входа 0,02, выход 0,08.",
+   "error": "Длины остались 20 и 80: масштаб не применён, Re завышен в 1000 раз, перепад давления в тысячи раз больше."
+  },
+  {
+   "n": 3,
+   "tab": "Domain",
+   "group": "Mesh",
+   "control": "Info",
+   "panel": "mesh",
+   "field": "",
+   "node": "mesh",
+   "action": "Нажать Info и сверить число ячеек с сеткой, построенной в Meshing.",
+   "value": "",
+   "expect": "184320 ячеек, один слой по толщине, грани inlet и outlet видны в списке зон.",
+   "error": "Ячеек вдвое больше или меньше: читается другая сетка, расчёт пойдёт не по той геометрии."
+  },
+  {
+   "n": 4,
+   "tab": "Physics",
+   "group": "Models",
+   "control": "Viscous",
+   "panel": "viscous",
+   "field": "model",
+   "node": "models",
+   "action": "Нажать Viscous, выбрать k-omega SST и Enhanced Wall Treatment, нажать OK.",
+   "value": "k-omega SST",
+   "expect": "В дереве Models стоит viscous k-omega SST, в консоли строка о пристеночной обработке.",
+   "error": "Осталась k-epsilon со стеновой функцией: при y+ около 1 пристеночный слой считается неверно, точка отрыва уезжает."
+  },
+  {
+   "n": 5,
+   "tab": "Physics",
+   "group": "Materials",
+   "control": "Create/Edit",
+   "panel": "material",
+   "field": "density",
+   "node": "material",
+   "action": "Нажать Create/Edit, выбрать air, вписать Density 1.225 и Viscosity 1.789e-05, нажать Change/Create.",
+   "value": "1.225 / 1.789e-05",
+   "expect": "В дереве Materials у air стоят плотность 1,225 кг/м³ и вязкость 1.789e-05.",
+   "error": "Осталась вода 998: Re падает в 800 раз, режим становится ламинарным, отрыв за уступом пропадает."
+  },
+  {
+   "n": 6,
+   "tab": "Physics",
+   "group": "Zones",
+   "control": "Boundary Conditions",
+   "panel": "inlet",
+   "field": "type",
+   "node": "inlet",
+   "action": "Нажать Boundary Conditions, выбрать зону inlet, тип velocity-inlet, нажать Edit.",
+   "value": "velocity-inlet",
+   "expect": "В дереве у inlet тип velocity-inlet, в панели поля скорости и турбулентности.",
+   "error": "inlet остался wall: расход через домен нулевой, решение сходится к покою."
+  },
+  {
+   "n": 7,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "inlet",
+   "field": "velocity",
+   "node": "inlet",
+   "action": "В Velocity Magnitude вписать 3, Turbulence Intensity 5 %, Hydraulic Diameter 0.04.",
+   "value": "3 м/с",
+   "expect": "Скорость 3 м/с, интенсивность 5 %, гидравлический диаметр 0,04 м.",
+   "error": "Скорость 3 без масштаба или 0,003: Re и перепад давления уходят на порядки от опыта."
+  },
+  {
+   "n": 8,
+   "tab": "Physics",
+   "group": "Zones",
+   "control": "Boundary Conditions",
+   "panel": "outlet",
+   "field": "gauge",
+   "node": "outlet",
+   "action": "Выйти из inlet, выбрать зону outlet, тип pressure-outlet, Gauge Pressure 0.",
+   "value": "0 Па",
+   "expect": "В дереве outlet — pressure-outlet, давление 0 Па, обратный ток не отмечен.",
+   "error": "На выходе стоит outflow при обратном токе: баланс массы не закрывается, решение уходит в осцилляции."
+  },
+  {
+   "n": 9,
+   "tab": "Solution",
+   "group": "Methods",
+   "control": "Methods",
+   "panel": "methods",
+   "field": "scheme",
+   "node": "methods",
+   "action": "Нажать Methods на вкладке Solution — откроется задача Methods. В ней Scheme = SIMPLE, Gradient = Least Squares Cell Based. (Scheme и Discretization — поля задачи Methods, отдельных кнопок на ленте нет.)",
+   "value": "SIMPLE",
+   "expect": "В Solution Methods стоит SIMPLE и Least Squares Cell Based.",
+   "error": "Выбран Coupled при грубой сетке: решение расходится за первые 50 итераций, невязки растут."
+  },
+  {
+   "n": 10,
+   "tab": "Solution",
+   "group": "Methods",
+   "control": "Methods",
+   "panel": "methods",
+   "field": "momentum",
+   "node": "methods",
+   "action": "В той же задаче Methods в разделе Discretization поставить Momentum = Second Order Upwind, остальные — First Order Upwind; нажать Apply.",
+   "value": "Second Order Upwind",
+   "expect": "В Solution Methods Momentum — Second Order Upwind, Pressure — Second Order.",
+   "error": "Остался First Order Upwind: отрыв размыт, точка присоединения x/h уезжает с 7 на 10–12."
+  },
+  {
+   "n": 11,
+   "tab": "Solution",
+   "group": "Monitors",
+   "control": "Residuals",
+   "panel": "controls",
+   "field": "continuity",
+   "node": "controls",
+   "action": "Нажать Residuals на вкладке Solution — откроется задача Residual Monitors; поставить Absolute Criteria 1e-4 по continuity и x-velocity, нажать OK.",
+   "value": "1e-4",
+   "expect": "В графике невязок две кривые Continuity и X-Velocity с порогом 1e-4.",
+   "error": "Порог 1e-3: расчёт останавливается на недосчитанном поле, баланс массы расходится на 5–10 %."
+  },
+  {
+   "n": 12,
+   "tab": "Solution",
+   "group": "Initialization",
+   "control": "Initialize",
+   "panel": "init",
+   "field": "method",
+   "node": "init",
+   "action": "Нажать Initialize (группа Initialization): Hybrid Initialization, затем Initialize.",
+   "value": "Hybrid",
+   "expect": "В консоли строка Hybrid initialization is successful, поле скорости заполнено.",
+   "error": "Стандартная инициализация с нулями при сильном отрыве: первые итерации дают всплеск невязок и обратный поток."
+  },
+  {
+   "n": 13,
+   "tab": "Solution",
+   "group": "Run",
+   "control": "Run Calculation",
+   "panel": "run",
+   "field": "iterations",
+   "node": "run",
+   "action": "Нажать Run Calculation, вписать 500 итераций и запустить расчёт.",
+   "value": "500",
+   "expect": "Расчёт прошёл 500 итераций, невязки вышли на полку 1e-4, график без роста.",
+   "error": "Невязки падают и снова растут: мало релаксации или грубая сетка у стенки; остановить и проверить y+."
+  },
+  {
+   "n": 14,
+   "tab": "Solution",
+   "group": "Monitors",
+   "control": "Report Definitions",
+   "panel": "report",
+   "field": "mass_in",
+   "node": "report",
+   "action": "Нажать Report Definitions: massflow-in, massflow-out и разность полных давлений 1.",
+   "value": "0.0735 / 0.0732 кг/с",
+   "expect": "Расход на входе 0.0735, на выходе 0.0732 кг/с: расхождение 0,4 %, Δp = 1800 Па.",
+   "error": "Расхождение расходов больше 1 %: решение не сошлось, читать перепад рано."
+  },
+  {
+   "n": 15,
+   "tab": "Solution",
+   "group": "Monitors",
+   "control": "Residuals",
+   "panel": "report",
+   "field": "dp",
+   "node": "report",
+   "action": "Сходимость смотреть в Residuals и в задаче Run Calculation (число итераций, баланс массы).",
+   "value": "",
+   "expect": "500 итераций, баланс массы в 0,5 %, Δp = 1,8 кПа; второе сгущение меняет перепад меньше чем на 5 %.",
+   "error": "Баланс массы открыт: остаточный дисбаланс по домену, перепад занижен на 10–20 %."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "Перепад давления в сотни килопаскалей, скорость в поле в тысячи раз выше заданной.",
+   "cause": "Сетка прочитана в миллиметрах, а Fluent считает в метрах: геометрия 20 мм работает как 20 м, Re завышен в 1000 раз.",
+   "fix": "Domain → Mesh → Scale: Mesh Was Created In = mm, Scale. Проверить Domain Extents: высота входа 0.02 м."
+  },
+  {
+   "symptom": "y+ на стенке в сотнях, перепад на 20–30 % выше опыта, поле у стенки рваное.",
+   "cause": "Тетра-сетка без призматического слоя: первый узел далеко от стенки, пристеночная модель k-omega SST не работает.",
+   "fix": "Перестроить сетку с Inflation 8–10 слоёв, первый слой 0,05 мм; после Scale проверить y+ в постобработке (до 5)."
+  },
+  {
+   "symptom": "Невязки упали на три порядка, но расходы на входе и выходе расходятся на 3–5 %.",
+   "cause": "Остановка по невязкам без контроля баланса массы: поле давления не досчитано, интегралы ещё плывут.",
+   "fix": "Добавить 200–300 итераций, снизить релаксацию давления до 0,3, включить Report Definition massflow на входе и выходе."
+  },
+  {
+   "symptom": "На pressure-outlet обратный поток, решение осциллирует, невязки не выходят на полку.",
+   "cause": "Выходное сечение близко к зоне отрыва: вихрь за уступом не успевает замкнуться, домен короткий.",
+   "fix": "Удлинить выходной участок до 20h за точкой присоединения, оставить pressure-outlet с нулевым давлением."
+  },
+  {
+   "symptom": "Точка присоединения струи стоит на x/h = 11 вместо 7, отрыв размыт.",
+   "cause": "Первый порядок по импульсу и k-epsilon со стеновой функцией: численная диффузия гасит вихрь.",
+   "fix": "Solution Methods: Momentum Second Order Upwind, Turbulent Kinetic Energy Second Order; модель k-omega SST."
+  }
+ ],
+ "result": "Невязки continuity и x-velocity ниже 1e-4, расход на входе и выходе сходится в 0,5 % (0,0735 против 0,0732 кг/с), Δp полного давления 1,8 кПа с расхождением до 10 % от стенда, y+ на стенке до 5. Второе сгущение сетки меняет Δp меньше чем на 5 %.",
+ "supports": [
+  "velocity-inlet",
+  "pressure-outlet"
+ ],
+ "loads": [
+  "Velocity Magnitude"
+ ],
+ "field": "Полное давление, Па"
+}

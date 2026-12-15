@@ -1,0 +1,46 @@
+{
+ "title": "Footprint Editor — редактор посадочных мест: площадки и courtyard",
+ "note": "Сценарий: USB-C розетка 16 контактов для платы STM32, в стандартной библиотеке нет нужного варианта.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Взять recommended land pattern из datasheet",
+   "button": "",
+   "input": "datasheet: recommended PCB layout",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 2,
+   "action": "Площадки 0.25 мм шириной с шагом 0.5 мм, сигнальные и силовые разной длины",
+   "button": "",
+   "input": "шаг и размеры площадок",
+   "result": "площадки с номерами и типами (SMD, THT, NPTH)",
+   "tip": "footprint не содержит цепей: связь с netlist только по номерам площадок"
+  },
+  {
+   "n": 3,
+   "action": "Отверстия крепления как NPTH",
+   "button": "",
+   "input": "datasheet: recommended PCB layout / шаг и размеры площадок",
+   "result": "площадки с номерами и типами (SMD, THT, NPTH)",
+   "tip": ""
+  },
+  {
+   "n": 4,
+   "action": "Courtyard 0.25 мм вокруг корпуса",
+   "button": "",
+   "input": "правила courtyard и шелкографии",
+   "result": "courtyard и assembly-слои",
+   "tip": "3D-модель не влияет на DRC, кроме проверки courtyard"
+  },
+  {
+   "n": 5,
+   "action": "Привязать STEP-модель, проверить вылет разъёма за край платы",
+   "button": "",
+   "input": "3D-модель STEP или WRL",
+   "result": "Посадочное место с 16 площадками и 4 отверстиями. DRC не находит нахлёста courtyard с соседним разъёмом, 3D показывает выступ корпуса на 1 мм за контур.",
+   "tip": "3D-модель не влияет на DRC, кроме проверки courtyard"
+  }
+ ]
+}

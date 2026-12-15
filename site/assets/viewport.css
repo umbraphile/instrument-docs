@@ -1,0 +1,106 @@
+/* Вьюпорт Mechanical: рамка, легенда, инструменты, адаптив.
+   Поведение — assets/viewport.js. Волна F1, A7. */
+
+.mvp { position: relative; margin: 16px 0 20px; padding: 10px 10px 4px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.mvp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+  padding: 2px 4px 8px; font-size: 13.5px; line-height: 1.35; }
+.mvp-head b { font-weight: 600; }
+.mvp-head .muted { font-size: 11.5px; }
+
+.mvp-stage { position: relative; border-radius: 9px; overflow: hidden;
+  background: #0a0f15; border: 1px solid var(--line-soft); }
+#mvp-canvas { display: block; width: 100%; height: auto; aspect-ratio: 900 / 460;
+  background: #0a0f15; touch-action: none; cursor: grab;
+  -webkit-user-select: none; user-select: none; }
+#mvp-canvas:active { cursor: grabbing; }
+
+.mvp-legend:empty { display: none; }
+.mvp-legend { position: absolute; top: 10px; right: 10px; z-index: 2;
+  display: flex; gap: 6px; padding: 7px 7px 7px 6px; border-radius: 7px;
+  background: rgba(8, 13, 19, 0.74); border: 1px solid rgba(120, 140, 160, 0.2);
+  pointer-events: auto; cursor: crosshair; }
+.mvp-bar { width: 9px; height: 148px; border-radius: 4px;
+  background: linear-gradient(to top, #1f6e3c 0%, #68aa3a 28%, #ccd02e 52%,
+    #f0b21a 70%, #e2621b 86%, #c62828 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.mvp-vals { display: flex; flex-direction: column; justify-content: space-between;
+  font: 9.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.mvp-vals span { display: block; }
+
+.mvp-probe-panel { position: absolute; left: 10px; bottom: 10px; z-index: 2;
+  min-width: 178px; padding: 7px 9px; border-radius: 7px;
+  background: rgba(8, 13, 19, 0.88); border: 1px solid rgba(120, 140, 160, 0.24);
+  font: 11px/1.55 var(--mono); color: var(--muted); }
+.mvp-probe-panel[hidden] { display: none; }
+.mvp-probe-row { display: flex; justify-content: space-between; gap: 12px; }
+.mvp-probe-row b { color: var(--text); font-weight: 600; }
+
+.mvp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  padding: 10px 4px 8px; }
+.mvp-tools .chip { white-space: nowrap; }
+.mvp-tools .chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.mvp-scale { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
+.mvp-scale input[type="range"] { width: 128px; accent-color: var(--accent); }
+.mvp-mult { font: 11px var(--mono); color: var(--accent); min-width: 30px; text-align: right; }
+.mvp-load { gap: 7px; }
+.mvp-load #mvp-load-name { color: var(--text); white-space: nowrap; }
+.mvp-load input[type="range"] { width: 118px; }
+.mvp-load .mvp-mult { min-width: 56px; }
+.mvp-readout { flex: 1 1 190px; min-width: 0; font: 11px var(--mono); color: var(--dim);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 620px) {
+  .mvp-scale input[type="range"] { width: 96px; }
+}
+
+@media (max-width: 420px) {
+  .mvp { margin: 12px 0; padding: 8px 8px 2px; }
+  .mvp-head { font-size: 12.5px; padding-bottom: 6px; }
+  #mvp-canvas { height: 260px; aspect-ratio: auto; }
+  .mvp-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px; padding: 8px 2px 6px; }
+  .mvp-tools .chip[data-view] { width: 100%; padding-left: 0; padding-right: 0; text-align: center; }
+  #mvp-probe { grid-column: 1; grid-row: 2; padding-left: 4px; padding-right: 4px; font-size: 11px; }
+  .mvp-scale { grid-column: 2 / -1; grid-row: 2; gap: 6px; font-size: 11px; }
+  .mvp-scale input[type="range"] { width: auto; flex: 1 1 auto; min-width: 0; }
+  .mvp-mult { min-width: 26px; }
+  .mvp-load { grid-column: 1 / -1; grid-row: 3; justify-content: space-between; }
+  .mvp-load .mvp-mult { min-width: 54px; }
+  .mvp-readout { grid-column: 1 / -1; grid-row: 4; }
+  .mvp-legend { top: 8px; right: 8px; padding: 6px; }
+  .mvp-bar { height: 112px; }
+  .mvp-probe-panel { min-width: 158px; font-size: 10.5px; }
+}
+
+/* контролы сценария и материала — строятся из viewport.js */
+.mvp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  padding: 10px 4px 2px; }
+.mvp-ctl-label { font-size: 11px; color: var(--dim); text-transform: none; }
+.mvp-controls .chip { font-size: 11.5px; }
+.mvp-controls .chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.mvp-controls .mvp-export { margin-left: auto; }
+.mvp-calc { flex: 1 1 260px; min-width: 0; font: 11px var(--mono); color: var(--accent);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; order: 10; }
+
+.mvp-hint { margin: 6px 4px 2px; font-size: 11px; line-height: 1.4; color: var(--dim); }
+.mvp-hint::before { content: "⌨ "; color: var(--muted); }
+
+#mvp-canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.mvp-probe-delta b { color: var(--accent); }
+.mvp-probe-panel[data-extended] .mvp-probe-row + .mvp-probe-row { margin-top: 1px; }
+
+@media (max-width: 620px) {
+  .mvp-calc { flex-basis: 100%; order: 11; }
+}
+
+@media (max-width: 420px) {
+  .mvp-controls { gap: 5px 6px; padding: 8px 2px 2px; }
+  .mvp-controls .chip { font-size: 10.5px; padding-left: 6px; padding-right: 6px; }
+  .mvp-ctl-label { width: 100%; font-size: 10.5px; }
+  .mvp-controls .mvp-export { margin-left: 0; }
+  .mvp-calc { font-size: 10px; }
+  .mvp-hint { font-size: 10.5px; }
+  .mvp-vals { font-size: 8.5px; }
+}

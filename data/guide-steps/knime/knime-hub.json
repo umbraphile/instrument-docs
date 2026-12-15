@@ -1,0 +1,38 @@
+{
+ "title": "KNIME Hub — поиск и скачивание потоков",
+ "note": "Сценарий: Нужен пример разбора JSON от прибора.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Поиск на hub.knime.com по «JSON parser»",
+   "button": "Search",
+   "input": "поисковый запрос",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 2,
+   "action": "Открыть описание и список зависимостей",
+   "button": "",
+   "input": "учётная запись",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "Скачать в workspace",
+   "button": "Download from KNIME Hub",
+   "input": "готовый workflow",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 4,
+   "action": "Проверить на своём файле",
+   "button": "",
+   "input": "скачанный workflow с зависимостями",
+   "result": "Рабочий пример за десять минут, недостающие расширения ставятся менеджером.",
+   "tip": ""
+  }
+ ]
+}

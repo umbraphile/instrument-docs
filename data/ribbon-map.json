@@ -1,0 +1,872 @@
+{
+ "3dviewer": {
+  "app": "kicad-pcb",
+  "button": "3D Viewer",
+  "group": "Inspect",
+  "tab": "PCB Editor"
+ },
+ "acoustics": {
+  "app": "mechanical",
+  "button": "Acoustic Boundary Conditions",
+  "group": "Acoustics",
+  "tab": "Environment"
+ },
+ "acoustics-systems": {
+  "app": "mechanical",
+  "button": "Acoustic Models",
+  "group": "Acoustics",
+  "tab": "Environment"
+ },
+ "acp": {
+  "app": "acp",
+  "button": "Modeling Ply",
+  "group": "Geometry",
+  "tab": "Model"
+ },
+ "additive": {
+  "app": "mechanical",
+  "button": "LPBF Process",
+  "group": "Additive Manufacturing",
+  "tab": "Add-ons"
+ },
+ "ansys-viewer": {
+  "app": "viewer",
+  "button": "Open",
+  "group": "File",
+  "tab": "Home"
+ },
+ "aqwa": {
+  "app": "mechanical",
+  "button": "Aqwa Co-simulation",
+  "group": "Hydrodynamic Loads",
+  "tab": "Add-ons"
+ },
+ "aqwa-diffraction": {
+  "app": "mechanical",
+  "button": "Offshore",
+  "group": "Hydrodynamic Loads",
+  "tab": "Add-ons"
+ },
+ "aqwa-response": {
+  "app": "mechanical",
+  "button": "Hydrodynamic Pressure",
+  "group": "Hydrodynamic Loads",
+  "tab": "Add-ons"
+ },
+ "autodyn": {
+  "app": "autodyn",
+  "button": "Equation of State",
+  "group": "Materials",
+  "tab": "Model"
+ },
+ "bar-chart": {
+  "app": "knime",
+  "button": "Bar Chart",
+  "group": "Legacy",
+  "tab": "Views"
+ },
+ "binner": {
+  "app": "knime",
+  "button": "Numeric Binner",
+  "group": "Normalize",
+  "tab": "Manipulation"
+ },
+ "bladegen": {
+  "app": "turbo",
+  "button": "Create Blade",
+  "group": "Blade",
+  "tab": "BladeGen"
+ },
+ "board-setup": {
+  "app": "kicad-pcb",
+  "button": "Board Setup",
+  "group": "Tools",
+  "tab": "PCB Editor"
+ },
+ "cad-interop": {
+  "app": "workbench",
+  "button": "CAD Configuration Manager",
+  "group": "Settings",
+  "tab": "Home"
+ },
+ "calculator": {
+  "app": "kicad-utils",
+  "button": "Track Width",
+  "group": "Calculator",
+  "tab": "Utilities"
+ },
+ "cfd-post": {
+  "app": "cfd-post",
+  "button": "Contour",
+  "group": "Data",
+  "tab": "Insert"
+ },
+ "cfx": {
+  "app": "cfx",
+  "button": "Domains",
+  "group": "Domain",
+  "tab": "Physics"
+ },
+ "chemkin": {
+  "app": "fluent",
+  "button": "Species",
+  "group": "Models",
+  "tab": "Physics"
+ },
+ "column-filter": {
+  "app": "knime",
+  "button": "Column Filter",
+  "group": "Column",
+  "tab": "Manipulation"
+ },
+ "coupled-field": {
+  "app": "mechanical",
+  "button": "Fixed",
+  "group": "Structural",
+  "tab": "Environment"
+ },
+ "csv-reader": {
+  "app": "knime",
+  "button": "CSV Reader",
+  "group": "Read",
+  "tab": "IO"
+ },
+ "custom-systems": {
+  "app": "workbench",
+  "button": "FSI",
+  "group": "Custom Systems",
+  "tab": "Toolbox"
+ },
+ "database": {
+  "app": "knime",
+  "button": "DB Connector",
+  "group": "Databases",
+  "tab": "Data & Time"
+ },
+ "datetime-nodes": {
+  "app": "knime",
+  "button": "String to Date&Time",
+  "group": "Date&Time",
+  "tab": "Data & Time"
+ },
+ "db-query": {
+  "app": "knime",
+  "button": "DB Query Reader",
+  "group": "Databases",
+  "tab": "Data & Time"
+ },
+ "decision-tree-learner": {
+  "app": "knime",
+  "button": "Decision Tree Learner",
+  "group": "Decision Tree",
+  "tab": "Analytics"
+ },
+ "designmodeler": {
+  "app": "designmodeler",
+  "button": "Extrude",
+  "group": "Modeling",
+  "tab": "Geometry"
+ },
+ "designxplorer": {
+  "app": "designxplorer",
+  "button": "Generate",
+  "group": "Settings",
+  "tab": "Design of Experiments"
+ },
+ "discovery": {
+  "app": "discovery",
+  "button": "Pull",
+  "group": "Edit",
+  "tab": "Design"
+ },
+ "eeschema": {
+  "app": "kicad-sch",
+  "button": "Place Symbol",
+  "group": "Place",
+  "tab": "Schematic Editor"
+ },
+ "eigenvalue-buckling": {
+  "app": "mechanical",
+  "button": "Pressure",
+  "group": "Structural",
+  "tab": "Environment"
+ },
+ "electric": {
+  "app": "mechanical",
+  "button": "Voltage",
+  "group": "Electric",
+  "tab": "Environment"
+ },
+ "electronics-reliability": {
+  "app": "sherlock",
+  "button": "Random Vibration",
+  "group": "Life Cycle",
+  "tab": "Analysis"
+ },
+ "engineering-data": {
+  "app": "workbench",
+  "button": "Engineering Data",
+  "group": "Component Systems",
+  "tab": "Toolbox"
+ },
+ "ensight": {
+  "app": "ensight",
+  "button": "Color By",
+  "group": "Variables",
+  "tab": "Parts"
+ },
+ "excel-reader": {
+  "app": "knime",
+  "button": "Excel Reader",
+  "group": "Read",
+  "tab": "IO"
+ },
+ "excel-writer": {
+  "app": "knime",
+  "button": "Excel Writer",
+  "group": "Write",
+  "tab": "IO"
+ },
+ "explicit-dynamics": {
+  "app": "mechanical",
+  "button": "Force",
+  "group": "Structural",
+  "tab": "Environment"
+ },
+ "extensions-manager": {
+  "app": "knime",
+  "button": "Install Extensions",
+  "group": "Manager",
+  "tab": "Extensions"
+ },
+ "external-data": {
+  "app": "mechanical",
+  "button": "Imported Loads",
+  "group": "Imported",
+  "tab": "Environment"
+ },
+ "external-model": {
+  "app": "workbench",
+  "button": "External Model",
+  "group": "Component Systems",
+  "tab": "Toolbox"
+ },
+ "fensap-ice": {
+  "app": "fluent",
+  "button": "Multiphase",
+  "group": "Models",
+  "tab": "Physics"
+ },
+ "fluent": {
+  "app": "fluent",
+  "button": "Viscous",
+  "group": "Models",
+  "tab": "Physics"
+ },
+ "fluent-meshing": {
+  "app": "fluent",
+  "button": "Watertight Geometry",
+  "group": "Workflow",
+  "tab": "Meshing"
+ },
+ "forte": {
+  "app": "fluent",
+  "button": "Dynamic Mesh",
+  "group": "Conditions",
+  "tab": "Physics"
+ },
+ "fpeditor": {
+  "app": "kicad-pcb",
+  "button": "Footprint Editor",
+  "group": "Tools",
+  "tab": "PCB Editor"
+ },
+ "gerbview": {
+  "app": "kicad-pcb",
+  "button": "Plot",
+  "group": "File",
+  "tab": "PCB Editor"
+ },
+ "groupby": {
+  "app": "knime",
+  "button": "GroupBy",
+  "group": "Transform",
+  "tab": "Manipulation"
+ },
+ "harmonic-response": {
+  "app": "mechanical",
+  "button": "Pressure",
+  "group": "Structural",
+  "tab": "Environment"
+ },
+ "hfss": {
+  "app": "electronics",
+  "button": "Analyze All",
+  "group": "Analysis",
+  "tab": "HFSS"
+ },
+ "hub-deploy": {
+  "app": "knime",
+  "button": "Upload to KNIME Hub",
+  "group": "Deploy",
+  "tab": "Workbench"
+ },
+ "icem-cfd": {
+  "app": "icem",
+  "button": "Initialize Block",
+  "group": "Create Block",
+  "tab": "Blocking"
+ },
+ "icepak": {
+  "app": "icepak",
+  "button": "Solve",
+  "group": "Solve",
+  "tab": "Icepak"
+ },
+ "image-processing": {
+  "app": "knime",
+  "button": "Image Reader",
+  "group": "Image",
+  "tab": "Extensions"
+ },
+ "injection-molding": {
+  "app": "mechanical",
+  "button": "Imported Loads",
+  "group": "Imported",
+  "tab": "Environment"
+ },
+ "io-nodes": {
+  "app": "knime",
+  "button": "Table Reader",
+  "group": "Read",
+  "tab": "IO"
+ },
+ "java-snippet": {
+  "app": "knime",
+  "button": "Java Snippet",
+  "group": "Java",
+  "tab": "Scripting"
+ },
+ "joiner": {
+  "app": "knime",
+  "button": "Joiner",
+  "group": "Transform",
+  "tab": "Manipulation"
+ },
+ "kicad-cli": {
+  "app": "kicad-utils",
+  "button": "DRC",
+  "group": "PCB",
+  "tab": "Command Line"
+ },
+ "kmeans": {
+  "app": "knime",
+  "button": "k-Means",
+  "group": "Clustering",
+  "tab": "Analytics"
+ },
+ "knime-ai": {
+  "app": "knime",
+  "button": "KNIME AI Assistant",
+  "group": "AI",
+  "tab": "Extensions"
+ },
+ "knime-hub": {
+  "app": "knime",
+  "button": "Download from KNIME Hub",
+  "group": "Deploy",
+  "tab": "Workbench"
+ },
+ "knn": {
+  "app": "knime",
+  "button": "k-Nearest Neighbor",
+  "group": "Nearest Neighbor",
+  "tab": "Analytics"
+ },
+ "library-tables": {
+  "app": "kicad-utils",
+  "button": "Manage Symbol Libraries",
+  "group": "Libraries",
+  "tab": "Utilities"
+ },
+ "ls-dyna": {
+  "app": "lsdyna",
+  "button": "Run LS-DYNA",
+  "group": "Run",
+  "tab": "Solve"
+ },
+ "lumerical-device": {
+  "app": "optics",
+  "button": "CHARGE",
+  "group": "Solvers",
+  "tab": "DEVICE"
+ },
+ "lumerical-fdtd": {
+  "app": "optics",
+  "button": "Run",
+  "group": "Run",
+  "tab": "FDTD"
+ },
+ "lumerical-interconnect": {
+  "app": "optics",
+  "button": "Waveguide",
+  "group": "Element Library",
+  "tab": "INTERCONNECT"
+ },
+ "lumerical-mode": {
+  "app": "optics",
+  "button": "FDE Solver",
+  "group": "Analysis",
+  "tab": "MODE"
+ },
+ "magnetostatic": {
+  "app": "mechanical",
+  "button": "Current",
+  "group": "Magnetostatic",
+  "tab": "Environment"
+ },
+ "manipulation-nodes": {
+  "app": "knime",
+  "button": "Joiner",
+  "group": "Transform",
+  "tab": "Manipulation"
+ },
+ "material-designer": {
+  "app": "workbench",
+  "button": "Material Designer",
+  "group": "Component Systems",
+  "tab": "Toolbox"
+ },
+ "maxwell": {
+  "app": "electronics",
+  "button": "Analyze All",
+  "group": "Analysis",
+  "tab": "Maxwell 3D"
+ },
+ "mechanical-apdl": {
+  "app": "mechanical",
+  "button": "Solve",
+  "group": "Solve",
+  "tab": "Solution"
+ },
+ "meshing": {
+  "app": "mechanical",
+  "button": "Method",
+  "group": "Controls",
+  "tab": "Mesh"
+ },
+ "metanodes-components": {
+  "app": "knime",
+  "button": "Create Metanode",
+  "group": "Metanodes",
+  "tab": "Nodes"
+ },
+ "missing-value": {
+  "app": "knime",
+  "button": "Missing Value",
+  "group": "Missing",
+  "tab": "Manipulation"
+ },
+ "missing-values": {
+  "app": "knime",
+  "button": "Missing Value",
+  "group": "Missing",
+  "tab": "Manipulation"
+ },
+ "ml-nodes": {
+  "app": "knime",
+  "button": "Decision Tree Learner",
+  "group": "Decision Tree",
+  "tab": "Analytics"
+ },
+ "modal": {
+  "app": "mechanical",
+  "button": "Fixed",
+  "group": "Structural",
+  "tab": "Environment"
+ },
+ "modern-ui": {
+  "app": "knime",
+  "button": "Node Repository",
+  "group": "View",
+  "tab": "Workbench"
+ },
+ "motion": {
+  "app": "mechanical",
+  "button": "Motion Load Transfer",
+  "group": "Rigid Dynamics",
+  "tab": "Add-ons"
+ },
+ "node-dialog": {
+  "app": "knime",
+  "button": "Configure",
+  "group": "Node Dialog",
+  "tab": "Nodes"
+ },
+ "node-repository": {
+  "app": "knime",
+  "button": "Node Repository",
+  "group": "Repository",
+  "tab": "Nodes"
+ },
+ "number-normalizer": {
+  "app": "knime",
+  "button": "Normalizer",
+  "group": "Normalize",
+  "tab": "Manipulation"
+ },
+ "optimization": {
+  "app": "mechanical",
+  "button": "Objective",
+  "group": "Optimization",
+  "tab": "Environment"
+ },
+ "optislang": {
+  "app": "mechanical",
+  "button": "optiSLang 3D Postprocessing",
+  "group": "Mechanical Toolkit",
+  "tab": "Add-ons"
+ },
+ "partition": {
+  "app": "knime",
+  "button": "Partitioning",
+  "group": "Sampling",
+  "tab": "Manipulation"
+ },
+ "pca": {
+  "app": "knime",
+  "button": "PCA",
+  "group": "Dimensionality",
+  "tab": "Analytics"
+ },
+ "pcbnew": {
+  "app": "kicad-pcb",
+  "button": "Route Single Track",
+  "group": "Route",
+  "tab": "PCB Editor"
+ },
+ "performance-map": {
+  "app": "turbo",
+  "button": "Performance Map",
+  "group": "Results",
+  "tab": "Vista TF"
+ },
+ "pivot": {
+  "app": "knime",
+  "button": "Pivot",
+  "group": "Transform",
+  "tab": "Manipulation"
+ },
+ "plot-export": {
+  "app": "kicad-pcb",
+  "button": "Export Gerbers",
+  "group": "File",
+  "tab": "PCB Editor"
+ },
+ "plugin-manager": {
+  "app": "kicad-utils",
+  "button": "Plugin and Content Manager",
+  "group": "Tools",
+  "tab": "Utilities"
+ },
+ "polyflow": {
+  "app": "polyflow",
+  "button": "Viscosity Model",
+  "group": "Material",
+  "tab": "Setup"
+ },
+ "polyflow-blow": {
+  "app": "polyflow",
+  "button": "Free Surface",
+  "group": "Boundaries",
+  "tab": "Setup"
+ },
+ "project-manager": {
+  "app": "kicad-utils",
+  "button": "New Project",
+  "group": "File",
+  "tab": "Project Manager"
+ },
+ "python-api": {
+  "app": "kicad-utils",
+  "button": "Scripting Console",
+  "group": "Tools",
+  "tab": "Utilities"
+ },
+ "python-r": {
+  "app": "knime",
+  "button": "Python Script",
+  "group": "Python",
+  "tab": "Scripting"
+ },
+ "python-script": {
+  "app": "knime",
+  "button": "Python Script",
+  "group": "Python",
+  "tab": "Scripting"
+ },
+ "q3d": {
+  "app": "electronics",
+  "button": "Analyze",
+  "group": "Analysis",
+  "tab": "Q3D Extractor"
+ },
+ "random-forest-learner": {
+  "app": "knime",
+  "button": "Random Forest Learner",
+  "group": "Ensemble",
+  "tab": "Analytics"
+ },
+ "random-vibration": {
+  "app": "mechanical",
+  "button": "PSD Acceleration",
+  "group": "Random Vibration",
+  "tab": "Environment"
+ },
+ "response-spectrum": {
+  "app": "mechanical",
+  "button": "RS Acceleration",
+  "group": "Random Vibration",
+  "tab": "Environment"
+ },
+ "rest-api": {
+  "app": "knime",
+  "button": "GET Request",
+  "group": "Web",
+  "tab": "Scripting"
+ },
+ "rigid-dynamics": {
+  "app": "mechanical",
+  "button": "Variable Load",
+  "group": "Rigid Dynamics",
+  "tab": "Add-ons"
+ },
+ "row-filter": {
+  "app": "knime",
+  "button": "Row Filter",
+  "group": "Row",
+  "tab": "Manipulation"
+ },
+ "rsm": {
+  "app": "workbench",
+  "button": "Solve Process Settings",
+  "group": "Solve",
+  "tab": "Home"
+ },
+ "scatter-plot": {
+  "app": "knime",
+  "button": "Scatter Plot",
+  "group": "Legacy",
+  "tab": "Views"
+ },
+ "scorer": {
+  "app": "knime",
+  "button": "Scorer",
+  "group": "Scoring",
+  "tab": "Analytics"
+ },
+ "shape-optimization": {
+  "app": "mechanical",
+  "button": "Objective",
+  "group": "Optimization",
+  "tab": "Environment"
+ },
+ "sherlock": {
+  "app": "sherlock",
+  "button": "Thermal Cycle",
+  "group": "Life Cycle",
+  "tab": "Analysis"
+ },
+ "siwave": {
+  "app": "electronics",
+  "button": "SYZ Scan",
+  "group": "Simulation",
+  "tab": "SIwave"
+ },
+ "spaceclaim": {
+  "app": "spaceclaim",
+  "button": "Pull",
+  "group": "Edit",
+  "tab": "Design"
+ },
+ "speos": {
+  "app": "optics",
+  "button": "Direct Simulation",
+  "group": "Simulation",
+  "tab": "Speos"
+ },
+ "spice-simulator": {
+  "app": "kicad-sch",
+  "button": "Run Simulation",
+  "group": "Tools",
+  "tab": "Schematic Editor"
+ },
+ "static-structural": {
+  "app": "mechanical",
+  "button": "Fixed",
+  "group": "Structural",
+  "tab": "Environment"
+ },
+ "steady-state-thermal": {
+  "app": "mechanical",
+  "button": "Temperature",
+  "group": "Thermal",
+  "tab": "Environment"
+ },
+ "streaming": {
+  "app": "knime",
+  "button": "Execute All",
+  "group": "Run",
+  "tab": "Workbench"
+ },
+ "string-nodes": {
+  "app": "knime",
+  "button": "String Manipulation",
+  "group": "Column",
+  "tab": "Manipulation"
+ },
+ "structural-optimization": {
+  "app": "mechanical",
+  "button": "Response Constraint",
+  "group": "Optimization",
+  "tab": "Environment"
+ },
+ "substructure": {
+  "app": "mechanical",
+  "button": "Condensed Geometry",
+  "group": "Define",
+  "tab": "Model"
+ },
+ "symeditor": {
+  "app": "kicad-sch",
+  "button": "Assign Footprints",
+  "group": "Tools",
+  "tab": "Schematic Editor"
+ },
+ "system-coupling": {
+  "app": "workbench",
+  "button": "System Coupling",
+  "group": "Component Systems",
+  "tab": "Toolbox"
+ },
+ "table-creator": {
+  "app": "knime",
+  "button": "Table Creator",
+  "group": "Other",
+  "tab": "IO"
+ },
+ "text-processing": {
+  "app": "knime",
+  "button": "Strings to Document",
+  "group": "Text",
+  "tab": "Extensions"
+ },
+ "thermal-electric": {
+  "app": "mechanical",
+  "button": "Temperature",
+  "group": "Thermal",
+  "tab": "Environment"
+ },
+ "throughflow": {
+  "app": "turbo",
+  "button": "Calculate",
+  "group": "Run",
+  "tab": "Throughflow"
+ },
+ "time-series": {
+  "app": "knime",
+  "button": "Moving Average",
+  "group": "Time Series",
+  "tab": "Data & Time"
+ },
+ "transient-structural": {
+  "app": "mechanical",
+  "button": "Force",
+  "group": "Structural",
+  "tab": "Environment"
+ },
+ "transient-thermal": {
+  "app": "mechanical",
+  "button": "Convection",
+  "group": "Thermal",
+  "tab": "Environment"
+ },
+ "turbo-setup": {
+  "app": "turbo",
+  "button": "Blade Details",
+  "group": "Geometry",
+  "tab": "TurboGrid"
+ },
+ "turbogrid": {
+  "app": "turbo",
+  "button": "Generate Mesh",
+  "group": "Mesh",
+  "tab": "TurboGrid"
+ },
+ "turbomachinery": {
+  "app": "turbo",
+  "button": "Load Blade",
+  "group": "Geometry",
+  "tab": "TurboGrid"
+ },
+ "unpivot": {
+  "app": "knime",
+  "button": "Unpivot",
+  "group": "Transform",
+  "tab": "Manipulation"
+ },
+ "vista-cpd": {
+  "app": "turbo",
+  "button": "Contours",
+  "group": "View",
+  "tab": "Vista CPD"
+ },
+ "vista-rtd": {
+  "app": "turbo",
+  "button": "Calculate",
+  "group": "Run",
+  "tab": "Vista TF"
+ },
+ "vista-suite": {
+  "app": "turbo",
+  "button": "Load Definition",
+  "group": "Input",
+  "tab": "Vista TF"
+ },
+ "vista-tf": {
+  "app": "turbo",
+  "button": "Performance Map",
+  "group": "Results",
+  "tab": "Vista TF"
+ },
+ "visualization": {
+  "app": "knime",
+  "button": "Color Manager",
+  "group": "Property",
+  "tab": "Views"
+ },
+ "workbench": {
+  "app": "workbench",
+  "button": "Update All",
+  "group": "Solve",
+  "tab": "Home"
+ },
+ "workflow-editor": {
+  "app": "knime",
+  "button": "Save Workflow",
+  "group": "File",
+  "tab": "Workbench"
+ },
+ "workflow-testing": {
+  "app": "knime",
+  "button": "Execute All",
+  "group": "Run",
+  "tab": "Workbench"
+ },
+ "knime/workbench": {
+  "app": "knime",
+  "button": "New Workflow",
+  "group": "File",
+  "tab": "Workbench"
+ }
+}

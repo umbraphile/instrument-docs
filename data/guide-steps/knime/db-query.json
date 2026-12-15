@@ -1,0 +1,38 @@
+{
+ "title": "DB Query — SQL из потока",
+ "note": "Сценарий: Журнал стенда в PostgreSQL: 4 млн строк записи, нужны опыты за март по серии Б.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "DB Connector к базе стенда",
+   "button": "DB Connector",
+   "input": "порт соединения с базой",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 2,
+   "action": "DB Query: WHERE дата BETWEEN и серия = 'Б'",
+   "button": "DB Query Reader",
+   "input": "SQL-запрос с параметрами",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "Агрегат по опыту на стороне SQL",
+   "button": "",
+   "input": "таблица результата",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 4,
+   "action": "Проверить план и время запроса",
+   "button": "",
+   "input": "таблица результата",
+   "result": "В KNIME пришло 180 строк вместо 4 млн. Дальше GroupBy и график считаются за секунды.",
+   "tip": ""
+  }
+ ]
+}

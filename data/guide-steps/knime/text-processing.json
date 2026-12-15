@@ -1,0 +1,38 @@
+{
+ "title": "Text Processing — токены, TF-IDF, темы",
+ "note": "Сценарий: Разобрать 400 записей журнала дефектоскопии сварных швов.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Strings to Document, Sentence Extractor",
+   "button": "Strings to Document",
+   "input": "колонка текста: протокол, акт, описание дефекта",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 2,
+   "action": "Word Tokenizer, Stop Word Filter, Stemmer",
+   "button": "",
+   "input": "список стоп-слов",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "Bag of Words Creator, TF-IDF",
+   "button": "Bag Of Words Creator",
+   "input": "словарь терминов",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 4,
+   "action": "Topic Extractor на пять тем",
+   "button": "",
+   "input": "матрица TF-IDF",
+   "result": "Пять устойчивых групп: трещины, поры, несплавления, задиры, геометрия шва.",
+   "tip": ""
+  }
+ ]
+}

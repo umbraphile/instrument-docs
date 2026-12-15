@@ -1,0 +1,110 @@
+{
+ "ansys": {
+  "title": "Путь расчёта в Workbench",
+  "note": "Каждая ячейка схемы проекта — шаг. Зелёная галочка появляется, когда шаг выполнен.",
+  "steps": [
+   {
+    "t": "Engineering Data",
+    "n": "материалы и их кривые",
+    "i": "ansys/icon_display_style_material_48x48.png"
+   },
+   {
+    "t": "Geometry",
+    "n": "SpaceClaim, DesignModeler, импорт CAD",
+    "i": "ansys/icon_add_geometry_48x48.png"
+   },
+   {
+    "t": "Model",
+    "n": "сетка: Meshing, ICEM, TurboGrid",
+    "i": "ansys/icon_cs_mesh_48x48_3.png"
+   },
+   {
+    "t": "Setup",
+    "n": "граничные условия, решатель",
+    "i": "ansys/icon_environment_external_force_48x48.png"
+   },
+   {
+    "t": "Solution",
+    "n": "расчёт, сходимость, время",
+    "i": "ansys/icon_analysis_48x48.png"
+   },
+   {
+    "t": "Results",
+    "n": "поля, графики, отчёт",
+    "i": "ansys/icon_results_48x48.png"
+   }
+  ]
+ },
+ "kicad": {
+  "title": "Путь платы",
+  "note": "Схема и плата связаны netlist: правка схемы переносится в плату через Update PCB.",
+  "steps": [
+   {
+    "t": "Схема",
+    "n": "eeschema: компоненты и связи",
+    "i": "kicad/add_component_48.png"
+   },
+   {
+    "t": "ERC",
+    "n": "проверка электрических правил",
+    "i": "kicad/erc_48.png"
+   },
+   {
+    "t": "Посадочные места",
+    "n": "footprint editor, привязка к символу",
+    "i": "kicad/module_48.png"
+   },
+   {
+    "t": "Трассировка",
+    "n": "pcbnew: слои, дорожки, полигоны",
+    "i": "kicad/add_tracks_48.png"
+   },
+   {
+    "t": "DRC",
+    "n": "зазоры, ширина, шелкография",
+    "i": "kicad/drc_48.png"
+   },
+   {
+    "t": "Выпуск",
+    "n": "Gerber, drill, STEP, PDF",
+    "i": "kicad/plot_48.png"
+   }
+  ]
+ },
+ "knime": {
+  "title": "Поток данных",
+  "note": "Узлы соединяются портами: слева вход, справа выход. Поток выполняется сверху вниз.",
+  "steps": [
+   {
+    "t": "Импорт",
+    "n": "CSV, Excel, база",
+    "i": "knime/org_knime_ext_poi_node_readsheets_xlssheetreader_png.png"
+   },
+   {
+    "t": "Очистка",
+    "n": "фильтры, пропуски, типы",
+    "i": "knime/org_knime_base_node_preproc_missingval_missing_png.png"
+   },
+   {
+    "t": "Соединение",
+    "n": "join по ключу, groupby",
+    "i": "knime/org_knime_base_node_preproc_join_joiner_png.png"
+   },
+   {
+    "t": "Модель",
+    "n": "дерево, лес, кластеры",
+    "i": "knime/org_knime_base_node_mine_decisiontree2_learner_dectree_png.png"
+   },
+   {
+    "t": "Оценка",
+    "n": "метрики, матрица ошибок",
+    "i": "knime/org_knime_base_node_mine_scorer_scorer_png.png"
+   },
+   {
+    "t": "Вывод",
+    "n": "графики, отчёт, Hub",
+    "i": "knime/org_knime_ext_poi_node_read2_xlswriter_png.png"
+   }
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "title": "Как сделать шаг за шагом",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Сделать Static Structural, проверить, что запас есть куда улучшать",
+   "button": "Static Structural",
+   "tip": "Радиус галтели: 4 мм стало 11 мм, проверить, что помещается в сборку."
+  },
+  {
+   "n": 2,
+   "action": "Перетащить Shape Optimization, связать с Solution",
+   "button": "Optimization"
+  },
+  {
+   "n": 3,
+   "action": "Objective: Minimize Max von Mises Stress",
+   "button": "Objective"
+  },
+  {
+   "n": 4,
+   "action": "Constraint: Mass ниже 0,9 кг",
+   "button": "Constraint",
+   "input": "Mass ниже 0,9 кг"
+  },
+  {
+   "n": 5,
+   "action": "Design Region: выбрать галтель перехода и наружный контур"
+  },
+  {
+   "n": 6,
+   "action": "Analysis Settings: 10 итераций, морфинг сетки",
+   "button": "Analysis Settings"
+  },
+  {
+   "n": 7,
+   "action": "Solve: смотреть историю цели, она должна падать и выходить на полку"
+  },
+  {
+   "n": 8,
+   "action": "Сравнить форму и проверить её статикой заново"
+  }
+ ],
+ "note": "Частая ошибка: Разрешить двигать всю поверхность. Признак: форма течёт в нефизичную, элементы с отрицательным объёмом."
+}

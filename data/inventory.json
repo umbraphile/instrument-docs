@@ -1,0 +1,83 @@
+{
+ "products": {
+  "ansys": {
+   "name": "ANSYS 2024 R1",
+   "version": "2024 R1 (v241)",
+   "root": "D:\\ANSYS Inc\\v241",
+   "optics_root": "C:\\Program Files\\ANSYS Inc\\ANSYS Optics\\v241",
+   "color": "#ffb71b",
+   "purpose": "Инженерные расчёты: прочность, тепло, гидрогазодинамика, электромагнетизм, оптика, многотельная динамика.",
+   "platform": "ANSYS Workbench 2024 R1 — оболочка, связывающая решатели в схему проекта",
+   "products": [
+    {"id":"workbench","name":"Workbench","exe":"runwb2.exe","note":"оболочка и схема проекта"},
+    {"id":"mechanical","name":"Mechanical","exe":"AnsysWBU.exe","note":"прочность и тепло в едином редакторе"},
+    {"id":"mapdl","name":"Mechanical APDL","exe":"ansys.exe","note":"классический решатель по командам"},
+    {"id":"fluent","name":"Fluent","exe":"fluent.exe","note":"CFD: течение, тепло, горение, многофазность"},
+    {"id":"cfx","name":"CFX","note":"CFD для турбомашин"},
+    {"id":"polyflow","name":"Polyflow","note":"реология полимеров и стекла"},
+    {"id":"forte","name":"Forte","note":"поршневые ДВС, химия"},
+    {"id":"chemkin","name":"Chemkin","note":"кинетика горения"},
+    {"id":"fensap","name":"FENSAP-ICE","note":"обледенение"},
+    {"id":"turbogrid","name":"TurboGrid","note":"сетки для лопаточных машин"},
+    {"id":"icem","name":"ICEM CFD","note":"ручная сетка, hexa"},
+    {"id":"meshing","name":"Meshing","note":"сетка по умолчанию в Workbench"},
+    {"id":"cfdpost","name":"CFD-Post","note":"постобработка CFD"},
+    {"id":"ensight","name":"EnSight","note":"научная визуализация"},
+    {"id":"lsdyna","name":"LS-DYNA","note":"явная динамика, удары"},
+    {"id":"autodyn","name":"Autodyn","note":"явная динамика, взрывы"},
+    {"id":"motion","name":"Motion","note":"многотельная кинематика и динамика"},
+    {"id":"acp","name":"ACP","note":"композиты: выкладка слоёв"},
+    {"id":"additive","name":"Additive","note":"печать: деформации и опоры"},
+    {"id":"sherlock","name":"Sherlock","note":"надёжность электроники"},
+    {"id":"icepak","name":"Icepak","note":"тепло электронных блоков"},
+    {"id":"maxwell","name":"Maxwell","note":"низкочастотный электромагнетизм"},
+    {"id":"hfss","name":"HFSS","note":"СВЧ и антенны"},
+    {"id":"siwave","name":"SIwave","note":"целостность сигнала и питания плат"},
+    {"id":"q3d","name":"Q3D Extractor","note":"паразитные RLC"},
+    {"id":"optislang","name":"optiSLang","note":"оптимизация и чувствительность"},
+    {"id":"discovery","name":"Discovery","note":"быстрая геометрия и живой расчёт"},
+    {"id":"spaceclaim","name":"SpaceClaim","note":"прямое редактирование геометрии"},
+    {"id":"designmodeler","name":"DesignModeler","note":"параметрическая геометрия"},
+    {"id":"aqwa","name":"Aqwa","note":"гидродинамика судов и платформ"},
+    {"id":"acoustics","name":"Acoustics","note":"акустика"},
+    {"id":"systemcoupling","name":"System Coupling","note":"связь решателей по шагам"},
+    {"id":"rsm","name":"Remote Solve Manager","note":"очередь задач на кластер"},
+    {"id":"speos","name":"Speos","note":"оптика: светотехника, камеры"},
+    {"id":"lumerical","name":"Lumerical","note":"фотоника: FDTD, MODE, DEVICE, INTERCONNECT"}
+   ]
+  },
+  "kicad": {
+   "name": "KiCad 9.0.3",
+   "version": "9.0.3",
+   "root": "D:\\KiCad",
+   "color": "#1ea7e0",
+   "purpose": "Проектирование печатных плат: схема, посадочные места, трассировка, 3D, выпуск файлов.",
+   "products": [
+    {"id":"kicad","name":"KiCad Launcher"},
+    {"id":"eeschema","name":"Схемный редактор"},
+    {"id":"pcbnew","name":"Редактор плат"},
+    {"id":"symeditor","name":"Редактор символов"},
+    {"id":"fpeditor","name":"Редактор посадочных мест"},
+    {"id":"ver3d","name":"3D-просмотрщик"},
+    {"id":"gerbview","name":"Просмотр Gerber"},
+    {"id":"pcalc","name":"Калькулятор плат"},
+    {"id":"pluginmgr","name":"Менеджер плагинов"},
+    {"id":"kicadcli","name":"kicad-cli"},
+    {"id":"pythonapi","name":"Python API"}
+   ]
+  },
+  "knime": {
+   "name": "KNIME Analytics Platform 5.12.1",
+   "version": "5.12.1",
+   "root": "C:\\Program Files\\KNIME",
+   "color": "#f5d000",
+   "purpose": "Визуальное конструирование обработки данных без кода: импорт, преобразование, модели, отчёты.",
+   "products": [
+    {"id":"workbench","name":"Workbench"},
+    {"id":"modernui","name":"Modern UI"},
+    {"id":"nodedialog","name":"Диалог узла"},
+    {"id":"workfloweditor","name":"Редактор workflow"}
+   ]
+  }
+ }
+}

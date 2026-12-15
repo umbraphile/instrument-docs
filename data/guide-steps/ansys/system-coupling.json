@@ -1,0 +1,38 @@
+{
+ "title": "Как сделать шаг за шагом",
+ "note": "Частая ошибка: Поставить шаг связи больше шага решателя. Признак: графики в двух системах идут лесенкой, а обмен на границе не сходится по энергии.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "В Workbench поставить рядом системы Fluent и Static Structural",
+   "button": "Static Structural"
+  },
+  {
+   "n": 2,
+   "action": "Перетащить System Coupling на обе системы: появляется общая ячейка",
+   "button": "System Coupling"
+  },
+  {
+   "n": 3,
+   "action": "В Fluent пометить границу как interface",
+   "button": "Fluent"
+  },
+  {
+   "n": 4,
+   "action": "В Mechanical на той же границе задать Fluid Solid Interface"
+  },
+  {
+   "n": 5,
+   "action": "В System Coupling задать длительность 1 с и шаг связи 0,01 с",
+   "button": "System Coupling"
+  },
+  {
+   "n": 6,
+   "action": "Нажать Update: в окне видно, как шаги идут один за другим"
+  },
+  {
+   "n": 7,
+   "action": "Открыть результаты в обеих системах и сверить перемещение на границе"
+  }
+ ]
+}

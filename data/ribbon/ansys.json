@@ -1,0 +1,5788 @@
+{
+ "product": "ansys",
+ "apps": {
+  "mechanical": {
+   "title": "ANSYS Mechanical 2024 R1",
+   "source": "D:\\ANSYS Inc\\v241\\aisol\\DesignSpace\\DSPages\\xml\\dsactions.xml; D:\\ANSYS Inc\\v241\\aisol\\DesignSpace\\DSPages\\Language\\en-us\\xml\\dsstringtable.xml",
+   "tabs": [
+    {
+     "name": "Home",
+     "groups": [
+      {
+       "name": "File",
+       "buttons": [
+        {
+         "label": "New",
+         "icon": "",
+         "what": "новое исследование в сеансе Mechanical"
+        },
+        {
+         "label": "Open...",
+         "icon": "ansys/icon_open_24x24.png",
+         "what": "открытие файла проекта или результата"
+        },
+        {
+         "label": "Save",
+         "icon": "ansys/icon_save_24x24.png",
+         "what": "сохранение проекта"
+        },
+        {
+         "label": "Save As...",
+         "icon": "ansys/icon_saveas_24x24.png",
+         "what": "сохранение проекта под новым именем"
+        }
+       ]
+      },
+      {
+       "name": "Solve",
+       "buttons": [
+        {
+         "label": "Solve",
+         "icon": "ansys/icon_boltsolve_24x24.png",
+         "what": "запуск расчёта текущей системы"
+        },
+        {
+         "label": "Resource Prediction",
+         "icon": "ansys/icon_resource_prediction_24x24.png",
+         "what": "оценка времени и памяти до запуска расчёта"
+        }
+       ]
+      },
+      {
+       "name": "Mesh",
+       "buttons": [
+        {
+         "label": "Generate",
+         "icon": "ansys/icon_mesh_preview_generate_24x24.png",
+         "what": "построение сетки по заданным настройкам"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Model",
+     "groups": [
+      {
+       "name": "Prepare",
+       "buttons": [
+        {
+         "label": "Geometry",
+         "icon": "ansys/icon_mass_geometry_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Import Geometry",
+         "icon": "ansys/icon_add_geometry_import_24x24.png",
+         "what": "загрузка геометрии из CAD-файла"
+        },
+        {
+         "label": "Reload",
+         "icon": "ansys/icon_mass_geometry_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Part Transform",
+         "icon": "ansys/icon_part_transform_24x24.png",
+         "what": "сдвиг и поворот детали в сборке"
+        },
+        {
+         "label": "Tables",
+         "icon": "ansys/icon_table_group_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Symmetry",
+         "icon": "ansys/icon_symmetry_16x16.png",
+         "what": "настройка цикличной или осевой симметрии"
+        },
+        {
+         "label": "Connections",
+         "icon": "ansys/icon_connections_24x24.png",
+         "what": "контакты, шарниры и пружины между деталями"
+        },
+        {
+         "label": "Cross Sections",
+         "icon": "ansys/icon_Display_csection_24x24.png",
+         "what": "задание сечений для балок и стержней"
+        },
+        {
+         "label": "Virtual Topology",
+         "icon": "ansys/icon_virtual_topology_24x24.png",
+         "what": "объединение мелких граней в одну для сетки"
+        },
+        {
+         "label": "Construction Geometry",
+         "icon": "ansys/icon_Construction_Geometry_24x24.png",
+         "what": "вспомогательные точки, линии и плоскости"
+        },
+        {
+         "label": "Boundary Conditions",
+         "icon": "ansys/icon_boundary_conditions_24x24.png",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Define",
+       "buttons": [
+        {
+         "label": "Condensed Geometry",
+         "icon": "ansys/icon_Condensed_Geometry_16x16.png",
+         "what": "выделение степеней свободы для подконструкции"
+        },
+        {
+         "label": "Fracture",
+         "icon": "ansys/icon_solution_probe_fracture_tool_24x24.png",
+         "what": "задание трещины для расчёта механики разрушения"
+        },
+        {
+         "label": "AM Process",
+         "icon": "ansys/icon_AM_process_24x24.png",
+         "what": "моделирование аддитивного процесса"
+        },
+        {
+         "label": "Measures",
+         "icon": "ansys/icon_model_measure_24x24.png",
+         "what": "контрольные величины по геометрии"
+        }
+       ]
+      },
+      {
+       "name": "Mesh",
+       "buttons": [
+        {
+         "label": "Mesh Workflows",
+         "icon": "ansys/icon_mesh_workflow_group_24x24.png",
+         "what": "пошаговый мастер построения сетки"
+        },
+        {
+         "label": "Mesh Edit",
+         "icon": "ansys/icon_mesh_edit_24x24.png",
+         "what": "правка готовой сетки вручную"
+        },
+        {
+         "label": "Mesh Numbering",
+         "icon": "ansys/icon_mesh_numbering_24x24.png",
+         "what": "перенумерация узлов и элементов"
+        }
+       ]
+      },
+      {
+       "name": "Results",
+       "buttons": [
+        {
+         "label": "Solution Combination",
+         "icon": "ansys/icon_solution_combination_24x24.png",
+         "what": "комбинация результатов нескольких расчётов"
+        },
+        {
+         "label": "Fatigue Combination",
+         "icon": "ansys/icon_fatigue_combination_24x24.png",
+         "what": "комбинация усталостных нагружений"
+        },
+        {
+         "label": "Python Result",
+         "icon": "ansys/icon_python_white_background_24x24.png",
+         "what": "результат, посчитанный скриптом Python"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Environment",
+     "groups": [
+      {
+       "name": "Inertial",
+       "buttons": [
+        {
+         "label": "Acceleration"
+        },
+        {
+         "label": "Standard Earth Gravity",
+         "icon": "ansys/icon_environment_inertial_standard_earth_gravity_16x16.png"
+        },
+        {
+         "label": "Rotational Velocity",
+         "icon": "ansys/icon_environment_inertial_rotational_velocity_16x16.png"
+        },
+        {
+         "label": "Rotational Acceleration",
+         "icon": "ansys/icon_environment_inertial_rotational_acceleration_16x16.png"
+        }
+       ]
+      },
+      {
+       "name": "Loads",
+       "buttons": [
+        {
+         "label": "Force"
+        },
+        {
+         "label": "Pressure",
+         "icon": "ansys/icon_pressure_16x16 .png"
+        },
+        {
+         "label": "Moment"
+        },
+        {
+         "label": "Line Pressure",
+         "icon": "ansys/icon_environment_structural_line_pressure_16x16.png"
+        },
+        {
+         "label": "Hydrostatic Pressure",
+         "icon": "ansys/icon_environment_structural_hydrostatic_pressure_16x16.png"
+        },
+        {
+         "label": "Bolt Pretension",
+         "icon": "ansys/icon_environment_structural_bolt_pretension_16x16.png"
+        },
+        {
+         "label": "Remote Force",
+         "icon": "ansys/icon_environment_external_cut_boundary_remote_force_16x16.png"
+        },
+        {
+         "label": "Imported Loads",
+         "icon": "ansys/icon_environment_external_imported_loads_16x16.png"
+        }
+       ]
+      },
+      {
+       "name": "Supports",
+       "buttons": [
+        {
+         "label": "Fixed Support"
+        },
+        {
+         "label": "Frictionless Support"
+        },
+        {
+         "label": "Compression Only Support",
+         "icon": "ansys/icon_environment_structural_compression_only_support_16x16.png"
+        },
+        {
+         "label": "Cylindrical Support",
+         "icon": "ansys/icon_environment_structural_cylindrical_support_16x16.png"
+        },
+        {
+         "label": "Elastic Support",
+         "icon": "ansys/icon_environment_structural_elastic_support_16x16.png"
+        },
+        {
+         "label": "Simply Supported",
+         "icon": "ansys/icon_environment_structural_simply_supported_16x16.png"
+        },
+        {
+         "label": "Fixed Rotation",
+         "icon": "ansys/icon_environment_structural_fixed_rotation_16x16.png"
+        },
+        {
+         "label": "Displacement",
+         "icon": "ansys/icon_displacement_16x16 .png"
+        },
+        {
+         "label": "Remote Displacement",
+         "icon": "ansys/icon_environment_structural_remote_displacement_16x16.png"
+        }
+       ]
+      },
+      {
+       "name": "Conditions",
+       "buttons": [
+        {
+         "label": "Symmetry Plane"
+        },
+        {
+         "label": "Constraint Equation",
+         "icon": "ansys/icon_environment_structural_constraint_equation_16x16.png"
+        },
+        {
+         "label": "Coupling"
+        },
+        {
+         "label": "Thermal Condition",
+         "icon": "ansys/icon_environment_structural_thermal_condition_16x16.png"
+        }
+       ]
+      },
+      {
+       "name": "Direct FE",
+       "buttons": [
+        {
+         "label": "Nodal Orientation",
+         "icon": "ansys/icon_environment_structural_nodal_orientation_16x16.png"
+        },
+        {
+         "label": "Nodal Force",
+         "icon": "ansys/icon_environment_structural_nodal_force_16x16.png"
+        },
+        {
+         "label": "Nodal Pressure",
+         "icon": "ansys/icon_environment_structural_nodal_pressure_16x16.png"
+        },
+        {
+         "label": "Nodal Displacement",
+         "icon": "ansys/icon_environment_structural_nodal_displacement_16x16.png"
+        },
+        {
+         "label": "Nodal Rotation",
+         "icon": "ansys/icon_environment_structural_nodal_rotation_16x16.png"
+        },
+        {
+         "label": "EM Transducer",
+         "icon": "ansys/icon_environment_structural_em_transducer_16x16.png"
+        }
+       ]
+      },
+      {
+       "name": "Tools",
+       "buttons": [
+        {
+         "label": "Tools"
+        }
+       ]
+      },
+      {
+       "name": "Views",
+       "buttons": [
+        {
+         "label": "Views",
+         "icon": "ansys/icon_views_24x24.png"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Random Vibration",
+     "groups": [
+      {
+       "name": "Random Vibration",
+       "buttons": [
+        {
+         "label": "PSD Acceleration",
+         "icon": "ansys/icon_environment_response_spectrum_rs_acceleration_24x24.png",
+         "what": "спектральная плотность ускорения"
+        },
+        {
+         "label": "PSD Velocity",
+         "icon": "ansys/icon_environment_response_spectrum_rs_velocity_24x24.png",
+         "what": "спектральная плотность скорости"
+        },
+        {
+         "label": "PSD G Acceleration",
+         "icon": "ansys/icon_environment_random_vibration_psd_g_acceleration_24x24.png",
+         "what": "спектральная плотность в единицах g"
+        },
+        {
+         "label": "PSD Displacement",
+         "icon": "ansys/icon_environment_response_spectrum_rs_displacement_24x24.png",
+         "what": "спектральная плотность перемещения"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Response Spectrum",
+     "groups": [
+      {
+       "name": "Response Spectrum",
+       "buttons": [
+        {
+         "label": "RS Acceleration",
+         "icon": "ansys/icon_environment_response_spectrum_rs_acceleration_24x24.png",
+         "what": "спектр отклика по ускорению"
+        },
+        {
+         "label": "RS Velocity",
+         "icon": "ansys/icon_environment_response_spectrum_rs_velocity_24x24.png",
+         "what": "спектр отклика по скорости"
+        },
+        {
+         "label": "RS Displacement",
+         "icon": "ansys/icon_environment_response_spectrum_rs_displacement_24x24.png",
+         "what": "спектр отклика по перемещению"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Solution",
+     "groups": [
+      {
+       "name": "Results",
+       "buttons": [
+        {
+         "label": "Deformation",
+         "icon": "ansys/icon_solution_results_deformation_24x24.png",
+         "what": "суммарные перемещения и деформации"
+        },
+        {
+         "label": "Strain",
+         "icon": "ansys/icon_solution_results_strain_24x24.png",
+         "what": "компоненты деформаций"
+        },
+        {
+         "label": "Stress",
+         "icon": "ansys/icon_solution_results_stress_24x24.png",
+         "what": "компоненты напряжений"
+        },
+        {
+         "label": "Energy",
+         "icon": "ansys/icon_solution_probe_24x24.png",
+         "what": "энергия деформации и другие энергетические величины"
+        },
+        {
+         "label": "Damage",
+         "icon": "ansys/icon_solution_results_damage_24x24.png",
+         "what": "параметр повреждения материала"
+        },
+        {
+         "label": "Linearized Stress",
+         "icon": "ansys/icon_solution_results_stress_24x24.png",
+         "what": "линеаризованные напряжения по сечению"
+        },
+        {
+         "label": "Gasket",
+         "icon": "ansys/icon_solution_results_gasket_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Acoustics",
+         "icon": "ansys/icon_solution_results_pressure_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Thermal",
+         "icon": "ansys/icon_solution_results_thermal_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Volume",
+         "icon": "ansys/icon_solution_probe_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Shape Finder",
+         "icon": "ansys/icon_solution_results_topology_density_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Electromagnetic",
+         "icon": "ansys/icon_solution_results_electromagnetic_24x24.png",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Diagram",
+       "buttons": [
+        {
+         "label": "Beam Results",
+         "icon": "ansys/icon_solution_diagram_beam_results_24x24.png",
+         "what": "эпюры усилий в балочных элементах"
+        },
+        {
+         "label": "Campbell Diagram",
+         "icon": "ansys/icon_solution_diagram_campbell_diagram_24x24.png",
+         "what": "диаграмма Кэмпбелла для вращающихся машин"
+        }
+       ]
+      },
+      {
+       "name": "Tools",
+       "buttons": [
+        {
+         "label": "Write Input File...",
+         "icon": "ansys/icon_environment_tools_write_input_file_24x24.png",
+         "what": "выгрузка входного файла решателя"
+        },
+        {
+         "label": "Read Result Files...",
+         "icon": "ansys/icon_solution_tools_read_result_files_24x24.png",
+         "what": "чтение файлов результатов"
+        }
+       ]
+      },
+      {
+       "name": "Views",
+       "buttons": [
+        {
+         "label": "Worksheet",
+         "icon": "ansys/icon_worksheet_24x24.png",
+         "what": "таблица выбранных величин"
+        },
+        {
+         "label": "Graph",
+         "icon": "ansys/icon_layout_timeline_24x24.png",
+         "what": "график по результатам"
+        },
+        {
+         "label": "Tabular Data",
+         "icon": "ansys/icon_layout_tabular_data_24x24.png",
+         "what": "табличное представление данных"
+        }
+       ]
+      },
+      {
+       "name": "Solve",
+       "source": "https://www.ansys.com/products/structures/ansys-mechanical",
+       "buttons": [
+        {
+         "label": "Solve",
+         "icon": "ansys/icon_boltsolve_24x24.png",
+         "what": "запуск расчёта текущей системы"
+        },
+        {
+         "label": "Clear Generated Data",
+         "icon": "ansys/icon_clear_24x24.png",
+         "what": "удаление файлов решения и сетки"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Mesh",
+     "groups": [
+      {
+       "name": "Mesh Workflow",
+       "buttons": [
+        {
+         "label": "Mesh Workflows",
+         "icon": "ansys/icon_mesh_workflow_group_24x24.png",
+         "what": "пошаговый мастер построения сетки"
+        }
+       ]
+      },
+      {
+       "name": "Detect",
+       "buttons": [
+        {
+         "label": "Feature Detection",
+         "icon": "ansys/icon_feature_detection_24x24.png",
+         "what": "поиск мелких элементов геометрии"
+        }
+       ]
+      },
+      {
+       "name": "Mesh",
+       "buttons": [
+        {
+         "label": "Update",
+         "icon": "ansys/icon_mesh_update_24x24.png",
+         "what": "обновление сетки после изменения настроек"
+        },
+        {
+         "label": "Generate",
+         "icon": "ansys/icon_mesh_preview_generate_24x24.png",
+         "what": "построение сетки по заданным настройкам"
+        }
+       ]
+      },
+      {
+       "name": "Preview",
+       "buttons": [
+        {
+         "label": "Surface Mesh",
+         "icon": "ansys/icon_mesh_preview_surface_mesh_24x24.png",
+         "what": "показ поверхностной сетки"
+        },
+        {
+         "label": "Source/Target",
+         "icon": "ansys/icon_mesh_preview_source_target_24x24.png",
+         "what": "показ пар граней для контактной сетки"
+        }
+       ]
+      },
+      {
+       "name": "Controls",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_sim/ds_Context_Toolbar.html",
+       "buttons": [
+        {
+         "label": "Method",
+         "icon": "ansys/icon_mesh_controls_method_24x24.png",
+         "what": "метод построения сетки для тела"
+        },
+        {
+         "label": "Sizing",
+         "icon": "ansys/icon_mesh_controls_sizing_24x24.png",
+         "what": "задание размера элементов"
+        },
+        {
+         "label": "Face Meshing",
+         "icon": "ansys/icon_mesh_controls_face_meshing_24x24.png",
+         "what": "структурированная сетка на грани"
+        },
+        {
+         "label": "Mapped Meshing",
+         "icon": "",
+         "what": "команда сетки (ANSYS Help 2.2.3)"
+        },
+        {
+         "label": "Mesh Copy",
+         "icon": "ansys/icon_mesh_controls_mesh_copy_beta_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Match Control",
+         "icon": "ansys/icon_mesh_controls_match_control_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Contact Sizing",
+         "icon": "ansys/icon_mesh_controls_contact_sizing_24x24.png",
+         "what": "размер элементов в зоне контакта"
+        },
+        {
+         "label": "Refinement",
+         "icon": "ansys/icon_mesh_refinement_24x24.png",
+         "what": "локальное измельчение сетки"
+        },
+        {
+         "label": "Pinch",
+         "icon": "ansys/icon_mesh_obj_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Inflation",
+         "icon": "ansys/icon_mesh_controls_inflation_24x24.png",
+         "what": "призматические слои у стенки"
+        },
+        {
+         "label": "Gasket",
+         "icon": "ansys/icon_mesh_controls_gasket_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Feature Suppress",
+         "icon": "ansys/icon_nameselection_supressbodies_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Weld",
+         "icon": "",
+         "what": "команда сетки (ANSYS Help 2.2.3)"
+        },
+        {
+         "label": "Connect",
+         "icon": "",
+         "what": "команда сетки (ANSYS Help 2.2.3)"
+        },
+        {
+         "label": "Deviation",
+         "icon": "",
+         "what": "команда сетки (ANSYS Help 2.2.3)"
+        },
+        {
+         "label": "Quad Layer",
+         "icon": "",
+         "what": "команда сетки (ANSYS Help 2.2.3)"
+        }
+       ]
+      },
+      {
+       "name": "Mesh Edit",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_sim/ds_Context_Toolbar.html",
+       "buttons": [
+        {
+         "label": "Mesh Connection Group",
+         "icon": "ansys/icon_mesh_edit_mesh_connection_group_24x24.png",
+         "what": "правка уже построенной сетки (ANSYS Help 2.2.3)"
+        },
+        {
+         "label": "Contact Match Group",
+         "icon": "ansys/icon_mesh_edit_contact_match_group_24x24.png",
+         "what": "правка уже построенной сетки (ANSYS Help 2.2.3)"
+        },
+        {
+         "label": "Node Merge Group",
+         "icon": "ansys/icon_mesh_edit_node_merge_group_24x24.png",
+         "what": "правка уже построенной сетки (ANSYS Help 2.2.3)"
+        },
+        {
+         "label": "Mesh Edit",
+         "icon": "ansys/icon_mesh_edit_24x24.png",
+         "what": "правка уже построенной сетки (ANSYS Help 2.2.3)"
+        },
+        {
+         "label": "Mesh Numbering",
+         "icon": "ansys/icon_mesh_numbering_24x24.png",
+         "what": "правка уже построенной сетки (ANSYS Help 2.2.3)"
+        },
+        {
+         "label": "Manual Mesh Connection",
+         "icon": "ansys/icon_mesh_edit_manual_mesh_connection_24x24.png",
+         "what": "правка уже построенной сетки (ANSYS Help 2.2.3)"
+        },
+        {
+         "label": "Contact Match",
+         "icon": "ansys/icon_mesh_edit_contact_match_24x24.png",
+         "what": "правка уже построенной сетки (ANSYS Help 2.2.3)"
+        },
+        {
+         "label": "Node Merge",
+         "icon": "ansys/icon_mesh_edit_node_merge_24x24.png",
+         "what": "правка уже построенной сетки (ANSYS Help 2.2.3)"
+        },
+        {
+         "label": "Node Move",
+         "icon": "ansys/icon_mesh_edit_node_move_24x24.png",
+         "what": "правка уже построенной сетки (ANSYS Help 2.2.3)"
+        },
+        {
+         "label": "Pull",
+         "icon": "ansys/icon_pull_geometry_24x24.png",
+         "what": "правка уже построенной сетки (ANSYS Help 2.2.3)"
+        }
+       ]
+      },
+      {
+       "name": "Quality Worksheet",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_sim/ds_Context_Toolbar.html",
+       "buttons": [
+        {
+         "label": "Quality Worksheet",
+         "icon": "ansys/icon_mesh_quality_24x24.png",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Metrics Display",
+       "buttons": [
+        {
+         "label": "Metric Graph",
+         "icon": "ansys/icon_mesh_metric_graph_24X24.png",
+         "what": "график метрик качества сетки"
+        },
+        {
+         "label": "Edges",
+         "icon": "ansys/icon_mesh_metric_display_show_elements_24x24.png",
+         "what": "показ рёбер конечных элементов"
+        },
+        {
+         "label": "Probe",
+         "icon": "ansys/icon_mesh_metric_display_probe_24x24.png",
+         "what": "замер величины в выбранной точке"
+        },
+        {
+         "label": "Max",
+         "icon": "ansys/icon_max_label_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Min",
+         "icon": "ansys/icon_min_label_24x24.png",
+         "what": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Selection",
+     "groups": [
+      {
+       "name": "Named Selections",
+       "buttons": [
+        {
+         "label": "Select",
+         "icon": "ansys/icon_nameselection_select_24x24.png",
+         "what": "выбор объектов по типу и положению"
+        },
+        {
+         "label": "Add",
+         "icon": "ansys/icon_Add_24x24.png",
+         "what": "добавление объектов к текущему выбору"
+        },
+        {
+         "label": "Remove",
+         "icon": "ansys/icon_nameselection_remove_24x24.png",
+         "what": "исключение объектов из текущего выбора"
+        },
+        {
+         "label": "Hide Bodies",
+         "icon": "ansys/icon_hide_bodies_24x24.png",
+         "what": "скрытие выбранных тел"
+        },
+        {
+         "label": "Show Bodies",
+         "icon": "ansys/icon_show_bodies_24x24.png",
+         "what": "показ выбранных тел"
+        },
+        {
+         "label": "Hide Others",
+         "icon": "ansys/icon_hide_others_24x24.png",
+         "what": "скрытие всех тел, кроме выбранных"
+        },
+        {
+         "label": "Suppress Bodies",
+         "icon": "ansys/icon_nameselection_supressbodies_24x24.png",
+         "what": "подавление выбранных тел"
+        },
+        {
+         "label": "Unsuppress Bodies",
+         "icon": "ansys/icon_nameselection_unsupressbodies_24x24.png",
+         "what": "возврат подавленных тел"
+        },
+        {
+         "label": "Suppress Others",
+         "icon": "ansys/icon_nameselection_supress_others_24x24.png",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Extend To",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_sim/ds_Ribbon_Selection_tab.html",
+       "buttons": [
+        {
+         "label": "Extend To",
+         "icon": "ansys/icon_extendto_adjacent_24x24.png",
+         "what": "выбор по ANSYS Help 2.2.5"
+        }
+       ]
+      },
+      {
+       "name": "Select",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_sim/ds_Ribbon_Selection_tab.html",
+       "buttons": [
+        {
+         "label": "Mesh by Id",
+         "icon": "ansys/icon_mesh_by_id_24x24.png",
+         "what": "выбор по ANSYS Help 2.2.5"
+        },
+        {
+         "label": "Location",
+         "icon": "ansys/icon_select_X_location_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Size",
+         "icon": "ansys/icon_select_entities_same_size_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Invert",
+         "icon": "ansys/icon_invert_24x24.png",
+         "what": "инверсия текущего выбора"
+        },
+        {
+         "label": "Common Edges",
+         "icon": "ansys/icon_common_edge_24x24.png",
+         "what": "выбор общих рёбер соседних тел"
+        },
+        {
+         "label": "Cylindrical Faces",
+         "icon": "ansys/icon_cylindrical_faces_24x24.png",
+         "what": "выбор всех цилиндрических граней"
+        },
+        {
+         "label": "Shared Topology",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Same Material",
+         "icon": "ansys/icon_selection_same_material_24x24.png",
+         "what": "выбор тел с тем же материалом"
+        },
+        {
+         "label": "Grow Element",
+         "icon": "ansys/icon_grow_element_24x24.png",
+         "what": ""
+        },
+        {
+         "label": "Set Tolerances",
+         "icon": "",
+         "what": "выбор по ANSYS Help 2.2.5"
+        }
+       ]
+      },
+      {
+       "name": "Convert To",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_sim/ds_Ribbon_Selection_tab.html",
+       "buttons": [
+        {
+         "label": "Shared",
+         "icon": "",
+         "what": "выбор по ANSYS Help 2.2.5"
+        },
+        {
+         "label": "Bodies",
+         "icon": "ansys/icon_bodies_24x24.png",
+         "what": "преобразование выбора в тела"
+        },
+        {
+         "label": "Faces",
+         "icon": "ansys/icon_faces_24x24.png",
+         "what": "преобразование выбора в грани"
+        },
+        {
+         "label": "Edges",
+         "icon": "ansys/icon_mesh_metric_display_show_elements_24x24.png",
+         "what": "преобразование выбора в рёбра"
+        },
+        {
+         "label": "Vertices",
+         "icon": "ansys/icon_vertices_24x24.png",
+         "what": "преобразование выбора в вершины"
+        }
+       ]
+      },
+      {
+       "name": "Walk",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_sim/ds_Ribbon_Selection_tab.html",
+       "buttons": [
+        {
+         "label": "Start",
+         "icon": "ansys/icon_start_walk_24x24.png",
+         "what": "выбор по ANSYS Help 2.2.5"
+        },
+        {
+         "label": "Previous",
+         "icon": "ansys/icon_previous_walk_24x24.png",
+         "what": "выбор по ANSYS Help 2.2.5"
+        },
+        {
+         "label": "Next",
+         "icon": "ansys/icon_next_walk_24x24.png",
+         "what": "выбор по ANSYS Help 2.2.5"
+        },
+        {
+         "label": "First",
+         "icon": "ansys/icon_first_walk_24x24.png",
+         "what": "выбор по ANSYS Help 2.2.5"
+        },
+        {
+         "label": "Last",
+         "icon": "ansys/icon_last_walk_24x24.png",
+         "what": "выбор по ANSYS Help 2.2.5"
+        }
+       ]
+      },
+      {
+       "name": "Tree Select",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_sim/ds_Ribbon_Selection_tab.html",
+       "buttons": [
+        {
+         "label": "Go To",
+         "icon": "ansys/icon_findintree_24x24.png",
+         "what": "выбор по ANSYS Help 2.2.5"
+        }
+       ]
+      },
+      {
+       "name": "Tools",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_sim/ds_Ribbon_Selection_tab.html",
+       "buttons": [
+        {
+         "label": "Scoping Wizard",
+         "icon": "ansys/icon_scoping_wizard_24x24.png",
+         "what": "выбор по ANSYS Help 2.2.5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Add-ons",
+     "groups": [
+      {
+       "name": "Fatigue",
+       "buttons": [
+        {
+         "label": "DesignLife",
+         "icon": "ansys/icon_designLife_24x24.png",
+         "what": "модуль усталостной долговечности"
+        }
+       ]
+      },
+      {
+       "name": "NVH",
+       "buttons": [
+        {
+         "label": "NVH Toolkit",
+         "icon": "ansys/icon_damped_modal_animation_24x24.png",
+         "what": "инструменты виброакустики"
+        }
+       ]
+      },
+      {
+       "name": "Turbomachinery",
+       "buttons": [
+        {
+         "label": "Forced Response",
+         "icon": "ansys/icon_symmetry_cyclic_24x24.png",
+         "what": "вынужденный отклик лопаточных машин"
+        }
+       ]
+      },
+      {
+       "name": "Explicit",
+       "buttons": [
+        {
+         "label": "Drop Test",
+         "icon": "ansys/icon_environment_drop_test_wizard_24x24.png",
+         "what": "мастер расчёта падения"
+        },
+        {
+         "label": "Keyword Manager",
+         "icon": "",
+         "what": "просмотр и правка команд APDL"
+        }
+       ]
+      },
+      {
+       "name": "Mechanical Toolkit",
+       "buttons": [
+        {
+         "label": "Bolt Tool",
+         "icon": "ansys/icon_solution_probe_adjustment_24x24.png",
+         "what": "расчёт болтовых соединений"
+        },
+        {
+         "label": "optiSLang 3D Postprocessing",
+         "icon": "ansys/icon_sos_24x24.png",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Hydrodynamic Loads",
+       "buttons": [
+        {
+         "label": "Hydrodynamic Pressure",
+         "icon": "ansys/icon_hydrodynamic_pressure_24x24.png",
+         "what": "гидродинамическое давление от волн"
+        },
+        {
+         "label": "Offshore",
+         "icon": "ansys/icon_offshore_24x24.png",
+         "what": "настройки морской платформы для Aqwa"
+        },
+        {
+         "label": "Aqwa Co-simulation",
+         "icon": "ansys/icon_AqwaCosimulation_24x24.png",
+         "what": "обмен данными с Aqwa"
+        }
+       ]
+      },
+      {
+       "name": "Additive Manufacturing",
+       "buttons": [
+        {
+         "label": "LPBF Process",
+         "icon": "ansys/icon_AM_process_24x24.png",
+         "what": "моделирование лазерного сплавления порошка"
+        },
+        {
+         "label": "DED Process",
+         "icon": "ansys/icon_DED_process_24x24.png",
+         "what": "моделирование прямого наплавления"
+        },
+        {
+         "label": "Sintering Process",
+         "icon": "ansys/icon_sinter_setup_24x24.png",
+         "what": "моделирование спекания"
+        },
+        {
+         "label": "Distortion Compensation",
+         "icon": "ansys/icon_auto_compensation_24x24.png",
+         "what": "компенсация коробления при печати"
+        }
+       ]
+      },
+      {
+       "name": "Rigid Dynamics",
+       "buttons": [
+        {
+         "label": "Variable Load",
+         "icon": "ansys/icon_measurejointload_24x24.png",
+         "what": "переменная нагрузка в жёсткой динамике"
+        },
+        {
+         "label": "Motion Load Transfer",
+         "icon": "ansys/icon_motion_loads_24x24.png",
+         "what": "перенос нагрузок из Motion"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "workbench": {
+   "title": "Ansys Workbench 2024 R1",
+   "source": "https://www.ansys.com/products/ansys-workbench",
+   "tabs": [
+    {
+     "name": "Home",
+     "source": "https://www.ansys.com/products/ansys-workbench",
+     "groups": [
+      {
+       "name": "Project",
+       "source": "https://www.ansys.com/products/ansys-workbench",
+       "buttons": [
+        {
+         "label": "New",
+         "icon": "",
+         "what": "новый проект Workbench"
+        },
+        {
+         "label": "Open",
+         "icon": "ansys/icon_open_24x24.png",
+         "what": "открытие проекта"
+        },
+        {
+         "label": "Save",
+         "icon": "ansys/icon_save_24x24.png",
+         "what": "сохранение проекта"
+        },
+        {
+         "label": "Save As",
+         "icon": "ansys/icon_saveas_24x24.png",
+         "what": "сохранение под новым именем"
+        },
+        {
+         "label": "Archive",
+         "icon": "ansys/icon_archive_24x24.png",
+         "what": "упаковка проекта в один архив"
+        }
+       ]
+      },
+      {
+       "name": "Clipboard",
+       "source": "https://www.ansys.com/products/ansys-workbench",
+       "buttons": [
+        {
+         "label": "Copy",
+         "icon": "ansys/icon_copy_24x24.png",
+         "what": "копирование выбранной системы"
+        },
+        {
+         "label": "Paste",
+         "icon": "ansys/icon_paste_24x24.png",
+         "what": "вставка системы в схему"
+        },
+        {
+         "label": "Duplicate",
+         "icon": "ansys/icon_duplicate_24x24.png",
+         "what": "дубликат системы вместе с данными"
+        }
+       ]
+      },
+      {
+       "name": "Solve",
+       "source": "https://www.ansys.com/products/ansys-workbench",
+       "buttons": [
+        {
+         "label": "Update All",
+         "icon": "",
+         "what": "пересчёт всех устаревших ячеек схемы"
+        },
+        {
+         "label": "Update Selected",
+         "icon": "",
+         "what": "пересчёт только выбранной ячейки"
+        },
+        {
+         "label": "Solve Process Settings",
+         "icon": "ansys/icon_boltsolve_24x24.png",
+         "what": "настройка очереди расчётов, в том числе RSM"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Toolbox",
+     "source": "https://www.ansys.com/products/ansys-workbench",
+     "groups": [
+      {
+       "name": "Analysis Systems",
+       "source": "https://www.ansys.com/products/ansys-workbench",
+       "buttons": [
+        {
+         "label": "Static Structural",
+         "icon": "",
+         "what": "система статического расчёта"
+        },
+        {
+         "label": "Modal",
+         "icon": "",
+         "what": "система модального расчёта"
+        },
+        {
+         "label": "Steady-State Thermal",
+         "icon": "",
+         "what": "система стационарной теплопередачи"
+        },
+        {
+         "label": "Transient Structural",
+         "icon": "",
+         "what": "система переходного расчёта"
+        },
+        {
+         "label": "Harmonic Response",
+         "icon": "",
+         "what": "система гармонического отклика"
+        },
+        {
+         "label": "Fluent",
+         "icon": "ansys/icon_fluent_24x24.png",
+         "what": "система расчёта течения во Fluent"
+        },
+        {
+         "label": "CFX",
+         "icon": "",
+         "what": "система расчёта течения в CFX"
+        }
+       ]
+      },
+      {
+       "name": "Component Systems",
+       "source": "https://www.ansys.com/products/ansys-workbench",
+       "buttons": [
+        {
+         "label": "Engineering Data",
+         "icon": "",
+         "what": "библиотека материалов проекта"
+        },
+        {
+         "label": "Geometry",
+         "icon": "ansys/icon_geometry_16x16 .png",
+         "what": "геометрия DesignModeler"
+        },
+        {
+         "label": "Mesh",
+         "icon": "ansys/icon_mesh_16x16 .png",
+         "what": "сетка Ansys Meshing"
+        },
+        {
+         "label": "Material Designer",
+         "icon": "",
+         "what": "построение представительного объёма материала"
+        },
+        {
+         "label": "External Model",
+         "icon": "ansys/icon_external_model_browser_24x24.png",
+         "what": "передача готовой модели между системами"
+        },
+        {
+         "label": "System Coupling",
+         "icon": "ansys/icon_environment_structural_system_coupling_region_16x16.png",
+         "what": "связывание решателей по шагам"
+        },
+        {
+         "label": "Results",
+         "icon": "ansys/icon_results_24x24.png",
+         "what": "просмотр результатов"
+        }
+       ]
+      },
+      {
+       "name": "Design Exploration",
+       "source": "https://www.ansys.com/products/ansys-workbench",
+       "buttons": [
+        {
+         "label": "Design of Experiments",
+         "icon": "",
+         "what": "план экспериментов по параметрам"
+        },
+        {
+         "label": "Response Surface",
+         "icon": "",
+         "what": "поверхность отклика"
+        },
+        {
+         "label": "Optimization",
+         "icon": "",
+         "what": "поиск оптимума по цели и ограничениям"
+        }
+       ]
+      },
+      {
+       "name": "Custom Systems",
+       "source": "https://www.ansys.com/products/ansys-workbench",
+       "buttons": [
+        {
+         "label": "FSI",
+         "icon": "",
+         "what": "связка Fluent и Static Structural"
+        },
+        {
+         "label": "Thermal-Stress",
+         "icon": "",
+         "what": "связка теплового и прочностного расчёта"
+        },
+        {
+         "label": "Pre-Stress Modal",
+         "icon": "",
+         "what": "модальный расчёт с предварительным нагружением"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "designmodeler": {
+   "title": "DesignModeler 2024 R1",
+   "source": "https://www.ansys.com/products/3d-design/ansys-designmodeler",
+   "tabs": [
+    {
+     "name": "Toolbars",
+     "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_dm/dmToolbars.html",
+     "note": "DesignModeler держит команды в девяти панелях инструментов, а не в ленте с вкладками; Sketching и Modeling — вкладки внизу дерева (Tree Outline), они уже нарисованы отдельно.",
+     "groups": [
+      {
+       "name": "Selection",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_dm/dmToolbars.html",
+       "buttons": [
+        {
+         "label": "Select Edge",
+         "icon": "",
+         "what": "выбор кромки"
+        },
+        {
+         "label": "Select Face",
+         "icon": "",
+         "what": "выбор грани"
+        },
+        {
+         "label": "Select Body",
+         "icon": "",
+         "what": "выбор тела"
+        },
+        {
+         "label": "Box Select",
+         "icon": "ansys/icon_box_select_16x16.png",
+         "what": "выбор рамкой"
+        }
+       ]
+      },
+      {
+       "name": "Display",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_dm/dmToolbars.html",
+       "buttons": [
+        {
+         "label": "Wireframe",
+         "icon": "ansys/icon_wireframe_16x16.png",
+         "what": "каркас"
+        },
+        {
+         "label": "Shaded Exterior and Edges",
+         "icon": "",
+         "what": "закраска с рёбрами"
+        },
+        {
+         "label": "Show Vertices",
+         "icon": "ansys/icon_show_vertices_16x16.png",
+         "what": "показ вершин"
+        }
+       ]
+      },
+      {
+       "name": "Graphics",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_dm/dmToolbars.html",
+       "buttons": [
+        {
+         "label": "Ruler",
+         "icon": "",
+         "what": "линейка в окне"
+        },
+        {
+         "label": "Triad",
+         "icon": "",
+         "what": "оси координат"
+        },
+        {
+         "label": "Section Planes",
+         "icon": "ansys/icon_result_display_section_planes_16x16.png",
+         "what": "секущие плоскости"
+        }
+       ]
+      },
+      {
+       "name": "Active Plane",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_dm/dmToolbars.html",
+       "buttons": [
+        {
+         "label": "XYPlane",
+         "icon": "",
+         "what": "активная плоскость XY"
+        },
+        {
+         "label": "ZXPlane",
+         "icon": "",
+         "what": "активная плоскость ZX"
+        },
+        {
+         "label": "YZPlane",
+         "icon": "",
+         "what": "активная плоскость YZ"
+        }
+       ]
+      },
+      {
+       "name": "Feature",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_dm/dmToolbars.html",
+       "buttons": [
+        {
+         "label": "Extrude",
+         "icon": "ansys/icon_extrude_16x16.png",
+         "what": "выдавливание"
+        },
+        {
+         "label": "Revolve",
+         "icon": "",
+         "what": "вращение"
+        },
+        {
+         "label": "Sweep",
+         "icon": "",
+         "what": "сдвиг по траектории"
+        },
+        {
+         "label": "Skin/Loft",
+         "icon": "",
+         "what": "оболочка по сечениям"
+        }
+       ]
+      },
+      {
+       "name": "Boolean",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/wb_dm/dmToolbars.html",
+       "buttons": [
+        {
+         "label": "Add",
+         "icon": "ansys/icon_Add_24x24.png",
+         "what": "объединение тел"
+        },
+        {
+         "label": "Subtract",
+         "icon": "",
+         "what": "вычитание тел"
+        },
+        {
+         "label": "Intersect",
+         "icon": "",
+         "what": "пересечение тел"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "spaceclaim": {
+   "title": "Ansys SpaceClaim 2024 R1",
+   "source": "https://www.ansys.com/products/3d-design/ansys-spaceclaim",
+   "tabs": [
+    {
+     "name": "Design",
+     "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/designing_overview.html",
+     "groups": [
+      {
+       "name": "Clipboard",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/designing_overview.html",
+       "buttons": [
+        {
+         "label": "Cut",
+         "icon": "ansys/icon_cut_16x16.png",
+         "what": "вырезать объект"
+        },
+        {
+         "label": "Copy",
+         "icon": "ansys/icon_copy_16x16.png",
+         "what": "копировать объект"
+        },
+        {
+         "label": "Paste",
+         "icon": "ansys/icon_paste_16x16.png",
+         "what": "вставить объект"
+        }
+       ]
+      },
+      {
+       "name": "Orient",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/designing_overview.html",
+       "buttons": [
+        {
+         "label": "Spin",
+         "icon": "ansys/spaceclaim/spin.png",
+         "what": "вращение вида"
+        },
+        {
+         "label": "Pan",
+         "icon": "ansys/spaceclaim/pan.png",
+         "what": "сдвиг вида"
+        },
+        {
+         "label": "Zoom",
+         "icon": "ansys/spaceclaim/zoom.png",
+         "what": "масштаб вида"
+        }
+       ]
+      },
+      {
+       "name": "Sketch",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/designing_overview.html",
+       "buttons": [
+        {
+         "label": "Line",
+         "icon": "ansys/spaceclaim/iconsketchline.png",
+         "what": "отрезок в эскизе"
+        },
+        {
+         "label": "Rectangle",
+         "icon": "ansys/spaceclaim/iconsketchrectangle.png",
+         "what": "прямоугольник"
+        },
+        {
+         "label": "Circle",
+         "icon": "ansys/spaceclaim/iconsketchcircle.png",
+         "what": "окружность"
+        },
+        {
+         "label": "Spline",
+         "icon": "ansys/spaceclaim/iconsketchspline.png",
+         "what": "сплайн"
+        }
+       ]
+      },
+      {
+       "name": "Mode",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/designing_overview.html",
+       "buttons": [
+        {
+         "label": "Sketch Mode",
+         "icon": "ansys/spaceclaim/sketchmode.png",
+         "what": "режим эскиза"
+        },
+        {
+         "label": "Section Mode",
+         "icon": "ansys/spaceclaim/sectionmode.png",
+         "what": "режим сечения"
+        },
+        {
+         "label": "3D Mode",
+         "icon": "ansys/spaceclaim/icon3dmode.png",
+         "what": "режим 3D"
+        }
+       ]
+      },
+      {
+       "name": "Edit",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/designing_overview.html",
+       "buttons": [
+        {
+         "label": "Pull",
+         "icon": "ansys/spaceclaim/iconpull.png",
+         "what": "потянуть грань"
+        },
+        {
+         "label": "Move",
+         "icon": "ansys/spaceclaim/iconmovetool.png",
+         "what": "сдвиг и поворот"
+        },
+        {
+         "label": "Fill",
+         "icon": "ansys/spaceclaim/iconfilltool.png",
+         "what": "заполнить отверстие"
+        },
+        {
+         "label": "Combine",
+         "icon": "",
+         "what": "булева операция"
+        }
+       ]
+      },
+      {
+       "name": "Intersect",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/designing_overview.html",
+       "buttons": [
+        {
+         "label": "Split Body",
+         "icon": "",
+         "what": "разрез тела"
+        },
+        {
+         "label": "Imprint",
+         "icon": "ansys/spaceclaim/icondefineimprint.png",
+         "what": "отпечаток кромки"
+        }
+       ]
+      },
+      {
+       "name": "Create",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/designing_overview.html",
+       "buttons": [
+        {
+         "label": "Box",
+         "icon": "",
+         "what": "параллелепипед"
+        },
+        {
+         "label": "Cylinder",
+         "icon": "",
+         "what": "цилиндр"
+        },
+        {
+         "label": "Sphere",
+         "icon": "",
+         "what": "сфера"
+        },
+        {
+         "label": "Plane",
+         "icon": "",
+         "what": "рабочая плоскость"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Display",
+     "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/the_spaceclaim_interface.html",
+     "groups": [
+      {
+       "name": "Style",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/the_spaceclaim_interface.html",
+       "buttons": [
+        {
+         "label": "Graphics",
+         "icon": "",
+         "what": "стиль отображения"
+        },
+        {
+         "label": "Rendering Style",
+         "icon": "",
+         "what": "стиль рендера"
+        },
+        {
+         "label": "Edges",
+         "icon": "ansys/icon_edges_16x16.png",
+         "what": "показ рёбер"
+        },
+        {
+         "label": "Lineweight",
+         "icon": "",
+         "what": "толщина линий"
+        }
+       ]
+      },
+      {
+       "name": "Window",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/the_spaceclaim_interface.html",
+       "buttons": [
+        {
+         "label": "New Window",
+         "icon": "",
+         "what": "новое окно вида"
+        },
+        {
+         "label": "Split Window",
+         "icon": "",
+         "what": "разделить окно"
+        }
+       ]
+      },
+      {
+       "name": "Grid",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/the_spaceclaim_interface.html",
+       "buttons": [
+        {
+         "label": "Show Sketch Grid",
+         "icon": "",
+         "what": "сетка эскиза"
+        }
+       ]
+      },
+      {
+       "name": "Display",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/the_spaceclaim_interface.html",
+       "buttons": [
+        {
+         "label": "World Origin",
+         "icon": "",
+         "what": "оси координат"
+        },
+        {
+         "label": "Spin Center",
+         "icon": "",
+         "what": "центр вращения"
+        },
+        {
+         "label": "Vertices",
+         "icon": "ansys/icon_vertices_16x16.png",
+         "what": "показ вершин"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Measure",
+     "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/index.html",
+     "groups": [
+      {
+       "name": "Measure",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/index.html",
+       "buttons": [
+        {
+         "label": "Measure",
+         "icon": "ansys/icon_model_measure_16x16.png",
+         "what": "измерить расстояние и угол"
+        },
+        {
+         "label": "Mass Properties",
+         "icon": "",
+         "what": "масса и центр масс"
+        }
+       ]
+      },
+      {
+       "name": "Inspect",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/index.html",
+       "buttons": [
+        {
+         "label": "Check Geometry",
+         "icon": "",
+         "what": "проверка геометрии"
+        },
+        {
+         "label": "Interference",
+         "icon": "ansys/spaceclaim/iconremoveinterference.png",
+         "what": "пересечения тел"
+        }
+       ]
+      },
+      {
+       "name": "Quality",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/index.html",
+       "buttons": [
+        {
+         "label": "Curvature",
+         "icon": "",
+         "what": "кривизна"
+        },
+        {
+         "label": "Draft",
+         "icon": "",
+         "what": "угол уклона"
+        },
+        {
+         "label": "Deviation",
+         "icon": "",
+         "what": "отклонение"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Detail",
+     "source": "https://ansyshelp.ansys.com/public/views/secured/corp/v261/en/spaceclaim/Discovery/user_manual/",
+     "groups": [
+      {
+       "name": "Orient",
+       "source": "https://ansyshelp.ansys.com/public/views/secured/corp/v261/en/spaceclaim/Discovery/user_manual/",
+       "buttons": [
+        {
+         "label": "Spin",
+         "icon": "ansys/spaceclaim/spin.png",
+         "what": "вращение вида"
+        },
+        {
+         "label": "Zoom",
+         "icon": "ansys/spaceclaim/zoom.png",
+         "what": "масштаб"
+        }
+       ]
+      },
+      {
+       "name": "Font",
+       "source": "https://ansyshelp.ansys.com/public/views/secured/corp/v261/en/spaceclaim/Discovery/user_manual/",
+       "buttons": [
+        {
+         "label": "Font",
+         "icon": "ansys/icon_font_size_16x16.png",
+         "what": "шрифт надписей"
+        }
+       ]
+      },
+      {
+       "name": "Annotation",
+       "source": "https://ansyshelp.ansys.com/public/views/secured/corp/v261/en/spaceclaim/Discovery/user_manual/",
+       "buttons": [
+        {
+         "label": "Note",
+         "icon": "",
+         "what": "текстовая надпись"
+        },
+        {
+         "label": "Dimension",
+         "icon": "ansys/spaceclaim/sketch_constraints_dimension.png",
+         "what": "размер"
+        },
+        {
+         "label": "Geometric Tolerance",
+         "icon": "",
+         "what": "допуск формы"
+        },
+        {
+         "label": "Table",
+         "icon": "ansys/icon_add_table_16x16.png",
+         "what": "таблица"
+        }
+       ]
+      },
+      {
+       "name": "Views",
+       "source": "https://ansyshelp.ansys.com/public/views/secured/corp/v261/en/spaceclaim/Discovery/user_manual/",
+       "buttons": [
+        {
+         "label": "Add View",
+         "icon": "",
+         "what": "вид на листе"
+        }
+       ]
+      },
+      {
+       "name": "Sheet Setup",
+       "source": "https://ansyshelp.ansys.com/public/views/secured/corp/v261/en/spaceclaim/Discovery/user_manual/",
+       "buttons": [
+        {
+         "label": "Sheet Setup",
+         "icon": "",
+         "what": "формат листа"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Repair",
+     "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/repair_overview.html",
+     "groups": [
+      {
+       "name": "Solidify",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/repair_overview.html",
+       "buttons": [
+        {
+         "label": "Stitch",
+         "icon": "ansys/spaceclaim/iconstitch.png",
+         "what": "сшивание граней"
+        },
+        {
+         "label": "Gaps",
+         "icon": "ansys/spaceclaim/iconrepairgaps.png",
+         "what": "закрыть зазоры"
+        },
+        {
+         "label": "Missing Faces",
+         "icon": "ansys/spaceclaim/iconmissingfaces.png",
+         "what": "найти пропавшие грани"
+        }
+       ]
+      },
+      {
+       "name": "Fix",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/repair_overview.html",
+       "buttons": [
+        {
+         "label": "Split Edges",
+         "icon": "ansys/spaceclaim/iconsplitedgesbig.png",
+         "what": "объединить разбитые кромки"
+        },
+        {
+         "label": "Extra Edges",
+         "icon": "ansys/spaceclaim/extraedges.png",
+         "what": "убрать лишние кромки"
+        },
+        {
+         "label": "Duplicates",
+         "icon": "ansys/spaceclaim/duplicates.png",
+         "what": "дубли граней"
+        },
+        {
+         "label": "Fit Curves",
+         "icon": "ansys/spaceclaim/curvefit.png",
+         "what": "исправить малые кривые"
+        }
+       ]
+      },
+      {
+       "name": "Adjust",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/repair_overview.html",
+       "buttons": [
+        {
+         "label": "Merge Faces",
+         "icon": "ansys/spaceclaim/iconmergefaces.png",
+         "what": "слияние граней"
+        },
+        {
+         "label": "Small Faces",
+         "icon": "ansys/spaceclaim/iconsmallfaces.png",
+         "what": "малые грани"
+        },
+        {
+         "label": "Simplify",
+         "icon": "ansys/spaceclaim/iconsimplify.png",
+         "what": "упрощение"
+        },
+        {
+         "label": "Straighten",
+         "icon": "",
+         "what": "выпрямление отверстий"
+        }
+       ]
+      },
+      {
+       "name": "Detect",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/repair_overview.html",
+       "buttons": [
+        {
+         "label": "Bad Faces",
+         "icon": "",
+         "what": "плохие грани"
+        },
+        {
+         "label": "Sliver Faces",
+         "icon": "",
+         "what": "узкие грани"
+        },
+        {
+         "label": "Clearance",
+         "icon": "",
+         "what": "зазоры"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Prepare",
+     "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/index.html",
+     "groups": [
+      {
+       "name": "Analysis",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/index.html",
+       "buttons": [
+        {
+         "label": "Volume Extract",
+         "icon": "ansys/spaceclaim/iconvolumeextract.png",
+         "what": "выделить объём"
+        },
+        {
+         "label": "Midsurface",
+         "icon": "ansys/spaceclaim/iconmidsurface.png",
+         "what": "срединная поверхность"
+        },
+        {
+         "label": "Spot Weld",
+         "icon": "ansys/spaceclaim/iconspotweld.png",
+         "what": "точечный сварной шов"
+        },
+        {
+         "label": "Weld",
+         "icon": "ansys/spaceclaim/iconweld.png",
+         "what": "сварной шов"
+        }
+       ]
+      },
+      {
+       "name": "Wrap",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/index.html",
+       "buttons": [
+        {
+         "label": "Wrap",
+         "icon": "ansys/spaceclaim/iconwrap.png",
+         "what": "обёртка геометрии"
+        },
+        {
+         "label": "Enclosure",
+         "icon": "ansys/spaceclaim/iconenclosure.png",
+         "what": "оболочка вокруг тела"
+        }
+       ]
+      },
+      {
+       "name": "Split",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/index.html",
+       "buttons": [
+        {
+         "label": "Split by Plane",
+         "icon": "ansys/spaceclaim/iconsplitbyplane.png",
+         "what": "разрез плоскостью"
+        },
+        {
+         "label": "Extend",
+         "icon": "ansys/spaceclaim/iconextend.png",
+         "what": "продлить поверхность"
+        },
+        {
+         "label": "Imprint",
+         "icon": "ansys/spaceclaim/icondefineimprint.png",
+         "what": "нанести отпечаток"
+        }
+       ]
+      },
+      {
+       "name": "Remove",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/index.html",
+       "buttons": [
+        {
+         "label": "Rounds",
+         "icon": "",
+         "what": "снять скругления"
+        },
+        {
+         "label": "Interference",
+         "icon": "ansys/spaceclaim/iconremoveinterference.png",
+         "what": "убрать пересечения"
+        },
+        {
+         "label": "Short Edges",
+         "icon": "ansys/spaceclaim/shortedges.png",
+         "what": "короткие кромки"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sheet Metal",
+     "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/sheetmetal/t_create_tab.html",
+     "groups": [
+      {
+       "name": "Create",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/sheetmetal/t_create_tab.html",
+       "buttons": [
+        {
+         "label": "Convert",
+         "icon": "",
+         "what": "преобразовать в листовой металл"
+        },
+        {
+         "label": "Square-Up",
+         "icon": "",
+         "what": "выровнять"
+        },
+        {
+         "label": "Identify",
+         "icon": "",
+         "what": "распознать элементы"
+        }
+       ]
+      },
+      {
+       "name": "Edit",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/sheetmetal/t_create_tab.html",
+       "buttons": [
+        {
+         "label": "Junction",
+         "icon": "",
+         "what": "стык"
+        },
+        {
+         "label": "Relief",
+         "icon": "",
+         "what": "разгрузка"
+        },
+        {
+         "label": "Corner Relief",
+         "icon": "",
+         "what": "угловая разгрузка"
+        },
+        {
+         "label": "Notch",
+         "icon": "",
+         "what": "вырез"
+        }
+       ]
+      },
+      {
+       "name": "Features",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/sheetmetal/t_create_tab.html",
+       "buttons": [
+        {
+         "label": "Hem",
+         "icon": "",
+         "what": "отбортовка"
+        },
+        {
+         "label": "Miter",
+         "icon": "",
+         "what": "ус"
+        },
+        {
+         "label": "Forms",
+         "icon": "",
+         "what": "формы"
+        },
+        {
+         "label": "Bead",
+         "icon": "",
+         "what": "ребро жёсткости"
+        }
+       ]
+      },
+      {
+       "name": "Bend",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/sheetmetal/t_create_tab.html",
+       "buttons": [
+        {
+         "label": "Bend",
+         "icon": "",
+         "what": "гиб"
+        },
+        {
+         "label": "Marker",
+         "icon": "",
+         "what": "маркер"
+        },
+        {
+         "label": "Gusset",
+         "icon": "",
+         "what": "косынка"
+        }
+       ]
+      },
+      {
+       "name": "Unfold",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/spaceclaim/Discovery/user_manual/sheetmetal/t_create_tab.html",
+       "buttons": [
+        {
+         "label": "Unfold",
+         "icon": "",
+         "what": "развернуть"
+        },
+        {
+         "label": "Fold",
+         "icon": "",
+         "what": "свернуть обратно"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "tab_order_note": "Порядок вкладок по списку Options > Ribbon Tabs (Design, Display, Measure, Detail, Repair, Prepare, Sheet Metal); Assembly/Facets/Workbench/Mesh/Tools/Keyshot/Journal не показаны — их включает лицензия."
+  },
+  "discovery": {
+   "title": "Ansys Discovery 2024 R1",
+   "source": "https://www.ansys.com/products/3d-design/ansys-discovery",
+   "tabs": [
+    {
+     "name": "Design",
+     "source": "https://www.ansys.com/products/3d-design/ansys-discovery",
+     "groups": [
+      {
+       "name": "Edit",
+       "source": "https://www.ansys.com/products/3d-design/ansys-discovery",
+       "buttons": [
+        {
+         "label": "Pull",
+         "icon": "ansys/icon_pull_geometry_16x16.png",
+         "what": "изменение размера перетаскиванием грани"
+        },
+        {
+         "label": "Move",
+         "icon": "ansys/icon_move_24x24.png",
+         "what": "перенос тела"
+        },
+        {
+         "label": "Blend",
+         "icon": "",
+         "what": "скругление кромки"
+        },
+        {
+         "label": "Shell",
+         "icon": "",
+         "what": "превращение тела в оболочку"
+        },
+        {
+         "label": "Pattern",
+         "icon": "",
+         "what": "массив тел"
+        },
+        {
+         "label": "Mirror",
+         "icon": "",
+         "what": "зеркальное отражение"
+        }
+       ]
+      },
+      {
+       "name": "Create",
+       "source": "https://www.ansys.com/products/3d-design/ansys-discovery",
+       "buttons": [
+        {
+         "label": "Box",
+         "icon": "",
+         "what": "параллелепипед"
+        },
+        {
+         "label": "Cylinder",
+         "icon": "",
+         "what": "цилиндр"
+        },
+        {
+         "label": "Sphere",
+         "icon": "",
+         "what": "сфера"
+        },
+        {
+         "label": "Plane",
+         "icon": "",
+         "what": "рабочая плоскость"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Simulation",
+     "source": "https://www.ansys.com/products/3d-design/ansys-discovery",
+     "groups": [
+      {
+       "name": "Physics",
+       "source": "https://www.ansys.com/products/3d-design/ansys-discovery",
+       "buttons": [
+        {
+         "label": "Structural",
+         "icon": "",
+         "what": "прочностная постановка"
+        },
+        {
+         "label": "Thermal",
+         "icon": "ansys/icon_solution_results_thermal_24x24.png",
+         "what": "тепловая постановка"
+        },
+        {
+         "label": "Fluids",
+         "icon": "",
+         "what": "течение жидкости или газа"
+        },
+        {
+         "label": "Modal",
+         "icon": "",
+         "what": "собственные частоты"
+        }
+       ]
+      },
+      {
+       "name": "Setup",
+       "source": "https://www.ansys.com/products/3d-design/ansys-discovery",
+       "buttons": [
+        {
+         "label": "Materials",
+         "icon": "",
+         "what": "назначение материалов"
+        },
+        {
+         "label": "Supports",
+         "icon": "",
+         "what": "закрепления"
+        },
+        {
+         "label": "Loads",
+         "icon": "",
+         "what": "нагрузки"
+        }
+       ]
+      },
+      {
+       "name": "Solve",
+       "source": "https://www.ansys.com/products/3d-design/ansys-discovery",
+       "buttons": [
+        {
+         "label": "Solve",
+         "icon": "ansys/icon_boltsolve_24x24.png",
+         "what": "живой расчёт текущей геометрии"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "designxplorer": {
+   "title": "Ansys DesignXplorer 2024 R1",
+   "source": "https://www.ansys.com/products/ansys-workbench",
+   "tabs": [
+    {
+     "name": "Design of Experiments",
+     "source": "https://www.ansys.com/products/ansys-workbench",
+     "groups": [
+      {
+       "name": "Design",
+       "source": "https://www.ansys.com/products/ansys-workbench",
+       "buttons": [
+        {
+         "label": "Central Composite Design",
+         "icon": "",
+         "what": "план с осевыми точками"
+        },
+        {
+         "label": "Box-Behnken Design",
+         "icon": "",
+         "what": "план без угловых точек куба"
+        },
+        {
+         "label": "Latin Hypercube",
+         "icon": "",
+         "what": "равномерное заполнение пространства параметров"
+        },
+        {
+         "label": "Optimal Space-Filling",
+         "icon": "",
+         "what": "план с максимальным расстоянием между точками"
+        },
+        {
+         "label": "Sparse Grid",
+         "icon": "",
+         "what": "разреженная сетка для многих параметров"
+        }
+       ]
+      },
+      {
+       "name": "Settings",
+       "source": "https://www.ansys.com/products/ansys-workbench",
+       "buttons": [
+        {
+         "label": "Number of Points",
+         "icon": "",
+         "what": "число расчётных точек плана"
+        },
+        {
+         "label": "Generate",
+         "icon": "",
+         "what": "построение плана эксперимента"
+        }
+       ]
+      },
+      {
+       "name": "Parameters",
+       "source": "https://www.ansys.com/products/ansys-workbench",
+       "buttons": [
+        {
+         "label": "Parameter Set",
+         "icon": "",
+         "what": "список входных и выходных параметров"
+        },
+        {
+         "label": "Import",
+         "icon": "",
+         "what": "загрузка параметров из файла"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Optimization",
+     "source": "https://www.ansys.com/products/ansys-workbench",
+     "groups": [
+      {
+       "name": "Objectives",
+       "source": "https://www.ansys.com/products/ansys-workbench",
+       "buttons": [
+        {
+         "label": "Objective",
+         "icon": "ansys/icon_environment_optimization_objective_24x24.png",
+         "what": "целевая функция оптимизации"
+        },
+        {
+         "label": "Constraint",
+         "icon": "ansys/icon_Constraint_24x24.png",
+         "what": "ограничение на отклик"
+        },
+        {
+         "label": "Parameter",
+         "icon": "",
+         "what": "варьируемый входной размер"
+        }
+       ]
+      },
+      {
+       "name": "Algorithms",
+       "source": "https://www.ansys.com/products/ansys-workbench",
+       "buttons": [
+        {
+         "label": "Screening",
+         "icon": "",
+         "what": "быстрый перебор на поверхности отклика"
+        },
+        {
+         "label": "NLPQL",
+         "icon": "",
+         "what": "градиентный поиск локального оптимума"
+        },
+        {
+         "label": "MOGA",
+         "icon": "",
+         "what": "многокритериальный генетический поиск"
+        },
+        {
+         "label": "Adaptive Single-Objective",
+         "icon": "",
+         "what": "адаптивный однокритериальный поиск"
+        }
+       ]
+      },
+      {
+       "name": "Run",
+       "source": "https://www.ansys.com/products/ansys-workbench",
+       "buttons": [
+        {
+         "label": "Update",
+         "icon": "ansys/icon_mesh_update_24x24.png",
+         "what": "пересчёт точек и обновление отклика"
+        },
+        {
+         "label": "Candidate Points",
+         "icon": "",
+         "what": "три лучших кандидата по результатам"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "viewer": {
+   "title": "Ansys Viewer 2024 R1",
+   "source": "https://www.ansys.com/products/ansys-viewer",
+   "tabs": [
+    {
+     "name": "Home",
+     "source": "https://www.ansys.com/products/ansys-viewer",
+     "groups": [
+      {
+       "name": "File",
+       "source": "https://www.ansys.com/products/ansys-viewer",
+       "buttons": [
+        {
+         "label": "Open",
+         "icon": "ansys/icon_open_24x24.png",
+         "what": "открытие файла результата"
+        },
+        {
+         "label": "Close",
+         "icon": "ansys/icon_close_24x24.png",
+         "what": "закрытие файла"
+        },
+        {
+         "label": "Save Image",
+         "icon": "",
+         "what": "сохранение картинки вида"
+        },
+        {
+         "label": "Export",
+         "icon": "ansys/icon_export_24x24.png",
+         "what": "выгрузка геометрии и полей"
+        }
+       ]
+      },
+      {
+       "name": "View",
+       "source": "https://www.ansys.com/products/ansys-viewer",
+       "buttons": [
+        {
+         "label": "Fit All",
+         "icon": "",
+         "what": "вписать модель в окно"
+        },
+        {
+         "label": "Isometric",
+         "icon": "",
+         "what": "изометрический вид"
+        },
+        {
+         "label": "Front",
+         "icon": "ansys/icon_front_24x24.png",
+         "what": "вид спереди"
+        },
+        {
+         "label": "Top",
+         "icon": "ansys/icon_top_24x24.png",
+         "what": "вид сверху"
+        },
+        {
+         "label": "Rotate",
+         "icon": "ansys/icon_rotate_24x24.png",
+         "what": "вращение модели"
+        }
+       ]
+      },
+      {
+       "name": "Display",
+       "source": "https://www.ansys.com/products/ansys-viewer",
+       "buttons": [
+        {
+         "label": "Wireframe",
+         "icon": "ansys/icon_wireframe_24x24.png",
+         "what": "каркас"
+        },
+        {
+         "label": "Shaded",
+         "icon": "",
+         "what": "затенение"
+        },
+        {
+         "label": "Edges",
+         "icon": "ansys/icon_edges_24x24.png",
+         "what": "показ рёбер"
+        },
+        {
+         "label": "Legend",
+         "icon": "",
+         "what": "легенда величин"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "fluent": {
+   "title": "Ansys Fluent 2024 R1",
+   "source": "https://www.ansys.com/products/fluids/ansys-fluent",
+   "tabs": [
+    {
+     "name": "Domain",
+     "groups": [
+      {
+       "name": "Mesh",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Check",
+         "icon": "ansys/check.png",
+         "what": "проверка сетки перед расчётом"
+        },
+        {
+         "label": "Display",
+         "icon": "",
+         "what": "показ сетки"
+        },
+        {
+         "label": "Info",
+         "icon": "ansys/icon_info_24x24.png",
+         "what": "размеры и качество сетки"
+        },
+        {
+         "label": "Scale",
+         "icon": "",
+         "what": "пересчёт единиц сетки"
+        },
+        {
+         "label": "Units",
+         "icon": "ansys/icepak/units.png",
+         "what": ""
+        },
+        {
+         "label": "Transform",
+         "icon": "ansys/icon_part_transform_16x16.png",
+         "what": ""
+        },
+        {
+         "label": "Modify",
+         "icon": "ansys/icon_modify_geometry_16x16.png",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Zones",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Activate",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Replace Zone",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Append",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Adjacency",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Separate",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Merge",
+         "icon": "ansys/icon_merge_contact_16x16.png",
+         "what": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Physics",
+     "groups": [
+      {
+       "name": "General",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "General",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Operating Conditions",
+         "icon": "",
+         "what": "рабочее давление и гравитация"
+        }
+       ]
+      },
+      {
+       "name": "Models",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Energy",
+         "icon": "ansys/icon_solution_results_energy_16x16.png",
+         "what": "учёт теплопередачи"
+        },
+        {
+         "label": "Viscous",
+         "icon": "",
+         "what": "модель вязкости и турбулентности"
+        },
+        {
+         "label": "Multiphase",
+         "icon": "",
+         "what": "многофазная модель"
+        },
+        {
+         "label": "Radiation",
+         "icon": "",
+         "what": "излучение"
+        },
+        {
+         "label": "Species",
+         "icon": "",
+         "what": "перенос компонентов и реакций"
+        },
+        {
+         "label": "Discrete Phase",
+         "icon": "",
+         "what": "траектории частиц"
+        }
+       ]
+      },
+      {
+       "name": "Materials",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Create/Edit",
+         "icon": "",
+         "what": "свойства текущего материала"
+        },
+        {
+         "label": "Copy",
+         "icon": "ansys/icon_copy_24x24.png",
+         "what": "копия материала из библиотеки"
+        },
+        {
+         "label": "Database",
+         "icon": "",
+         "what": "библиотека материалов Fluent"
+        }
+       ]
+      },
+      {
+       "name": "Zones",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Cell Zone Conditions",
+         "icon": "",
+         "what": "условия в объёме ячейки"
+        },
+        {
+         "label": "Boundary Conditions",
+         "icon": "ansys/icon_boundary_conditions_24x24.png",
+         "what": "условия на границах"
+        },
+        {
+         "label": "Mesh Interfaces",
+         "icon": "",
+         "what": "сопряжение несовпадающих сеток"
+        },
+        {
+         "label": "Profiles",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "User-Defined",
+     "groups": [
+      {
+       "name": "Functions",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Functions",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Named Expressions",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "User Defined",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Memory",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Scalars",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Executable",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Dynamic Mesh",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Dynamic Mesh",
+         "icon": "",
+         "what": "подвижная сетка для движения тел"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Solution",
+     "groups": [
+      {
+       "name": "Methods",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Methods",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Controls",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Controls",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Monitors",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Residuals",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Report Definitions",
+         "icon": "",
+         "what": "определения отчётов по величинам"
+        },
+        {
+         "label": "Report Files",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Initialization",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Initialize",
+         "icon": "",
+         "what": "начальное приближение"
+        },
+        {
+         "label": "Hybrid Initialization",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Run",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Run Calculation",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Results",
+     "groups": [
+      {
+       "name": "Graphics",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Contours",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Vectors",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Plots",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Reports",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Reports",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Volume Reports",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Animations",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Create Animation",
+         "icon": "ansys/icon_Keyframe_Animation_create_16x16.png",
+         "what": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "View",
+     "groups": [
+      {
+       "name": "Display",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Lights",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Display State",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Toolbars",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Parallel",
+     "groups": [
+      {
+       "name": "Parallel",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Partitions",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Load Balance",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Design",
+     "groups": [
+      {
+       "name": "Gradient-Based",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/flu_ug/flu_adj_usage.html",
+       "buttons": [
+        {
+         "label": "Observable...",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Methods...",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Solver Controls...",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Monitors...",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Calculate...",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Postprocessing Options...",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Reporting...",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Design Tool...",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Parameter-Based",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/flu_ug/flu_adj_usage.html",
+       "buttons": [
+        {
+         "label": "Optimizer...",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Parametric",
+     "groups": [
+      {
+       "name": "Study",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_sec_param_stu_ribbon.html",
+       "buttons": [
+        {
+         "label": "Initialize",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Duplicate",
+         "icon": "ansys/icon_duplicate_16x16.png",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Design Point",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_sec_param_stu_ribbon.html",
+       "buttons": [
+        {
+         "label": "New Design Point",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Import...",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Export...",
+         "icon": "ansys/icon_export_24x24.png",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Simulation Report",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_sec_param_stu_ribbon.html",
+       "buttons": [
+        {
+         "label": "Base Case",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Current Case",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Parametric Study",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Update Options",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_sec_param_stu_ribbon.html",
+       "buttons": [
+        {
+         "label": "Sequential Update",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Concurrent Update",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Update Current",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Update All",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Save Journals",
+         "icon": "",
+         "what": "настройка журналов для обновляемых точек проекта"
+        }
+       ]
+      },
+      {
+       "name": "Update Status",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_sec_param_stu_ribbon.html",
+       "buttons": [
+        {
+         "label": "Refresh",
+         "icon": "ansys/icon_refresh_16x16.png",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "optiSLang Capabilities",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_sec_param_stu_ribbon.html",
+       "buttons": [
+        {
+         "label": "Export to optiSLang",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Comparison Plot",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_sec_param_stu_ribbon.html",
+       "buttons": [
+        {
+         "label": "Compare Results",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Learning and Support",
+     "groups": [
+      {
+       "name": "Copilot",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Ansys Engineering Copilot",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Learning",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Learning Resources",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      },
+      {
+       "name": "Help",
+       "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/flu_ug/flu_ug_sec_gui_components.html",
+       "buttons": [
+        {
+         "label": "Documentation",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Transient Postprocessing",
+     "groups": [
+      {
+       "name": "Controls",
+       "source": "https://ansyshelp.ansys.com/public/views/secured/corp/v251/en/flu_ug/flu_chp_graphics_transient-post.html",
+       "buttons": [
+        {
+         "label": "Timestep Selector",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Transient Display",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Animation...",
+         "icon": "ansys/icepak/animation.png",
+         "what": ""
+        },
+        {
+         "label": "Monitors...",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Compare Results...",
+         "icon": "",
+         "what": ""
+        },
+        {
+         "label": "Stop Writing Files",
+         "icon": "",
+         "what": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Meshing",
+     "source": "https://www.ansys.com/products/fluids/ansys-fluent",
+     "groups": [
+      {
+       "name": "Workflow",
+       "source": "https://www.ansys.com/products/fluids/ansys-fluent",
+       "buttons": [
+        {
+         "label": "Watertight Geometry",
+         "icon": "",
+         "what": "пошаговый мастер сетки для замкнутой геометрии"
+        },
+        {
+         "label": "Fault-Tolerant Meshing",
+         "icon": "",
+         "what": "сетка по грязной CAD-геометрии"
+        },
+        {
+         "label": "Import CAD",
+         "icon": "",
+         "what": "загрузка геометрии в режиме сетки"
+        }
+       ]
+      },
+      {
+       "name": "Operations",
+       "source": "https://www.ansys.com/products/fluids/ansys-fluent",
+       "buttons": [
+        {
+         "label": "Generate Surface Mesh",
+         "icon": "",
+         "what": "построение поверхностной сетки"
+        },
+        {
+         "label": "Generate Volume Mesh",
+         "icon": "",
+         "what": "построение объёмной сетки"
+        }
+       ]
+      },
+      {
+       "name": "Size Fields",
+       "source": "https://www.ansys.com/products/fluids/ansys-fluent",
+       "buttons": [
+        {
+         "label": "Curvature",
+         "icon": "",
+         "what": "сгущение на кривизне"
+        },
+        {
+         "label": "Proximity",
+         "icon": "",
+         "what": "сгущение в зазорах"
+        },
+        {
+         "label": "BOI",
+         "icon": "",
+         "what": "сгущение в заданном объёме"
+        }
+       ]
+      },
+      {
+       "name": "Display",
+       "source": "https://www.ansys.com/products/fluids/ansys-fluent",
+       "buttons": [
+        {
+         "label": "Mesh",
+         "icon": "ansys/icon_mesh_16x16 .png",
+         "what": "показ сетки"
+        },
+        {
+         "label": "Sections",
+         "icon": "",
+         "what": "сечения сетки"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cfx": {
+   "title": "Ansys CFX 2024 R1",
+   "source": "https://www.ansys.com/products/fluids/ansys-cfx",
+   "tabs": [
+    {
+     "name": "Physics",
+     "source": "https://www.ansys.com/products/fluids/ansys-cfx",
+     "groups": [
+      {
+       "name": "Domain",
+       "source": "https://www.ansys.com/products/fluids/ansys-cfx",
+       "buttons": [
+        {
+         "label": "Domains",
+         "icon": "",
+         "what": "области расчёта и их свойства"
+        },
+        {
+         "label": "Boundary Conditions",
+         "icon": "ansys/icon_boundary_conditions_24x24.png",
+         "what": "граничные условия"
+        },
+        {
+         "label": "Interfaces",
+         "icon": "",
+         "what": "интерфейсы между областями"
+        }
+       ]
+      },
+      {
+       "name": "Materials",
+       "source": "https://www.ansys.com/products/fluids/ansys-cfx",
+       "buttons": [
+        {
+         "label": "Materials",
+         "icon": "",
+         "what": "свойства среды"
+        },
+        {
+         "label": "Reactions",
+         "icon": "",
+         "what": "химические реакции"
+        }
+       ]
+      },
+      {
+       "name": "Models",
+       "source": "https://www.ansys.com/products/fluids/ansys-cfx",
+       "buttons": [
+        {
+         "label": "Turbulence",
+         "icon": "",
+         "what": "модель турбулентности"
+        },
+        {
+         "label": "Heat Transfer",
+         "icon": "",
+         "what": "теплопередача"
+        },
+        {
+         "label": "Multiphase",
+         "icon": "",
+         "what": "многофазное течение"
+        }
+       ]
+      },
+      {
+       "name": "Initialization",
+       "source": "https://www.ansys.com/products/fluids/ansys-cfx",
+       "buttons": [
+        {
+         "label": "Global Initialization",
+         "icon": "",
+         "what": "начальные поля всей задачи"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Solution",
+     "source": "https://www.ansys.com/products/fluids/ansys-cfx",
+     "groups": [
+      {
+       "name": "Solver",
+       "source": "https://www.ansys.com/products/fluids/ansys-cfx",
+       "buttons": [
+        {
+         "label": "Solver Control",
+         "icon": "",
+         "what": "шаг по времени и критерии сходимости"
+        },
+        {
+         "label": "Output Control",
+         "icon": "",
+         "what": "частота записи результатов"
+        }
+       ]
+      },
+      {
+       "name": "Run",
+       "source": "https://www.ansys.com/products/fluids/ansys-cfx",
+       "buttons": [
+        {
+         "label": "Define Run",
+         "icon": "",
+         "what": "запуск расчёта CFX-Solver"
+        },
+        {
+         "label": "Monitor",
+         "icon": "ansys/icepak/icepak_monitor.png",
+         "what": "графики невязок и величин"
+        }
+       ]
+      },
+      {
+       "name": "Results",
+       "source": "https://www.ansys.com/products/fluids/ansys-cfx",
+       "buttons": [
+        {
+         "label": "Open CFD-Post",
+         "icon": "",
+         "what": "просмотр результатов в CFD-Post"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "polyflow": {
+   "title": "Ansys Polyflow 2024 R1",
+   "source": "https://www.ansys.com/products/fluids/ansys-polyflow",
+   "tabs": [
+    {
+     "name": "Setup",
+     "source": "https://www.ansys.com/products/fluids/ansys-polyflow",
+     "groups": [
+      {
+       "name": "Task",
+       "source": "https://www.ansys.com/products/fluids/ansys-polyflow",
+       "buttons": [
+        {
+         "label": "New Task",
+         "icon": "",
+         "what": "новая задача расчёта"
+        },
+        {
+         "label": "Sub-Task",
+         "icon": "",
+         "what": "подзадача внутри задачи"
+        },
+        {
+         "label": "Delete Task",
+         "icon": "",
+         "what": "удаление задачи"
+        }
+       ]
+      },
+      {
+       "name": "Material",
+       "source": "https://www.ansys.com/products/fluids/ansys-polyflow",
+       "buttons": [
+        {
+         "label": "Material Data",
+         "icon": "",
+         "what": "реологические свойства расплава"
+        },
+        {
+         "label": "Viscosity Model",
+         "icon": "",
+         "what": "закон вязкости от скорости сдвига"
+        },
+        {
+         "label": "Density",
+         "icon": "",
+         "what": "плотность материала"
+        }
+       ]
+      },
+      {
+       "name": "Boundaries",
+       "source": "https://www.ansys.com/products/fluids/ansys-polyflow",
+       "buttons": [
+        {
+         "label": "Inflow",
+         "icon": "",
+         "what": "вход расплава"
+        },
+        {
+         "label": "Outflow",
+         "icon": "",
+         "what": "выход"
+        },
+        {
+         "label": "Wall",
+         "icon": "ansys/icepak/icepak_wall.png",
+         "what": "стенка канала"
+        },
+        {
+         "label": "Free Surface",
+         "icon": "ansys/icon_environment_acoustic_free_surface_24x24.png",
+         "what": "свободная поверхность формуемого изделия"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Run",
+     "source": "https://www.ansys.com/products/fluids/ansys-polyflow",
+     "groups": [
+      {
+       "name": "Numerics",
+       "source": "https://www.ansys.com/products/fluids/ansys-polyflow",
+       "buttons": [
+        {
+         "label": "Evolution",
+         "icon": "",
+         "what": "параметры шага по времени"
+        },
+        {
+         "label": "Iterations",
+         "icon": "",
+         "what": "число итераций на шаг"
+        }
+       ]
+      },
+      {
+       "name": "Execution",
+       "source": "https://www.ansys.com/products/fluids/ansys-polyflow",
+       "buttons": [
+        {
+         "label": "Run Polyflow",
+         "icon": "",
+         "what": "запуск решателя Polyflow"
+        },
+        {
+         "label": "Postprocess",
+         "icon": "",
+         "what": "просмотр полей в FieldView или CFD-Post"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "icem": {
+   "title": "Ansys ICEM CFD 2024 R1",
+   "source": "https://www.ansys.com/products/fluids/ansys-icem-cfd",
+   "tabs": [
+    {
+     "name": "Blocking",
+     "source": "https://www.ansys.com/products/fluids/ansys-icem-cfd",
+     "groups": [
+      {
+       "name": "Create Block",
+       "source": "https://www.ansys.com/products/fluids/ansys-icem-cfd",
+       "buttons": [
+        {
+         "label": "Initialize Block",
+         "icon": "",
+         "what": "начальная блочная топология вокруг геометрии"
+        },
+        {
+         "label": "Split Block",
+         "icon": "",
+         "what": "разбиение блока плоскостью или кромкой"
+        },
+        {
+         "label": "Delete Block",
+         "icon": "",
+         "what": "удаление лишнего блока"
+        }
+       ]
+      },
+      {
+       "name": "Edit Block",
+       "source": "https://www.ansys.com/products/fluids/ansys-icem-cfd",
+       "buttons": [
+        {
+         "label": "Move Vertex",
+         "icon": "",
+         "what": "перенос вершины блока"
+        },
+        {
+         "label": "Index Control",
+         "icon": "",
+         "what": "показ части блоков"
+        },
+        {
+         "label": "O-Grid Block",
+         "icon": "",
+         "what": "построение O-сетки у стенки"
+        }
+       ]
+      },
+      {
+       "name": "Associate",
+       "source": "https://www.ansys.com/products/fluids/ansys-icem-cfd",
+       "buttons": [
+        {
+         "label": "Edge to Curve",
+         "icon": "",
+         "what": "привязка ребра блока к кривой"
+        },
+        {
+         "label": "Face to Surface",
+         "icon": "",
+         "what": "привязка грани блока к поверхности"
+        }
+       ]
+      },
+      {
+       "name": "Pre-Mesh",
+       "source": "https://www.ansys.com/products/fluids/ansys-icem-cfd",
+       "buttons": [
+        {
+         "label": "Pre-Mesh Params",
+         "icon": "",
+         "what": "число узлов на ребре блока"
+        },
+        {
+         "label": "Update Pre-Mesh",
+         "icon": "",
+         "what": "перестроение предварительной сетки"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Mesh",
+     "source": "https://www.ansys.com/products/fluids/ansys-icem-cfd",
+     "groups": [
+      {
+       "name": "Setup",
+       "source": "https://www.ansys.com/products/fluids/ansys-icem-cfd",
+       "buttons": [
+        {
+         "label": "Global Mesh Setup",
+         "icon": "",
+         "what": "глобальный размер и тип элементов"
+        },
+        {
+         "label": "Part Mesh Setup",
+         "icon": "",
+         "what": "размеры по частям модели"
+        }
+       ]
+      },
+      {
+       "name": "Compute",
+       "source": "https://www.ansys.com/products/fluids/ansys-icem-cfd",
+       "buttons": [
+        {
+         "label": "Compute Mesh",
+         "icon": "",
+         "what": "построение объёмной сетки"
+        },
+        {
+         "label": "Smooth Mesh",
+         "icon": "",
+         "what": "сглаживание качества элементов"
+        }
+       ]
+      },
+      {
+       "name": "Output",
+       "source": "https://www.ansys.com/products/fluids/ansys-icem-cfd",
+       "buttons": [
+        {
+         "label": "Select Solver",
+         "icon": "",
+         "what": "выбор формата для решателя"
+        },
+        {
+         "label": "Write Input",
+         "icon": "ansys/icon_environment_tools_write_input_file_16x16.png",
+         "what": "запись файла расчёта"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "cfd-post": {
+   "title": "Ansys CFD-Post 2024 R1",
+   "source": "https://www.ansys.com/products/fluids/ansys-cfd-post",
+   "tabs": [
+    {
+     "name": "Insert",
+     "source": "https://www.ansys.com/products/fluids/ansys-cfd-post",
+     "groups": [
+      {
+       "name": "Locations",
+       "source": "https://www.ansys.com/products/fluids/ansys-cfd-post",
+       "buttons": [
+        {
+         "label": "Plane",
+         "icon": "",
+         "what": "плоскость сечения"
+        },
+        {
+         "label": "Point",
+         "icon": "ansys/icon_point_24x24.png",
+         "what": "точка"
+        },
+        {
+         "label": "Line",
+         "icon": "",
+         "what": "линия"
+        },
+        {
+         "label": "Volume",
+         "icon": "",
+         "what": "объём"
+        },
+        {
+         "label": "Isosurface",
+         "icon": "ansys/icon_result_capped_isosurface_iso_16x16.png",
+         "what": "поверхность равного значения"
+        }
+       ]
+      },
+      {
+       "name": "Data",
+       "source": "https://www.ansys.com/products/fluids/ansys-cfd-post",
+       "buttons": [
+        {
+         "label": "Contour",
+         "icon": "ansys/icon_create_contour_from_result_24x24.png",
+         "what": "линии уровня величины"
+        },
+        {
+         "label": "Vector",
+         "icon": "",
+         "what": "векторы скорости"
+        },
+        {
+         "label": "Streamline",
+         "icon": "",
+         "what": "линии тока"
+        },
+        {
+         "label": "Volume Rendering",
+         "icon": "",
+         "what": "объёмная визуализация"
+        }
+       ]
+      },
+      {
+       "name": "Charts",
+       "source": "https://www.ansys.com/products/fluids/ansys-cfd-post",
+       "buttons": [
+        {
+         "label": "XY",
+         "icon": "",
+         "what": "график по линии"
+        },
+        {
+         "label": "Chart",
+         "icon": "ansys/icon_chart_24x24.png",
+         "what": "сводный график"
+        },
+        {
+         "label": "Table",
+         "icon": "ansys/icon_add_table_24x24.png",
+         "what": "таблица значений"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "View",
+     "source": "https://www.ansys.com/products/fluids/ansys-cfd-post",
+     "groups": [
+      {
+       "name": "Camera",
+       "source": "https://www.ansys.com/products/fluids/ansys-cfd-post",
+       "buttons": [
+        {
+         "label": "Fit All",
+         "icon": "",
+         "what": "вписать в окно"
+        },
+        {
+         "label": "Isometric",
+         "icon": "",
+         "what": "изометрия"
+        }
+       ]
+      },
+      {
+       "name": "Display",
+       "source": "https://www.ansys.com/products/fluids/ansys-cfd-post",
+       "buttons": [
+        {
+         "label": "Wireframe",
+         "icon": "ansys/icon_wireframe_24x24.png",
+         "what": "каркас"
+        },
+        {
+         "label": "Shaded",
+         "icon": "",
+         "what": "затенение"
+        },
+        {
+         "label": "Contour",
+         "icon": "ansys/icon_create_contour_from_result_24x24.png",
+         "what": "заливка по величине"
+        }
+       ]
+      },
+      {
+       "name": "Annotate",
+       "source": "https://www.ansys.com/products/fluids/ansys-cfd-post",
+       "buttons": [
+        {
+         "label": "Legend",
+         "icon": "",
+         "what": "легенда"
+        },
+        {
+         "label": "Text",
+         "icon": "",
+         "what": "текстовая подпись"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "ensight": {
+   "title": "Ansys EnSight 2024 R1",
+   "source": "https://www.ansys.com/products/fluids/ansys-ensight",
+   "tabs": [
+    {
+     "name": "Parts",
+     "source": "https://www.ansys.com/products/fluids/ansys-ensight",
+     "groups": [
+      {
+       "name": "Parts",
+       "source": "https://www.ansys.com/products/fluids/ansys-ensight",
+       "buttons": [
+        {
+         "label": "Show",
+         "icon": "",
+         "what": "показ выбранных частей"
+        },
+        {
+         "label": "Hide",
+         "icon": "ansys/hide.gif",
+         "what": "скрытие частей"
+        },
+        {
+         "label": "Clip",
+         "icon": "",
+         "what": "секущая плоскость"
+        },
+        {
+         "label": "Slice",
+         "icon": "",
+         "what": "тонкий срез"
+        }
+       ]
+      },
+      {
+       "name": "Variables",
+       "source": "https://www.ansys.com/products/fluids/ansys-ensight",
+       "buttons": [
+        {
+         "label": "Color By",
+         "icon": "",
+         "what": "раскраска по переменной"
+        },
+        {
+         "label": "Vector",
+         "icon": "",
+         "what": "векторное поле"
+        },
+        {
+         "label": "Scalar",
+         "icon": "",
+         "what": "скалярное поле"
+        }
+       ]
+      },
+      {
+       "name": "Annotations",
+       "source": "https://www.ansys.com/products/fluids/ansys-ensight",
+       "buttons": [
+        {
+         "label": "Text",
+         "icon": "",
+         "what": "текст в сцене"
+        },
+        {
+         "label": "Legend",
+         "icon": "",
+         "what": "легенда переменной"
+        },
+        {
+         "label": "Axes",
+         "icon": "",
+         "what": "оси координат"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "View",
+     "source": "https://www.ansys.com/products/fluids/ansys-ensight",
+     "groups": [
+      {
+       "name": "Camera",
+       "source": "https://www.ansys.com/products/fluids/ansys-ensight",
+       "buttons": [
+        {
+         "label": "Fit All",
+         "icon": "",
+         "what": "вписать сцену"
+        },
+        {
+         "label": "Isometric",
+         "icon": "",
+         "what": "изометрия"
+        }
+       ]
+      },
+      {
+       "name": "Render",
+       "source": "https://www.ansys.com/products/fluids/ansys-ensight",
+       "buttons": [
+        {
+         "label": "Smooth",
+         "icon": "ansys/smooth.gif",
+         "what": "сглаженные поверхности"
+        },
+        {
+         "label": "Transparency",
+         "icon": "",
+         "what": "прозрачность"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "electronics": {
+   "title": "Ansys Electronics Desktop 2024 R1",
+   "source": "https://www.ansys.com/products/electronics",
+   "tabs": [
+    {
+     "name": "HFSS",
+     "source": "https://www.ansys.com/products/electronics",
+     "groups": [
+      {
+       "name": "Draw",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "Box",
+         "icon": "",
+         "what": "объёмный объект"
+        },
+        {
+         "label": "Cylinder",
+         "icon": "",
+         "what": "цилиндр"
+        },
+        {
+         "label": "Rectangle",
+         "icon": "",
+         "what": "прямоугольник"
+        },
+        {
+         "label": "Line",
+         "icon": "",
+         "what": "линия"
+        },
+        {
+         "label": "Sphere",
+         "icon": "",
+         "what": "сфера"
+        }
+       ]
+      },
+      {
+       "name": "Boundaries",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "Perfect E",
+         "icon": "",
+         "what": "идеальная проводящая граница"
+        },
+        {
+         "label": "Radiation",
+         "icon": "",
+         "what": "излучающая граница"
+        },
+        {
+         "label": "Impedance",
+         "icon": "",
+         "what": "импедансная граница"
+        },
+        {
+         "label": "Lumped RLC",
+         "icon": "",
+         "what": "сосредоточенная нагрузка RLC"
+        }
+       ]
+      },
+      {
+       "name": "Excitations",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "Wave Port",
+         "icon": "",
+         "what": "волновой порт"
+        },
+        {
+         "label": "Lumped Port",
+         "icon": "",
+         "what": "сосредоточенный порт"
+        },
+        {
+         "label": "Incident Wave",
+         "icon": "ansys/icon_environment_acoustic_incident_wave_source_16x16.png",
+         "what": "падающая плоская волна"
+        }
+       ]
+      },
+      {
+       "name": "Analysis",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "Add Solution Setup",
+         "icon": "",
+         "what": "настройка решения по частоте"
+        },
+        {
+         "label": "Add Frequency Sweep",
+         "icon": "",
+         "what": "развёртка по частоте"
+        },
+        {
+         "label": "Analyze All",
+         "icon": "",
+         "what": "запуск расчёта всех настроек"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Maxwell 3D",
+     "source": "https://www.ansys.com/products/electronics",
+     "groups": [
+      {
+       "name": "Draw",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "Box",
+         "icon": "",
+         "what": "объёмный объект"
+        },
+        {
+         "label": "Cylinder",
+         "icon": "",
+         "what": "цилиндр"
+        },
+        {
+         "label": "Rectangle",
+         "icon": "",
+         "what": "прямоугольник"
+        },
+        {
+         "label": "Line",
+         "icon": "",
+         "what": "линия"
+        }
+       ]
+      },
+      {
+       "name": "Boundaries",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "Current",
+         "icon": "ansys/icon_environment_magnetostatic_current_24x24.png",
+         "what": "заданный ток на границе"
+        },
+        {
+         "label": "Voltage",
+         "icon": "",
+         "what": "заданное напряжение"
+        },
+        {
+         "label": "Insulating",
+         "icon": "",
+         "what": "изолирующая граница"
+        }
+       ]
+      },
+      {
+       "name": "Excitations",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "Winding",
+         "icon": "",
+         "what": "обмотка"
+        },
+        {
+         "label": "Coil Terminal",
+         "icon": "",
+         "what": "вывод катушки"
+        },
+        {
+         "label": "Current",
+         "icon": "ansys/icon_environment_magnetostatic_current_24x24.png",
+         "what": "источник тока"
+        }
+       ]
+      },
+      {
+       "name": "Analysis",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "Add Solution Setup",
+         "icon": "",
+         "what": "настройка решения"
+        },
+        {
+         "label": "Analyze All",
+         "icon": "",
+         "what": "запуск расчёта"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Q3D Extractor",
+     "source": "https://www.ansys.com/products/electronics",
+     "groups": [
+      {
+       "name": "Geometry",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "Box",
+         "icon": "",
+         "what": "проводник-параллелепипед"
+        },
+        {
+         "label": "Rectangle",
+         "icon": "",
+         "what": "плоский проводник"
+        },
+        {
+         "label": "Line",
+         "icon": "",
+         "what": "провод"
+        },
+        {
+         "label": "Cylinder",
+         "icon": "",
+         "what": "цилиндрический проводник"
+        }
+       ]
+      },
+      {
+       "name": "Assign",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "Source",
+         "icon": "ansys/icepak/icepak_source.png",
+         "what": "источник тока"
+        },
+        {
+         "label": "Sink",
+         "icon": "",
+         "what": "сток тока"
+        },
+        {
+         "label": "Net",
+         "icon": "",
+         "what": "объединение в цепь"
+        }
+       ]
+      },
+      {
+       "name": "Analysis",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "Add Setup",
+         "icon": "",
+         "what": "настройка извлечения"
+        },
+        {
+         "label": "Analyze",
+         "icon": "",
+         "what": "запуск извлечения матриц"
+        },
+        {
+         "label": "Matrix",
+         "icon": "",
+         "what": "матрицы R, L, C, G"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "SIwave",
+     "source": "https://www.ansys.com/products/electronics",
+     "groups": [
+      {
+       "name": "Import",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "Import Layout",
+         "icon": "",
+         "what": "загрузка платы из CAD"
+        },
+        {
+         "label": "ODB++",
+         "icon": "",
+         "what": "импорт ODB++"
+        },
+        {
+         "label": "IPC-2581",
+         "icon": "",
+         "what": "импорт IPC-2581"
+        }
+       ]
+      },
+      {
+       "name": "Setup",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "SI Wave Setup",
+         "icon": "",
+         "what": "настройка сигнальной целостности"
+        },
+        {
+         "label": "PI Setup",
+         "icon": "",
+         "what": "настройка целостности питания"
+        },
+        {
+         "label": "EMI Setup",
+         "icon": "",
+         "what": "настройка электромагнитных помех"
+        }
+       ]
+      },
+      {
+       "name": "Simulation",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "SYZ Scan",
+         "icon": "",
+         "what": "расчёт матриц S, Y, Z"
+        },
+        {
+         "label": "DC IR Drop",
+         "icon": "",
+         "what": "падение напряжения по постоянному току"
+        },
+        {
+         "label": "Resonant Mode",
+         "icon": "",
+         "what": "резонансные моды платы"
+        }
+       ]
+      },
+      {
+       "name": "Results",
+       "source": "https://www.ansys.com/products/electronics",
+       "buttons": [
+        {
+         "label": "S-Parameters",
+         "icon": "",
+         "what": "графики параметров рассеяния"
+        },
+        {
+         "label": "Impedance",
+         "icon": "",
+         "what": "импеданс питания"
+        },
+        {
+         "label": "Crosstalk Scan",
+         "icon": "",
+         "what": "перекрёстные помехи"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "icepak": {
+   "title": "Ansys Icepak 2024 R1",
+   "source": "https://www.ansys.com/products/electronics/ansys-icepak",
+   "tabs": [
+    {
+     "name": "Icepak",
+     "source": "https://www.ansys.com/products/electronics/ansys-icepak",
+     "groups": [
+      {
+       "name": "Model",
+       "source": "https://www.ansys.com/products/electronics/ansys-icepak",
+       "buttons": [
+        {
+         "label": "Enclosure",
+         "icon": "",
+         "what": "корпус блока"
+        },
+        {
+         "label": "Fan",
+         "icon": "",
+         "what": "вентилятор"
+        },
+        {
+         "label": "Heat Sink",
+         "icon": "",
+         "what": "радиатор"
+        },
+        {
+         "label": "PCB",
+         "icon": "ansys/PCB.png",
+         "what": "печатная плата"
+        },
+        {
+         "label": "Block",
+         "icon": "",
+         "what": "блок с тепловыделением"
+        },
+        {
+         "label": "Source",
+         "icon": "ansys/icepak/icepak_source.png",
+         "what": "источник тепла"
+        }
+       ]
+      },
+      {
+       "name": "Mesh",
+       "source": "https://www.ansys.com/products/electronics/ansys-icepak",
+       "buttons": [
+        {
+         "label": "Global Mesh",
+         "icon": "",
+         "what": "глобальные настройки сетки"
+        },
+        {
+         "label": "Local Mesh",
+         "icon": "",
+         "what": "локальное сгущение"
+        },
+        {
+         "label": "Generate Mesh",
+         "icon": "ansys/icon_mesh_preview_generate_24x24.png",
+         "what": "построение сетки"
+        }
+       ]
+      },
+      {
+       "name": "Solve",
+       "source": "https://www.ansys.com/products/electronics/ansys-icepak",
+       "buttons": [
+        {
+         "label": "Solution Setup",
+         "icon": "",
+         "what": "настройка решения и сходимости"
+        },
+        {
+         "label": "Solve",
+         "icon": "ansys/icon_boltsolve_24x24.png",
+         "what": "запуск расчёта теплообмена"
+        },
+        {
+         "label": "Monitor",
+         "icon": "ansys/icepak/icepak_monitor.png",
+         "what": "мониторы температуры и расхода"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Results",
+     "source": "https://www.ansys.com/products/electronics/ansys-icepak",
+     "groups": [
+      {
+       "name": "Fields",
+       "source": "https://www.ansys.com/products/electronics/ansys-icepak",
+       "buttons": [
+        {
+         "label": "Temperature",
+         "icon": "",
+         "what": "поле температуры"
+        },
+        {
+         "label": "Velocity",
+         "icon": "",
+         "what": "поле скорости"
+        }
+       ]
+      },
+      {
+       "name": "Reports",
+       "source": "https://www.ansys.com/products/electronics/ansys-icepak",
+       "buttons": [
+        {
+         "label": "Summary",
+         "icon": "",
+         "what": "сводка по компонентам"
+        },
+        {
+         "label": "Max Temperature",
+         "icon": "",
+         "what": "максимальная температура"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "optics": {
+   "title": "Ansys Optics 2024 R1",
+   "source": "https://www.ansys.com/products/optics",
+   "tabs": [
+    {
+     "name": "Speos",
+     "source": "https://www.ansys.com/products/optics",
+     "groups": [
+      {
+       "name": "Source",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Surface Source",
+         "icon": "",
+         "what": "источник на поверхности"
+        },
+        {
+         "label": "Ray File Source",
+         "icon": "",
+         "what": "источник из файла лучей"
+        },
+        {
+         "label": "Luminaire Source",
+         "icon": "",
+         "what": "светильник с диаграммой"
+        }
+       ]
+      },
+      {
+       "name": "Sensor",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Irradiance Sensor",
+         "icon": "",
+         "what": "приёмник облучённости"
+        },
+        {
+         "label": "Intensity Sensor",
+         "icon": "",
+         "what": "приёмник силы света"
+        },
+        {
+         "label": "Radiance Sensor",
+         "icon": "",
+         "what": "приёмник яркости"
+        }
+       ]
+      },
+      {
+       "name": "Simulation",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Direct Simulation",
+         "icon": "",
+         "what": "прямая трассировка лучей от источника"
+        },
+        {
+         "label": "Inverse Simulation",
+         "icon": "",
+         "what": "обратная трассировка от приёмника"
+        },
+        {
+         "label": "GPU Simulation",
+         "icon": "",
+         "what": "расчёт на видеокарте"
+        }
+       ]
+      },
+      {
+       "name": "Results",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Intensity Map",
+         "icon": "",
+         "what": "карта силы света"
+        },
+        {
+         "label": "Beam Parameters",
+         "icon": "",
+         "what": "параметры пучка"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FDTD",
+     "source": "https://www.ansys.com/products/optics",
+     "groups": [
+      {
+       "name": "Structures",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Rectangle",
+         "icon": "",
+         "what": "прямоугольная структура"
+        },
+        {
+         "label": "Circle",
+         "icon": "",
+         "what": "круг"
+        },
+        {
+         "label": "Ring",
+         "icon": "",
+         "what": "кольцо"
+        },
+        {
+         "label": "Polygon",
+         "icon": "",
+         "what": "многоугольник"
+        }
+       ]
+      },
+      {
+       "name": "Sources",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Dipole",
+         "icon": "",
+         "what": "диполь"
+        },
+        {
+         "label": "Mode Source",
+         "icon": "",
+         "what": "мода волновода"
+        },
+        {
+         "label": "Plane Wave",
+         "icon": "",
+         "what": "плоская волна"
+        },
+        {
+         "label": "Gaussian",
+         "icon": "",
+         "what": "гауссов пучок"
+        }
+       ]
+      },
+      {
+       "name": "Monitors",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Field Monitor",
+         "icon": "",
+         "what": "монитор поля"
+        },
+        {
+         "label": "Power Monitor",
+         "icon": "",
+         "what": "монитор мощности"
+        },
+        {
+         "label": "Movie Monitor",
+         "icon": "",
+         "what": "запись поля по времени"
+        }
+       ]
+      },
+      {
+       "name": "Run",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Check",
+         "icon": "ansys/check.png",
+         "what": "проверка модели перед запуском"
+        },
+        {
+         "label": "Run",
+         "icon": "",
+         "what": "запуск расчёта"
+        },
+        {
+         "label": "Sweep",
+         "icon": "",
+         "what": "развёртка по параметру"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "MODE",
+     "source": "https://www.ansys.com/products/optics",
+     "groups": [
+      {
+       "name": "Structures",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Waveguide",
+         "icon": "",
+         "what": "волновод"
+        },
+        {
+         "label": "Ring",
+         "icon": "",
+         "what": "кольцевой резонатор"
+        },
+        {
+         "label": "Taper",
+         "icon": "",
+         "what": "конусный переход"
+        }
+       ]
+      },
+      {
+       "name": "Sources",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Mode Source",
+         "icon": "",
+         "what": "собственная мода на входе"
+        },
+        {
+         "label": "Dipole",
+         "icon": "",
+         "what": "диполь"
+        },
+        {
+         "label": "Port",
+         "icon": "ansys/icon_environment_acoustic_port_24x24.png",
+         "what": "порт"
+        }
+       ]
+      },
+      {
+       "name": "Analysis",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "FDE Solver",
+         "icon": "",
+         "what": "поиск мод поперечного сечения"
+        },
+        {
+         "label": "EME Solver",
+         "icon": "",
+         "what": "распространение по секциям"
+        },
+        {
+         "label": "VarFDTD",
+         "icon": "",
+         "what": "двумерное приближение FDTD"
+        },
+        {
+         "label": "Frequency Sweep",
+         "icon": "",
+         "what": "развёртка по частоте"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "DEVICE",
+     "source": "https://www.ansys.com/products/optics",
+     "groups": [
+      {
+       "name": "Solvers",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "CHARGE",
+         "icon": "",
+         "what": "дрейф-диффузия носителей"
+        },
+        {
+         "label": "HEAT",
+         "icon": "",
+         "what": "теплопередача"
+        },
+        {
+         "label": "MQW",
+         "icon": "",
+         "what": "квантовые ямы"
+        }
+       ]
+      },
+      {
+       "name": "Setup",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Material",
+         "icon": "ansys/icon_display_style_material_24x24.png",
+         "what": "модель материала"
+        },
+        {
+         "label": "Mesh",
+         "icon": "ansys/icon_mesh_16x16 .png",
+         "what": "сетка прибора"
+        }
+       ]
+      },
+      {
+       "name": "Run",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Run",
+         "icon": "",
+         "what": "запуск связанного расчёта"
+        },
+        {
+         "label": "Sweep",
+         "icon": "",
+         "what": "развёртка по напряжению"
+        }
+       ]
+      },
+      {
+       "name": "Monitors",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Charge Distribution",
+         "icon": "",
+         "what": "распределение носителей в сечении"
+        },
+        {
+         "label": "Band Diagram",
+         "icon": "",
+         "what": "зонная диаграмма структуры"
+        },
+        {
+         "label": "IV Curve",
+         "icon": "",
+         "what": "вольт-амперная характеристика"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "INTERCONNECT",
+     "source": "https://www.ansys.com/products/optics",
+     "groups": [
+      {
+       "name": "Element Library",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Waveguide",
+         "icon": "",
+         "what": "элемент волновода"
+        },
+        {
+         "label": "Laser",
+         "icon": "",
+         "what": "источник излучения"
+        },
+        {
+         "label": "Modulator",
+         "icon": "",
+         "what": "модулятор"
+        },
+        {
+         "label": "Photodiode",
+         "icon": "",
+         "what": "фотодиод"
+        },
+        {
+         "label": "Filter",
+         "icon": "",
+         "what": "оптический фильтр"
+        }
+       ]
+      },
+      {
+       "name": "Simulation",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Run",
+         "icon": "",
+         "what": "запуск расчёта схемы"
+        },
+        {
+         "label": "Sweep",
+         "icon": "",
+         "what": "развёртка по параметру"
+        },
+        {
+         "label": "Monte Carlo",
+         "icon": "",
+         "what": "разброс параметров"
+        }
+       ]
+      },
+      {
+       "name": "Results",
+       "source": "https://www.ansys.com/products/optics",
+       "buttons": [
+        {
+         "label": "Eye Diagram",
+         "icon": "",
+         "what": "глазковая диаграмма"
+        },
+        {
+         "label": "Spectrum",
+         "icon": "",
+         "what": "спектр"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "turbo": {
+   "title": "Ansys Turbomachinery 2024 R1",
+   "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+   "tabs": [
+    {
+     "name": "TurboGrid",
+     "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+     "groups": [
+      {
+       "name": "Geometry",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Load Blade",
+         "icon": "",
+         "what": "загрузка геометрии лопатки"
+        },
+        {
+         "label": "Blade Details",
+         "icon": "",
+         "what": "число лопаток, хорда, углы"
+        },
+        {
+         "label": "Hub and Shroud",
+         "icon": "",
+         "what": "описание втулки и кожуха"
+        },
+        {
+         "label": "Inlet and Outlet",
+         "icon": "",
+         "what": "положение входа и выхода"
+        },
+        {
+         "label": "Symmetry",
+         "icon": "ansys/icon_symmetry_24X24.png",
+         "what": "секторная симметрия"
+        }
+       ]
+      },
+      {
+       "name": "Topology",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Set Topology",
+         "icon": "",
+         "what": "выбор шаблона топологии сетки"
+        },
+        {
+         "label": "O-Grid",
+         "icon": "",
+         "what": "окружная O-сетка у стенки"
+        },
+        {
+         "label": "Split Layers",
+         "icon": "",
+         "what": "разбиение слоёв по высоте"
+        },
+        {
+         "label": "Merge",
+         "icon": "ansys/icon_merge_contact_16x16.png",
+         "what": "объединение вершин топологии"
+        }
+       ]
+      },
+      {
+       "name": "Mesh",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Set Size",
+         "icon": "",
+         "what": "размеры элементов"
+        },
+        {
+         "label": "Generate Mesh",
+         "icon": "ansys/icon_mesh_preview_generate_24x24.png",
+         "what": "построение сетки канала"
+        },
+        {
+         "label": "Mesh Quality",
+         "icon": "ansys/icon_mesh_quality_24x24.png",
+         "what": "минимум ортогональности и максимум расширения"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "BladeGen",
+     "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+     "groups": [
+      {
+       "name": "Blade",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Create Blade",
+         "icon": "",
+         "what": "новая лопатка по параметрам"
+        },
+        {
+         "label": "Import Blade",
+         "icon": "",
+         "what": "импорт геометрии лопатки"
+        },
+        {
+         "label": "Blade Properties",
+         "icon": "",
+         "what": "толщина, углы, закон крутки"
+        }
+       ]
+      },
+      {
+       "name": "Layers",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Layer Definition",
+         "icon": "",
+         "what": "задание слоёв по высоте"
+        },
+        {
+         "label": "Meridional",
+         "icon": "",
+         "what": "меридиональный вид канала"
+        },
+        {
+         "label": "Blade-to-Blade",
+         "icon": "",
+         "what": "межлопаточный вид"
+        }
+       ]
+      },
+      {
+       "name": "Export",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Export to TurboGrid",
+         "icon": "",
+         "what": "передача геометрии в TurboGrid"
+        },
+        {
+         "label": "Export IGES",
+         "icon": "",
+         "what": "выгрузка в IGES"
+        },
+        {
+         "label": "Export STEP",
+         "icon": "",
+         "what": "выгрузка в STEP"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Vista TF",
+     "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+     "groups": [
+      {
+       "name": "Input",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Load Definition",
+         "icon": "",
+         "what": "загрузка описания ступени"
+        },
+        {
+         "label": "Units",
+         "icon": "ansys/icepak/units.png",
+         "what": "единицы величин"
+        },
+        {
+         "label": "Fluid Properties",
+         "icon": "",
+         "what": "свойства рабочей среды"
+        }
+       ]
+      },
+      {
+       "name": "Run",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Calculate",
+         "icon": "",
+         "what": "расчёт меридионального потока"
+        },
+        {
+         "label": "Batch Run",
+         "icon": "",
+         "what": "пакетный запуск"
+        }
+       ]
+      },
+      {
+       "name": "Results",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Performance Map",
+         "icon": "",
+         "what": "карта режимов ступени"
+        },
+        {
+         "label": "Blade Loading",
+         "icon": "",
+         "what": "нагрузка по лопатке"
+        },
+        {
+         "label": "Efficiency Curves",
+         "icon": "",
+         "what": "кривые КПД"
+        },
+        {
+         "label": "Export",
+         "icon": "ansys/icon_export_24x24.png",
+         "what": "выгрузка таблиц"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Vista CPD",
+     "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+     "groups": [
+      {
+       "name": "Load",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Load Results",
+         "icon": "",
+         "what": "загрузка результатов CFX"
+        },
+        {
+         "label": "Load Geometry",
+         "icon": "",
+         "what": "загрузка геометрии"
+        },
+        {
+         "label": "Load Mesh",
+         "icon": "",
+         "what": "загрузка сетки"
+        }
+       ]
+      },
+      {
+       "name": "View",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Contours",
+         "icon": "",
+         "what": "поля в межлопаточном канале"
+        },
+        {
+         "label": "Vectors",
+         "icon": "",
+         "what": "векторы скорости"
+        },
+        {
+         "label": "Streamlines",
+         "icon": "",
+         "what": "линии тока"
+        }
+       ]
+      },
+      {
+       "name": "Charts",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Blade Loading",
+         "icon": "",
+         "what": "распределение давления по лопатке"
+        },
+        {
+         "label": "Spanwise Plots",
+         "icon": "",
+         "what": "графики по высоте"
+        },
+        {
+         "label": "Export",
+         "icon": "ansys/icon_export_24x24.png",
+         "what": "выгрузка графиков"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Throughflow",
+     "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+     "groups": [
+      {
+       "name": "Model",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Component Definition",
+         "icon": "",
+         "what": "описание компонентов тракта"
+        },
+        {
+         "label": "Blade Rows",
+         "icon": "",
+         "what": "ряды лопаток"
+        },
+        {
+         "label": "Meridional Mesh",
+         "icon": "",
+         "what": "меридиональная сетка"
+        }
+       ]
+      },
+      {
+       "name": "Conditions",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Inlet",
+         "icon": "",
+         "what": "параметры на входе"
+        },
+        {
+         "label": "Outlet",
+         "icon": "",
+         "what": "давление на выходе"
+        },
+        {
+         "label": "Walls",
+         "icon": "",
+         "what": "стенки тракта"
+        }
+       ]
+      },
+      {
+       "name": "Run",
+       "source": "https://www.ansys.com/products/fluids/ansys-turbogrid",
+       "buttons": [
+        {
+         "label": "Initialize",
+         "icon": "",
+         "what": "начальное поле"
+        },
+        {
+         "label": "Calculate",
+         "icon": "",
+         "what": "расчёт течения"
+        },
+        {
+         "label": "Convergence",
+         "icon": "ansys/icon_convergence_24x24.png",
+         "what": "контроль сходимости"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "lsdyna": {
+   "title": "Ansys LS-DYNA 2024 R1",
+   "source": "https://www.ansys.com/products/structures/ansys-ls-dyna",
+   "tabs": [
+    {
+     "name": "Model",
+     "source": "https://www.ansys.com/products/structures/ansys-ls-dyna",
+     "groups": [
+      {
+       "name": "Setup",
+       "source": "https://www.ansys.com/products/structures/ansys-ls-dyna",
+       "buttons": [
+        {
+         "label": "Database",
+         "icon": "",
+         "what": "создание базы модели"
+        },
+        {
+         "label": "Units",
+         "icon": "ansys/icepak/units.png",
+         "what": "система единиц"
+        },
+        {
+         "label": "Title",
+         "icon": "",
+         "what": "заголовок задачи"
+        }
+       ]
+      },
+      {
+       "name": "Parts",
+       "source": "https://www.ansys.com/products/structures/ansys-ls-dyna",
+       "buttons": [
+        {
+         "label": "Create Part",
+         "icon": "",
+         "what": "создание части"
+        },
+        {
+         "label": "Assign Material",
+         "icon": "",
+         "what": "назначение материала"
+        },
+        {
+         "label": "Section",
+         "icon": "",
+         "what": "свойства сечения и толщина"
+        }
+       ]
+      },
+      {
+       "name": "Contacts",
+       "source": "https://www.ansys.com/products/structures/ansys-ls-dyna",
+       "buttons": [
+        {
+         "label": "Automatic Surface to Surface",
+         "icon": "",
+         "what": "контакт поверхность-поверхность"
+        },
+        {
+         "label": "Single Surface",
+         "icon": "",
+         "what": "контакт без указания сторон"
+        },
+        {
+         "label": "Tiebreak",
+         "icon": "",
+         "what": "контакт с разрушением связи"
+        }
+       ]
+      },
+      {
+       "name": "Loads",
+       "source": "https://www.ansys.com/products/structures/ansys-ls-dyna",
+       "buttons": [
+        {
+         "label": "Velocity",
+         "icon": "",
+         "what": "начальная скорость"
+        },
+        {
+         "label": "Force",
+         "icon": "",
+         "what": "сила"
+        },
+        {
+         "label": "Gravity",
+         "icon": "",
+         "what": "гравитация"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Solve",
+     "source": "https://www.ansys.com/products/structures/ansys-ls-dyna",
+     "groups": [
+      {
+       "name": "Control",
+       "source": "https://www.ansys.com/products/structures/ansys-ls-dyna",
+       "buttons": [
+        {
+         "label": "Termination Time",
+         "icon": "",
+         "what": "время расчёта"
+        },
+        {
+         "label": "Time Step Size",
+         "icon": "",
+         "what": "шаг по времени"
+        },
+        {
+         "label": "Energy Options",
+         "icon": "",
+         "what": "контроль энергии и часовая стекла"
+        }
+       ]
+      },
+      {
+       "name": "Run",
+       "source": "https://www.ansys.com/products/structures/ansys-ls-dyna",
+       "buttons": [
+        {
+         "label": "Run LS-DYNA",
+         "icon": "",
+         "what": "запуск явного решателя"
+        },
+        {
+         "label": "Restart",
+         "icon": "",
+         "what": "продолжение с последнего состояния"
+        },
+        {
+         "label": "Kill Job",
+         "icon": "",
+         "what": "остановка задания"
+        }
+       ]
+      },
+      {
+       "name": "Output",
+       "source": "https://www.ansys.com/products/structures/ansys-ls-dyna",
+       "buttons": [
+        {
+         "label": "D3PLOT",
+         "icon": "",
+         "what": "файл анимации результатов"
+        },
+        {
+         "label": "ASCII Output",
+         "icon": "",
+         "what": "текстовые файлы величин"
+        },
+        {
+         "label": "Binary Output",
+         "icon": "",
+         "what": "двоичные файлы результатов"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "autodyn": {
+   "title": "Ansys Autodyn 2024 R1",
+   "source": "https://www.ansys.com/products/structures/ansys-autodyn",
+   "tabs": [
+    {
+     "name": "Model",
+     "source": "https://www.ansys.com/products/structures/ansys-autodyn",
+     "groups": [
+      {
+       "name": "Parts",
+       "source": "https://www.ansys.com/products/structures/ansys-autodyn",
+       "buttons": [
+        {
+         "label": "Fill Part",
+         "icon": "",
+         "what": "заполнение части материалом"
+        },
+        {
+         "label": "Mesh Part",
+         "icon": "",
+         "what": "сетка части"
+        },
+        {
+         "label": "Import Part",
+         "icon": "",
+         "what": "импорт геометрии"
+        }
+       ]
+      },
+      {
+       "name": "Materials",
+       "source": "https://www.ansys.com/products/structures/ansys-autodyn",
+       "buttons": [
+        {
+         "label": "Material Library",
+         "icon": "",
+         "what": "библиотека материалов"
+        },
+        {
+         "label": "Equation of State",
+         "icon": "",
+         "what": "уравнение состояния"
+        },
+        {
+         "label": "Strength Model",
+         "icon": "",
+         "what": "модель прочности"
+        }
+       ]
+      },
+      {
+       "name": "Boundaries",
+       "source": "https://www.ansys.com/products/structures/ansys-autodyn",
+       "buttons": [
+        {
+         "label": "Flow Out",
+         "icon": "",
+         "what": "свободный выход"
+        },
+        {
+         "label": "Flow In",
+         "icon": "",
+         "what": "вход потока"
+        },
+        {
+         "label": "Transmit",
+         "icon": "",
+         "what": "пропускающая граница"
+        },
+        {
+         "label": "Rigid",
+         "icon": "",
+         "what": "жёсткая стенка"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Analysis",
+     "source": "https://www.ansys.com/products/structures/ansys-autodyn",
+     "groups": [
+      {
+       "name": "Control",
+       "source": "https://www.ansys.com/products/structures/ansys-autodyn",
+       "buttons": [
+        {
+         "label": "Cycle Limit",
+         "icon": "",
+         "what": "предельное число циклов"
+        },
+        {
+         "label": "Time Limit",
+         "icon": "",
+         "what": "предельное время расчёта"
+        }
+       ]
+      },
+      {
+       "name": "Run",
+       "source": "https://www.ansys.com/products/structures/ansys-autodyn",
+       "buttons": [
+        {
+         "label": "Run",
+         "icon": "",
+         "what": "запуск расчёта"
+        },
+        {
+         "label": "Pause",
+         "icon": "ansys/pause.bmp",
+         "what": "пауза"
+        },
+        {
+         "label": "Reset",
+         "icon": "ansys/icon_reset_24x24.png",
+         "what": "сброс к началу"
+        }
+       ]
+      },
+      {
+       "name": "Output",
+       "source": "https://www.ansys.com/products/structures/ansys-autodyn",
+       "buttons": [
+        {
+         "label": "Save",
+         "icon": "ansys/icon_save_24x24.png",
+         "what": "сохранение состояния"
+        },
+        {
+         "label": "Export",
+         "icon": "ansys/icon_export_24x24.png",
+         "what": "выгрузка результатов"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "acp": {
+   "title": "Ansys ACP 2024 R1",
+   "source": "https://www.ansys.com/products/structures/ansys-composite-materials",
+   "tabs": [
+    {
+     "name": "Model",
+     "source": "https://www.ansys.com/products/structures/ansys-composite-materials",
+     "groups": [
+      {
+       "name": "Fabric",
+       "source": "https://www.ansys.com/products/structures/ansys-composite-materials",
+       "buttons": [
+        {
+         "label": "Fabric",
+         "icon": "",
+         "what": "ткань с ориентацией волокон"
+        },
+        {
+         "label": "Stackup",
+         "icon": "",
+         "what": "последовательность слоёв"
+        },
+        {
+         "label": "Sub-Laminate",
+         "icon": "",
+         "what": "повторяющийся пакет слоёв"
+        }
+       ]
+      },
+      {
+       "name": "Geometry",
+       "source": "https://www.ansys.com/products/structures/ansys-composite-materials",
+       "buttons": [
+        {
+         "label": "Oriented Selection Set",
+         "icon": "",
+         "what": "набор элементов с направлением выкладки"
+        },
+        {
+         "label": "Modeling Ply",
+         "icon": "",
+         "what": "слой композита на поверхности"
+        },
+        {
+         "label": "Edge Set",
+         "icon": "",
+         "what": "кромка для обрезки слоя"
+        },
+        {
+         "label": "Cutoff Selection Set",
+         "icon": "",
+         "what": "граница обрезки выкладки"
+        }
+       ]
+      },
+      {
+       "name": "Mesh",
+       "source": "https://www.ansys.com/products/structures/ansys-composite-materials",
+       "buttons": [
+        {
+         "label": "Generate Mesh",
+         "icon": "ansys/icon_mesh_preview_generate_24x24.png",
+         "what": "сетка оболочечной модели"
+        },
+        {
+         "label": "Element Sets",
+         "icon": "",
+         "what": "наборы элементов для выкладки"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Solution",
+     "source": "https://www.ansys.com/products/structures/ansys-composite-materials",
+     "groups": [
+      {
+       "name": "Setup",
+       "source": "https://www.ansys.com/products/structures/ansys-composite-materials",
+       "buttons": [
+        {
+         "label": "Solution",
+         "icon": "ansys/icon_solution_16x16 .png",
+         "what": "настройка передачи в Mechanical"
+        },
+        {
+         "label": "Analysis",
+         "icon": "ansys/icon_analysis_24x24.png",
+         "what": "тип расчёта"
+        }
+       ]
+      },
+      {
+       "name": "Run",
+       "source": "https://www.ansys.com/products/structures/ansys-composite-materials",
+       "buttons": [
+        {
+         "label": "Update",
+         "icon": "ansys/icon_mesh_update_24x24.png",
+         "what": "пересчёт модели"
+        },
+        {
+         "label": "Export",
+         "icon": "ansys/icon_export_24x24.png",
+         "what": "выгрузка модели в Mechanical"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "sherlock": {
+   "title": "Ansys Sherlock 2024 R1",
+   "source": "https://www.ansys.com/products/structures/ansys-sherlock",
+   "tabs": [
+    {
+     "name": "Analysis",
+     "source": "https://www.ansys.com/products/structures/ansys-sherlock",
+     "groups": [
+      {
+       "name": "Life Cycle",
+       "source": "https://www.ansys.com/products/structures/ansys-sherlock",
+       "buttons": [
+        {
+         "label": "Thermal Cycle",
+         "icon": "",
+         "what": "термоциклирование"
+        },
+        {
+         "label": "Harmonic Vibration",
+         "icon": "",
+         "what": "гармоническая вибрация"
+        },
+        {
+         "label": "Mechanical Shock",
+         "icon": "",
+         "what": "механический удар"
+        },
+        {
+         "label": "Random Vibration",
+         "icon": "ansys/icon_environment_random_vibration_psd_g_acceleration_16x16.png",
+         "what": "случайная вибрация"
+        },
+        {
+         "label": "Bend",
+         "icon": "",
+         "what": "изгиб платы"
+        }
+       ]
+      },
+      {
+       "name": "Setup",
+       "source": "https://www.ansys.com/products/structures/ansys-sherlock",
+       "buttons": [
+        {
+         "label": "Analysis Settings",
+         "icon": "",
+         "what": "длительность и шаг событий"
+        },
+        {
+         "label": "Model Setup",
+         "icon": "",
+         "what": "сборка платы и компонентов"
+        }
+       ]
+      },
+      {
+       "name": "Run",
+       "source": "https://www.ansys.com/products/structures/ansys-sherlock",
+       "buttons": [
+        {
+         "label": "Run Analysis",
+         "icon": "",
+         "what": "запуск расчёта ресурса"
+        },
+        {
+         "label": "Export Report",
+         "icon": "",
+         "what": "отчёт по усталости и надёжности"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Library",
+     "source": "https://www.ansys.com/products/structures/ansys-sherlock",
+     "groups": [
+      {
+       "name": "Parts",
+       "source": "https://www.ansys.com/products/structures/ansys-sherlock",
+       "buttons": [
+        {
+         "label": "Part Library",
+         "icon": "",
+         "what": "библиотека корпусов"
+        },
+        {
+         "label": "Package Library",
+         "icon": "",
+         "what": "библиотека типов корпусов"
+        }
+       ]
+      },
+      {
+       "name": "Materials",
+       "source": "https://www.ansys.com/products/structures/ansys-sherlock",
+       "buttons": [
+        {
+         "label": "Solder",
+         "icon": "",
+         "what": "свойства припоя"
+        },
+        {
+         "label": "Laminate",
+         "icon": "",
+         "what": "свойства текстолита"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

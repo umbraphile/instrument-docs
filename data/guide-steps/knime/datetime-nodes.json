@@ -1,0 +1,38 @@
+{
+ "title": "Время и даты — разбор и выравнивание",
+ "note": "Сценарий: Записи четырёх датчиков с разными метками, нужно выровнять по времени опыта.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "String to Date&Time с форматом yyyy-MM-dd HH:mm:ss.SSS",
+   "button": "String to Date&Time",
+   "input": "колонка с метками времени",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 2,
+   "action": "Date&Time Difference от старта опыта",
+   "button": "Date&Time Difference",
+   "input": "формат разбора",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "Extract Date&Time Fields: секунды",
+   "button": "Extract Date&Time Fields",
+   "input": "типизированное время",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 4,
+   "action": "Сортировка по времени, затем Moving Average",
+   "button": "Moving Average",
+   "input": "размер окна",
+   "result": "Единая шкала времени опыта, кривые сопоставимы между датчиками.",
+   "tip": ""
+  }
+ ]
+}

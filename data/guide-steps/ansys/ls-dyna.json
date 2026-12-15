@@ -1,0 +1,42 @@
+{
+ "title": "Как сделать шаг за шагом",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Собрать Explicit Dynamics в Workbench, в Analysis Settings выбрать Solver Target LS-DYNA",
+   "button": "Analysis Settings"
+  },
+  {
+   "n": 2,
+   "action": "Solve: рядом появится файл .k, это и есть дек",
+   "result": "появится файл"
+  },
+  {
+   "n": 3,
+   "action": "Открыть .k в LS-PrePost, проверить блоки *MAT и *SECTION"
+  },
+  {
+   "n": 4,
+   "action": "Прописать контакт *CONTACT_AUTOMATIC_SURFACE_TO_SURFACE, трение 0.3"
+  },
+  {
+   "n": 5,
+   "action": "Задать *CONTROL_TERMINATION 20 мс и *CONTROL_ENERGY"
+  },
+  {
+   "n": 6,
+   "action": "Добавить *DATABASE_HISTORY для усилия в болте"
+  },
+  {
+   "n": 7,
+   "action": "Запустить решатель из командной строки, дождаться d3plot",
+   "button": "D3PLOT"
+  },
+  {
+   "n": 8,
+   "action": "Открыть d3plot в LS-PrePost, вывести график энергии",
+   "tip": "Полная энергия: держится постоянной, скачок значит ошибку контакта."
+  }
+ ],
+ "note": "Частая ошибка: Смешать миллиметры и метры в деке. Признак: расчёт падает на первом шаге, шаг времени равен нулю, плотность в тысячи раз не та."
+}

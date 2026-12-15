@@ -1,0 +1,20 @@
+{
+ "systems": [
+  {"title": "Static Structural", "icon": "ansys/icon_NewStaticStructural_48x48.png", "note": "напряжения и перемещения при постоянной нагрузке", "module": "static-structural"},
+  {"title": "Transient Structural", "icon": "ansys/icon_NewTransientStructural_48x48.png", "note": "то же во времени, неявная схема", "module": "transient-structural"},
+  {"title": "Explicit Dynamics", "icon": "ansys/icon_NewExplicitDynamics_48x48.png", "note": "удар, смятие, разрушение", "module": "explicit-dynamics"},
+  {"title": "Modal", "icon": "ansys/icon_NewModal_48x48.png", "note": "собственные частоты и формы", "module": "modal"},
+  {"title": "Harmonic Response", "icon": "ansys/icon_NewHarmonicResponse_48x48.png", "note": "отклик на синусоидальную нагрузку", "module": "harmonic-response"},
+  {"title": "Random Vibration", "icon": "ansys/icon_NewRandomVibration_48x48.png", "note": "случайная вибрация по спектру", "module": "random-vibration"},
+  {"title": "Response Spectrum", "icon": "ansys/icon_NewResponseSpectrum_48x48.png", "note": "сейсмика и спектр отклика", "module": "response-spectrum"},
+  {"title": "Eigenvalue Buckling", "icon": "ansys/icon_NewEigenvalueBuckling_48x48.png", "note": "потеря устойчивости", "module": "eigenvalue-buckling"},
+  {"title": "Rigid Dynamics", "icon": "ansys/icon_NewRigidDynamics_48x48.png", "note": "механизм из твёрдых тел", "module": "rigid-dynamics"},
+  {"title": "Steady-State Thermal", "icon": "ansys/icon_NewSteadyStateThermal_48x48.png", "note": "температурное поле в равновесии", "module": "steady-state-thermal"},
+  {"title": "Transient Thermal", "icon": "ansys/icon_NewTransientThermal_48x48.png", "note": "нагрев и остывание во времени", "module": "transient-thermal"},
+  {"title": "Thermal-Electric", "icon": "ansys/icon_NewThermalElectric_48x48.png", "note": "джоулев нагрев и ток", "module": "thermal-electric"},
+  {"title": "Electric", "icon": "ansys/icon_NewElectric_48x48.png", "note": "электрическое поле", "module": "electric"},
+  {"title": "Magnetostatic", "icon": "ansys/icon_NewMagnetostatic_48x48.png", "note": "магнитное поле от тока и магнитов", "module": "maxwell"},
+  {"title": "Shape Optimization", "icon": "ansys/icon_NewShapeOptimization_48x48.png", "note": "форма по напряжениям", "module": "shape-optimization"},
+  {"title": "Substructure", "icon": "ansys/icon_NewSubstructure_48x48.png", "note": "сжатие модели в суперэлемент", "module": "substructure"}
+ ]
+}

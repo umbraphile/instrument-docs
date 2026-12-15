@@ -1,0 +1,707 @@
+{
+ "app": "designxplorer",
+ "title": "DesignXplorer: 40 точек DOE и MOGA — масса минус 8 % при σ ≤ 250 МПа",
+ "task": "Кронштейн из стали: пластина 200 × 120 × 4 мм с ребром и галтелью. Три входных параметра: толщина t = 2…6 мм, высота ребра h = 10…30 мм, радиус галтели r = 4…12 мм. Нужно снизить массу при максимальном напряжении по Мизесу не выше 250 МПа: план опытов, поверхность отклика, оптимизация и проверка лучшего кандидата обычным расчётом.",
+ "note": "DesignXplorer работает поверх уже посчитанной модели Mechanical: параметры помечают знаком P у размера и у результата, отсюда берутся диапазоны. Latin Hypercube даёт 40 точек без комбинаторного взрыва: полный перебор 5 × 5 × 5 дал бы 125 расчётов. Кандидат со звёздочкой — предсказание поверхности отклика, а не расчёт, поэтому лучший кандидат обязательно проверяют отдельным статическим расчётом: на разрывах и контакте суррогатная модель врёт.",
+ "tree": [
+  {
+   "id": "dx",
+   "name": "Design Exploration",
+   "open": true,
+   "children": [
+    {
+     "id": "params",
+     "name": "Parameters",
+     "open": true,
+     "children": [
+      {
+       "id": "t",
+       "name": "P1 · t (толщина)"
+      },
+      {
+       "id": "h",
+       "name": "P2 · h (ребро)"
+      },
+      {
+       "id": "r",
+       "name": "P3 · r (галтель)"
+      },
+      {
+       "id": "stress",
+       "name": "P4 · σmax"
+      },
+      {
+       "id": "mass",
+       "name": "P5 · Mass"
+      }
+     ]
+    },
+    {
+     "id": "doe",
+     "name": "Design of Experiments",
+     "open": true,
+     "children": [
+      {
+       "id": "design",
+       "name": "Design Points (40)"
+      },
+      {
+       "id": "response",
+       "name": "Response Surface"
+      }
+     ]
+    },
+    {
+     "id": "opt",
+     "name": "Optimization",
+     "open": true,
+     "children": [
+      {
+       "id": "objectives",
+       "name": "Objectives"
+      },
+      {
+       "id": "moga",
+       "name": "MOGA"
+      },
+      {
+       "id": "cand",
+       "name": "Candidate Points"
+      }
+     ]
+    },
+    {
+     "id": "verify",
+     "name": "Verification",
+     "open": true,
+     "children": [
+      {
+       "id": "check",
+       "name": "Static Structural (проверка)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "params": {
+   "title": "Parameters",
+   "node": "params",
+   "fields": [
+    {
+     "id": "count",
+     "label": "Input Parameters",
+     "type": "readonly",
+     "unit": "",
+     "value": "3",
+     "expect": "3",
+     "hint": "Три входа: t, h, r. Каждый должен быть помечен P в Mechanical, иначе в DesignXplorer он не появится."
+    },
+    {
+     "id": "t",
+     "label": "P1 · t",
+     "type": "number",
+     "unit": "mm",
+     "value": "4",
+     "expect": "2–6",
+     "hint": "Толщина 2…6 мм. Базовая модель 4 мм; нижняя граница 2 мм ограничена сваркой, выше 6 мм масса растёт быстрее прочности."
+    },
+    {
+     "id": "h",
+     "label": "P2 · h",
+     "type": "number",
+     "unit": "mm",
+     "value": "20",
+     "expect": "10–30",
+     "hint": "Высота ребра 10…30 мм: ребро работает на изгиб, выше 30 мм теряется устойчивость."
+    },
+    {
+     "id": "r",
+     "label": "P3 · r",
+     "type": "number",
+     "unit": "mm",
+     "value": "8",
+     "expect": "4–12",
+     "hint": "Радиус галтели 4…12 мм: снимает концентрацию в переходе ребра к пластине."
+    },
+    {
+     "id": "outputs",
+     "label": "Output Parameters",
+     "type": "readonly",
+     "unit": "",
+     "value": "σmax, Mass",
+     "expect": "σmax, Mass",
+     "hint": "Два выхода: максимум по Мизесу и масса из Mechanical. Масса считается по объёму и плотности 7850."
+    }
+   ]
+  },
+  "doe": {
+   "title": "Design of Experiments",
+   "node": "doe",
+   "fields": [
+    {
+     "id": "method",
+     "label": "DOE Method",
+     "type": "select",
+     "options": [
+      "Central Composite Design",
+      "Box-Behnken Design",
+      "Latin Hypercube",
+      "Optimal Space-Filling",
+      "Sparse Grid"
+     ],
+     "value": "Central Composite Design",
+     "expect": "Latin Hypercube",
+     "hint": "Latin Hypercube заполняет весь диапазон 40 точками на 3 фактора. CCD даёт 15 точек и плохо ловит края диапазона."
+    },
+    {
+     "id": "points",
+     "label": "Number of Points",
+     "type": "number",
+     "unit": "",
+     "value": "15",
+     "expect": "40",
+     "hint": "40 точек на 3 фактора: 13 на параметр. Меньше 20 даёт R² поверхности около 0,7."
+    },
+    {
+     "id": "design_type",
+     "label": "Design Type",
+     "type": "select",
+     "options": [
+      "Auto",
+      "Face-Centered",
+      "User-Defined"
+     ],
+     "value": "Auto",
+     "expect": "Auto",
+     "hint": "Auto для Latin Hypercube: точки раскладываются равномерно без ручной правки."
+    }
+   ]
+  },
+  "points": {
+   "title": "Design Points",
+   "node": "design",
+   "fields": [
+    {
+     "id": "solved",
+     "label": "Solved Points",
+     "type": "readonly",
+     "unit": "",
+     "value": "40 / 40",
+     "expect": "40 / 40",
+     "hint": "Все 40 точек посчитаны: в таблице нет строк со статусом «не обновлено»."
+    }
+   ],
+   "table": {
+    "title": "Таблица опытов (фрагмент)",
+    "cols": [
+     "Point",
+     "t, мм",
+     "h, мм",
+     "r, мм",
+     "σmax, МПа",
+     "Масса, кг"
+    ],
+    "rows": [
+     [
+      "P1",
+      "2.0",
+      "10",
+      "4.0",
+      "341",
+      "0.62"
+     ],
+     [
+      "P2",
+      "3.2",
+      "16",
+      "6.0",
+      "268",
+      "0.71"
+     ],
+     [
+      "P3",
+      "3.6",
+      "22",
+      "8.0",
+      "238",
+      "0.78"
+     ],
+     [
+      "P4",
+      "4.8",
+      "27",
+      "10.0",
+      "197",
+      "0.94"
+     ],
+     [
+      "P5",
+      "6.0",
+      "30",
+      "12.0",
+      "164",
+      "1.13"
+     ]
+    ]
+   }
+  },
+  "response": {
+   "title": "Response Surface: качество",
+   "node": "response",
+   "fields": [
+    {
+     "id": "r2",
+     "label": "R² (σmax)",
+     "type": "readonly",
+     "unit": "",
+     "value": "0.986",
+     "expect": "0.986",
+     "hint": "0,986 при 40 точках: поверхность пригодна для поиска. При 15 точках R² падает до 0,72 и оптимум уезжает."
+    },
+    {
+     "id": "rmse",
+     "label": "RMSE (σmax)",
+     "type": "readonly",
+     "unit": "МПа",
+     "value": "6.4",
+     "expect": "6.4",
+     "hint": "Среднеквадратичная ошибка 6,4 МПа на диапазоне 160–340 МПа — около 2 %."
+    },
+    {
+     "id": "type",
+     "label": "Surface Type",
+     "type": "select",
+     "options": [
+      "Standard Response Surface",
+      "Kriging",
+      "Non-Parametric Regression",
+      "Neural Network"
+     ],
+     "value": "Standard Response Surface",
+     "expect": "Standard Response Surface",
+     "hint": "Квадратичная поверхность на гладкой упругой задаче точнее кригинга и не переобучается на 40 точках."
+    }
+   ]
+  },
+  "objective": {
+   "title": "Objectives",
+   "node": "objectives",
+   "fields": [
+    {
+     "id": "goal",
+     "label": "Objective",
+     "type": "select",
+     "options": [
+      "Minimize Mass",
+      "Maximize Mass",
+      "Minimize σmax"
+     ],
+     "value": "Minimize σmax",
+     "expect": "Minimize Mass",
+     "hint": "Цель — минимум массы. Напряжение уходит в ограничение, иначе оптимизатор гонится за прочностью и утяжеляет деталь."
+    },
+    {
+     "id": "constraint",
+     "label": "Constraint",
+     "type": "readonly",
+     "unit": "",
+     "value": "σmax ≤ 250 МПа",
+     "expect": "σmax ≤ 250 МПа",
+     "hint": "Ограничение 250 МПа оставляет запас 1,4 к пределу текучести 355 МПа."
+    },
+    {
+     "id": "importance",
+     "label": "Objective Importance",
+     "type": "select",
+     "options": [
+      "Higher",
+      "Default",
+      "Lower"
+     ],
+     "value": "Default",
+     "expect": "Default",
+     "hint": "Веса по умолчанию: одна цель и одно ограничение, перекос весов не нужен."
+    }
+   ]
+  },
+  "moga": {
+   "title": "MOGA",
+   "node": "moga",
+   "fields": [
+    {
+     "id": "samples",
+     "label": "Number of Initial Samples",
+     "type": "number",
+     "unit": "",
+     "value": "10",
+     "expect": "100",
+     "hint": "100 стартовых точек: поверхность уже есть, MOGA уточняет её в зоне ограничения."
+    },
+    {
+     "id": "per_iter",
+     "label": "Samples per Iteration",
+     "type": "number",
+     "unit": "",
+     "value": "10",
+     "expect": "20",
+     "hint": "20 точек на итерацию при 100 стартовых даёт сходимость за 5–7 итераций."
+    },
+    {
+     "id": "candidates",
+     "label": "Maximum Candidates",
+     "type": "number",
+     "unit": "",
+     "value": "1",
+     "expect": "3",
+     "hint": "Три кандидата: лучший по массе, лучший по запасу и компромиссный — есть из чего выбирать после проверки."
+    },
+    {
+     "id": "converge",
+     "label": "Convergence",
+     "type": "readonly",
+     "unit": "%",
+     "value": "",
+     "expect": "1",
+     "hint": "Критерий остановки 1 %: изменение Парето-фронта между итерациями."
+    }
+   ]
+  },
+  "cand": {
+   "title": "Candidate Points",
+   "node": "cand",
+   "fields": [
+    {
+     "id": "c1",
+     "label": "Candidate 1 (★)",
+     "type": "readonly",
+     "unit": "",
+     "value": "t 3.6 / h 22 / r 8 → 0.78 кг, 238 МПа",
+     "expect": "0,78 кг",
+     "hint": "Звёздочка — предсказание поверхности: 238 МПа на 5 % ниже ограничения, нужен проверочный расчёт."
+    },
+    {
+     "id": "c2",
+     "label": "Candidate 2 (★)",
+     "type": "readonly",
+     "unit": "",
+     "value": "t 4.0 / h 24 / r 9 → 0.86 кг, 219 МПа",
+     "expect": "0,86 кг",
+     "hint": "Более прочный вариант: запас 1,6, масса на 10 % выше первого кандидата."
+    },
+    {
+     "id": "c3",
+     "label": "Candidate 3 (★)",
+     "type": "readonly",
+     "unit": "",
+     "value": "t 3.2 / h 20 / r 12 → 0.73 кг, 261 МПа",
+     "expect": "0,73 кг",
+     "hint": "Самый лёгкий, но предсказанные 261 МПа выше ограничения — проверять первым."
+    }
+   ]
+  },
+  "check": {
+   "title": "Проверочный расчёт кандидата 1",
+   "node": "check",
+   "fields": [
+    {
+     "id": "sigma",
+     "label": "σmax (проверка)",
+     "type": "readonly",
+     "unit": "МПа",
+     "value": "244",
+     "expect": "244",
+     "hint": "Проверка обычным Static Structural: 244 МПа против предсказанных 238 МПа — расхождение 2,5 %, в допуске."
+    },
+    {
+     "id": "mass",
+     "label": "Mass (проверка)",
+     "type": "readonly",
+     "unit": "кг",
+     "value": "0.78",
+     "expect": "0.78",
+     "hint": "Масса совпала с предсказанием: 0,78 кг против базовых 0,85 кг, минус 8,2 %."
+    },
+    {
+     "id": "defl",
+     "label": "Max Deflection",
+     "type": "readonly",
+     "unit": "мм",
+     "value": "0.42",
+     "expect": "0.42",
+     "hint": "Прогиб 0,42 мм при допуске узла 0,6 мм — запас 1,4."
+    }
+   ]
+  },
+  "result": {
+   "title": "Итог оптимизации",
+   "node": "check",
+   "fields": [
+    {
+     "id": "best",
+     "label": "Best Candidate",
+     "type": "readonly",
+     "unit": "",
+     "value": "t 3.6 / h 22 / r 8",
+     "expect": "t 3.6 / h 22 / r 8",
+     "hint": "Победитель: 0,78 кг, 244 МПа по проверочному расчёту, прогиб 0,42 мм."
+    },
+    {
+     "id": "gain",
+     "label": "Mass Reduction",
+     "type": "readonly",
+     "unit": "%",
+     "value": "8.2",
+     "expect": "8.2",
+     "hint": "С 0,85 до 0,78 кг: минус 8,2 % при запасе 1,45 по текучести."
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "Design of Experiments",
+   "group": "Parameters",
+   "control": "Parameter Set",
+   "panel": "params",
+   "field": "count",
+   "node": "params",
+   "action": "В Mechanical пометить P у размера толщины, высоты ребра и радиуса галтели и у результатов σmax и Mass, обновить проект, затем в DesignXplorer нажать Parameter Set.",
+   "value": "3 входа / 2 выхода",
+   "expect": "В DesignXplorer три входных параметра P1–P3 и два выходных P4–P5, значения совпадают с моделью.",
+   "error": "Параметр не появился: знак P не поставлен у размера или проект не обновлён; DesignXplorer видит только помеченные параметры."
+  },
+  {
+   "n": 2,
+   "tab": "Design of Experiments",
+   "group": "Design",
+   "control": "Latin Hypercube",
+   "panel": "doe",
+   "field": "method",
+   "node": "doe",
+   "action": "На вкладке Design of Experiments нажать Latin Hypercube.",
+   "value": "Latin Hypercube",
+   "expect": "Метод плана Latin Hypercube, в таблице появились строки точек с пустыми откликами.",
+   "error": "Оставлен Central Composite Design: 15 точек на три фактора, края диапазона не покрыты, R² поверхности 0,72."
+  },
+  {
+   "n": 3,
+   "tab": "Design of Experiments",
+   "group": "Settings",
+   "control": "Number of Points",
+   "panel": "doe",
+   "field": "points",
+   "node": "design",
+   "action": "Нажать Number of Points и задать 40.",
+   "value": "40",
+   "expect": "В заголовке плана 40 точек, в дереве узел Design Points (40).",
+   "error": "20 точек: точек меньше, чем 13 на параметр, поверхность отклика переобучена и оптимум смещён."
+  },
+  {
+   "n": 4,
+   "tab": "Design of Experiments",
+   "group": "Parameters",
+   "control": "Import",
+   "panel": "params",
+   "field": "t",
+   "node": "t",
+   "action": "Нажать Import и проверить границы: t 2–6 мм, h 10–30 мм, r 4–12 мм.",
+   "value": "2–6 / 10–30 / 4–12",
+   "expect": "Границы перенесены из модели, в таблице параметров диапазоны 2–6, 10–30, 4–12 мм.",
+   "error": "Границы 0–10 по умолчанию: оптимизатор уходит в толщину 0,5 мм, проверочный расчёт даёт текучесть по всей детали."
+  },
+  {
+   "n": 5,
+   "tab": "Design of Experiments",
+   "group": "Settings",
+   "control": "Generate",
+   "panel": "points",
+   "field": "solved",
+   "node": "design",
+   "action": "Нажать Generate: строится таблица 40 точек плана.",
+   "value": "40 точек",
+   "expect": "Таблица опытов заполнена: 40 строк, у каждой значения t, h, r, отклики пока пустые.",
+   "error": "Таблица пустая: параметры не переданы в план, плана нет — Generate серый."
+  },
+  {
+   "n": 6,
+   "tab": "Optimization",
+   "group": "Run",
+   "control": "Update",
+   "panel": "points",
+   "field": "solved",
+   "node": "design",
+   "action": "Нажать Update, чтобы посчитать все 40 точек плана.",
+   "value": "40 / 40",
+   "expect": "Все 40 точек посчитаны, в колонках σmax и Mass появились числа, ошибок нет.",
+   "error": "Часть точек в статусе failed: одна геометрия при t = 6 и r = 12 самопересекается, точку исключить и перегенерировать план."
+  },
+  {
+   "n": 7,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "response",
+   "field": "r2",
+   "node": "response",
+   "action": "Открыть Response Surface и посмотреть качество поверхности по σmax.",
+   "value": "R² = 0.986",
+   "expect": "R² = 0,986, RMSE 6,4 МПа, поверхность проходит через все 40 точек без выбросов.",
+   "error": "R² = 0,72: точек мало, поверхность не описывает отклик, оптимизацию запускать нельзя."
+  },
+  {
+   "n": 8,
+   "tab": "Optimization",
+   "group": "Objectives",
+   "control": "Objective",
+   "panel": "objective",
+   "field": "goal",
+   "node": "objectives",
+   "action": "Перейти на вкладку Optimization, нажать Objective и выбрать Minimize Mass.",
+   "value": "Minimize Mass",
+   "expect": "Цель — минимум массы, в таблице целей строка Mass с направлением Minimize.",
+   "error": "Оставлено Minimize σmax: оптимизатор выбирает самую толстую пластину, масса растёт на 30 %."
+  },
+  {
+   "n": 9,
+   "tab": "Optimization",
+   "group": "Objectives",
+   "control": "Constraint",
+   "panel": "objective",
+   "field": "constraint",
+   "node": "objectives",
+   "action": "Нажать Constraint и задать σmax ≤ 250 МПа.",
+   "value": "σmax ≤ 250 МПа",
+   "expect": "Ограничение записано: σmax от 160 до 250 МПа, запас к пределу текучести 355 МПа — 1,4.",
+   "error": "Ограничение 355 МПа (предел текучести) без запаса: кандидат проходит по расчёту, но запас 1,0 недопустим для серии."
+  },
+  {
+   "n": 10,
+   "tab": "Optimization",
+   "group": "Objectives",
+   "control": "Parameter",
+   "panel": "params",
+   "field": "h",
+   "node": "h",
+   "action": "Нажать Parameter и проверить, что все три входа участвуют в оптимизации с диапазонами 2–6, 10–30, 4–12 мм.",
+   "value": "t, h, r",
+   "expect": "Три домена оптимизации, ни один параметр не закреплён, границы совпадают с планом.",
+   "error": "Радиус галтели закреплён на 8 мм: оптимизатор не может снять концентрацию, напряжение упирается в 270 МПа."
+  },
+  {
+   "n": 11,
+   "tab": "Optimization",
+   "group": "Algorithms",
+   "control": "Screening",
+   "panel": "moga",
+   "field": "samples",
+   "node": "moga",
+   "action": "Нажать Screening и прогнать 1000 точек по поверхности, чтобы отсортировать факторы.",
+   "value": "1000 точек",
+   "expect": "Screening показал: толщина влияет на σmax на 62 %, ребро на 28 %, галтель на 10 %.",
+   "error": "Screening на 50 точках: чувствительность шумит, главный фактор определяется неверно."
+  },
+  {
+   "n": 12,
+   "tab": "Optimization",
+   "group": "Algorithms",
+   "control": "MOGA",
+   "panel": "moga",
+   "field": "candidates",
+   "node": "moga",
+   "action": "Нажать MOGA: 100 стартовых точек, 20 на итерацию, максимум 3 кандидата, сходимость 1 %.",
+   "value": "100 / 20 / 3",
+   "expect": "MOGA настроен на 3 кандидата, стартовые 100 точек, критерий остановки 1 %.",
+   "error": "Максимум 1 кандидат: нет выбора после проверки, единственный кандидат может оказаться на границе ограничения."
+  },
+  {
+   "n": 13,
+   "tab": "Optimization",
+   "group": "Run",
+   "control": "Update",
+   "panel": "cand",
+   "field": "c1",
+   "node": "cand",
+   "action": "Нажать Update и дождаться Парето-фронта: в Candidate Points появятся три кандидата.",
+   "value": "3 кандидата",
+   "expect": "Три кандидата со звёздочкой, Парето-фронт из 12 точек, сходимость 0,8 % за 6 итераций.",
+   "error": "Кандидатов нет, в консоли «no feasible point»: ограничение 250 МПа недостижимо в заданных диапазонах — расширить t."
+  },
+  {
+   "n": 14,
+   "tab": "Optimization",
+   "group": "Run",
+   "control": "Candidate Points",
+   "panel": "cand",
+   "field": "c2",
+   "node": "cand",
+   "action": "Нажать Candidate Points и сравнить три варианта по массе и напряжению.",
+   "value": "0.78 / 0.86 / 0.73 кг",
+   "expect": "Кандидат 1 — 0,78 кг и 238 МПа, кандидат 2 — 0,86 кг и 219 МПа, кандидат 3 — 0,73 кг и 261 МПа (выше ограничения).",
+   "error": "Кандидат 3 взят как лучший по массе без проверки: предсказанные 261 МПа выше 250, деталь не проходит."
+  },
+  {
+   "n": 15,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "check",
+   "field": "sigma",
+   "node": "check",
+   "action": "Обновить модель значениями кандидата 1 (t 3,6, h 22, r 8) и посчитать Static Structural обычным способом.",
+   "value": "244 МПа",
+   "expect": "Проверочный расчёт даёт 244 МПа, массу 0,78 кг и прогиб 0,42 мм — расхождение с предсказанием 2,5 %.",
+   "error": "Проверка даёт 289 МПа: поверхность занизила напряжение, кандидат негоден, нужны refinement points и повторная оптимизация."
+  },
+  {
+   "n": 16,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "result",
+   "field": "gain",
+   "node": "check",
+   "action": "Записать итог: лучший кандидат, снижение массы и запас по напряжению.",
+   "value": "−8.2 %",
+   "expect": "Масса снижена с 0,85 до 0,78 кг (−8,2 %), σmax 244 МПа при ограничении 250, запас по текучести 1,45.",
+   "error": "Снижение 8,2 % получено на кандидате без проверочного расчёта: в отчёт идёт только проверенный вариант."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "Поверхность отклика даёт R² = 0,72, оптимум прыгает между запусками.",
+   "cause": "План из 15 точек на три фактора (CCD) не покрывает диапазоны: поверхность подогнана под середину и не видит края.",
+   "fix": "Design of Experiments → Latin Hypercube, Number of Points = 40, Generate, Update. Проверить R² выше 0,95 и RMSE по σmax ниже 10 МПа."
+  },
+  {
+   "symptom": "Проверочный расчёт кандидата даёт 289 МПа при предсказанных 238 МПа.",
+   "cause": "Суррогатная модель предсказывает, а не считает: на разрывах (контакт, смена знака) и в углу диапазона ошибка выходит за 10 %.",
+   "fix": "Добавить refinement points вокруг кандидата (Response Surface → Refinement), перестроить поверхность и повторить проверку обычным Static Structural."
+  },
+  {
+   "symptom": "Оптимизатор выбирает t = 2,0 мм ровно на нижней границе, в проверке деталь течёт.",
+   "cause": "Диапазон задан вручную и слишком узко: оптимум лежит на границе, а граница выбрана без учёта технологии (сварка, минимальная толщина).",
+   "fix": "Objectives → Parameter: сузить t до 3–6 мм по технологическому ограничению, повторить DOE и MOGA. Границы задавать по чертежу, а не по удобству."
+  },
+  {
+   "symptom": "В DesignXplorer нет параметров, таблица плана пустая.",
+   "cause": "В Mechanical у размеров и результатов не поставлен знак P, либо проект не обновлён после правки модели.",
+   "fix": "В Mechanical щёлкнуть P у размера и у σmax/Mass, обновить проект (Update), затем DesignXplorer → Parameters → Parameter Set."
+  },
+  {
+   "symptom": "MOGA не запускается, кнопка Update серая, в консоли «no response surface».",
+   "cause": "План опытов не посчитан: точки есть, отклики пустые, поверхность отклика не построена.",
+   "fix": "Сначала Design of Experiments → Update (все 40 точек), затем Response Surface, и только после этого Optimization → MOGA → Update."
+  }
+ ],
+ "result": "Проверенный оптимум: t = 3,6 мм, h = 22 мм, r = 8 мм. Масса 0,78 кг против базовых 0,85 кг (−8,2 %), σmax 244 МПа при ограничении 250 МПа, запас к пределу текучести 355 МПа — 1,45, прогиб 0,42 мм при допуске 0,6. Поверхность отклика по 40 точкам Latin Hypercube дала R² = 0,986 и RMSE 6,4 МПа; расхождение проверочного расчёта с предсказанием 2,5 %.",
+ "supports": [
+  "P-параметры Mechanical"
+ ],
+ "loads": [
+  "Force 500 Н"
+ ],
+ "field": "Equivalent (von-Mises) Stress"
+}

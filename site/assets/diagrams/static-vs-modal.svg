@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" width="860" height="430"
+     font-family="Segoe UI, sans-serif" fill="none" stroke="currentColor" stroke-width="1.4"
+     stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="ttl">
+<title id="ttl">Статика и модальный анализ: постоянная нагрузка против колебания</title>
+<text x="24" y="36" font-size="15" font-weight="600" text-anchor="start" fill="currentColor" stroke="none">Статика: нагрузка не меняется</text>
+<text x="448" y="36" font-size="15" font-weight="600" text-anchor="start" fill="currentColor" stroke="none">Модальный анализ: колебание</text>
+<rect x="20" y="56" width="395" height="274" rx="10" fill="currentColor" fill-opacity="0.03" stroke-width="1.2" opacity="0.78"/>
+<rect x="445" y="56" width="395" height="274" rx="10" fill="currentColor" fill-opacity="0.03" stroke-width="1.2" opacity="0.78"/>
+<rect x="62" y="132" width="12" height="96" fill="currentColor" fill-opacity="0.10"/>
+<line x1="62" y1="132" x2="51" y2="143" stroke-width="1.1" opacity="0.45"/>
+<line x1="62" y1="146" x2="51" y2="157" stroke-width="1.1" opacity="0.45"/>
+<line x1="62" y1="160" x2="51" y2="171" stroke-width="1.1" opacity="0.45"/>
+<line x1="62" y1="174" x2="51" y2="185" stroke-width="1.1" opacity="0.45"/>
+<line x1="62" y1="188" x2="51" y2="199" stroke-width="1.1" opacity="0.45"/>
+<line x1="62" y1="202" x2="51" y2="213" stroke-width="1.1" opacity="0.45"/>
+<line x1="62" y1="216" x2="51" y2="227" stroke-width="1.1" opacity="0.45"/>
+<rect x="74" y="161" width="296" height="18" rx="2" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/>
+<path d="M104 112 L104 157" stroke-width="1.8" opacity="0.85" marker-end="url(#ah)"/>
+<path d="M152 112 L152 157" stroke-width="1.8" opacity="0.85" marker-end="url(#ah)"/>
+<path d="M200 112 L200 157" stroke-width="1.8" opacity="0.85" marker-end="url(#ah)"/>
+<path d="M248 112 L248 157" stroke-width="1.8" opacity="0.85" marker-end="url(#ah)"/>
+<path d="M296 112 L296 157" stroke-width="1.8" opacity="0.85" marker-end="url(#ah)"/>
+<path d="M344 112 L344 157" stroke-width="1.8" opacity="0.85" marker-end="url(#ah)"/>
+<text x="94" y="100" font-size="13" opacity="0.9" text-anchor="start" fill="currentColor" stroke="none">q — распределённая нагрузка</text>
+<path d="M74 182 C170 186 290 196 366 209" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.85"/>
+<text x="300" y="232" font-size="11" opacity="0.62" text-anchor="start" fill="currentColor" stroke="none">прогиб</text>
+<text x="40" y="306" font-size="12" opacity="0.72" text-anchor="start" fill="currentColor" stroke="none">Одна нагрузка → один расчёт деформаций</text>
+<rect x="487" y="132" width="12" height="96" fill="currentColor" fill-opacity="0.10"/>
+<line x1="487" y1="132" x2="476" y2="143" stroke-width="1.1" opacity="0.45"/>
+<line x1="487" y1="146" x2="476" y2="157" stroke-width="1.1" opacity="0.45"/>
+<line x1="487" y1="160" x2="476" y2="171" stroke-width="1.1" opacity="0.45"/>
+<line x1="487" y1="174" x2="476" y2="185" stroke-width="1.1" opacity="0.45"/>
+<line x1="487" y1="188" x2="476" y2="199" stroke-width="1.1" opacity="0.45"/>
+<line x1="487" y1="202" x2="476" y2="213" stroke-width="1.1" opacity="0.45"/>
+<line x1="487" y1="216" x2="476" y2="227" stroke-width="1.1" opacity="0.45"/>
+<rect x="499" y="161" width="296" height="18" rx="2" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/>
+<path d="M499.0,170.0 L506.4,170.0 L513.8,169.8 L521.2,169.7 L528.6,169.4 L536.0,169.0 L543.4,168.6 L550.8,168.1 L558.2,167.6 L565.6,166.9 L573.0,166.2 L580.4,165.4 L587.8,164.6 L595.2,163.6 L602.6,162.6 L610.0,161.6 L617.4,160.5 L624.8,159.3 L632.2,158.0 L639.6,156.7 L647.0,155.4 L654.4,153.9 L661.8,152.5 L669.2,151.0 L676.6,149.4 L684.0,147.8 L691.4,146.1 L698.8,144.4 L706.2,142.7 L713.6,140.9 L721.0,139.1 L728.4,137.3 L735.8,135.5 L743.2,133.6 L750.6,131.7 L758.0,129.8 L765.4,127.8 L772.8,125.9 L780.2,123.9 L787.6,122.0 L795.0,120.0" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.85"/>
+<path d="M499.0,170.0 L506.4,170.0 L513.8,170.2 L521.2,170.3 L528.6,170.6 L536.0,171.0 L543.4,171.4 L550.8,171.9 L558.2,172.4 L565.6,173.1 L573.0,173.8 L580.4,174.6 L587.8,175.4 L595.2,176.4 L602.6,177.4 L610.0,178.4 L617.4,179.5 L624.8,180.7 L632.2,182.0 L639.6,183.3 L647.0,184.6 L654.4,186.1 L661.8,187.5 L669.2,189.0 L676.6,190.6 L684.0,192.2 L691.4,193.9 L698.8,195.6 L706.2,197.3 L713.6,199.1 L721.0,200.9 L728.4,202.7 L735.8,204.5 L743.2,206.4 L750.6,208.3 L758.0,210.2 L765.4,212.2 L772.8,214.1 L780.2,216.1 L787.6,218.0 L795.0,220.0" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.85"/>
+<path d="M647.0 155.4 L647.0 184.6" stroke-width="1.5" opacity="0.8" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<path d="M712.1 141.3 L712.1 198.7" stroke-width="1.5" opacity="0.8" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<path d="M765.4 127.8 L765.4 212.2" stroke-width="1.5" opacity="0.8" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="540" y="268" font-size="11" opacity="0.62" text-anchor="start" fill="currentColor" stroke="none">форма колебания, 1-я мода</text>
+<text x="462" y="306" font-size="12" opacity="0.72" text-anchor="start" fill="currentColor" stroke="none">Своя форма и частота на каждой моде</text>
+<text x="806" y="120" font-size="12" opacity="0.72" text-anchor="end" fill="currentColor" stroke="none">f₁</text>
+<text x="540" y="120" font-size="13" opacity="0.9" text-anchor="start" fill="currentColor" stroke="none">туда-обратно</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="currentColor" stroke="none"/></marker></defs>
+</svg>

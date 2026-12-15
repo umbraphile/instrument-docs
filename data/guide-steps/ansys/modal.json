@@ -1,0 +1,43 @@
+{
+ "title": "Как сделать шаг за шагом",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Перетащить Modal в Workbench, подцепить геометрию и материал",
+   "button": "Modal"
+  },
+  {
+   "n": 2,
+   "action": "Model, Mesh, Generate Mesh: сетка грубее статики, на частоты влияет слабо",
+   "button": "Generate Mesh"
+  },
+  {
+   "n": 3,
+   "action": "Fixed Support на реальные точки крепления, не на всё подряд",
+   "button": "Fixed"
+  },
+  {
+   "n": 4,
+   "action": "Analysis Settings, Max Modes to Find: поставить 10 вместо 6",
+   "button": "Analysis Settings"
+  },
+  {
+   "n": 5,
+   "action": "Solve: частоты появятся таблицей в узле Solution"
+  },
+  {
+   "n": 6,
+   "action": "Solution, Total Deformation: включить Animation, посмотреть форму",
+   "button": "Deformation"
+  },
+  {
+   "n": 7,
+   "action": "Сверить первую частоту с полосой возбуждения из ТЗ"
+  },
+  {
+   "n": 8,
+   "action": "При необходимости добавить Pre-Stressed Modal с натягом"
+  }
+ ],
+ "note": "Частая ошибка: Не закрепить деталь и получить свободные формы. Признак: первые шесть частот почти нулевые, формы — болтание в воздухе."
+}

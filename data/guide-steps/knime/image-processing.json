@@ -1,0 +1,46 @@
+{
+ "title": "Image Processing — от снимка к таблице объектов",
+ "note": "Сценарий: Микроскопия шлифа после литья: считать долю площади пор.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Image Reader, Convert Type",
+   "button": "Image Reader",
+   "input": "снимки: PNG, TIFF, микроскопия, рентген",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 2,
+   "action": "Gaussian Convolution, Thresholder",
+   "button": "",
+   "input": "параметры сегментации: порог, размер объекта",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "Connected Component Analysis",
+   "button": "",
+   "input": "маски объектов",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 4,
+   "action": "Feature Calculator: area, circularity",
+   "button": "",
+   "input": "таблица признаков: площадь, периметр, яркость, форма",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 5,
+   "action": "Row Filter по площади, гистограмма",
+   "button": "Row Filter",
+   "input": "разметка классов для обучения",
+   "result": "Доля площади пор 1.8 % по 24 полям зрения, сравнение с нормой 2 %.",
+   "tip": ""
+  }
+ ]
+}

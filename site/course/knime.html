@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>Протоколы испытаний за час</title>
+<meta name="description" content="Протоколы испытаний за час. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="Протоколы испытаний за час">
+<meta property="og:description" content="Протоколы испытаний за час. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../assets/content.css?v=r11-40ea6cf0">
+
+
+<link rel="stylesheet" href="../assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="../">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="../index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm"><a href="../index.html">Атлас</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm"><a href="../products/knime.html">KNIME</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-cur"><span>Мини-курс</span></span></nav>
+ <div class="fid-strip" data-fid-strip data-fid="knime" role="group" aria-label="Пазл: собери детали"><div class="fidget fidget-knime" data-fid="knime" title="Собери пазл"><canvas width="128" height="64" aria-label="Пазл: собери детали"></canvas></div></div>
+ <div class="top-actions">
+  <a class="badge" href="../compare.html">Сравнить</a>
+  <a class="badge" href="../faq.html">Вопросы</a>
+  <a class="badge" href="../glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout" style="grid-template-columns:1fr"><main id="main" tabindex="-1" style="max-width:900px;margin:0 auto">
+ <div class="eyebrow">Мини-курс · 1–2 часа</div>
+ <h1>Протоколы испытаний за час</h1>
+ <p class="lead">Шесть логов тензодатчиков со стенда сводятся в одну <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблицу</span>, прогреваемый участок отбрасывается, пик силы считается по каждому опыту, три серии сравниваются по среднему и разбросу. Схема повторяется кнопкой на новом наборе файлов.</p>
+ <h2>Шаги</h2>
+ <div class="card" style="margin-bottom:10px"><div style="display:flex;gap:12px"><div class="num-circle">1</div><div><div class="card-title">Завести workflow</div><p style="margin:6px 0 4px">Запустить KNIME 5.12, указать workspace, File → New → New KNIME Workflow. Имя латиницей: test-protocol.</p><p class="small muted" style="margin:0 0 2px"><b>На экране:</b> Пустой холст, слева панель узлов, сверху панель <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">инструментов</span>.</p><p class="small muted" style="margin:0"><b>Проверка:</b> Папку workspace держать вне облачной синхронизации: она ломает блокировку при записи workflow.</p></div></div></div><div class="card" style="margin-bottom:10px"><div style="display:flex;gap:12px"><div class="num-circle">2</div><div><div class="card-title">Разложить файлы</div><p style="margin:6px 0 4px">Шесть CSV из стенда положить в подпапку data/ внутри папки workflow. Имена D01.csv … D06.csv, номер опыта в имени файла.</p><p class="small muted" style="margin:0 0 2px"><b>На экране:</b> Файлы видны в проводнике рядом с папкой workflow; размер каждого около 1 МБ.</p><p class="small muted" style="margin:0"><b>Проверка:</b> Один файл — один опыт. Широкий CSV с колонками на каждый канал усложняет GroupBy и Pivot.</p></div></div></div><div class="card" style="margin-bottom:10px"><div style="display:flex;gap:12px"><div class="num-circle">3</div><div><div class="card-title">Читать все шесть файлов циклом</div><p style="margin:6px 0 4px">List Files/Folders (wildcard *.csv) → Table Row to Variable Loop Start → CSV Reader, путь из переменной → Loop End.</p><p class="small muted" style="margin:0 0 2px"><b>На экране:</b> Loop End отдаёт одну <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблицу</span>, в статусе 6 итераций и 72 000 строк.</p><p class="small muted" style="margin:0"><b>Проверка:</b> Для разового прогона допустимы шесть CSV Reader и Concatenate; цикл принимает седьмой файл без правки схемы.</p></div></div></div><div class="card" style="margin-bottom:10px"><div style="display:flex;gap:12px"><div class="num-circle">4</div><div><div class="card-title">Настроить разбор CSV</div><p style="margin:6px 0 4px">В CSV Reader: разделитель &#x27;;&#x27;, десятичный разделитель запятая, кодировка windows-1251, первая строка — заголовки. Открыть предпросмотр на 50 строк.</p><p class="small muted" style="margin:0 0 2px"><b>На экране:</b> Числа в force, strain, temp выровнены вправо, русские заголовки читаются без кракозябр.</p><p class="small muted" style="margin:0"><b>Проверка:</b> При неверном разделителе вся строка попадает в одну колонку; предпросмотр показывает это до запуска.</p></div></div></div><div class="card" style="margin-bottom:10px"><div style="display:flex;gap:12px"><div class="num-circle">5</div><div><div class="card-title">Привести типы колонок</div><p style="margin:6px 0 4px">Задать time — Date&amp;Time (yyyy-MM-dd HH:mm:ss.SSS), force/strain/temp — Double, опыт — String. Остальные колонки оставить без изменений.</p><p class="small muted" style="margin:0 0 2px"><b>На экране:</b> У колонок появились значки типов D и S, time сортируется по времени, текстовая строка так не сортируется.</p><p class="small muted" style="margin:0"><b>Проверка:</b> «1,84» при типе Double без десятичной запятой молча становится пропуском; число пропусков проверять узлом Column Statistics.</p></div></div></div><div class="card" style="margin-bottom:10px"><div style="display:flex;gap:12px"><div class="num-circle">6</div><div><div class="card-title">Склеить в одну <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблицу</span></div><p style="margin:6px 0 4px">Concatenate после цикла: режим Union of columns; при разных наборах колонок включить Enable column alignment.</p><p class="small muted" style="margin:0 0 2px"><b>На экране:</b> Одна <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблица</span> 72 000 × 8 внизу окна: строки, колонки, время выполнения.</p><p class="small muted" style="margin:0"><b>Проверка:</b> Счётчик Loop End и выход Concatenate должны совпасть; расхождение — вторая шапка внутри файла.</p></div></div></div><div class="card" style="margin-bottom:10px"><div style="display:flex;gap:12px"><div class="num-circle">7</div><div><div class="card-title">Проверить ключ на дубли</div><p style="margin:6px 0 4px">Duplicate Row Filter по колонкам опыт + time, режим Remove duplicates, Keep first.</p><p class="small muted" style="margin:0 0 2px"><b>На экране:</b> На выходе 72 000 строк, в статусе узла 0 удалённых.</p><p class="small muted" style="margin:0"><b>Проверка:</b> Дубли приходят от повторного копирования файла в data/. Ключ опыт+time по постановке опыта уникален.</p></div></div></div><div class="card" style="margin-bottom:10px"><div style="display:flex;gap:12px"><div class="num-circle">8</div><div><div class="card-title">Отбросить прогрев</div><p style="margin:6px 0 4px">Date&amp;Time Difference от старта опыта даёт t_rel; Row Filter t_rel ≥ 120 с.</p><p class="small muted" style="margin:0 0 2px"><b>На экране:</b> 64 800 строк: с каждого опыта снято по 1 200 отсчётов, то есть 2 минуты при <span class="fx aw grad-word fx-temp fx-num" data-fx="temp" title="температура" aria-label="температура">10 Гц</span>.</p><p class="small muted" style="margin:0"><b>Проверка:</b> Дрейф нуля датчика и усилителя держится 1–3 минуты; без отсечения пик завышается на проценты.</p></div></div></div><div class="card" style="margin-bottom:10px"><div style="display:flex;gap:12px"><div class="num-circle">9</div><div><div class="card-title">Присоединить паспорт опытов</div><p style="margin:6px 0 4px">Table Creator: 6 строк (опыт, серия A/B/C, повтор 1/2, образец, дата). Joiner по колонке опыт, inner join.</p><p class="small muted" style="margin:0 0 2px"><b>На экране:</b> 64 800 строк на выходе, добавились колонки серия и повтор; Joiner в статусе показывает 64 800 и 6.</p><p class="small muted" style="margin:0"><b>Проверка:</b> В справочнике одна строка на опыт. Две строки с одним номером размножают <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">данные</span> как 1:2.</p></div></div></div><div class="card" style="margin-bottom:10px"><div style="display:flex;gap:12px"><div class="num-circle">10</div><div><div class="card-title">Сгладить шум</div><p style="margin:6px 0 4px">Moving Average по force, окно 5 отсчётов (0,5 с при <span class="fx aw grad-word fx-temp fx-num" data-fx="temp" title="температура" aria-label="температура">10 Гц</span>), метод centered.</p><p class="small muted" style="margin:0 0 2px"><b>На экране:</b> Шум ±3 % спадает, форма вершины сохраняется, максимум смещается меньше чем на 1 %.</p><p class="small muted" style="margin:0"><b>Проверка:</b> Окно шире 0,5 с срезает вершину пика: для оценки <span class="fx aw grad-word fx-stress" data-fx="stress" title="напряжения и деформации" aria-label="напряжения и деформации">прочности</span> брать 5–9 отсчётов при <span class="fx aw grad-word fx-temp fx-num" data-fx="temp" title="температура" aria-label="температура">10 Гц</span>.</p></div></div></div><div class="card" style="margin-bottom:10px"><div style="display:flex;gap:12px"><div class="num-circle">11</div><div><div class="card-title">Собрать пик по опыту и по серии</div><p style="margin:6px 0 4px">GroupBy по опыт: max(force), mean(strain), count. Затем Pivot серия × повтор и GroupBy по серия: mean, std, count.</p><p class="small muted" style="margin:0 0 2px"><b>На экране:</b> Первая <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблица</span> 6 строк: D01 <span class="fx aw grad-word fx-data fx-num" data-fx="data" title="данные" aria-label="данные">2,31 кН</span>, D02 2,29, D03 1,87, D04 1,88, D05 2,05, D06 2,04. Вторая — 3 строки, n = 2.</p><p class="small muted" style="margin:0"><b>Проверка:</b> Разброс внутри серии сравнивать со средним: 1–2 % между повторами норма, 10 % — дефект образца или сдвиг датчика.</p></div></div></div><div class="card" style="margin-bottom:10px"><div style="display:flex;gap:12px"><div class="num-circle">12</div><div><div class="card-title">Построить график и выгрузить протокол</div><p style="margin:6px 0 4px">Line Plot: X = t_rel, Y = force, группировка по серия. Bar Chart: серия по X, mean(force) по Y, усы std. CSV Writer в out/protocol.csv, затем File → Export KNIME Workflow (.knwf).</p><p class="small muted" style="margin:0 0 2px"><b>На экране:</b> Три линии на одном поле, у серии B пик на 18 % ниже серии A; столбцы с усами по двум повторам. CSV открывается в Excel.</p><p class="small muted" style="margin:0"><b>Проверка:</b> Диапазон осей фиксировать вручную: автошкала на каждом запуске даёт несравнимые картинки в отчёте.</p></div></div></div>
+ <h2>Проверки в конце</h2>
+ <div class="panel good"><ul class="clean ok"><li>Concatenate: 72 000 строк = 6 файлов × 12 000; больше — лишняя шапка или седьмой файл в папке.</li><li>Duplicate Row Filter по опыт+time: 0 удалённых, на выходе те же 72 000 строк.</li><li>После фильтра прогрева 64 800 строк, с каждого опыта ровно 10 800 (снято 1 200 отсчётов).</li><li>Joiner: 64 800 строк, совпадение 1:1, справочник 6 строк; больше 64 800 — дубли ключа в справочнике.</li><li>GroupBy по опыт: 6 строк, count = 10 800 в каждой.</li><li>GroupBy по серия: 3 строки, n = 2 в каждой, std &gt; 0; ноль означает, что повторы склеены в один.</li></ul></div>
+ <h2>Другие курсы</h2><a class="card pad-sm" href="../course/adv-knime-viz.html" style="display:block;margin-bottom:6px"><div class="card-title" style="font-size:14px">От <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">таблицы</span> к решению: <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">визуализация</span> и отчёт</div><div class="card-sub">2–3 часа</div></a>
+ <div class="pager"><a href="../products/knime.html"><div class="p-dir">Назад</div><div class="p-name">Все модули KNIME</div></a></div>
+</main></div>
+<script src="../assets/app.js?v=r11-40ea6cf0" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="../assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="../assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="../assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>

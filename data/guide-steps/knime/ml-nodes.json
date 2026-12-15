@@ -1,0 +1,38 @@
+{
+ "title": "Обучение моделей — деревья, лес, кластеры, регрессия, кросс-валидация",
+ "note": "Сценарий: По режиму испытания предсказать максимальное усилие опоры.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Column Filter: признаки режима",
+   "button": "Column Filter",
+   "input": "таблица признаков",
+   "result": "",
+   "tip": "признаки нужно нормировать для расстояний"
+  },
+  {
+   "n": 2,
+   "action": "X-Partitioner на 10 фолдов",
+   "button": "Partitioning",
+   "input": "таблица признаков / целевая колонка",
+   "result": "",
+   "tip": "Кросс-валидация: X-Partitioner и X-Aggregator, k фолдов"
+  },
+  {
+   "n": 3,
+   "action": "Random Forest Learner и Predictor",
+   "button": "Random Forest Learner",
+   "input": "таблица признаков / целевая колонка",
+   "result": "",
+   "tip": "Схема: Learner обучает, Predictor применяет"
+  },
+  {
+   "n": 4,
+   "action": "X-Aggregator и Scorer: R², RMSE",
+   "button": "Scorer",
+   "input": "таблица признаков / целевая колонка",
+   "result": "R² около 0.8 на кросс-валидации, выбросы видны по остаткам.",
+   "tip": "Метрики: Scorer: accuracy, R², RMSE"
+  }
+ ]
+}

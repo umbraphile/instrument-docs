@@ -1,0 +1,46 @@
+{
+ "title": "kicad-cli — командная строка: экспорт, DRC, ERC",
+ "note": "Сценарий: Плата STM32: выпуск архива и проверка в CI после каждого push.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "Kicad-cli pcb drc --exit-code-violations -o drc.rpt board.kicad_pcb",
+   "button": "DRC",
+   "input": "файл .kicad_pcb или .kicad_sch",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 2,
+   "action": "Kicad-cli pcb export gerbers -o fab/ board.kicad_pcb",
+   "button": "Gerbers",
+   "input": "файл .kicad_pcb или .kicad_sch",
+   "result": "Gerber, drill, STEP, PDF, SVG, netlist, BOM",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "Kicad-cli pcb export drill -o fab/ board.kicad_pcb",
+   "button": "Drill Files",
+   "input": "файл .kicad_pcb или .kicad_sch",
+   "result": "Gerber, drill, STEP, PDF, SVG, netlist, BOM",
+   "tip": ""
+  },
+  {
+   "n": 4,
+   "action": "Kicad-cli pcb export step -o board.step board.kicad_pcb",
+   "button": "STEP Export",
+   "input": "файл .kicad_pcb или .kicad_sch",
+   "result": "Gerber, drill, STEP, PDF, SVG, netlist, BOM",
+   "tip": ""
+  },
+  {
+   "n": 5,
+   "action": "Собрать zip и сохранить как результат сборки",
+   "button": "",
+   "input": "файл .kicad_pcb или .kicad_sch / настройки проекта .kicad_pro",
+   "result": "Сборка падает при коде 5: флаг --exit-code-violations включает возврат ошибки, архив с Gerber и STEP появляется автоматически. Версия KiCad в CI закреплена 9.0.3, чтобы файлы совпадали с локальными.",
+   "tip": ""
+  }
+ ]
+}

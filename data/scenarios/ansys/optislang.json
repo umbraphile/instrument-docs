@@ -1,0 +1,656 @@
+{
+ "app": "mechanical",
+ "title": "optiSLang: минус 18 % массы кронштейна при запасе прочности не ниже 1,4",
+ "task": "Кронштейн привода с шестью изменяемыми размерами нужно облегчить, не выйдя за предел текучести. Сила 8,6 кН приложена к консольному концу. Цель — минимум массы, ограничение — эквивалентное напряжение не выше 180 МПа, то есть запас по текучести не меньше 1,39. Параметры и ограничения задаются в Mechanical, серия расчётов и метамодель — в optiSLang.",
+ "note": "optiSLang не считает конструкцию сам: он запускает расчёты Mechanical сериями и строит по откликам метамодель. Значимость параметров определяется планом эксперимента, а не порядком ползунков: при 20 точках на шесть параметров метамодель бесполезна, при 120 точках латинского гиперкуба CoP выходит на 0,95 и выше. Оптимум, найденный по метамодели, всегда проверяют прямым расчётом: ошибка 4 % на границе ограничения легко превращает 180 МПа в 187.",
+ "tree": [
+  {
+   "id": "model",
+   "name": "Model",
+   "open": true,
+   "children": [
+    {
+     "id": "geom",
+     "name": "Geometry",
+     "open": true,
+     "children": [
+      {
+       "id": "solid",
+       "name": "Solid (параметрический)"
+      }
+     ]
+    },
+    {
+     "id": "mesh",
+     "name": "Mesh"
+    },
+    {
+     "id": "system",
+     "name": "Static Structural",
+     "open": true,
+     "children": [
+      {
+       "id": "fixed",
+       "name": "Fixed Support"
+      },
+      {
+       "id": "force",
+       "name": "Force"
+      },
+      {
+       "id": "optregion",
+       "name": "Optimization Region"
+      },
+      {
+       "id": "objective",
+       "name": "Objective"
+      },
+      {
+       "id": "constraint",
+       "name": "Response Constraint"
+      },
+      {
+       "id": "solution",
+       "name": "Solution",
+       "open": true,
+       "children": [
+        {
+         "id": "stress",
+         "name": "Equivalent Stress"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "params": {
+   "title": "Параметры геометрии (6)",
+   "node": "solid",
+   "disclaimer": "Числа и диапазоны условные; важно, что каждый размер помечен как параметр и имеет границы.",
+   "fields": [
+    {
+     "id": "thickness",
+     "label": "Толщина стенки",
+     "type": "number",
+     "unit": "мм",
+     "value": "4.0",
+     "expect": "4.0",
+     "hint": "Диапазон 3–6 мм, шаг 0,5. Самый сильный параметр по массе и по напряжению в галтели."
+    },
+    {
+     "id": "diameter",
+     "label": "Диаметр бобышки",
+     "type": "number",
+     "unit": "мм",
+     "value": "60",
+     "expect": "60",
+     "hint": "Диапазон 50–70 мм. Влияет на жёсткость уха и на местную концентрацию."
+    },
+    {
+     "id": "length",
+     "label": "Вылет",
+     "type": "number",
+     "unit": "мм",
+     "value": "180",
+     "expect": "180",
+     "hint": "Диапазон 160–200 мм. Растёт плечо силы — напряжение на заделке растёт линейно."
+    },
+    {
+     "id": "height",
+     "label": "Высота стенки",
+     "type": "number",
+     "unit": "мм",
+     "value": "45",
+     "expect": "45",
+     "hint": "Диапазон 35–55 мм."
+    },
+    {
+     "id": "fillet",
+     "label": "Радиус галтели",
+     "type": "number",
+     "unit": "мм",
+     "value": "6",
+     "expect": "6",
+     "hint": "Диапазон 4–10 мм. Снимает концентрацию у заделки, на массу влияет слабо."
+    },
+    {
+     "id": "material",
+     "label": "Материал",
+     "type": "select",
+     "options": [
+      "Structural Steel",
+      "Aluminum Alloy"
+     ],
+     "value": "Structural Steel",
+     "expect": "Structural Steel",
+     "wide": true,
+     "hint": "Сталь: σт = 250 МПа, ρ = 7850 кг/м³. Алюминий даёт минус 65 % массы и минус предел текучести."
+    }
+   ]
+  },
+  "force": {
+   "title": "Details of «Force»",
+   "node": "force",
+   "fields": [
+    {
+     "id": "magnitude",
+     "label": "Magnitude",
+     "type": "number",
+     "unit": "N",
+     "value": "0",
+     "expect": "8600",
+     "hint": "8,6 кН — расчётная нагрузка на консольный конец. Это же число стоит в постановке и в отчёте."
+    },
+    {
+     "id": "direction",
+     "label": "Direction",
+     "type": "select",
+     "options": [
+      "-Z",
+      "+Z",
+      "-Y"
+     ],
+     "value": "-Z",
+     "expect": "-Z",
+     "hint": "Сила вниз по глобальной Z: изгиб в вертикальной плоскости."
+    }
+   ]
+  },
+  "optregion": {
+   "title": "Details of «Optimization Region»",
+   "node": "optregion",
+   "fields": [
+    {
+     "id": "method",
+     "label": "Method",
+     "type": "select",
+     "options": [
+      "Optimization",
+      "Sensitivity"
+     ],
+     "value": "Sensitivity",
+     "expect": "Optimization",
+     "hint": "Optimization ищет минимум массы при ограничении; Sensitivity только ранжирует параметры, оптимум не выдаёт."
+    },
+    {
+     "id": "parameters",
+     "label": "Parameters",
+     "type": "number",
+     "value": "6",
+     "expect": "6",
+     "hint": "Шесть размеров из панели параметров. Параметры материала дискретны и в непрерывный поиск не идут."
+    },
+    {
+     "id": "scope",
+     "label": "Scope",
+     "type": "readonly",
+     "value": "Solid · 6 параметров",
+     "expect": "",
+     "wide": true,
+     "hint": "Область оптимизации — тело целиком; закрепления и сила исключены."
+    }
+   ]
+  },
+  "objective": {
+   "title": "Details of «Objective»",
+   "node": "objective",
+   "fields": [
+    {
+     "id": "response",
+     "label": "Response",
+     "type": "select",
+     "options": [
+      "Mass",
+      "Equivalent (von-Mises) Stress",
+      "Total Deformation"
+     ],
+     "value": "Equivalent (von-Mises) Stress",
+     "expect": "Mass",
+     "hint": "Цель — масса тела. Напряжение уходит в ограничение, иначе две цели конфликтуют."
+    },
+    {
+     "id": "goal",
+     "label": "Goal",
+     "type": "select",
+     "options": [
+      "Minimize",
+      "Maximize"
+     ],
+     "value": "Minimize",
+     "expect": "Minimize",
+     "hint": "Массу минимизируют: это единственная цель постановки."
+    }
+   ]
+  },
+  "constraint": {
+   "title": "Details of «Response Constraint»",
+   "node": "constraint",
+   "fields": [
+    {
+     "id": "response",
+     "label": "Response",
+     "type": "select",
+     "options": [
+      "Equivalent (von-Mises) Stress",
+      "Total Deformation",
+      "Mass"
+     ],
+     "value": "Equivalent (von-Mises) Stress",
+     "expect": "Equivalent (von-Mises) Stress",
+     "hint": "Ограничение по Мизесу — то, что сравнивают с пределом текучести."
+    },
+    {
+     "id": "limit",
+     "label": "Upper Limit",
+     "type": "number",
+     "unit": "МПа",
+     "value": "200",
+     "expect": "180",
+     "hint": "180 МПа — запас 1,39 к σт = 250 МПа. Ровно 200 МПа оставляет запас 1,25 и не проходит по норме."
+    }
+   ]
+  },
+  "optislang": {
+   "title": "optiSLang: план эксперимента и метамодель",
+   "node": "solution",
+   "fields": [
+    {
+     "id": "doe",
+     "label": "DOE",
+     "type": "select",
+     "options": [
+      "Latin Hypercube",
+      "Sobol Sequence",
+      "Central Composite"
+     ],
+     "value": "Central Composite",
+     "expect": "Latin Hypercube",
+     "hint": "Латинский гиперкуб равномерно заполняет шесть осей при 120 точках; центральный композит требует меньше точек, но хуже держит края диапазонов."
+    },
+    {
+     "id": "points",
+     "label": "Design Points",
+     "type": "number",
+     "value": "20",
+     "expect": "120",
+     "hint": "120 точек на 6 параметров — по 20 на параметр. При 20 точках метамодель не описывает отклик."
+    },
+    {
+     "id": "sensitivity",
+     "label": "Sensitivity",
+     "type": "select",
+     "options": [
+      "Sobol",
+      "Morris",
+      "Correlation"
+     ],
+     "value": "Sobol",
+     "expect": "Sobol",
+     "hint": "Соболь даёт доли дисперсии по параметрам и их взаимодействиям, а не только парную корреляцию."
+    },
+    {
+     "id": "metamodel",
+     "label": "Metamodel",
+     "type": "select",
+     "options": [
+      "Kriging",
+      "Polynomial",
+      "Moving Least Squares"
+     ],
+     "value": "Kriging",
+     "expect": "Kriging",
+     "hint": "Kriging точнее полинома на нелинейном отклике массы; качество проверяют по CoP."
+    },
+    {
+     "id": "algorithm",
+     "label": "Optimization",
+     "type": "select",
+     "options": [
+      "Evolutionary",
+      "NLPQL",
+      "Screening"
+     ],
+     "value": "Evolutionary",
+     "expect": "Evolutionary",
+     "hint": "Эволюционный алгоритм держит невыпуклое ограничение; NLPQL быстрее, но упирается в локальный минимум."
+    },
+    {
+     "id": "cop",
+     "label": "CoP",
+     "type": "number",
+     "value": "0.62",
+     "expect": "0.97",
+     "hint": "Coefficient of Prognosis — доля разброса отклика, объяснённая метамоделью. Ниже 0,9 оптимуму по метамодели верить нельзя."
+    }
+   ]
+  },
+  "result": {
+   "title": "Результат оптимизации",
+   "node": "stress",
+   "fields": [
+    {
+     "id": "mass_before",
+     "label": "Масса до",
+     "type": "number",
+     "unit": "кг",
+     "value": "2.84",
+     "expect": "2.84",
+     "hint": "Исходная геометрия при толщине 4 мм."
+    },
+    {
+     "id": "mass_after",
+     "label": "Масса после",
+     "type": "number",
+     "unit": "кг",
+     "value": "2.31",
+     "expect": "2.31",
+     "hint": "Оптимум: минус 18,7 % при выполнении ограничения по напряжению."
+    },
+    {
+     "id": "stress_max",
+     "label": "σmax после",
+     "type": "number",
+     "unit": "МПа",
+     "value": "176",
+     "expect": "176",
+     "hint": "Прямой расчёт оптимума, а не метамодель: 176 МПа при пределе 180."
+    },
+    {
+     "id": "margin",
+     "label": "Запас σт / σmax",
+     "type": "number",
+     "value": "1.42",
+     "expect": "1.42",
+     "hint": "250 / 176 = 1,42 при норме не меньше 1,39."
+    }
+   ],
+   "table": {
+    "title": "Лучшие кандидаты (прямой расчёт)",
+    "cols": [
+     "Кандидат",
+     "Толщина, мм",
+     "Вылет, мм",
+     "Масса, кг",
+     "σmax, МПа"
+    ],
+    "rows": [
+     [
+      "1",
+      "3.5",
+      "165",
+      "2.31",
+      "176"
+     ],
+     [
+      "2",
+      "3.5",
+      "168",
+      "2.34",
+      "179"
+     ],
+     [
+      "3",
+      "4.0",
+      "160",
+      "2.41",
+      "168"
+     ]
+    ]
+   },
+   "note": "Кандидат 1 проходит ограничение с запасом 4 МПа. Кандидат 2 на границе: ошибка метамодели 4 % выводит его за 180 МПа."
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "Model",
+   "group": "Prepare",
+   "control": "Geometry",
+   "panel": "params",
+   "field": "",
+   "node": "solid",
+   "action": "Импортировать параметрический STEP кронштейна: нажать Geometry в группе Prepare на вкладке Model, затем Import Geometry и указать файл.",
+   "value": "STEP с шестью именованными размерами",
+   "expect": "В дереве тело Solid, в Details виден источник; размеры толщины, вылета и галтели доступны как параметры.",
+   "error": "Размеры пришли без имён (DS_1…DS_6): параметры не связаны с геометрией, и optiSLang не увидит ни одного входа."
+  },
+  {
+   "n": 2,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "params",
+   "field": "thickness",
+   "node": "solid",
+   "action": "В параметрах геометрии проверить толщину 4 мм и диапазон поиска 3–6 мм; остальные пять параметров — по своим границам.",
+   "value": "4.0 (3…6)",
+   "expect": "Толщина 4 мм, границы 3 и 6 мм; в дереве у Solid стоит значок параметра.",
+   "error": "Диапазон 3–3,2 мм: поиск почти не двигает размер, и optiSLang покажет нулевую чувствительность."
+  },
+  {
+   "n": 3,
+   "tab": "Home",
+   "group": "Mesh",
+   "control": "Generate",
+   "panel": "",
+   "field": "",
+   "node": "mesh",
+   "action": "Выделить Mesh и нажать Generate в группе Mesh на вкладке Home.",
+   "value": "Размер по умолчанию",
+   "expect": "У Mesh есть число узлов и элементов; в галтели не меньше трёх элементов по толщине.",
+   "error": "Generate не сработал: в сообщениях топология или слишком мелкий элемент. Без сетки серия расчётов упадёт на первом же кандидате."
+  },
+  {
+   "n": 4,
+   "tab": "Environment",
+   "group": "Supports",
+   "control": "Fixed Support",
+   "panel": "",
+   "field": "",
+   "node": "fixed",
+   "action": "Нажать Fixed в группе Structural на вкладке Environment и указать опорную плоскость к станине.",
+   "value": "Одна грань",
+   "expect": "В дереве Fixed Support, в окне метка закрепления на опорной плоскости.",
+   "error": "Закреплена грань нагрузки: перемещения нулевые, напряжение мизерное, оптимизация обнулит толщину."
+  },
+  {
+   "n": 5,
+   "tab": "Environment",
+   "group": "Loads",
+   "control": "Force",
+   "panel": "force",
+   "field": "",
+   "node": "force",
+   "action": "Нажать Force в группе Structural, указать торец консоли и приложить силу 8,6 кН вниз.",
+   "value": "8,6 кН",
+   "expect": "В дереве Force, в окне стрелки вниз, в Details Magnitude 8600 Н.",
+   "error": "Сила приложена к закреплённой грани: нагрузка не создаёт изгиба, напряжение почти нулевое."
+  },
+  {
+   "n": 6,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "force",
+   "field": "magnitude",
+   "node": "force",
+   "action": "В Details of Force вписать Magnitude = 8600 Н и Direction = -Z.",
+   "value": "8600",
+   "expect": "Magnitude 8600 Н, направление -Z; на графике нагрузки полка на всё время шага.",
+   "error": "Стоит 860 Н: напряжение в десять раз ниже, оптимизация снимет металл до отказа."
+  },
+  {
+   "n": 7,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "optregion",
+   "field": "",
+   "node": "optregion",
+   "action": "В панели Optimization Region задать тело кронштейна: в поле Geometry выбрать тело и метод по умолчанию.",
+   "value": "Solid",
+   "expect": "В дереве появился Optimization Region, в Details метод и число параметров.",
+   "error": "Область пуста: оптимизация не знает, что менять, и решатель останавливается с ошибкой постановки."
+  },
+  {
+   "n": 8,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "objective",
+   "field": "",
+   "node": "objective",
+   "action": "В панели Objective задать Response = Mass, Goal = Minimize.",
+   "value": "Minimize Mass",
+   "expect": "В дереве Objective, в Details Response Mass и Goal Minimize; поле Mass доступно как отклик.",
+   "error": "Mass нет в списке Response: масса не выведена параметром из Geometry. Пока её не добавить, цель не задать."
+  },
+  {
+   "n": 9,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "constraint",
+   "field": "",
+   "node": "constraint",
+   "action": "В панели Response Constraint задать Response = Equivalent (von-Mises) Stress, Upper Limit = 180 МПа.",
+   "value": "σ ≤ 180 МПа",
+   "expect": "В дереве Response Constraint, предел 180 МПа; запас к σт = 250 МПа равен 1,39.",
+   "error": "Предел 250 МПа: запас 1,0, конструкция на грани текучести. Норма отчёта — не меньше 1,4."
+  },
+  {
+   "n": 10,
+   "tab": "Home",
+   "group": "Solve",
+   "control": "Solve",
+   "panel": "",
+   "field": "",
+   "node": "solution",
+   "action": "Нажать Solve в группе Solve на вкладке Home и убедиться, что базовый расчёт сошёлся.",
+   "value": "",
+   "expect": "Solution зелёный, σmax базовой геометрии около 214 МПа — ограничение 180 МПа нарушено, оптимизация имеет смысл.",
+   "error": "Solve падает: нет сетки или закрепления. Серия из 120 расчётов повторит ту же ошибку 120 раз."
+  },
+  {
+   "n": 11,
+   "tab": "Solution",
+   "group": "Results",
+   "control": "Stress",
+   "panel": "result",
+   "field": "",
+   "node": "stress",
+   "action": "Нажать Stress в группе Results на вкладке Solution и выбрать Equivalent (von-Mises).",
+   "value": "Equivalent (von-Mises)",
+   "expect": "Картина напряжений в МПа, максимум у галтели заделки, значение в легенде.",
+   "error": "Стоит Maximum Principal: сравнение с пределом текучести по Мизесу некорректно, ограничение задаётся не тому отклику."
+  },
+  {
+   "n": 12,
+   "tab": "Add-ons",
+   "group": "Mechanical Toolkit",
+   "control": "optiSLang 3D Postprocessing",
+   "panel": "optislang",
+   "field": "",
+   "node": "solution",
+   "action": "Нажать optiSLang 3D Postprocessing в группе Mechanical Toolkit на вкладке Add-ons и экспортировать постановку в optiSLang.",
+   "value": "",
+   "expect": "Открылось окно optiSLang со схемой: входы — шесть параметров, выходы — масса и напряжение, внутри система Mechanical.",
+   "error": "В схеме ноль входов: параметры не помечены в Geometry. Вернуться в Mechanical, отметить размеры и повторить экспорт."
+  },
+  {
+   "n": 13,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "optislang",
+   "field": "doe",
+   "node": "solution",
+   "action": "В optiSLang выбрать DOE = Latin Hypercube на 120 точек, чувствительность — Соболь.",
+   "value": "Latin Hypercube · 120",
+   "expect": "План эксперимента 120 строк, шесть столбцов параметров, диапазоны совпадают с Mechanical.",
+   "error": "Central Composite на 27 точек: края диапазонов пустые, метамодель даёт CoP ниже 0,8."
+  },
+  {
+   "n": 14,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "optislang",
+   "field": "points",
+   "node": "solution",
+   "action": "Задать 120 расчётов, метамодель Kriging, оптимизацию эволюционным алгоритмом, запустить серию.",
+   "value": "120",
+   "expect": "Все 120 расчётов завершены, CoP метамодели не ниже 0,95, чувствительность: толщина, вылет, диаметр — значимы.",
+   "error": "Часть расчётов красная: параллельных лицензий меньше числа потоков. Уменьшить параллельность до числа лицензий."
+  },
+  {
+   "n": 15,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "optislang",
+   "field": "cop",
+   "node": "solution",
+   "action": "Прочитать CoP метамодели и лучший кандидат; проверить кандидата прямым расчётом в Mechanical, а не по метамодели.",
+   "value": "0.97",
+   "expect": "CoP = 0,97, оптимум: толщина 3,5 мм, вылет 165 мм, масса 2,31 кг, σmax 176 МПа прямым расчётом.",
+   "error": "CoP 0,62 — метамодель объясняет меньше двух третей разброса; ранжирование параметров и оптимум недостоверны."
+  },
+  {
+   "n": 16,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "result",
+   "field": "margin",
+   "node": "stress",
+   "action": "Свести результат: масса до и после, σmax прямого расчёта, запас σт / σmax.",
+   "value": "1.42",
+   "expect": "Масса 2,84 → 2,31 кг (−18,7 %), σmax 176 МПа, запас 1,42 при норме не меньше 1,39; ошибка метамодели 4 %.",
+   "error": "σmax 187 МПа: метамодель польстила, кандидат на границе. Отодвинуть ограничение на 5 МПа и пересчитать кандидата."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "После экспорта в optiSLang в схеме ноль входных параметров, менять нечего.",
+   "cause": "Размеры геометрии не помечены как параметры: у них нет значка параметра и префикса DS_, optiSLang видит только готовое тело.",
+   "fix": "В Mechanical открыть Details размера, поставить галочку Parameter (или в Geometry → параметры размеров), затем повторить optiSLang 3D Postprocessing. В схеме должно стать шесть входов."
+  },
+  {
+   "symptom": "CoP метамодели 0,62, коэффициенты чувствительности скачут от запуска к запуску.",
+   "cause": "Выборка мала для шести параметров: 20–27 точек не описывают нелинейный отклик, метамодель подгоняет шум.",
+   "fix": "Поставить Latin Hypercube на 120 точек (не меньше 15–20 на параметр), пересчитать DOE и метамодель. Ориентир — CoP ≥ 0,95."
+  },
+  {
+   "symptom": "Оптимум по метамодели 2,1 кг, а прямой расчёт даёт 235 МПа при ограничении 180.",
+   "cause": "Метамодель ошибается на границе ограничения: оптимум лёг ровно на 180 МПа, и ошибка 4 % вывела его за предел.",
+   "fix": "Проверять кандидата прямым расчётом. Ограничение задавать с запасом 5–10 МПа (175–180 МПа) и брать кандидата, у которого прямой расчёт ниже предела."
+  },
+  {
+   "symptom": "Из 120 расчётов половина красная, в логе «license not available».",
+   "cause": "optiSLang запускает больше параллельных экземпляров Mechanical, чем есть лицензий на расчёт.",
+   "fix": "Уменьшить число параллельных расчётов до числа лицензий (например, 4) и перезапустить серию. Уже посчитанные точки сохраняются."
+  },
+  {
+   "symptom": "В Objective нет Mass, а в списке откликов только напряжение и перемещение.",
+   "cause": "Масса не выведена как параметр-отклик: в Geometry не отмечен Mass, поэтому Mechanical не отдаёт её наружу.",
+   "fix": "В Model → Geometry выделить тело, в Details включить Mass как параметр, обновить систему и повторить экспорт в optiSLang."
+  },
+  {
+   "symptom": "Чувствительность показывает примерно равный вклад всех шести параметров, хотя толщина должна доминировать.",
+   "cause": "Диапазоны заданы слишком широко или слишком узко: при узких границах параметр почти не меняется, при широких — отклик уходит в нелинейность.",
+   "fix": "Сузить диапазоны до ±20 % от номинала (толщина 3,2–4,8 мм), пересчитать DOE. Малый вклад параметра при широком диапазоне — признак плохой выборки, а не физики."
+  }
+ ],
+ "result": "Оптимум: толщина 3,5 мм, вылет 165 мм, масса 2,31 кг вместо 2,84 кг — минус 18,7 %. Прямой расчёт даёт σmax 176 МПа при пределе 180 МПа, запас σт / σmax = 1,42 при норме не меньше 1,39. Метамодель Kriging на 120 точках латинского гиперкуба объясняет 97 % разброса (CoP 0,97) и ошибается на 4 % — поэтому оптимум и проверяют расчётом.",
+ "supports": [
+  "Fixed Support"
+ ],
+ "loads": [
+  "Force"
+ ],
+ "field": "Equivalent (von-Mises) Stress, МПа"
+}

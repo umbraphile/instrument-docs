@@ -1,0 +1,482 @@
+{
+ "app": "mechanical",
+ "title": "Mechanical APDL: серия из 30 толщин стенки — максимальное напряжение по Мизесу в CSV",
+ "task": "Кронштейн 100 × 20 × 10 мм закреплён гранью x = 0, на свободный торец действует сила 1000 Н по Z. Толщина стенки t меняется от 6 до 16 мм. Нужно 30 значений максимального напряжения по Мизесу и толщина, при которой запас по текучести не ниже 1,6 (σmax ≤ 150 МПа при σт = 250 МПа).",
+ "note": "APDL не спрашивает единицы: вся модель живёт в одной системе. Здесь метры, ньютоны, паскали, поэтому размеры задаются как 0,1 и 0,02, а не 100 и 20. Команды выполняются построчно, ошибка ищется по первому «*** ERROR» в окне вывода. Серия оформляется макросом с параметром t и циклом *DO; результат каждой итерации забирается через *GET и пишется в CSV.",
+ "tree": [
+  {
+   "id": "model",
+   "name": "Model (bracket.db)",
+   "open": true,
+   "children": [
+    {
+     "id": "geom",
+     "name": "Volumes · Solid (BLOCK)",
+     "open": true,
+     "children": [
+      {
+       "id": "solid",
+       "name": "Volume 1"
+      }
+     ]
+    },
+    {
+     "id": "material",
+     "name": "Material 1 · EX, PRXY"
+    },
+    {
+     "id": "mesh",
+     "name": "Mesh · SOLID185"
+    },
+    {
+     "id": "solution",
+     "name": "Solution · Static",
+     "open": true,
+     "children": [
+      {
+       "id": "fixed",
+       "name": "DA · area 2"
+      },
+      {
+       "id": "force",
+       "name": "F · node 45"
+      }
+     ]
+    },
+    {
+     "id": "post",
+     "name": "Post · PLNSOL",
+     "open": true,
+     "children": [
+      {
+       "id": "stress",
+       "name": "S_EQV · max"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "panels": {
+  "launcher": {
+   "title": "Mechanical APDL Product Launcher",
+   "node": "model",
+   "disclaimer": "Состав полей макета условный: в Product Launcher задаются каталог, имя задания и память.",
+   "fields": [
+    {
+     "id": "jobname",
+     "label": "Jobname",
+     "type": "text",
+     "value": "bracket",
+     "expect": "bracket",
+     "hint": "Имя задания: им называются bracket.db, bracket.rst, bracket.log в рабочем каталоге."
+    },
+    {
+     "id": "cwd",
+     "label": "Working directory",
+     "type": "text",
+     "value": "D:/work/bracket",
+     "expect": "D:/work/bracket",
+     "hint": "Каталог без кириллицы и пробелов: путь с русскими буквами решатель часто не открывает."
+    },
+    {
+     "id": "memory",
+     "label": "Total workspace (MB)",
+     "type": "select",
+     "options": [
+      "2048",
+      "8192",
+      "16384"
+     ],
+     "value": "8192",
+     "expect": "8192",
+     "hint": "Под модель на 315 узлов хватает 8192 МБ; при нехватке решатель дробит шаг и пишет об этом в .out."
+    }
+   ]
+  },
+  "prompt": {
+   "title": "ANSYS Command Prompt",
+   "node": "model",
+   "fields": [
+    {
+     "id": "command",
+     "label": "Command",
+     "type": "text",
+     "value": "/PREP7",
+     "expect": "/PREP7",
+     "hint": "Строка ввода внизу окна: Enter выполняет команду, ответ идёт в окно вывода."
+    },
+    {
+     "id": "menu_level",
+     "label": "Текущий уровень",
+     "type": "readonly",
+     "value": "BEGIN",
+     "expect": "PREP7",
+     "hint": "Уровень обработки: BEGIN, PREP7, SOLU, POST1. Команды вне своего уровня дают «command is not valid in this level»."
+    }
+   ]
+  },
+  "prep": {
+   "title": "Подготовка модели (PREP7)",
+   "node": "material",
+   "fields": [
+    {
+     "id": "et",
+     "label": "ET",
+     "type": "text",
+     "value": "ET,1,SOLID185",
+     "expect": "ET,1,SOLID185",
+     "hint": "Тип элемента: SOLID185 — восьмиузловой кирпич для перемещений UX, UY, UZ."
+    },
+    {
+     "id": "ex",
+     "label": "MP,EX",
+     "type": "text",
+     "value": "2.1e11",
+     "expect": "2.1e11",
+     "hint": "Модуль упругости стали в паскалях: 2,1·10¹¹. В миллиметрах было бы 210000 — и прогиб разошёлся бы в 1000 раз."
+    },
+    {
+     "id": "prxy",
+     "label": "MP,PRXY",
+     "type": "text",
+     "value": "0.3",
+     "expect": "0.3",
+     "hint": "Коэффициент Пуассона стали; без него решатель берёт 0,3 по умолчанию и об этом не сообщает."
+    }
+   ]
+  },
+  "geom": {
+   "title": "Объём BLOCK",
+   "node": "geom",
+   "fields": [
+    {
+     "id": "block",
+     "label": "BLOCK",
+     "type": "text",
+     "value": "BLOCK,0,0.1,0,0.02,0,0.01",
+     "expect": "BLOCK,0,0.1,0,0.02,0,0.01",
+     "hint": "Габариты в метрах: 0,1 × 0,02 × 0,01. Толщина стенки t подставляется третьим размером в макросе."
+    },
+    {
+     "id": "volume",
+     "label": "Volume",
+     "type": "readonly",
+     "value": "1",
+     "expect": "1",
+     "hint": "Номер созданного объёма; по нему адресуются VMESH и DA."
+    }
+   ]
+  },
+  "mesh": {
+   "title": "Сетка",
+   "node": "mesh",
+   "fields": [
+    {
+     "id": "esize",
+     "label": "ESIZE",
+     "type": "number",
+     "unit": "m",
+     "value": "0.005",
+     "expect": "0.005",
+     "hint": "Размер элемента 5 мм: по толщине 10 мм укладывается два элемента, по длине — 20."
+    },
+    {
+     "id": "nodes",
+     "label": "Узлов",
+     "type": "readonly",
+     "value": "0",
+     "expect": "315",
+     "hint": "После VMESH,ALL при шаге 5 мм выходит 21 × 5 × 3 = 315 узлов и 160 элементов. Ноль — сетка не построена."
+    }
+   ]
+  },
+  "loads": {
+   "title": "Граничные условия",
+   "node": "fixed",
+   "fields": [
+    {
+     "id": "da",
+     "label": "DA",
+     "type": "text",
+     "value": "DA,2,ALL",
+     "expect": "DA,2,ALL",
+     "hint": "Закрепление всех степеней на грани x = 0 (area 2). ALL здесь — все степени свободы, а не все грани."
+    },
+    {
+     "id": "f",
+     "label": "F",
+     "type": "text",
+     "value": "F,45,FZ,-1000",
+     "expect": "F,45,FZ,-1000",
+     "hint": "Сила 1000 Н по Z на узел свободного торца. Номер узла берётся из NLIST, а не угадывается."
+    }
+   ]
+  },
+  "solve": {
+   "title": "Решение",
+   "node": "solution",
+   "fields": [
+    {
+     "id": "solve",
+     "label": "SOLVE",
+     "type": "text",
+     "value": "SOLVE",
+     "expect": "SOLVE",
+     "hint": "Одна статическая итерация: строки итераций короткие, итог — «SOLUTION IS DONE»."
+    },
+    {
+     "id": "rst",
+     "label": "Файл результата",
+     "type": "readonly",
+     "value": "—",
+     "expect": "bracket.rst",
+     "hint": "Файл .rst появляется только после сошедшегося решения; пустой .rst — признак ошибки в логе."
+    }
+   ]
+  },
+  "post": {
+   "title": "Результаты (POST1)",
+   "node": "stress",
+   "fields": [
+    {
+     "id": "plnsol",
+     "label": "PLNSOL",
+     "type": "text",
+     "value": "PLNSOL,S,EQV",
+     "expect": "PLNSOL,S,EQV",
+     "hint": "Карта эквивалентных напряжений по Мизесу на последнем кадре: SET,LAST выбирает кадр явно."
+    },
+    {
+     "id": "get",
+     "label": "*GET SMAX",
+     "type": "text",
+     "value": "*GET,SMAX,PLNSOL,0,MAX",
+     "expect": "*GET,SMAX,PLNSOL,0,MAX",
+     "hint": "Забирает максимум карты в параметр SMAX — это число и уходит в CSV строкой серии."
+    }
+   ]
+  },
+  "series": {
+   "title": "Макрос серии",
+   "node": "model",
+   "fields": [
+    {
+     "id": "t_range",
+     "label": "t, мм",
+     "type": "text",
+     "value": "6 … 16",
+     "expect": "6 … 16",
+     "hint": "Диапазон толщины стенки: 30 значений с шагом 0,345 мм дают ровную таблицу серии."
+    },
+    {
+     "id": "loop",
+     "label": "Цикл",
+     "type": "text",
+     "value": "*DO,i,1,30",
+     "expect": "*DO,i,1,30",
+     "hint": "Цикл по вариантам; внутри — перестройка BLOCK, VMESH, SOLVE, *GET и запись строки."
+    },
+    {
+     "id": "csv",
+     "label": "Выгрузка",
+     "type": "text",
+     "value": "series.csv",
+     "expect": "series.csv",
+     "hint": "Файл серии: две колонки t и SMAX, 30 строк плюс заголовок."
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "launcher",
+   "field": "jobname",
+   "node": "model",
+   "action": "Запустить Mechanical APDL, в Product Launcher задать Jobname = bracket, рабочий каталог D:/work/bracket и 8192 МБ, нажать Run.",
+   "value": "bracket",
+   "expect": "Открылось окно с командной строкой внизу и окном вывода; в каталоге появились bracket.log и bracket.err.",
+   "error": "Окно закрылось сразу или в bracket.err первая строка о невозможности открыть файл: путь с кириллицей либо мало памяти."
+  },
+  {
+   "n": 2,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "prompt",
+   "field": "command",
+   "node": "model",
+   "action": "В строке ввода набрать /PREP7 и нажать Enter.",
+   "value": "/PREP7",
+   "expect": "В выводе строка «*** ANSYS ... /PREP7» и приглашение; в панели уровень сменился с BEGIN на PREP7.",
+   "error": "«*** ERROR» о неизвестной команде: набрано в русской раскладке или с лишним пробелом после запятой."
+  },
+  {
+   "n": 3,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "prep",
+   "field": "et",
+   "node": "material",
+   "action": "Набрать ET,1,SOLID185 — восьмиузловой элемент для трёх перемещений.",
+   "value": "ET,1,SOLID185",
+   "expect": "В выводе «ELEMENT TYPE 1 IS SOLID185» без предупреждений, в списке ETLIST один тип.",
+   "error": "«Element type 1 is already defined»: тип остался от прошлого запуска, начинать с /CLEAR,NOSTART."
+  },
+  {
+   "n": 4,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "prep",
+   "field": "ex",
+   "node": "material",
+   "action": "Набрать MP,EX,1,2.1e11 и MP,PRXY,1,0.3 — сталь в паскалях.",
+   "value": "2.1e11",
+   "expect": "MPLIST показывает EX = 0.21000E+12 и NUXY = 0.30000 для материала 1.",
+   "error": "EX задан как 210000: модель в миллиметрах, прогиб выйдет в 1000 раз меньше ожидаемого при верной форме карты."
+  },
+  {
+   "n": 5,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "geom",
+   "field": "block",
+   "node": "geom",
+   "action": "Набрать BLOCK,0,0.1,0,0.02,0,0.01 — брус 100 × 20 × 10 мм в метрах.",
+   "value": "BLOCK,0,0.1,0,0.02,0,0.01",
+   "expect": "В окне появился брус, в выводе «VOLUME 1» и его объём 2e-5 м³.",
+   "error": "Объём не создан: в строке нулевой размер по оси или лишний аргумент; в выводе «Volume 1 is not defined»."
+  },
+  {
+   "n": 6,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "mesh",
+   "field": "esize",
+   "node": "mesh",
+   "action": "Набрать ESIZE,0.005 и VMESH,ALL — разбить брус элементом 5 мм.",
+   "value": "0.005",
+   "expect": "«MESH GENERATION COMPLETED», панель показывает 315 узлов и 160 элементов, в окне видна сетка.",
+   "error": "Сетка пустая: ESIZE меньше толщины не влезает (элемент 15 мм при толщине 10 мм) или VMESH дан до BLOCK."
+  },
+  {
+   "n": 7,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "loads",
+   "field": "da",
+   "node": "fixed",
+   "action": "Выделить грань x = 0 через ASEL и набрать DA,2,ALL — жёсткое закрепление.",
+   "value": "DA,2,ALL",
+   "expect": "«Specified constraint ... on area 2»; DLIST показывает UX = UY = UZ = 0 и повороты ROTX..ROTZ по нулю.",
+   "error": "Закреплены все грани (ASEL,ALL): перемещения нулевые по всей детали, напряжения мизерные."
+  },
+  {
+   "n": 8,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "loads",
+   "field": "f",
+   "node": "force",
+   "action": "Узнать номер узла свободного торца через NLIST и набрать F,45,FZ,-1000.",
+   "value": "F,45,FZ,-1000",
+   "expect": "«Force ... applied to node 45», в FLIST одна строка FZ = -1000.",
+   "error": "«Node 45 is not defined» либо сила ушла на закреплённый узел: напряжения нулевые при ненулевой силе."
+  },
+  {
+   "n": 9,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "solve",
+   "field": "solve",
+   "node": "solution",
+   "action": "Набрать /SOLU, затем SOLVE — статическое решение.",
+   "value": "SOLVE",
+   "expect": "«SOLUTION IS DONE», в каталоге появился bracket.rst ненулевого размера.",
+   "error": "«Solution not converged» или «constraint ... may be over-constrained»: закрепление и сила попали на одну грань."
+  },
+  {
+   "n": 10,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "post",
+   "field": "plnsol",
+   "node": "stress",
+   "action": "Набрать /POST1, SET,LAST и PLNSOL,S,EQV — карта напряжений по Мизесу.",
+   "value": "PLNSOL,S,EQV",
+   "expect": "На экране карта с легендой 0…187 МПа, минимум на закреплении, максимум у заделки.",
+   "error": "Карта пустая или легенда 0…0: решение не сошлось, .rst содержит только заголовок."
+  },
+  {
+   "n": 11,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "post",
+   "field": "get",
+   "node": "stress",
+   "action": "Набрать *GET,SMAX,PLNSOL,0,MAX и вывести SMAX в окно.",
+   "value": "*GET,SMAX,PLNSOL,0,MAX",
+   "expect": "SMAX = 0.187E+09 (187 МПа) при t = 8 мм, значение совпадает с легендой.",
+   "error": "SMAX = 0: *GET выполнен до PLNSOL или на пустом кадре — добавить SET,LAST перед выбором максимума."
+  },
+  {
+   "n": 12,
+   "tab": "",
+   "group": "",
+   "control": "",
+   "panel": "series",
+   "field": "loop",
+   "node": "model",
+   "action": "В макросе завернуть шаги 5–11 в *DO,i,1,30 с t от 6 до 16 мм и писать строку «t; SMAX» в series.csv.",
+   "value": "series.csv",
+   "expect": "Файл на 31 строку: t от 6 до 16 мм, SMAX от 246 до 96 МПа; порог 150 МПа достигается при t = 10 мм (146 МПа).",
+   "error": "Все 30 строк одинаковы: параметр t не подставлен в BLOCK, толщина осталась фиксированной."
+  }
+ ],
+ "errors": [
+  {
+   "symptom": "Прогиб и напряжения в 1000 раз меньше или больше ожидаемых, форма карты при этом правильная.",
+   "cause": "Размеры заданы в миллиметрах, а EX — в паскалях (или наоборот): APDL единицы не проверяет, модель живёт в одной системе.",
+   "fix": "Держать метры и паскали: BLOCK,0,0.1,0,0.02,0,0.01 при EX = 2.1e11. Сверить габарит по объёму: 2e-5 м³."
+  },
+  {
+   "symptom": "После SOLVE перемещения нулевые по всей детали, решение сошлось без ошибок.",
+   "cause": "Закрепление наложено на все грани (DA после ASEL,ALL) или совпало с гранью силы.",
+   "fix": "Выделить только грань x = 0 (ASEL,S,LOC,X,0) и повторить DA,2,ALL; проверить DLIST перед SOLVE."
+  },
+  {
+   "symptom": "VMESH,ALL заканчивается сообщением о нулевом числе элементов, сетки в окне нет.",
+   "cause": "ESIZE больше минимального размера тела (15 мм при толщине 10 мм) либо команда дана до создания объёма.",
+   "fix": "ESIZE,0.005 после BLOCK и до VMESH,ALL; проверить, что в дереве есть Volume 1."
+  },
+  {
+   "symptom": "Сила приложена, но максимум напряжений около нуля; в логе «Node ... is not defined».",
+   "cause": "Номер узла взят с прошлой модели: после перестройки геометрии нумерация меняется.",
+   "fix": "Брать номер из NLIST после VMESH либо задавать силу по компоненте на выбранном узле (F,P51X,FZ,-1000)."
+  },
+  {
+   "symptom": "Все 30 строк серии одинаковы, хотя толщина должна меняться.",
+   "cause": "Параметр t не подставлен в BLOCK: в макросе осталось число, а не {t}.",
+   "fix": "В макросе писать BLOCK,0,0.1,0,0.02,0,t и перестраивать объём (VDELE,ALL,,,1) на каждой итерации."
+  },
+  {
+   "symptom": "Расчёт идёт часами там, где ожидались минуты.",
+   "cause": "Размер элемента задан в единицах модели неправильно: ESIZE 0.0005 вместо 0.005 даёт в 1000 раз больше элементов.",
+   "fix": "Свериться с числом узлов в панели: для этой задачи 315 узлов. Порядок 10 000 узлов считается быстро, 1 000 000 — уже ночь."
+  }
+ ],
+ "result": "Серия возвращает 30 строк «t; SMAX». Максимум по Мизесу 187 МПа при t = 8 мм и 146 МПа при t = 10 мм; порог запаса 1,6 (σт/σmax ≥ 1,6, то есть σmax ≤ 150 МПа) выполняется начиная с t = 10 мм. Признак верной серии: SMAX убывает монотонно, разброс между соседними строками не больше 6 МПа."
+}

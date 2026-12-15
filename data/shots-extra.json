@@ -1,0 +1,35 @@
+{
+ "ansys": [
+  {
+   "file": "ansys_workbench_xcarat.png",
+   "title": "Workbench: схема проекта с плагином XCARAT",
+   "note": "Окно Workbench целиком: Toolbox, схема A–D, Mechanical и Static Structural. Поверх окна подписи из презентации плагина.",
+   "author": "Wikimedia Commons, CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:XCARAT_Ansys_Plugin.png"
+  }
+ ],
+ "knime": [
+  {
+   "file": "knime5_node_repository.png",
+   "title": "KNIME 5.x: панель Node Repository",
+   "note": "Современный интерфейс: поиск, теги, скруглённые узлы. Видна только панель, не всё окно.",
+   "author": "Wikimedia Commons, CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Knime_node_repository.png"
+  }
+ ],
+ "kicad": [
+  {
+   "file": "kicad_3d_viewer_rp2350.png",
+   "title": "KiCad: 3D Viewer платы RP2350",
+   "note": "Окно 3D-просмотра с доком Appearance. Поколение 9.x, версия в описании файла не указана.",
+   "author": "Wikimedia Commons, CC BY-SA 4.0",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:KiCad_3D_Viewer_Render_Screenshot_RP2350_Expansion_Card.png"
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "note": "Честная граница: где хватает SolidWorks / FreeCAD / MATLAB / Excel и где нужен ANSYS, KiCad, KNIME. «ours» — инструмент, которому посвящён атлас.",
+ "groups": [
+  {
+   "title": "Прочность",
+   "rows": [
+    {
+     "task": "статика одной детали: напряжения и прогиб",
+     "ours": "ANSYS Mechanical — Static Structural",
+     "other": "SolidWorks Simulation / FreeCAD FEM (CalculiX)",
+     "when": "1–3 детали, линейная упругость, bonded-контакты: SolidWorks даёт тот же ответ за 10 минут",
+     "limit": "нелинейный контакт, большие деформации, композиты — в SolidWorks только Premium и с ручной отладкой шага"
+    },
+    {
+     "task": "сборка из 10+ деталей с трением и проскальзыванием",
+     "ours": "Static Structural + контактные пары",
+     "other": "SolidWorks Simulation Premium / FreeCAD (контакты вручную в CalculiX)",
+     "when": "если проскальзывание не меняет результат — bonded в SolidWorks достаточно",
+     "limit": "трение, самонастройка контакта, сходимость: FreeCAD требует ручной правки шага и моделей контакта"
+    },
+    {
+     "task": "собственные частоты и формы",
+     "ours": "Modal",
+     "other": "SolidWorks Frequency / FreeCAD FEM (модальный CalculiX)",
+     "when": "первые 10–20 форм одной детали: SolidWorks считает за минуту, расхождение с ANSYS 2–5 %",
+     "limit": "преднапряжённый модальный анализ, циклическая симметрия, моды с контактом — только ANSYS"
+    },
+    {
+     "task": "потеря устойчивости сжатой тонкой стенки",
+     "ours": "Eigenvalue Buckling",
+     "other": "SolidWorks Buckling / формула Эйлера в Excel",
+     "when": "стержень или пластина по классической формуле: Excel с формулой Эйлера точнее ручного МКЭ",
+     "limit": "закритическое поведение и несовершенства: линейный buckling даёт только верхнюю оценку"
+    },
+    {
+     "task": "удар: смятие энергопоглотителя за 5 мс",
+     "ours": "Explicit Dynamics / LS-DYNA",
+     "other": "SolidWorks Drop Test (Premium) / FreeCAD — нет",
+     "when": "первая оценка пика усилия по энергии: E = F·s в Excel даёт порядок величины",
+     "limit": "SolidWorks Drop Test линейный, без пластики и смятия; явная динамика с разрушением — только ANSYS"
+    }
+   ]
+  },
+  {
+   "title": "Тепло и CFD",
+   "rows": [
+    {
+     "task": "стационарное тепловое поле: корпус в вакууме",
+     "ours": "Steady-State Thermal",
+     "other": "SolidWorks Thermal / FreeCAD (тепло в CalculiX)",
+     "when": "2–3 тела, излучение между поверхностями, без конвекции: SolidWorks даёт то же поле",
+     "limit": "свойства от температуры и view-факторы с затенением — в ANSYS точнее"
+    },
+    {
+     "task": "нагрев и остывание во времени",
+     "ours": "Transient Thermal",
+     "other": "SolidWorks Transient Thermal / MATLAB (сосредоточенная RC-модель)",
+     "when": "тело изотермично по толщине (Bi < 0.1): хватает RC-цепочки в MATLAB, 5 строк кода",
+     "limit": "градиент по толщине и c(T) требуют сетки и контроля шага по времени"
+    },
+    {
+     "task": "тепло платы: кристалл, радиатор, вентилятор",
+     "ours": "Icepak",
+     "other": "SolidWorks Flow Simulation / Excel (тепловая цепочка Rth)",
+     "when": "оценка T кристалла суммой Rth (кристалл → корпус → радиатор → воздух) в Excel, ошибка 15–30 %",
+     "limit": "нужен расход воздуха и его распределение: только CFD, в Icepak с моделью вентилятора"
+    },
+    {
+     "task": "обтекание и внутренний поток",
+     "ours": "Fluent / CFX",
+     "other": "SolidWorks Flow Simulation / FreeCAD CfdOF (OpenFOAM)",
+     "when": "одна геометрия, k-ε, до ~2 млн ячеек: Flow Simulation закрывает задачу",
+     "limit": "многофазность, горение, химия, сопряжённый теплообмен с излучением — Fluent"
+    }
+   ]
+  },
+  {
+   "title": "Электромагнетизм",
+   "rows": [
+    {
+     "task": "поле и сила в зазоре магнитопровода",
+     "ours": "Maxwell",
+     "other": "FreeCAD EM (FastHenry) / Excel (закон Гопкинсона)",
+     "when": "простая магнитная цепь без насыщения: Excel по Гопкинсону даёт силу за минуту",
+     "limit": "насыщение B(H), вихревые токи, гистерезис — только МКЭ Maxwell"
+    },
+    {
+     "task": "индуктивность и ёмкость проводников, шин",
+     "ours": "Q3D Extractor",
+     "other": "FreeCAD EM (FastHenry / FasterCap) / формула в Excel",
+     "when": "одиночный провод или петля: FastHenry бесплатен, L с ошибкой < 10 %",
+     "limit": "частотная зависимость до сотен МГц, скин-эффект при близких проводниках — Q3D или SIwave"
+    },
+    {
+     "task": "антенна: S11 и диаграмма",
+     "ours": "HFSS",
+     "other": "MATLAB Antenna Toolbox (MoM)",
+     "when": "диполь или патч на одной подложке: Antenna Toolbox даёт S11 и диаграмму за минуты",
+     "limit": "многослойные подложки, корпус рядом, метаматериалы, выше 10 ГГц — HFSS (FEM)"
+    }
+   ]
+  },
+  {
+   "title": "Оптика",
+   "rows": [
+    {
+     "task": "освещённость и светораспределение",
+     "ours": "Speos",
+     "other": "FreeCAD Optics Workbench / MATLAB (расчёт хода лучей)",
+     "when": "точечный источник и одна линза: формула тонкой линзы в MATLAB",
+     "limit": "миллионы лучей с рассеянием, интегральная фотометрия, блики — Speos"
+    },
+    {
+     "task": "волновод: моды и распространение",
+     "ours": "Lumerical MODE",
+     "other": "MATLAB (PDE Toolbox, свой мод-солвер) / FreeCAD — нет",
+     "when": "прямоугольный волновод: аналитические моды в MATLAB совпадают на 1–2 %",
+     "limit": "изгибы, связь мод, дисперсия материала — MODE или FDTD"
+    },
+    {
+     "task": "тонкоплёночный стек: отражение и пропускание",
+     "ours": "Lumerical FDTD / Speos",
+     "other": "MATLAB (матрицы Абеле) / Excel",
+     "when": "4–6 слоёв, плоская волна, нормальное падение: матричный метод в MATLAB, 30 строк, точнее сетки",
+     "limit": "шероховатость, дифракция, косое падение с поляризацией по площади — FDTD"
+    }
+   ]
+  },
+  {
+   "title": "Платы",
+   "rows": [
+    {
+     "task": "схема и проверка ERC",
+     "ours": "KiCad Eeschema",
+     "other": "Altium Designer / EasyEDA",
+     "when": "до ~50 компонентов, 2 слоя: KiCad бесплатен и не хуже",
+     "limit": "библиотеки под редкие корпуса, импорт проекта из Altium — там"
+    },
+    {
+     "task": "трассировка и DRC",
+     "ours": "KiCad Pcbnew",
+     "other": "Altium Designer / EasyEDA",
+     "when": "2–4 слоя, шаг 0.5 мм, ручная разводка: KiCad закрывает",
+     "limit": "BGA, HDI, длинные дифференциальные пары с согласованием — Altium"
+    },
+    {
+     "task": "3D-посадка платы в корпус, STEP для сборки",
+     "ours": "KiCad 3D Viewer + экспорт STEP",
+     "other": "FreeCAD (KicadStepUp) / SolidWorks",
+     "when": "проверить зазоры до корпуса: STEP из KiCad открывается в SolidWorks напрямую",
+     "limit": "точные допуски, гибкие платы, деформация при сборке — только CAD-сборка"
+    },
+    {
+     "task": "SPICE-моделирование схемы",
+     "ours": "KiCad SPICE (ngspice)",
+     "other": "LTspice / MATLAB Simulink",
+     "when": "усилитель или фильтр на 20 элементов: LTspice быстрее и богаче моделями",
+     "limit": "смешанная цифро-аналоговая схема и Монте-Карло на 1000 прогонов — Simulink или скрипт ngspice"
+    }
+   ]
+  },
+  {
+   "title": "Данные",
+   "rows": [
+    {
+     "task": "свести протоколы испытаний из CSV и Excel",
+     "ours": "KNIME (CSV Reader → Joiner → GroupBy)",
+     "other": "Excel (сводные таблицы, Power Query) / MATLAB table",
+     "when": "до ~100 тыс. строк и 5–10 колонок: сводная в Excel или readtable в MATLAB",
+     "limit": "повторяемый конвейер на 30 шагов, 10 файлов в месяц, контроль версий — KNIME"
+    },
+    {
+     "task": "подгонка зависимости и разброс",
+     "ours": "KNIME (линейная регрессия) / Python",
+     "other": "MATLAB (fit, cftool) / Excel (ЛИНЕЙН, линия тренда)",
+     "when": "одна зависимость y(x) по 20 точкам: линия тренда с R² в Excel за минуту",
+     "limit": "нелинейная модель с границами, bootstrap, Монте-Карло — MATLAB или Python"
+    },
+    {
+     "task": "модель «режим → усилие» на 200 опытах",
+     "ours": "KNIME (Random Forest, кросс-валидация)",
+     "other": "MATLAB (fitrensemble) / Excel — нет",
+     "when": "линейная модель на 2 признаках: regress в MATLAB",
+     "limit": "дерево, лес, отбор признаков и кросс-валидация без кода — KNIME"
+    }
+   ]
+  }
+ ]
+}

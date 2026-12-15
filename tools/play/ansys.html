@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#12151c">
+<meta property="og:title" content="Водяная игрушка с кольцами — атлас инструментов">
+<meta property="og:description" content="Игра «Водяная игрушка»: три кольца, стержни и помпы. Управление с клавиатуры, поле подписано для диктора — раздел атласа ANSYS.">
+<meta property="og:type" content="article">
+<meta name="description" content="Игра «Водяная игрушка»: три кольца, стержни и помпы. Управление с клавиатуры, поле подписано для диктора — раздел атласа ANSYS.">
+<title>Водяная игрушка с кольцами — атлас инструментов</title>
+<style>
+  .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  :root{
+    --bg:#0d1117; --panel:#161c24; --panel2:#1b222c; --line:#26303c; --line2:#2c3948;
+    --text:#e6edf3; --muted:#9aa7b6; --dim:#8794a3; --accent:#ffb71b; --ok:#3fb950; --blue:#58a6ff;
+    --mono:"Cascadia Code","JetBrains Mono",Consolas,monospace;
+    --sans:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:640px;margin:0 auto;padding:28px 20px 40px}
+  .eyebrow{font:11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  h1{font-size:26px;line-height:1.2;margin:10px 0 8px;font-weight:650;letter-spacing:-.2px}
+  .lead{margin:0 0 18px;color:var(--muted);font-size:14px;max-width:56ch}
+  .hud{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+  .cell{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+  .cell .k{display:block;font:10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .cell .v{display:block;margin-top:5px;font:16px/1.1 var(--mono);font-variant-numeric:tabular-nums}
+  .cell .v.ok{color:var(--ok)}
+  .seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+  .seg .lbl{font:10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-right:4px}
+  .seg button{appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--text);
+    font:12px/1 var(--mono);padding:7px 11px;border-radius:8px;cursor:pointer;transition:background .12s,border-color .12s}
+  .seg button:hover{background:#212b37}
+  .seg button[aria-pressed="true"]{border-color:var(--accent);background:rgba(255,183,27,.12);color:var(--accent)}
+  .stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;overflow:hidden}
+  canvas{display:block;width:100%;height:auto;border-radius:8px;touch-action:none;cursor:pointer}
+  .overlay{position:absolute;inset:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(8,12,18,.72);border-radius:8px;text-align:center;padding:18px;pointer-events:none}
+  .overlay[hidden]{display:none}
+  .ov-t{font-size:19px;font-weight:650}
+  .ov-s{font:13px/1.4 var(--mono);color:var(--muted);max-width:34ch}
+  .controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .btn{appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--text);
+       font:13px/1 var(--sans);padding:10px 8px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+       transition:background .12s,border-color .12s,transform .08s}
+  .btn:hover{background:#212b37;border-color:#39485a}
+  .btn:active{transform:translateY(1px)}
+  .btn.pump{justify-content:space-between;padding:10px 10px}
+  .btn.pump.on{border-color:var(--accent);background:rgba(255,183,27,.1)}
+  .btn.wide{grid-column:span 3}
+  .btn.small{padding:6px 10px;font-size:12px}
+  .btn kbd{font:10px/1 var(--mono);border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;padding:3px 5px;color:var(--muted)}
+  .hint{margin:12px 0 0;font:12px/1.5 var(--mono);color:var(--dim)}
+  .recs{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+  .recs .rh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+  .recs .rh b{font:10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .recs table{width:100%;border-collapse:collapse;font:13px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+  .recs th,.recs td{padding:7px 12px;text-align:left;border-bottom:1px solid #1e2630}
+  .recs tr:last-child td{border-bottom:0}
+  .recs th{font:10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:400}
+  .recs td.n{color:var(--dim);width:34px}
+  .recs td.d{color:var(--muted);text-align:right}
+  .recs .empty{padding:10px 12px;color:var(--dim);font:12px var(--mono)}
+  footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+  #st{margin:16px 0 0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:9px;
+      font:12px/1.5 var(--mono);color:var(--text);overflow:auto;white-space:pre-wrap}
+  #st[hidden]{display:none}
+  @media (max-width:520px){
+    .wrap{padding:22px 12px 32px}
+    .hud{grid-template-columns:repeat(2,1fr)}
+    .cell:nth-child(5){grid-column:span 2}
+    .controls{grid-template-columns:1fr 1fr}
+    .btn.wide{grid-column:span 2}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">ANSYS 2024 R1 · макет поля 480×420</div>
+  <h1>Водяная игрушка с кольцами</h1>
+  <p class="lead">Три кольца, три стержня на нижней стенке и три помпы. Струя разгоняет воду, вода толкает кольца. Кольцо садится на стержень, если его центр оказался на оси и в пределах высоты стержня.</p>
+
+  <div class="hud">
+    <div class="cell"><span class="k">Счёт</span><span class="v" id="h-score">0</span></div>
+    <div class="cell"><span class="k">Время</span><span class="v" id="h-time">0:00</span></div>
+    <div class="cell"><span class="k">Ходы</span><span class="v" id="h-moves">0</span></div>
+    <div class="cell"><span class="k">Надето</span><span class="v" id="h-att">0 / 3</span></div>
+    <div class="cell"><span class="k">Рекорд</span><span class="v" id="h-best">0</span></div>
+  </div>
+  <div class="vh" id="a11y-live" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="seg" role="group" aria-label="Уровень сложности">
+    <span class="lbl">Уровень</span>
+    <button type="button" data-lvl="0" aria-pressed="true">1 · лёгкий</button>
+    <button type="button" data-lvl="1" aria-pressed="false">2 · средний</button>
+    <button type="button" data-lvl="2" aria-pressed="false">3 · сложный</button>
+    <button type="button" class="btn small" id="btn-snd" aria-pressed="true" style="margin-left:auto">Звук: вкл</button>
+  </div>
+
+  <div class="stage">
+    <canvas id="cv" width="492" height="432" role="application" tabindex="0" aria-label="Игровое поле: три кольца, три стержня, три помпы. A — левая помпа, D — правая, W — нижняя"></canvas>
+    <div class="overlay" id="ov" hidden>
+      <div class="ov-t" id="ovt">Пауза</div>
+      <div class="ov-s" id="ovs">Space — продолжить</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn pump" data-pump="0" type="button"><span>Помпа слева</span><kbd>A</kbd></button>
+    <button class="btn pump" data-pump="1" type="button"><span>Помпа справа</span><kbd>D</kbd></button>
+    <button class="btn pump" data-pump="2" type="button"><span>Помпа снизу</span><kbd>W</kbd></button>
+    <button class="btn" id="btn-reset" type="button">Сброс <kbd>R</kbd></button>
+    <button class="btn" id="btn-pause" type="button">Пауза <kbd>Space</kbd></button>
+    <button class="btn" id="btn-next" type="button">Следующий уровень</button>
+  </div>
+
+  <p class="hint">A / ← — помпа слева, D / → — помпа справа, W / ↑ — помпа снизу. Один щелчок помпы — один ход. Свайп по полю: влево / вправо / вверх. Space — пауза, R — сброс, 1…3 — сложность.</p>
+
+  <section class="recs" aria-label="Рекорды">
+    <div class="rh"><b>Рекорды · топ-3</b><button class="btn small" id="btn-clearrecs" type="button">Сбросить рекорды</button></div>
+    <table>
+      <thead><tr><th class="n">#</th><th>Счёт</th><th class="d">Дата</th></tr></thead>
+      <tbody id="rec-body"></tbody>
+    </table>
+    <div class="empty" id="rec-empty">Пока пусто — пройдите уровень.</div>
+  </section>
+
+  <footer>макет игры, физика упрощённая</footer>
+</main>
+<pre id="st" hidden></pre>
+
+<script>
+(function () {
+  'use strict';
+
+  var W = 480, H = 420, F = 6, DT = 1 / 60;
+  var RW = 6, RODR = 8, RODH = 120, PR = 5.5, NP = 300;
+  var REST = 0.45, PUMP_R = 120, PUMP_F = 0.9;
+  var SEAT_OFF = 8;            /* посадка = top + SEAT_OFF */
+  var DRAG_MAX = 620;          /* предел скорости ведения, ед/с */
+  var GRAB_PAD = 8;            /* захват кольца: rt + GRAB_PAD */
+  var MAG_DX = 6, MAG_V = 2;   /* магнит: |dx| < 6 и |v| < 2 */
+  var GAME_ID = 'ansys';
+  var REC_KEY = 'atlas-play-' + GAME_ID;
+  var SOUND_KEY = 'atlas-sound';
+
+  var LEVELS = [
+    { name: 'лёгкий',  jet: 0.85, rt: 28, baffles: [] },
+    { name: 'средний', jet: 1.05, rt: 25, baffles: [[80, 196, 116, 12], [284, 196, 116, 12]] },
+    /* 3-й уровень: у каждой стены зазор 74 = 2*rt + 30 (rt = 22),
+       нижняя перегородка поднята над шестами (top = 300). */
+    { name: 'сложный', jet: 1.25, rt: 22, baffles: [[74, 148, 102, 12], [304, 148, 102, 12], [168, 244, 144, 12]] }
+  ];
+
+  var PUMPS = [
+    { x: 2, y: H - 44, dx: 1, dy: 0 },
+    { x: W - 2, y: H - 44, dx: -1, dy: 0 },
+    { x: W / 2, y: H - 8, dx: 0, dy: -1 }
+  ];
+  var JET_STEPS = 12;
+
+  var cv = document.getElementById('cv');
+  var stEl = document.getElementById('st');
+  var ov = document.getElementById('ov');
+  var ovt = document.getElementById('ovt');
+  var ovs = document.getElementById('ovs');
+  var hMoves = document.getElementById('h-moves');
+  var hAtt = document.getElementById('h-att');
+  var hTime = document.getElementById('h-time');
+  var hScore = document.getElementById('h-score');
+  var hBest = document.getElementById('h-best');
+  var recBody = document.getElementById('rec-body');
+  var recEmpty = document.getElementById('rec-empty');
+  var pumpBtns = document.querySelectorAll('.btn.pump');
+  var lvlBtns = document.querySelectorAll('.seg button[data-lvl]');
+  var sndBtn = document.getElementById('btn-snd');
+
+  var reduced = false;
+  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduced = false; }
+
+  /* ---------- детерминированный ГПСЧ ---------- */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+  /* ---------- звук ---------- */
+  var actx = null;
+  function soundEnabled() {
+    try {
+      var v = localStorage.getItem(SOUND_KEY);
+      return !(v === '0' || v === 'off' || v === 'false');
+    } catch (e) { return true; }
+  }
+  function audio() {
+    if (!soundEnabled()) return null;
+    if (!actx) {
+      try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
+    }
+    if (actx && actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+    return actx;
+  }
+  function beep(freq, dur, type, gain, delay) {
+    var c = audio();
+    if (!c) return;
+    var t0 = c.currentTime + (delay || 0);
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || 'square';
+    o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.05, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  }
+  function updateSndBtn() {
+    sndBtn.textContent = 'Звук: ' + (soundEnabled() ? 'вкл' : 'выкл');
+    sndBtn.setAttribute('aria-pressed', soundEnabled() ? 'true' : 'false');
+  }
+  sndBtn.addEventListener('click', function () {
+    try { localStorage.setItem(SOUND_KEY, soundEnabled() ? 'off' : 'on'); } catch (e) {}
+    updateSndBtn();
+    if (soundEnabled()) beep(660, 0.09, 'triangle', 0.05);
+  });
+
+  /* ---------- рекорды ---------- */
+  function loadRecs() {
+    try {
+      var raw = localStorage.getItem(REC_KEY);
+      var a = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(a)) return [];
+      return a.filter(function (r) {
+        return r && isFinite(r.score) && r.score >= 0;
+      }).sort(function (x, y) { return y.score - x.score; }).slice(0, 3);
+    } catch (e) { return []; }
+  }
+  function saveRecs(a) {
+    try { localStorage.setItem(REC_KEY, JSON.stringify(a)); } catch (e) {}
+  }
+  function addRecord(value) {
+    if (!(value > 0)) return false;
+    var a = loadRecs();
+    var date = new Date().toLocaleDateString('ru-RU');
+    var val = Math.round(value);
+    var dup = a.some(function (r) { return r.score === val && r.date === date; });
+    if (!dup) {
+      a.push({ score: val, date: date });
+      a.sort(function (x, y) { return y.score - x.score; });
+      a = a.slice(0, 3);
+      saveRecs(a);
+    }
+    renderRecs();
+    return a.some(function (r) { return r.score === val; });
+  }
+  function renderRecs() {
+    var a = loadRecs();
+    recBody.innerHTML = '';
+    for (var i = 0; i < a.length; i++) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td class="n">' + (i + 1) + '</td><td>' + a[i].score + '</td><td class="d">' + (a[i].date || '—') + '</td>';
+      recBody.appendChild(tr);
+    }
+    recEmpty.hidden = a.length > 0;
+    hBest.textContent = a.length ? String(a[0].score) : '0';
+  }
+  document.getElementById('btn-clearrecs').addEventListener('click', function () {
+    saveRecs([]);
+    renderRecs();
+    beep(300, 0.09, 'sawtooth', 0.04);
+  });
+
+  /* ---------- уровень ---------- */
+  function rectHit(b, r, rc) {
+    var cx = clamp(b.x, rc[0], rc[0] + rc[2]), cy = clamp(b.y, rc[1], rc[1] + rc[3]);
+    var dx = b.x - cx, dy = b.y - cy, d2 = dx * dx + dy * dy;
+    if (d2 >= r * r) return;
+    var nx, ny, d;
+    if (d2 > 1e-8) {
+      d = Math.sqrt(d2); nx = dx / d; ny = dy / d;
+      b.x = cx + nx * r; b.y = cy + ny * r;
+    } else {
+      var l = b.x - rc[0], rr = rc[0] + rc[2] - b.x, t = b.y - rc[1], bo = rc[1] + rc[3] - b.y;
+      var m = Math.min(l, rr, t, bo);
+      if (m === l) { nx = -1; ny = 0; b.x = rc[0] - r; }
+      else if (m === rr) { nx = 1; ny = 0; b.x = rc[0] + rc[2] + r; }
+      else if (m === t) { nx = 0; ny = -1; b.y = rc[1] - r; }
+      else { nx = 0; ny = 1; b.y = rc[1] + rc[3] + r; }
+    }
+    var vn = b.vx * nx + b.vy * ny;
+    if (vn < 0) { b.vx -= 1.5 * vn * nx; b.vy -= 1.5 * vn * ny; }
+  }
+
+  function separateFromBaffles(b, r, baffles) {
+    for (var k = 0; k < baffles.length; k++) {
+      var rc = baffles[k];
+      var cx = clamp(b.x, rc[0], rc[0] + rc[2]), cy = clamp(b.y, rc[1], rc[1] + rc[3]);
+      var dx = b.x - cx, dy = b.y - cy, d2 = dx * dx + dy * dy;
+      if (d2 >= r * r) continue;
+      if (d2 > 1e-8) {
+        var d = Math.sqrt(d2);
+        b.x = cx + dx / d * r; b.y = cy + dy / d * r;
+      } else {
+        b.y = rc[1] - r - 1;
+        if (b.y < r + 2) b.y = rc[1] + rc[3] + r + 1;
+      }
+      b.x = clamp(b.x, r + 4, W - r - 4);
+      b.y = clamp(b.y, r + 4, H - r - 4);
+    }
+  }
+
+  function makeWorld(levelIdx, seedOverride) {
+    var cfg = LEVELS[levelIdx] || LEVELS[0];
+    var seed = (seedOverride === undefined) ? (1103 + levelIdx * 977) : seedOverride;
+    var rnd = mulberry32(seed);
+    var rods = [], rings = [], parts = [], i, rt = cfg.rt;
+
+    var xs = [108, 240, 372];
+    for (i = 0; i < 3; i++) {
+      rods.push({ x: xs[i] + (rnd() * 2 - 1) * (i === 1 ? 8 : 26), top: H - RODH, base: H });
+    }
+    for (i = 0; i < 3; i++) {
+      var rx = 64 + i * 176 + (rnd() * 2 - 1) * 38;
+      var ry = 76 + rnd() * 150;
+      var best = -1, off, sg, ri;
+      for (off = 0; off <= 200 && best < 0; off += 4) {
+        for (sg = 0; sg < (off === 0 ? 1 : 2); sg++) {
+          var x = clamp(rx + (sg ? -off : off), rt + 4, W - rt - 4), okd = true;
+          for (ri = 0; ri < rods.length; ri++) {
+            if (Math.abs(x - rods[ri].x) < 56) { okd = false; break; }
+          }
+          if (okd) {
+            for (ri = 0; ri < rings.length; ri++) {
+              if (Math.abs(x - rings[ri].x) < 2 * rt + 8) { okd = false; break; }
+            }
+          }
+          if (okd) { best = x; break; }
+        }
+      }
+      if (best >= 0) rx = best;
+      rx = clamp(rx, rt + 4, W - rt - 4);
+      ry = clamp(ry, rt + 4, H - rt - 4);
+      rings.push({ x: rx, y: ry, vx: 0, vy: 0, attached: false, rod: -1 });
+    }
+    for (i = 0; i < NP; i++) {
+      parts.push({
+        x: 6 + rnd() * (W - 12),
+        y: 150 + rnd() * (H - 166),
+        vx: 0, vy: 0
+      });
+    }
+    for (i = 0; i < rings.length; i++) separateFromBaffles(rings[i], rt, cfg.baffles);
+    for (i = 0; i < parts.length; i++) separateFromBaffles(parts[i], PR, cfg.baffles);
+    return { level: levelIdx, seed: seed, cfg: cfg, rt: rt, rods: rods, rings: rings, parts: parts, jets: [0, 0, 0] };
+  }
+
+  /* ---------- физика ---------- */
+  var CELL = 12, GX = Math.ceil(W / CELL) + 1, GY = Math.ceil(H / CELL) + 1;
+  var cellHead = new Int32Array(GX * GY);
+  var cellNext = new Int32Array(NP);
+
+  function collidePair(a, b) {
+    var dx = b.x - a.x, dy = b.y - a.y;
+    var d2 = dx * dx + dy * dy, md = PR * 2;
+    if (d2 >= md * md || d2 < 1e-9) return;
+    var d = Math.sqrt(d2), nx = dx / d, ny = dy / d;
+    var ov = (md - d) * 0.5;
+    a.x -= nx * ov; a.y -= ny * ov;
+    b.x += nx * ov; b.y += ny * ov;
+    var vr = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+    if (vr < 0) {
+      var j = -1.05 * vr / 2;
+      a.vx -= j * nx; a.vy -= j * ny;
+      b.vx += j * nx; b.vy += j * ny;
+    }
+  }
+
+  function fluidPairs(parts) {
+    var i, cx, cy, ox, oy, gx, gy, gi, j, a, b;
+    for (i = 0; i < cellHead.length; i++) cellHead[i] = -1;
+    for (i = 0; i < parts.length; i++) {
+      a = parts[i];
+      cx = (a.x / CELL) | 0; cy = (a.y / CELL) | 0;
+      if (cx < 0) cx = 0; else if (cx >= GX) cx = GX - 1;
+      if (cy < 0) cy = 0; else if (cy >= GY) cy = GY - 1;
+      gi = cy * GX + cx;
+      cellNext[i] = cellHead[gi];
+      cellHead[gi] = i;
+    }
+    for (i = 0; i < parts.length; i++) {
+      a = parts[i];
+      cx = (a.x / CELL) | 0; cy = (a.y / CELL) | 0;
+      for (oy = -1; oy <= 1; oy++) {
+        gy = cy + oy;
+        if (gy < 0 || gy >= GY) continue;
+        for (ox = -1; ox <= 1; ox++) {
+          gx = cx + ox;
+          if (gx < 0 || gx >= GX) continue;
+          j = cellHead[gy * GX + gx];
+          while (j >= 0) {
+            if (j > i) collidePair(a, parts[j]);
+            j = cellNext[j];
+          }
+        }
+      }
+    }
+  }
+
+  function bounce(b, r, e) {
+    var lo = r, hiX = W - r, hiY = H - r;
+    if (b.x < lo) { b.x = lo; if (b.vx < 0) b.vx = -b.vx * e; }
+    if (b.x > hiX) { b.x = hiX; if (b.vx > 0) b.vx = -b.vx * e; }
+    if (b.y < lo) { b.y = lo; if (b.vy < 0) b.vy = -b.vy * e; }
+    if (b.y > hiY) { b.y = hiY; if (b.vy > 0) b.vy = -b.vy * e; }
+  }
+
+  function tryMagnet(r, rods, rt) {
+    if (r.attached || r.dragging || r.magnetLock > 0) return false;
+    if (r.vx * r.vx + r.vy * r.vy >= MAG_V * MAG_V) return false;
+    for (var i = 0; i < 3; i++) {
+      var rod = rods[i];
+      var seatY = rod.top + SEAT_OFF;
+      var adx = Math.abs(r.x - rod.x);
+      var ady = Math.abs(r.y - seatY);
+      if (adx < MAG_DX && adx * adx + ady * ady < (rt + 6) * (rt + 6)) {
+        r.attached = true; r.rod = i;
+        r.x = rod.x; r.y = seatY;
+        r.vx = 0; r.vy = 0;
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function physicsStep(world, imps) {
+    var parts = world.parts, rings = world.rings, rods = world.rods;
+    var cfg = world.cfg, rt = world.rt, jetMul = cfg.jet;
+    var i, j, k, p, r, rod, dx, dy, d, nx, ny, f, pu, sp, al, perpX, perpY;
+
+    for (k = 0; k < imps.length; k++) {
+      if (PUMPS[imps[k]]) world.jets[imps[k]] = JET_STEPS;
+    }
+
+    for (k = 0; k < 3; k++) {
+      if (!world.jets[k]) continue;
+      pu = PUMPS[k];
+      var jf = world.jets[k] / JET_STEPS;
+      world.jets[k] -= 1;
+
+      for (i = 0; i < parts.length; i++) {
+        p = parts[i];
+        dx = p.x - pu.x; dy = p.y - pu.y;
+        d = Math.sqrt(dx * dx + dy * dy);
+        if (d >= PUMP_R) continue;
+        f = 1 - d / PUMP_R;
+        al = dx * pu.dx + dy * pu.dy;
+        perpX = dx - pu.dx * al; perpY = dy - pu.dy * al;
+        p.vx += (pu.dx * PUMP_F * 0.5 * f * jf - perpX * 0.05 * f) * jetMul;
+        p.vy += (pu.dy * PUMP_F * 0.5 * f * jf - perpY * 0.05 * f) * jetMul;
+      }
+
+      for (j = 0; j < 3; j++) {
+        r = rings[j];
+        if (r.attached) continue;
+        dx = r.x - pu.x; dy = r.y - pu.y;
+        d = Math.sqrt(dx * dx + dy * dy);
+        if (d >= PUMP_R) continue;
+        f = 1 - d / PUMP_R;
+        al = dx * pu.dx + dy * pu.dy;
+        perpX = dx - pu.dx * al; perpY = dy - pu.dy * al;
+        r.vx += (pu.dx * PUMP_F * 0.42 * f * jf - perpX * 0.03 * f) * jetMul;
+        r.vy += (pu.dy * PUMP_F * 0.42 * f * jf - perpY * 0.03 * f) * jetMul;
+      }
+    }
+
+    /* Захват до столкновений с частицами: кольцо, отпущенное на оси,
+       не успевает сдвинуться от потока и садится на шест. */
+    for (j = 0; j < 3; j++) {
+      tryMagnet(rings[j], rods, rt);
+    }
+
+    for (i = 0; i < parts.length; i++) {
+      p = parts[i];
+      p.vy += 0.12;
+      p.vy -= 0.12;
+      p.vx *= 0.98; p.vy *= 0.98;
+      sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+      if (sp > 26) { p.vx = p.vx / sp * 26; p.vy = p.vy / sp * 26; }
+      p.x += p.vx; p.y += p.vy;
+    }
+
+    fluidPairs(parts);
+
+    for (i = 0; i < parts.length; i++) {
+      p = parts[i];
+      for (j = 0; j < 3; j++) {
+        r = rings[j];
+        if (r.attached) continue;
+        dx = r.x - p.x; dy = r.y - p.y;
+        d = Math.sqrt(dx * dx + dy * dy);
+        if (d < rt + PR) {
+          if (d < 0.001) { d = 0.001; dx = 0.001; dy = 0; }
+          nx = dx / d; ny = dy / d;
+          var vrel = (p.vx - r.vx) * nx + (p.vy - r.vy) * ny;
+          if (vrel > 0) {
+            var jimp = -(1 + 0.15) * vrel / (1 + 1 / 6);
+            p.vx += jimp * nx; p.vy += jimp * ny;
+            r.vx -= jimp * nx / 6; r.vy -= jimp * ny / 6;
+          }
+          var ovl = (rt + PR) - d;
+          p.x -= nx * ovl * 0.8; p.y -= ny * ovl * 0.8;
+          r.x += nx * ovl * 0.2; r.y += ny * ovl * 0.2;
+        }
+      }
+      for (k = 0; k < cfg.baffles.length; k++) rectHit(p, PR, cfg.baffles[k]);
+      bounce(p, PR, 0.35);
+    }
+
+    for (j = 0; j < 3; j++) {
+      r = rings[j];
+      if (r.attached) continue;
+      var avx = 0, avy = 0, cnt = 0;
+      for (i = 0; i < parts.length; i++) {
+        p = parts[i];
+        dx = p.x - r.x; dy = p.y - r.y;
+        if (dx * dx + dy * dy < (rt + 14) * (rt + 14)) { avx += p.vx; avy += p.vy; cnt++; }
+      }
+      if (cnt) {
+        avx /= cnt; avy /= cnt;
+        r.vx += (avx - r.vx) * 0.05;
+        r.vy += (avy - r.vy) * 0.05;
+      }
+    }
+
+    for (j = 0; j < 3; j++) {
+      r = rings[j];
+      if (r.attached) continue;
+      if (r.magnetLock > 0) r.magnetLock--;
+
+      if (!r.dragging) {
+        r.vy += 0.02;
+        r.vx *= 0.97; r.vy *= 0.97;
+        sp = Math.sqrt(r.vx * r.vx + r.vy * r.vy);
+        if (sp > 12) { r.vx = r.vx / sp * 12; r.vy = r.vy / sp * 12; }
+        r.x += r.vx; r.y += r.vy;
+      }
+
+      for (i = 0; i < 3; i++) {
+        rod = rods[i];
+        var seatY = rod.top + SEAT_OFF;
+        var adx = Math.abs(r.x - rod.x);
+        var ady = Math.abs(r.y - seatY);
+        var dist = Math.sqrt(adx * adx + ady * ady);
+        var spd = Math.sqrt(r.vx * r.vx + r.vy * r.vy);
+        /* Магнит включается только у медленного кольца, которое уже
+           почти на оси. Быстрое кольцо проскакивает мимо. */
+        if (!r.dragging && !(r.magnetLock > 0) && spd < MAG_V && adx < MAG_DX && dist < rt + 6) {
+          r.x += (rod.x - r.x) * 0.5;
+          r.y += (seatY - r.y) * 0.5;
+          r.vx *= 0.35; r.vy *= 0.35;
+          if (Math.abs(rod.x - r.x) < 1.2 && Math.abs(r.y - seatY) < 2.5) {
+            r.attached = true; r.rod = i;
+            r.x = rod.x;
+            r.y = seatY;
+            r.vx = 0; r.vy = 0;
+          }
+        }
+      }
+      if (r.attached) continue;
+
+      for (i = 0; i < 3; i++) {
+        rod = rods[i];
+        if (r.y >= rod.top - 1) continue;
+        if (Math.abs(r.x - rod.x) < 26) continue;
+        var cx = rod.x, cy = rod.top;
+        dx = r.x - cx; dy = r.y - cy;
+        d = Math.sqrt(dx * dx + dy * dy) || 0.001;
+        if (d < rt + RODR) {
+          nx = dx / d; ny = dy / d;
+          r.x = cx + nx * (rt + RODR);
+          r.y = cy + ny * (rt + RODR);
+          var vn = r.vx * nx + r.vy * ny;
+          if (vn < 0) { r.vx -= 1.5 * vn * nx; r.vy -= 1.5 * vn * ny; }
+        }
+      }
+
+      for (i = 0; i < 3; i++) {
+        if (i === j) continue;
+        var o = rings[i];
+        dx = r.x - o.x; dy = r.y - o.y;
+        d = Math.sqrt(dx * dx + dy * dy) || 0.001;
+        if (d < rt * 2) {
+          nx = dx / d; ny = dy / d;
+          var push = (rt * 2 - d) / 2;
+          r.x += nx * push; r.y += ny * push;
+          if (!o.attached) { o.x -= nx * push; o.y -= ny * push; }
+          var vr = (r.vx - o.vx) * nx + (r.vy - o.vy) * ny;
+          if (vr < 0) {
+            var jj = -(1 + 0.4) * vr / 2;
+            r.vx += jj * nx; r.vy += jj * ny;
+            if (!o.attached) { o.vx -= jj * nx; o.vy -= jj * ny; }
+          }
+        }
+      }
+
+      for (k = 0; k < cfg.baffles.length; k++) rectHit(r, rt, cfg.baffles[k]);
+      bounce(r, rt, REST);
+    }
+  }
+
+  function attachedCount(world) {
+    var n = 0;
+    for (var i = 0; i < world.rings.length; i++) if (world.rings[i].attached) n++;
+    return n;
+  }
+
+  /* ---------- состояние игры ---------- */
+  var level = 0, moves = 0, score = 0, simTime = 0, simSteps = 0;
+  var paused = false, done = false, lastAtt = 0, started = false;
+  var world = makeWorld(0);
+  var impulses = [];
+  var pressT = [0, 0, 0];
+  var flashT = [0, 0, 0];
+  var shake = 0;
+
+  function reset() {
+    moves = 0; simTime = 0; simSteps = 0; lastAtt = 0;
+    done = false; paused = false; started = false;
+    impulses = []; pressT = [0, 0, 0]; flashT = [0, 0, 0]; shake = 0;
+    score = 0;
+    world = makeWorld(level);
+    updateHud(); syncOverlay();
+  }
+
+  function setLevel(idx) {
+    var next = ((idx % LEVELS.length) + LEVELS.length) % LEVELS.length;
+    if (next === level && !done) { reset(); return; }
+    level = next;
+    for (var i = 0; i < lvlBtns.length; i++) {
+      lvlBtns[i].setAttribute('aria-pressed', i === level ? 'true' : 'false');
+    }
+    reset();
+    beep(520, 0.07, 'triangle', 0.04);
+  }
+
+  function fire(idx) {
+    if (paused || done) return;
+    if (idx < 0 || idx > 2) return;
+    if (!started) { started = true; syncOverlay(); }
+    impulses.push(idx);
+    moves += 1;
+    pressT[idx] = 0.3;
+    flashT[idx] = 0.35;
+    if (!reduced) shake = 0.16;
+    beep(360 + idx * 90, 0.05, 'square', 0.035);
+    updateHud();
+  }
+
+  function togglePause() {
+    if (done) return;
+    paused = !paused;
+    syncOverlay();
+  }
+
+  function completeLevel() {
+    done = true;
+    score += Math.max(0, 200 - moves * 5);
+    addRecord(score);
+    beep(660, 0.1, 'triangle', 0.06);
+    beep(990, 0.14, 'triangle', 0.05, 0.1);
+    syncOverlay();
+    updateHud();
+  }
+
+  function syncOverlay() {
+    if (done) {
+      ovt.textContent = 'Уровень пройден';
+      ovs.textContent = 'ходов: ' + moves + ' · счёт: ' + score + ' · R — заново';
+      ov.hidden = false;
+    } else if (paused) {
+      ovt.textContent = 'Пауза';
+      ovs.textContent = 'Space — продолжить';
+      ov.hidden = false;
+    } else if (!started) {
+      ovt.textContent = 'Управление';
+      ovs.textContent = 'A / D / W или стрелки — помпы. Свайп влево / вправо / вверх. Space — пауза.';
+      ov.hidden = false;
+    } else {
+      ov.hidden = true;
+    }
+  }
+
+  /* Подпись поля меняется только при изменении состояния: диктор не получает
+     поток одинаковых объявлений на каждом кадре. */
+  var a11yLast = '';
+  function a11y(msg) {
+    // Имя поля — постоянная легенда управления (читается при входе в поле).
+    // Состояние уходит только в live-область, иначе диктор теряет подсказку по клавишам.
+    if (msg === a11yLast) return;
+    a11yLast = msg;
+    var lv = document.getElementById('a11y-live');
+    if (lv) lv.textContent = msg;
+  }
+
+  function updateHud() {
+    hMoves.textContent = String(moves);
+    var a = attachedCount(world);
+    hAtt.textContent = a + ' / 3';
+    hAtt.classList.toggle('ok', a === 3);
+    var t = Math.floor(simTime);
+    hTime.textContent = Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2);
+    hScore.textContent = String(score);
+    a11y('Игровое поле. Ходов ' + moves + ', надето ' + a + ' из 3, счёт ' + score);
+  }
+
+  function simulate() {
+    if (paused || done) return;
+    var imps = impulses;
+    impulses = [];
+    physicsStep(world, imps);
+    simTime += DT;
+    simSteps += 1;
+    var a = attachedCount(world);
+    if (a > lastAtt) {
+      score += (a - lastAtt) * 100;
+      lastAtt = a;
+      beep(880, 0.09, 'triangle', 0.05);
+    }
+    for (var i = 0; i < 3; i++) {
+      if (pressT[i] > 0) pressT[i] = Math.max(0, pressT[i] - DT);
+      if (flashT[i] > 0) flashT[i] = Math.max(0, flashT[i] - DT);
+    }
+    if (shake > 0) shake = Math.max(0, shake - DT);
+    updateHud();
+    if (a === 3 && !done) completeLevel();
+  }
+
+  /* ---------- отрисовка ---------- */
+  var ctx = null, view = 1;
+
+  function fit() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cssW = cv.clientWidth || 492;
+    var s = cssW / 492;
+    cv.width = Math.round(492 * s * dpr);
+    cv.height = Math.round(432 * s * dpr);
+    cv.style.height = Math.round(432 * s) + 'px';
+    ctx = cv.getContext('2d');
+    view = s * dpr;
+    ctx.setTransform(view, 0, 0, view, 0, 0);
+  }
+
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+
+  function draw() {
+    if (!ctx) fit();
+    var c = ctx, rt = world.rt;
+    c.setTransform(view, 0, 0, view, 0, 0);
+    c.clearRect(0, 0, 492, 432);
+
+    if (shake > 0 && !reduced) {
+      var amp = 3 * (shake / 0.16);
+      c.translate(Math.sin(shake * 92) * amp, Math.cos(shake * 71) * amp);
+    }
+
+    c.fillStyle = '#1b222c';
+    roundRect(c, 0, 0, 492, 432, 10); c.fill();
+
+    c.save();
+    c.translate(F, F);
+
+    var g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0e1a28');
+    g.addColorStop(1, '#091220');
+    c.fillStyle = g;
+    c.fillRect(0, 0, W, H);
+
+    var parts = world.parts, i;
+    c.fillStyle = 'rgba(88,166,255,.3)';
+    for (i = 0; i < parts.length; i++) {
+      c.beginPath();
+      c.arc(parts[i].x, parts[i].y, 3.4, 0, 6.2832);
+      c.fill();
+    }
+    c.fillStyle = 'rgba(140,200,255,.45)';
+    for (i = 0; i < parts.length; i += 3) {
+      c.beginPath();
+      c.arc(parts[i].x - 0.8, parts[i].y - 1, 1.2, 0, 6.2832);
+      c.fill();
+    }
+
+    for (i = 0; i < 3; i++) {
+      if (flashT[i] <= 0) continue;
+      var pu = PUMPS[i];
+      var a = (flashT[i] / 0.35) * (reduced ? 0.1 : 0.18);
+      c.save();
+      c.translate(pu.x, pu.y);
+      c.rotate(Math.atan2(pu.dy, pu.dx));
+      var sg = c.createLinearGradient(0, 0, 120, 0);
+      sg.addColorStop(0, 'rgba(88,166,255,' + a.toFixed(3) + ')');
+      sg.addColorStop(1, 'rgba(88,166,255,0)');
+      c.fillStyle = sg;
+      c.beginPath();
+      c.moveTo(9, -9); c.lineTo(120, -40); c.lineTo(120, 40); c.lineTo(9, 9);
+      c.closePath(); c.fill();
+      c.restore();
+    }
+
+    for (i = 0; i < 3; i++) {
+      var q = PUMPS[i];
+      var on = pressT[i] > 0.02;
+      c.save();
+      c.translate(q.x + q.dx * 10, q.y + q.dy * 10);
+      c.rotate(Math.atan2(q.dy, q.dx));
+      c.beginPath();
+      c.arc(0, 0, 11, 0, 6.2832);
+      c.fillStyle = on ? '#2b3948' : '#232d3a';
+      c.fill();
+      c.strokeStyle = on ? '#ffb71b' : '#3a4a5d';
+      c.lineWidth = 1.6;
+      c.stroke();
+      c.fillStyle = on ? '#ffb71b' : '#8b98a7';
+      c.beginPath();
+      c.moveTo(6, 0); c.lineTo(-3.5, -5); c.lineTo(-3.5, 5);
+      c.closePath(); c.fill();
+      c.restore();
+    }
+
+    /* дефлекторы уровня */
+    for (i = 0; i < world.cfg.baffles.length; i++) {
+      var rc = world.cfg.baffles[i];
+      var bg = c.createLinearGradient(rc[0], rc[1], rc[0], rc[1] + rc[3]);
+      bg.addColorStop(0, '#46586d');
+      bg.addColorStop(1, '#2b3747');
+      c.fillStyle = bg;
+      roundRect(c, rc[0], rc[1], rc[2], rc[3], 5); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.12)';
+      c.fillRect(rc[0] + 5, rc[1] + 2, rc[2] - 10, 2);
+      c.fillStyle = '#121821';
+      c.beginPath(); c.arc(rc[0] + 7, rc[1] + rc[3] / 2, 2, 0, 6.2832); c.fill();
+      c.beginPath(); c.arc(rc[0] + rc[2] - 7, rc[1] + rc[3] / 2, 2, 0, 6.2832); c.fill();
+    }
+
+    for (i = 0; i < 3; i++) {
+      var rod = world.rods[i];
+      var rg = c.createLinearGradient(rod.x - RODR, 0, rod.x + RODR, 0);
+      rg.addColorStop(0, '#5b6a7c');
+      rg.addColorStop(.35, '#aab8c8');
+      rg.addColorStop(1, '#4a5868');
+      c.fillStyle = rg;
+      roundRect(c, rod.x - RODR, rod.top, RODR * 2, RODH, 4);
+      c.fill();
+      c.fillStyle = 'rgba(230,237,243,.55)';
+      c.fillRect(rod.x - 2.5, rod.top + 5, 1.6, RODH - 10);
+    }
+
+    for (i = 0; i < 3; i++) {
+      var r = world.rings[i];
+      var col = r.attached ? '#3fb950' : '#ffb71b';
+      if (!reduced && r.attached) {
+        c.shadowColor = 'rgba(63,185,80,.55)';
+        c.shadowBlur = 12;
+      }
+      c.beginPath();
+      c.arc(r.x, r.y, rt, 0, 6.2832);
+      c.strokeStyle = col;
+      c.lineWidth = RW;
+      c.stroke();
+      c.shadowBlur = 0;
+      c.beginPath();
+      c.arc(r.x, r.y, rt - RW + 0.8, 0, 6.2832);
+      c.strokeStyle = 'rgba(13,17,23,.65)';
+      c.lineWidth = 1.6;
+      c.stroke();
+      c.beginPath();
+      c.arc(r.x - 6, r.y - 7, rt - 2, Math.PI * 1.05, Math.PI * 1.55);
+      c.strokeStyle = 'rgba(255,255,255,.22)';
+      c.lineWidth = 2;
+      c.stroke();
+    }
+    c.restore();
+
+    c.strokeStyle = '#2c3948';
+    c.lineWidth = F;
+    c.strokeRect(F / 2, F / 2, 492 - F, 432 - F);
+    c.strokeStyle = 'rgba(255,255,255,.05)';
+    c.lineWidth = 1;
+    c.strokeRect(F + .5, F + .5, W - 1, H - 1);
+  }
+
+  /* ---------- цикл ---------- */
+  var acc = 0, last = 0;
+
+  function frame(ts) {
+    if (document.hidden) { rafId = 0; return; }
+    rafId = requestAnimationFrame(frame);
+    if (!last) last = ts;
+    var dt = (ts - last) / 1000;
+    last = ts;
+    if (dt > 0.25) dt = 0.25;
+    if (!paused && !done) {
+      acc += dt;
+      var guard = 0;
+      while (acc >= DT && guard < 5) {
+        simulate();
+        acc -= DT;
+        guard++;
+      }
+      if (guard >= 5) acc = 0;
+    }
+    draw();
+  }
+
+  /* ---------- ввод ---------- */
+  function pumpAt(clientX, clientY) {
+    var rect = cv.getBoundingClientRect();
+    var x = (clientX - rect.left) * (492 / rect.width) - F;
+    var y = (clientY - rect.top) * (432 / rect.height) - F;
+    var best = -1, bd = 1e9;
+    for (var i = 0; i < 3; i++) {
+      var dx = x - PUMPS[i].x, dy = y - PUMPS[i].y;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d < bd) { bd = d; best = i; }
+    }
+    return bd <= 38 ? best : -1;
+  }
+
+  /* ---------- ввод: перетаскивание кольца --------------------------- */
+  function toWorld(clientX, clientY) {
+    var rect = cv.getBoundingClientRect();
+    return {
+      x: (clientX - rect.left) * (492 / rect.width) - F,
+      y: (clientY - rect.top) * (432 / rect.height) - F
+    };
+  }
+
+  function ringAt(x, y) {
+    var best = -1, bd = 1e9;
+    for (var i = 0; i < world.rings.length; i++) {
+      var r = world.rings[i];
+      var dx = x - r.x, dy = y - r.y;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d <= world.rt + GRAB_PAD && d < bd) { bd = d; best = i; }
+    }
+    return best;
+  }
+
+  var drag = null, suppressClick = false, lastDragT = 0;
+
+  cv.addEventListener('pointerdown', function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    var p = toWorld(e.clientX, e.clientY);
+    var idx = ringAt(p.x, p.y);
+    if (idx < 0) return;
+    var r = world.rings[idx];
+    /* Клик по надетому кольцу снимает его: магнит не держит вечно. */
+    r.attached = false;
+    r.rod = -1;
+    r.dragging = true;
+    r.magnetLock = 24;
+    drag = {
+      idx: idx, ox: r.x - p.x, oy: r.y - p.y,
+      px: p.x, py: p.y, t: performance.now(), moved: 0
+    };
+    drag.started = false;
+    try { if (cv.setPointerCapture) cv.setPointerCapture(e.pointerId); } catch (err) {}
+    cv.style.cursor = 'grabbing';
+    e.preventDefault();
+  });
+
+  cv.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var p = toWorld(e.clientX, e.clientY);
+    var now = performance.now();
+    var dt = Math.max(0.001, (now - drag.t) / 1000);
+    drag.t = now;
+    var r = world.rings[drag.idx];
+    var tx = p.x + drag.ox, ty = p.y + drag.oy;
+    var dx = tx - r.x, dy = ty - r.y;
+    var d = Math.sqrt(dx * dx + dy * dy);
+    var maxStep = DRAG_MAX * dt;
+    if (d > maxStep) { dx *= maxStep / d; dy *= maxStep / d; d = maxStep; }
+    r.x += dx; r.y += dy;
+    r.vx = clamp(dx / dt, -DRAG_MAX, DRAG_MAX);
+    r.vy = clamp(dy / dt, -DRAG_MAX, DRAG_MAX);
+    r.x = clamp(r.x, world.rt + 2, W - world.rt - 2);
+    r.y = clamp(r.y, world.rt + 2, H - world.rt - 2);
+    drag.moved += d;
+    if (drag.moved > 2) drag.started = true;
+    e.preventDefault();
+  });
+
+  function endDrag(e) {
+    if (!drag) return;
+    var r = world.rings[drag.idx];
+    r.dragging = false;
+    /* Инерция после отпускания: скорость последнего движения, но не
+       больше 8 ед/шаг, чтобы кольцо не простреливало поле. */
+    var sp = Math.sqrt(r.vx * r.vx + r.vy * r.vy);
+    if (sp > 8) { r.vx = r.vx / sp * 8; r.vy = r.vy / sp * 8; }
+    if (!drag.started) { r.vx = 0; r.vy = 0; }
+    /* Клик без движения отпускает кольцо от магнита на четверть секунды;
+       после осознанного перетаскивания магнит снова доступен сразу. */
+    r.magnetLock = drag.started ? 0 : 24;
+    suppressClick = drag.started;
+    if (drag.started) lastDragT = performance.now();
+    drag = null;
+    cv.style.cursor = '';
+    try { if (cv.releasePointerCapture) cv.releasePointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  }
+  cv.addEventListener('pointerup', endDrag);
+  cv.addEventListener('pointercancel', endDrag);
+
+  cv.addEventListener('click', function (e) {
+    if (suppressClick) { suppressClick = false; return; }
+    var idx = pumpAt(e.clientX, e.clientY);
+    if (idx >= 0) fire(idx);
+  });
+
+  for (var b = 0; b < pumpBtns.length; b++) {
+    (function (btn) {
+      btn.addEventListener('click', function () { fire(parseInt(btn.getAttribute('data-pump'), 10)); });
+    })(pumpBtns[b]);
+  }
+
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    if (score > 0) addRecord(score);
+    reset();
+  });
+  document.getElementById('btn-next').addEventListener('click', function () { setLevel(level + 1); });
+  document.getElementById('btn-pause').addEventListener('click', togglePause);
+
+  for (var lb = 0; lb < lvlBtns.length; lb++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        if (score > 0) addRecord(score);
+        setLevel(parseInt(btn.getAttribute('data-lvl'), 10));
+      });
+    })(lvlBtns[lb]);
+  }
+
+  window.addEventListener('keydown', function (e) {
+    /* Клавиши не перехватывают ввод у кнопок, ссылок и полей: иначе Space
+       нажимает кнопку и одновременно ставит игру на паузу. */
+    var t = e.target;
+    if (t && t.closest && t.closest('button, a[href], input, select, textarea, [contenteditable="true"]')) return;
+    var k = e.key;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (k === 'a' || k === 'A' || k === 'ф' || k === 'Ф' || k === 'ArrowLeft') { fire(0); e.preventDefault(); }
+    else if (k === 'd' || k === 'D' || k === 'в' || k === 'В' || k === 'ArrowRight') { fire(1); e.preventDefault(); }
+    else if (k === 'w' || k === 'W' || k === 'ц' || k === 'Ц' || k === 'ArrowUp') { fire(2); e.preventDefault(); }
+    else if (k === 'r' || k === 'R' || k === 'к' || k === 'К') { if (score > 0) addRecord(score); reset(); e.preventDefault(); }
+    else if (k === ' ' || k === 'Spacebar') { togglePause(); e.preventDefault(); }
+    else if (k === 'p' || k === 'P' || k === 'з' || k === 'З') { togglePause(); e.preventDefault(); }
+    else if (k === '1' || k === '2' || k === '3') { if (score > 0) addRecord(score); setLevel(parseInt(k, 10) - 1); e.preventDefault(); }
+  });
+
+  /* свайпы */
+  var touchStart = null;
+  cv.addEventListener('touchstart', function (e) {
+    var t = e.changedTouches[0];
+    touchStart = { x: t.clientX, y: t.clientY };
+  }, { passive: true });
+  cv.addEventListener('touchend', function (e) {
+    if (!touchStart) return;
+    /* Перетаскивание кольца не должно заодно срабатывать как свайп. */
+    if (drag || performance.now() - lastDragT < 400) { touchStart = null; return; }
+    var t = e.changedTouches[0];
+    var dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) >= 24 || Math.abs(dy) >= 24) {
+      if (Math.abs(dx) >= Math.abs(dy)) fire(dx > 0 ? 1 : 0);
+      else fire(2);
+      e.preventDefault();
+    }
+  }, { passive: false });
+  cv.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+
+  window.addEventListener('resize', function () { fit(); });
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(function () { fit(); }).observe(cv); } catch (e) {}
+  }
+
+  /* ---------- автотест ---------- */
+  /* Свободна ли точка для центра кольца радиуса rt (стены и перегородки). */
+  function freePoint(w, x, y) {
+    var rt = w.rt;
+    if (x < rt || x > W - rt || y < rt || y > H - rt) return false;
+    for (var k = 0; k < w.cfg.baffles.length; k++) {
+      var rc = w.cfg.baffles[k];
+      var cx = clamp(x, rc[0], rc[0] + rc[2]);
+      var cy = clamp(y, rc[1], rc[1] + rc[3]);
+      var dx = x - cx, dy = y - cy;
+      if (dx * dx + dy * dy < rt * rt) return false;
+    }
+    return true;
+  }
+
+  /* BFS по сетке 4 px: путь от кольца к посадке в обход перегородок.
+     Возвращает массив точек [x,y,...] или null. */
+  function findPath(w, ringIdx) {
+    var step = 4;
+    var gx = Math.ceil(W / step), gy = Math.ceil(H / step);
+    var seen = new Int32Array(gx * gy);
+    for (var q = 0; q < seen.length; q++) seen[q] = -1;
+    var sx = clamp(Math.round(w.rings[ringIdx].x / step), 0, gx - 1);
+    var sy = clamp(Math.round(w.rings[ringIdx].y / step), 0, gy - 1);
+    var startIdx = sy * gx + sx;
+    /* Если спавн задел перегородку — берём ближайшую свободную клетку. */
+    if (!freePoint(w, sx * step, sy * step)) {
+      var fnd = -1, bestD = 1e9;
+      for (var yy = 0; yy < gy; yy++) {
+        for (var xx = 0; xx < gx; xx++) {
+          if (!freePoint(w, xx * step, yy * step)) continue;
+          var dd = (xx - sx) * (xx - sx) + (yy - sy) * (yy - sy);
+          if (dd < bestD) { bestD = dd; fnd = yy * gx + xx; }
+        }
+      }
+      if (fnd < 0) return null;
+      startIdx = fnd;
+    }
+    var queue = new Int32Array(gx * gy);
+    var qh = 0, qt = 0;
+    seen[startIdx] = startIdx; queue[qt++] = startIdx;
+    var goalX = w.rods[ringIdx].x, goalY = w.rods[ringIdx].top + SEAT_OFF;
+    var goalCell = -1;
+    while (qh < qt) {
+      var cur = queue[qh++];
+      var cx2 = cur % gx, cy2 = (cur / gx) | 0;
+      var px = cx2 * step, py = cy2 * step;
+      var ddx = px - goalX, ddy = py - goalY;
+      if (ddx * ddx + ddy * ddy <= 8 * 8) { goalCell = cur; break; }
+      for (var n = 0; n < 4; n++) {
+        var nx = cx2 + (n === 0 ? 1 : n === 1 ? -1 : 0);
+        var ny = cy2 + (n === 2 ? 1 : n === 3 ? -1 : 0);
+        if (nx < 0 || nx >= gx || ny < 0 || ny >= gy) continue;
+        var ni = ny * gx + nx;
+        if (seen[ni] >= 0) continue;
+        if (!freePoint(w, nx * step, ny * step)) continue;
+        seen[ni] = cur;
+        queue[qt++] = ni;
+      }
+    }
+    if (goalCell < 0) return null;
+    var path = [];
+    var walk = goalCell;
+    while (walk !== startIdx) {
+      path.push((walk % gx) * step, ((walk / gx) | 0) * step);
+      walk = seen[walk];
+      if (path.length > 4000) break;
+    }
+    path.push(sx * step, sy * step);
+    path.reverse();
+    path.unshift(w.rings[ringIdx].x, w.rings[ringIdx].y);
+    path.push(goalX, goalY);
+    return path;
+  }
+
+  function reachable(w, ringIdx) {
+    return findPath(w, ringIdx) !== null;
+  }
+
+  function runSim(levelIdx, steps, seed) {
+    var w = makeWorld(levelIdx, seed);
+    var rt = w.rt;
+    var rnd = mulberry32(seed ^ 0x9e3779b9);
+    var nan = 0, out = 0;
+    for (var s = 0; s < steps; s++) {
+      var imps = [];
+      if (s % 6 === 0) imps.push(Math.floor(rnd() * 3));
+      physicsStep(w, imps);
+
+      var i, b, bodies = [];
+      for (i = 0; i < w.rings.length; i++) bodies.push([w.rings[i], rt]);
+      for (i = 0; i < w.parts.length; i++) bodies.push([w.parts[i], PR]);
+      for (i = 0; i < bodies.length; i++) {
+        b = bodies[i][0];
+        var rad = bodies[i][1];
+        if (!isFinite(b.x) || !isFinite(b.y) || !isFinite(b.vx) || !isFinite(b.vy)) { nan++; continue; }
+        if (b.x < rad - 1e-6 || b.x > W - rad + 1e-6 || b.y < rad - 1e-6 || b.y > H - rad + 1e-6) out++;
+      }
+    }
+    var reach = [];
+    for (var k = 0; k < 3; k++) reach.push(reachable(w, k));
+    return {
+      nan: nan, out: out, reach: reach,
+      attached: attachedCount(w),
+      rings: w.rings.map(function (r) {
+        return { x: Math.round(r.x), y: Math.round(r.y), attached: r.attached };
+      })
+    };
+  }
+
+  function recordProbe() {
+    var prev = null, had = false, ok = false;
+    try { prev = localStorage.getItem(REC_KEY); had = prev !== null; } catch (e) { return false; }
+    try {
+      localStorage.setItem(REC_KEY, JSON.stringify([{ score: 12345, date: '2000-01-01' }]));
+      var back = JSON.parse(localStorage.getItem(REC_KEY) || '[]');
+      ok = Array.isArray(back) && back.length === 1 && back[0].score === 12345 && back[0].date === '2000-01-01';
+    } catch (e) { ok = false; }
+    try {
+      if (had) localStorage.setItem(REC_KEY, prev); else localStorage.removeItem(REC_KEY);
+    } catch (e) {}
+    renderRecs();
+    return ok;
+  }
+
+  function selfTest() {
+    var recOk = recordProbe();
+    var rows = [];
+    for (var l = 0; l < LEVELS.length; l++) {
+      var r = runSim(l, 300, 4242 + l * 101);
+      rows.push({
+        'игра': GAME_ID,
+        'уровень': l + 1,
+        'шагов': 300,
+        'nan': r.nan,
+        'за_границами': r.out,
+        'надето': r.attached,
+        'достижимо': r.reach.join(','),
+        'рекорд_записан': recOk
+      });
+    }
+    for (var i = 0; i < rows.length; i++) console.log(JSON.stringify(rows[i]));
+    console.log(JSON.stringify(rows));
+    document.body.setAttribute('data-selftest', JSON.stringify(rows));
+    stEl.hidden = false;
+    stEl.textContent = JSON.stringify(rows, null, 1);
+    return rows;
+  }
+
+  window.__play = {
+    get level() { return level + 1; },
+    get steps() { return simSteps; },
+    get score() { return score; },
+    get paused() { return paused; },
+    get world() { return world; },
+    get cfg() { return { W: W, H: H, F: F, RODH: RODH, seat: SEAT_OFF, rt: world.rt }; },
+    sim: runSim,
+    path: function (i) { return findPath(world, i); },
+    setLevel: setLevel,
+    reset: reset,
+    fire: fire,
+    record: addRecord
+  };
+
+  /* ---------- старт ---------- */
+  fit();
+  renderRecs();
+  updateSndBtn();
+  reset();
+  /* Скрытая вкладка: цикл останавливается, кадры не рисуются. */
+  var rafId = 0;
+  function schedule() {
+    if (rafId) return;
+    if (document.hidden) { rafId = 0; return; }
+    rafId = requestAnimationFrame(frame);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    } else {
+      last = 0;
+      schedule();
+    }
+  });
+  schedule();
+
+  if (/[?&]selftest=1(&|$)/.test(location.search)) {
+    try { selfTest(); } catch (err) {
+      stEl.hidden = false;
+      stEl.textContent = JSON.stringify({ 'ошибка': String(err && err.message || err) });
+    }
+  }
+})();
+</script>
+</body>
+</html>

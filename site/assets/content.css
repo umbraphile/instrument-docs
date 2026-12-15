@@ -1,0 +1,133 @@
+/* Слой содержания: то, что добавляется поверх app.css.
+   Правила собраны здесь, чтобы не трогать app.css и не ломать чужие волны. */
+
+/* --- Поиск: строка результата с типом и фрагментом ------------------------- */
+.search-results .sr-count {
+  padding: 6px 10px 8px;
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.search-results .sr-empty {
+  padding: 14px 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.search-results .sr { align-items: flex-start; }
+.search-results .sr .sr-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.search-results .sr .sr-t { font-size: 14px; line-height: 1.3; color: var(--text); }
+.search-results .sr .sr-s {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.search-results .sr .sr-ic {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--accent);
+  font: 600 11px/20px var(--sans);
+  text-align: center;
+}
+.search-results .sr .sr-tag {
+  flex: 0 0 auto;
+  margin-left: 8px;
+  margin-top: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: .02em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.search-results mark {
+  background: color-mix(in srgb, var(--accent) 34%, transparent);
+  color: var(--text);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+/* Выбранная строка: заливка видна, а не только подчёркивание. */
+.search-results .sr:hover {
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel-2));
+}
+.search-results .sr.sel {
+  background: color-mix(in srgb, var(--accent) 30%, var(--panel-2));
+  box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1px color-mix(in srgb, var(--accent) 65%, var(--line));
+  color: var(--text);
+}
+.search-results .sr.sel .sr-t { font-weight: 650; color: var(--text); }
+.search-results .sr.sel .sr-s { color: var(--text); opacity: .92; }
+.search-results .sr.sel .sr-tag { color: var(--text); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+
+/* --- Главная: блок «Начни здесь: 20 минут» -------------------------------- */
+.start-here {
+  margin: 16px 0 4px;
+  padding: 14px 16px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--panel));
+}
+.start-here .sh-head {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .02em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.start-here .sh-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.start-here .sh-list a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+.start-here .sh-list a:hover { border-bottom-color: var(--accent); }
+.start-here .sh-t {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+  /* было --dim: 3 нарушения контраста на главной (axe, 10.12) */
+  color: var(--muted);
+}
+
+/* --- Словарь: схема при группе -------------------------------------------- */
+.gl-fig {
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+.gl-fig svg { display: block; width: 100%; height: auto; }
+.gl-fig figcaption {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.term { scroll-margin-top: 70px; }
+.term:target { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }

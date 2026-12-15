@@ -1,0 +1,38 @@
+{
+ "title": "REST и веб-сервисы — запрос и разбор JSON",
+ "note": "Сценарий: LIMS отдаёт протокол опыта по GET /tests/{id} в JSON.",
+ "steps": [
+  {
+   "n": 1,
+   "action": "GET Request с токеном",
+   "button": "GET Request",
+   "input": "URL, метод, заголовки",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 2,
+   "action": "JSON Path: $.samples[*]",
+   "button": "",
+   "input": "путь к полям ответа",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 3,
+   "action": "JSON to Table, Ungroup",
+   "button": "",
+   "input": "тело JSON или файл",
+   "result": "",
+   "tip": ""
+  },
+  {
+   "n": 4,
+   "action": "Joiner с паспортом образца",
+   "button": "Joiner",
+   "input": "таблица из ответа",
+   "result": "Таблица на 240 строк, обновление по номеру серии без ручной выгрузки.",
+   "tip": ""
+  }
+ ]
+}

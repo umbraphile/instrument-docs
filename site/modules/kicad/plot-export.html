@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* atlas-theme: до CSS, без вспышки */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("atlas-theme");}catch(e){}d.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
+<title>Plot / Export — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов</title>
+<meta name="description" content="Plot / Export — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:title" content="Plot / Export — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов">
+<meta property="og:description" content="Plot / Export — KiCad 9.0.3 · KiCad 9.0.3 — атлас инструментов. Назначение, когда брать, ограничения и пример — инженерный атлас ANSYS, KiCad и KNIME.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#12151c">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/app.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../../assets/content.css?v=r11-40ea6cf0">
+<link rel="stylesheet" href="../../assets/taskmock.css?v=r11-40ea6cf0"><link rel="stylesheet" href="../../assets/uimock.css?v=r11-40ea6cf0"><link rel="stylesheet" href="../../assets/errors.css?v=r11-40ea6cf0">
+<script src="../../assets/fidget-kicad.js" defer></script>
+<link rel="stylesheet" href="../../assets/features.css?v=r11-40ea6cf0">
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true"
+     aria-label="Поиск по атласу">
+ <div class="search-box">
+  <label class="vh" for="search-input">Поиск по атласу: модуль, задача, слово</label>
+  <input id="search-input" type="search" placeholder="Модуль, задача, слово: «удар», «сетка», «вибрация»" autocomplete="off">
+  <div class="sf" id="search-filters" role="group" aria-label="Фильтр результатов поиска">
+   <span class="sf-grp" role="group" aria-label="Программа">
+    <button type="button" class="sf-chip on" data-sf-p="all" aria-pressed="true">Все программы</button>
+    <button type="button" class="sf-chip" data-sf-p="ansys" aria-pressed="false">ANSYS</button>
+    <button type="button" class="sf-chip" data-sf-p="kicad" aria-pressed="false">KiCad</button>
+    <button type="button" class="sf-chip" data-sf-p="knime" aria-pressed="false">KNIME</button>
+   </span>
+   <span class="sf-grp" role="group" aria-label="Тип результата">
+    <button type="button" class="sf-chip on" data-sf-t="all" aria-pressed="true">Любой тип</button>
+    <button type="button" class="sf-chip" data-sf-t="module" aria-pressed="false">Модули</button>
+    <button type="button" class="sf-chip" data-sf-t="case" aria-pressed="false">Примеры</button>
+    <button type="button" class="sf-chip" data-sf-t="term" aria-pressed="false">Словарь</button>
+    <button type="button" class="sf-chip" data-sf-t="tr" aria-pressed="false">Связки</button>
+    <button type="button" class="sf-chip" data-sf-t="product" aria-pressed="false">Программы</button>
+   </span>
+  </div>
+  <div class="search-results" id="search-results" role="listbox" aria-live="polite"
+       aria-label="Результаты поиска"></div>
+  <div class="search-error" id="search-error" hidden>
+    <span>Индекс поиска не загрузился.</span>
+    <button type="button" class="btn" id="search-retry">Повторить</button>
+  </div>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="../../index.html"><span class="brand-mark"></span>Атлас инструментов</a>
+ <nav class="crumbs" aria-label="Хлебные крошки"><span class="crm"><a href="../../index.html">Атлас</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm"><a href="../../products/kicad.html">KiCad</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-mid"><a href="../../products/kicad.html">Утилиты</a></span><span class="crm-sep" aria-hidden="true">/</span><span class="crm crm-cur"><span>Plot / Export</span><a class="to-mock" href="#mock" aria-label="Перейти к макету"><span aria-hidden="true">↓</span>К макету</a></span></nav>
+ <div class="fid-strip" data-fid-strip data-fid="kicad" role="group" aria-label="Сетка дорожек: проведи по ячейкам"><div class="fidget fidget-kicad" data-fid="kicad" title="Проведи по ячейкам"><canvas width="128" height="64" aria-label="Сетка дорожек: проведи по ячейкам"></canvas></div></div>
+ <div class="top-actions">
+  <a class="badge" href="../../compare.html">Сравнить</a>
+  <a class="badge" href="../../faq.html">Вопросы</a>
+  <a class="badge" href="../../glossary.html">Словарь</a>
+  <button class="icon-btn" id="sound-toggle" title="Звук" aria-pressed="true">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+  <button type="button" class="search-btn" id="search-open"><span>Поиск по атласу</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme-toggle" title="Тема">◐</button>
+ </div>
+</header>
+<div class="layout">
+<aside class="sidebar"><div class="side-group"><div class="side-title">Продукты</div><a class="side-link side-prod" href="../../products/ansys.html">ANSYS 2024 R1</a><a class="side-link side-prod active" href="../../products/kicad.html">KiCad 9.0.3</a><a class="side-link side-prod" href="../../products/knime.html">KNIME 5.12.1</a></div><div class="side-group"><div class="side-title">Редакторы</div><a class="side-link" href="../../modules/kicad/eeschema.html"><img src="../../assets/icons/kicad/icon_eeschema_48.png" width="18" height="18" alt="" loading="lazy"><span>Eeschema</span></a><a class="side-link" href="../../modules/kicad/symeditor.html"><img src="../../assets/icons/kicad/icon_libedit_48.png" width="18" height="18" alt="" loading="lazy"><span>Symbol Editor</span></a><a class="side-link" href="../../modules/kicad/pcbnew.html"><img src="../../assets/icons/kicad/icon_pcbnew_48.png" width="18" height="18" alt="" loading="lazy"><span>Pcbnew</span></a><a class="side-link" href="../../modules/kicad/fpeditor.html"><img src="../../assets/icons/kicad/icon_modedit_48.png" width="18" height="18" alt="" loading="lazy"><span>Footprint Editor</span></a><a class="side-link" href="../../modules/kicad/3dviewer.html"><img src="../../assets/icons/kicad/icon_3d_48.png" width="18" height="18" alt="" loading="lazy"><span>3D Viewer</span></a><a class="side-link" href="../../modules/kicad/gerbview.html"><img src="../../assets/icons/kicad/icon_gerbview_48.png" width="18" height="18" alt="" loading="lazy"><span>GerbView</span></a></div><div class="side-group"><div class="side-title">Утилиты</div><a class="side-link" href="../../modules/kicad/calculator.html"><img src="../../assets/icons/kicad/icon_pcbcalculator_48.png" width="18" height="18" alt="" loading="lazy"><span>PCB Calculator</span></a><a class="side-link" href="../../modules/kicad/plugin-manager.html"><img src="../../assets/icons/kicad/icon_pcm_48.png" width="18" height="18" alt="" loading="lazy"><span>Plugin and Content Manager</span></a><a class="side-link" href="../../modules/kicad/kicad-cli.html"><img src="../../assets/icons/kicad/config_48.png" width="18" height="18" alt="" loading="lazy"><span>kicad-cli</span></a><a class="side-link" href="../../modules/kicad/python-api.html"><img src="../../assets/icons/kicad/py_script_48.png" width="18" height="18" alt="" loading="lazy"><span>Python API</span></a><a class="side-link" href="../../modules/kicad/board-setup.html"><img src="../../assets/icons/kicad/layers_manager_48.png" width="18" height="18" alt="" loading="lazy"><span>Board Setup</span></a><a class="side-link active" href="../../modules/kicad/plot-export.html"><img src="../../assets/icons/kicad/plot_48.png" width="18" height="18" alt="" loading="lazy"><span>Plot / Export</span></a><a class="side-link" href="../../modules/kicad/library-tables.html"><img src="../../assets/icons/kicad/library_table_48.png" width="18" height="18" alt="" loading="lazy"><span>Library Tables</span></a><a class="side-link" href="../../modules/kicad/project-manager.html"><img src="../../assets/icons/kicad/project_kicad_48.png" width="18" height="18" alt="" loading="lazy"><span>Project Manager</span></a><a class="side-link" href="../../modules/kicad/spice-simulator.html"><img src="../../assets/icons/kicad/simulator_48.png" width="18" height="18" alt="" loading="lazy"><span>SPICE-симулятор</span></a></div></aside>
+<main id="main" tabindex="-1">
+ <div style="display:flex;gap:16px;align-items:flex-start">
+  <div class="icon-block" style="width:64px;height:64px"><img src="../../assets/icons/kicad/plot_48.png" width="40" height="40" alt="" loading="lazy"></div>
+  <div>
+   <div class="chips" style="margin-bottom:8px"><span class="badge accent">KiCad</span><a class="badge" style="text-decoration:none" href="../../products/kicad.html#utilities">Утилиты</a><span class="badge">gerber</span><span class="badge">сверление</span><span class="badge">экспорт</span><span class="badge">производство</span></div>
+   <h1>Plot / Export</h1>
+   <div class="muted">Gerber, сверление, STEP, PDF для фабрики</div>
+  </div>
+ </div>
+ <section class="tk-bar" data-tk-module="kicad/plot-export" data-tk-title="Plot / Export"><style>
+.tk-bar{margin:14px 0 6px;padding:12px 14px;border:1px solid var(--line);
+border-radius:var(--radius,10px);background:var(--panel,#161c24);
+display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.tk-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tk-btn{font:inherit;font-size:13px;line-height:1.2;padding:7px 12px;
+border:1px solid var(--line);border-radius:8px;background:var(--panel-2,#1b222c);
+color:var(--text);cursor:pointer}
+.tk-btn:hover{border-color:var(--accent)}
+.tk-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tk-btn[aria-pressed="true"]{border-color:var(--accent);
+background:var(--accent-soft,rgba(255,165,61,.13));color:var(--text);font-weight:600}
+.tk-hint{margin:0;font-size:12px;color:var(--muted)}
+.tk-panel{margin:18px 0 4px;padding:16px 18px 14px;border:1px solid var(--line);
+border-left:3px solid var(--accent);border-radius:var(--radius,10px);
+background:var(--panel,#161c24)}
+.tk-h{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.tk-h-gap{margin-top:16px}
+.tk-prog{margin:0 0 10px}
+.tk-prog-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;
+color:var(--text);margin-bottom:5px}
+.tk-prog-name{color:var(--muted)}
+.tk-count{font-variant-numeric:tabular-nums}
+.tk-bar-track{height:7px;border-radius:999px;background:var(--panel-2,#1b222c);overflow:hidden}
+.tk-fill{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
+.tk-marks{font-size:14px;line-height:1.5;color:var(--text)}
+.tk-marks ul{margin:0;padding-left:18px}
+.tk-marks li{margin:3px 0}
+.tk-marks a{color:var(--accent)}
+.tk-io{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.tk-msg{margin:8px 0 0;font-size:13px;color:var(--muted);min-height:1.2em}
+.tk-link{color:var(--accent);font-size:13px;text-decoration:none}
+.tk-link:hover{text-decoration:underline}
+@media (max-width:560px){.tk-bar{padding:10px 12px}.tk-panel{padding:14px 12px 12px}}
+</style><div class="tk-actions"><button type="button" class="tk-btn" data-tk-done aria-pressed="false">Изучено</button><button type="button" class="tk-btn" data-tk-mark aria-pressed="false">В закладки</button></div><p class="tk-hint">Отметка живёт в этом браузере</p><a class="tk-link" data-tk-conspect href="../../conspect.html">Конспект по закладкам</a></section>
+ <section class="fit" id="fit"><style>
+.fit{margin:18px 0 4px;padding:16px 18px 14px;border:1px solid var(--line);
+border-left:3px solid var(--accent);border-radius:var(--radius,10px);
+background:var(--panel,#161c24)}
+.fit-title{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--text)}
+.fit-list{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.fit-line{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5;
+color:var(--text)}
+.fit-ico{flex:0 0 18px;width:18px;height:18px;margin-top:2px;border-radius:5px;
+display:inline-flex;align-items:center;justify-content:center;font-size:11px;
+font-weight:700;line-height:1;border:1px solid currentColor}
+.fit-fit{color:var(--text)}
+.fit-fit .fit-ico{color:var(--ok,#3fb950);background:color-mix(in srgb,var(--ok,#3fb950) 14%,transparent)}
+.fit-no{color:var(--text)}
+.fit-no .fit-ico{color:var(--bad,#f85149);background:color-mix(in srgb,var(--bad,#f85149) 14%,transparent)}
+.fit-check{color:var(--text)}
+.fit-check .fit-ico{color:var(--warn,#d29922);background:color-mix(in srgb,var(--warn,#d29922) 14%,transparent)}
+.fit-body{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:baseline}
+.fit-word{font-weight:600;white-space:nowrap}
+.fit-text{min-width:0}
+.fit-fit .fit-word{color:var(--ok,#3fb950)}
+.fit-no .fit-word{color:var(--bad,#f85149)}
+.fit-check .fit-word{color:var(--warn,#d29922)}
+.fit-note{margin:11px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+@media (max-width:560px){.fit-line{font-size:13.5px}.fit-word{white-space:normal}.fit-body{grid-template-columns:1fr;gap:1px}}
+</style><h2 class="fit-title">Подходит ли мне</h2><ul class="fit-list"><li class="fit-line fit-fit"><span class="fit-ico fit-ico-fit" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fit-body"><span class="fit-word">подходит</span><span class="fit-text">заказ платы, архив релиза, файл позиций и BOM</span></span></li><li class="fit-line fit-no"><span class="fit-ico fit-ico-no" aria-hidden="true">✗</span><span class="fit-body"><span class="fit-word">не подходит</span><span class="fit-text">отправлять PDF вместо Gerber: фабрика принимает Gerber или ODB++</span></span></li><li class="fit-line fit-check"><span class="fit-ico fit-ico-check" aria-hidden="true">?</span><span class="fit-body"><span class="fit-word">проверить</span><span class="fit-text">выпускать без прогона DRC: plot не проверяет зазоры</span></span></li></ul><p class="fit-note">Настройки начала координат и набора слоёв определяют <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">результат</span>.</p></section>
+ <p class="lead" style="margin-top:18px">Выпускает производственный комплект: Gerber по слоям, файл сверления с картой, job-файл, файл позиций, STEP для <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сборки</span>, PDF и SVG для документации. Настройки начала координат и набора слоёв определяют, что увидит фабрика. Последний <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шаг</span> перед архивом.</p>
+ <div class="hero-stats" style="margin:6px 0 18px"><div class="hero-stat"><div class="n" style="font-size:15px">X2, единицы мм, формат 4.6</div><div class="l">Gerber</div></div><div class="hero-stat"><div class="n" style="font-size:15px">Excellon, PTH и NPTH</div><div class="l">Сверление</div></div><div class="hero-stat"><div class="n" style="font-size:15px">.gbrjob с описанием слоёв</div><div class="l">Job-файл</div></div></div>
+ <figure class="diagram" data-kind="stackup" data-title="Разрез по слоям — Gerber, сверление, STEP, PDF для фабрики; медь, диэлектрик, переход"><div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="kicad/plot-export">
+<title>kicad/plot-export</title>
+<rect x="0" y="0" width="640" height="300" rx="10" fill="#0f1319"/>
+<text x="24" y="28" font-size="15" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Plot / Export</text>
+<text x="24" y="48" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">Gerber, сверление, STEP, PDF для фабрики</text>
+<line x1="24" y1="58" x2="616" y2="58" stroke="#2a3746"/>
+<rect x="150" y="78" width="330" height="8" fill="#3c4d5e" stroke="#0f1319" stroke-width="1"/>
+<text x="140" y="86" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">маска</text>
+<rect x="150" y="86" width="330" height="14" fill="#c98b3a" stroke="#0f1319" stroke-width="1"/>
+<text x="140" y="97" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">медь</text>
+<rect x="150" y="100" width="330" height="96" fill="#2e6b4f" stroke="#0f1319" stroke-width="1"/>
+<text x="140" y="152" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">FR-4</text>
+<rect x="150" y="196" width="330" height="14" fill="#c98b3a" stroke="#0f1319" stroke-width="1"/>
+<text x="140" y="207" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">медь</text>
+<rect x="150" y="210" width="330" height="10" fill="#3c4d5e" stroke="#0f1319" stroke-width="1"/>
+<text x="140" y="219" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif" text-anchor="end">маска</text>
+<rect x="212" y="80" width="150" height="6" fill="#e0a352"/>
+<text x="287" y="74" font-size="11" fill="#f0c58a" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">дорожка</text>
+<rect x="424" y="86" width="10" height="124" fill="#e0a352" opacity="0.85"/>
+<text x="440" y="152" font-size="11" fill="#f0c58a" font-family="Segoe UI, Arial, sans-serif">переход</text>
+<text x="315" y="150" font-size="11" fill="#cfe6da" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">диэлектрик</text>
+<line x1="500" y1="100" x2="524" y2="100" stroke="#cfe0f0" stroke-width="1"/>
+<line x1="500" y1="196" x2="524" y2="196" stroke="#cfe0f0" stroke-width="1"/>
+<line x1="518" y1="100" x2="518" y2="196" stroke="#cfe0f0" stroke-width="1.2"/>
+<polygon points="518,100 514,110 522,110" fill="#cfe0f0"/>
+<polygon points="518,196 514,186 522,186" fill="#cfe0f0"/>
+<text x="532" y="152" font-size="12" fill="#e6edf3" font-family="Segoe UI, Arial, sans-serif" font-weight="600">δ</text>
+<text x="532" y="172" font-size="11" fill="#98a8b8" font-family="Segoe UI, Arial, sans-serif">толщина</text>
+<text x="24" y="284" font-size="11" fill="#8b9aab" font-family="Segoe UI, Arial, sans-serif">Разрез платы: слои меди и диэлектрика, дорожка сверху, переход насквозь</text>
+</svg></div><figcaption>Разрез по слоям — Gerber, сверление, STEP, PDF для фабрики; медь, диэлектрик, переход</figcaption><div class="diagram-hint">Нажмите, чтобы открыть схему целиком</div></figure><section class="dg-acc" aria-label="Пояснения к схеме"><div class="dg-item"><button type="button" class="dg-head" id="dg-b-kicad-plot-export" aria-expanded="false" aria-controls="dg-a-kicad-plot-export"><span class="dg-chev" aria-hidden="true"></span><span class="dg-ht">Что на схеме</span><span class="dg-n">13 подписей</span></button><div class="dg-panel" id="dg-a-kicad-plot-export" role="region" aria-labelledby="dg-b-kicad-plot-export"><div class="dg-body"><ol class="dg-list"><li>Plot / Export</li><li>Gerber, сверление, STEP, PDF для фабрики</li><li>маска</li><li>медь</li><li>FR-4</li><li>медь</li><li>маска</li><li>дорожка</li><li>переход</li><li>диэлектрик</li><li>δ</li><li><span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">толщина</span></li><li>Разрез платы: слои меди и диэлектрика, дорожка сверху, переход насквозь</li></ol></div></div></div><div class="dg-item"><button type="button" class="dg-head" id="dg-b-kicad-plot-export-read" aria-expanded="false" aria-controls="dg-a-kicad-plot-export-read"><span class="dg-chev" aria-hidden="true"></span><span class="dg-ht">Как читать</span></button><div class="dg-panel" id="dg-a-kicad-plot-export-read" role="region" aria-labelledby="dg-b-kicad-plot-export-read"><div class="dg-body"><p class="dg-cap">Разрез по слоям — Gerber, сверление, STEP, PDF для фабрики; медь, диэлектрик, переход</p><p class="dg-note">Выпускает производственный комплект: Gerber по слоям, файл сверления с картой, job-файл, файл позиций, STEP для <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сборки</span>, PDF и SVG для документации. Настройки начала координат и набора слоёв определяют, что увидит фабрика.</p></div></div></div></section>
+ <div class="small muted" style="margin:14px 0 4px">Входы</div>
+ <div class="chips" style="margin-bottom:2px">
+  <span class="badge">→ готовая плата и правила</span><span class="badge">→ набор слоёв для экспорта</span><span class="badge">→ начало координат: абсолютное или по <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">детали</span></span><span class="badge">→ единицы и формат чисел</span>
+ </div>
+ <div class="small muted" style="margin:10px 0 4px">Выходы</div>
+ <div class="chips" style="margin-bottom:6px">
+  <span class="badge accent">← Gerber X2 по слоям</span><span class="badge accent">← Excellon drill и карта</span><span class="badge accent">← job-файл .gbrjob</span><span class="badge accent">← файл позиций, STEP, PDF</span>
+ </div>
+
+ <section class="explain">
+ <h2>Простыми словами</h2>
+ <p class="lead" style="margin-bottom:6px">Plot выпускает производственный комплект: Gerber по слоям, файл сверления, файл позиций и STEP. Именно эти файлы уходят на фабрику. PDF и SVG годятся только для документации.</p>
+ <blockquote class="assoc">Как комплект для лазерной резки: контур отдельным файлом, остальное по слоям.</blockquote>
+ <div class="two-col">
+  <div><h3>По шагам</h3><ol class="steps"><li>Pcbnew: File → Plot.</li><li>Отметить слои F.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, Edge.Cuts.</li><li>Единицы мм, формат 4,6, начало координат по <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">детали</span>.</li><li>Нажать Plot и проверить папку с файлами.</li><li>File → Fabrication Outputs → Drill Files: PTH и NPTH отдельно.</li><li>File → Fabrication Outputs → Component Placement: файл позиций CSV.</li><li>Открыть .gbrjob в GerbView и проверить совмещение слоёв.</li><li>Упаковать zip вместе с job-файлом.</li></ol></div>
+  <div><h3>На что смотреть</h3><ul class="clean ok"><li>7 Gerber плюс 2 файла сверления: без Edge.Cuts плату не вырежут.</li><li>Начало координат одно для меди и сверления.</li><li>Слой маски включён, иначе площадки придут залитыми.</li><li>Имена файлов совпадают с ожиданиями фабрики.</li></ul></div>
+ </div>
+ <div class="panel note" style="margin-top:14px"><h3>Частая ошибка</h3><p style="margin:0">Отправить PDF вместо Gerber. <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Признак</span>: фабрика просит архив заново, PDF она принимает только для согласования.</p></div>
+</section>
+
+ 
+
+ 
+
+ <div class="two-col" style="margin-top:22px">
+  <div class="panel good"><h3>Когда брать</h3><ul class="clean ok"><li>заказ платы</li><li>архив релиза</li><li>документация: PDF слоёв</li><li>монтаж: файл позиций и BOM</li></ul></div>
+  <div class="panel bad"><h3>Когда нельзя</h3><ul class="clean bad"><li><b>отправлять PDF вместо Gerber</b><br><span class="muted">фабрика принимает Gerber или ODB++, PDF годится только для чтения и согласования</span></li><li><b>забыть слой маски или контур</b><br><span class="muted">без Edge.Cuts фабрика не вырежет плату, без маски зальёт площадки</span></li><li><b>менять начало координат между слоями</b><br><span class="muted">сверление и медь разойдутся, отверстия уедут с площадок</span></li><li><b>выпускать без прогона DRC</b><br><span class="muted">plot не проверяет зазоры, <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">ошибки</span> уйдут в файлы и всплывут на производстве</span></li></ul></div>
+ </div>
+
+ <h2>Пример</h2>
+ <div class="panel">
+  <p><b>Задача.</b> Архив для фабрики по плате STM32: 2 слоя, маска, шелкография, сверление.</p>
+  <p class="small muted">Числа примера условные и показывают порядок величин.</p>
+  <ol class="steps"><li>Plot: F.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, Edge.Cuts</li><li><abbr class="term-tip" title="ANSYS не проверяет размерности. Смешение мм и м даёт ошибку в 1000 раз в напряжениях и массах; единицы задаются один раз до импорта.">единицы</abbr> мм, формат 4.6, начало координат по <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">детали</span></li><li>Generate drill files: PTH и NPTH отдельно, карта отверстий</li><li>проверить имена файлов и наличие всех слоёв</li><li>упаковать zip вместе с .gbrjob</li></ol>
+  <div class="result-line"><b>Результат.</b> Комплект из 7 Gerber, двух файлов сверления и job-файла. GerbView показывает совпадение отверстий и площадок, архив уходит фабрике.</div>
+ </div>
+
+ <h2 id="window">Как выглядит окно модуля</h2><p class="muted">Раскладка повторяет окно программы: лента с вкладками и группами, дерево, поле, панель <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">свойств</span>, строка состояния. Подписи и иконки взяты из установленной версии, содержимое полей условное.</p><div id="mock" class="uw-anchor"></div><div class="uw uw-win-gen" role="group" aria-label="Макет окна KiCad 9.0.3 — PCB Editor · Plot / Export"><div class="uw-title"><img src="../../assets/icons/kicad/plot_48.png" width="16" height="16" alt=""><b>KiCad 9.0.3</b><span class="uw-app">· Plot / Export</span><span class="uw-mock">макет</span><span class="uw-win-btns" aria-hidden="true">— □ ×</span></div><div class="uw-menubar" role="menubar"><span role="menuitem">File</span><span role="menuitem">Edit</span><span role="menuitem">View</span><span role="menuitem">Units</span><span role="menuitem">Tools</span><span role="menuitem">Help</span></div><div class="uw-ribbon" data-uw-ribbon="0"><div class="uw-tabs" role="tablist"><span class="uw-tab on" role="tab" aria-selected="true">PCB Editor</span></div><div class="uw-groups" tabindex="0" role="group" aria-label="Команды ленты"><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="открыть файл платы"><img src="../../assets/icons/kicad/open_project_32.png" width="16" height="16" alt=""><span>Open Board File</span></span><span class="uw-btn" title="сохранить плату под новым именем"><img src="../../assets/icons/kicad/save_as_32.png" width="16" height="16" alt=""><span>Save Board File As</span></span><span class="uw-btn on" aria-current="true" title="выпуск Gerber-файлов для производства"><img src="../../assets/icons/kicad/post_gerber_32.png" width="16" height="16" alt=""><span>Export Gerbers</span></span><span class="uw-btn" title="экспорт платы в STEP или VRML"><img src="../../assets/icons/kicad/export3d_32.png" width="16" height="16" alt=""><span>Export 3D Model</span></span></div><div class="uw-glabel">File</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="отменить последнее действие"><img src="../../assets/icons/kicad/undo_32.png" width="16" height="16" alt=""><span>Undo</span></span><span class="uw-btn" title="повторить отменённое действие"><img src="../../assets/icons/kicad/redo_32.png" width="16" height="16" alt=""><span>Redo</span></span><span class="uw-btn" title="скопировать выбранные объекты"><img src="../../assets/icons/kicad/copy_32.png" width="16" height="16" alt=""><span>Copy</span></span><span class="uw-btn" title="вставить объекты из буфера"><img src="../../assets/icons/kicad/paste_32.png" width="16" height="16" alt=""><span>Paste</span></span></div><div class="uw-glabel">Edit</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="увеличить масштаб области"><img src="../../assets/icons/kicad/zoom_area_32.png" width="16" height="16" alt=""><span>Zoom In</span></span><span class="uw-btn" title="показать плату с обратной стороны"><img src="../../assets/icons/kicad/flip_board_32.png" width="16" height="16" alt=""><span>Flip Board View</span></span><span class="uw-btn" title="открыть трёхмерный просмотр платы"><img src="../../assets/icons/kicad/axis3d_front_32.png" width="16" height="16" alt=""><span>3D Viewer</span></span><span class="uw-btn" title="показать статистику платы"><img src="../../assets/icons/kicad/spreadsheet_32.png" width="16" height="16" alt=""><span>Show Board Statistics</span></span></div><div class="uw-glabel">View</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="поставить корпус из библиотеки"><img src="../../assets/icons/kicad/show_footprint_32.png" width="16" height="16" alt=""><span>Place Footprint</span></span><span class="uw-btn" title="поставить сквозной переход"><img src="../../assets/icons/kicad/add_via_32.png" width="16" height="16" alt=""><span>Place Through Via</span></span><span class="uw-btn" title="нарисовать медную зону"><img src="../../assets/icons/kicad/add_zone_32.png" width="16" height="16" alt=""><span>Draw Zone</span></span><span class="uw-btn" title="залить медные зоны"><img src="../../assets/icons/kicad/fill_zone_32.png" width="16" height="16" alt=""><span>Fill Zone</span></span></div><div class="uw-glabel">Place</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="провести одиночную трассу"><img src="../../assets/icons/kicad/add_tracks_32.png" width="16" height="16" alt=""><span>Route Single Track</span></span><span class="uw-btn" title="провести дифференциальную пару"><img src="../../assets/icons/kicad/ps_diff_pair_tune_length_32.png" width="16" height="16" alt=""><span>Route Differential Pair</span></span><span class="uw-btn" title="подогнать длину трассы"><img src="../../assets/icons/kicad/ps_tune_length_32.png" width="16" height="16" alt=""><span>Tune Length of a Single Track</span></span><span class="uw-btn" title="сменить угол излома трассы"><img src="../../assets/icons/kicad/auto_track_width_32.png" width="16" height="16" alt=""><span>Switch Track Posture</span></span></div><div class="uw-glabel">Route</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="проверка правил проектирования"><img src="../../assets/icons/kicad/drc_32.png" width="16" height="16" alt=""><span>Design Rules Checker</span></span><span class="uw-btn" title="трёхмерный просмотр платы"><img src="../../assets/icons/kicad/axis3d_front_32.png" width="16" height="16" alt=""><span>3D Viewer</span></span><span class="uw-btn" title="сводка по слоям, трассам и переходам"><img src="../../assets/icons/kicad/spreadsheet_32.png" width="16" height="16" alt=""><span>Show Board Statistics</span></span></div><div class="uw-glabel">Inspect</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="перенести изменения из схемы"><img src="../../assets/icons/kicad/update_pcb_from_sch_32.png" width="16" height="16" alt=""><span>Update PCB from Schematic</span></span><span class="uw-btn" title="слои, правила и параметры платы"><img src="../../assets/icons/kicad/options_board_32.png" width="16" height="16" alt=""><span>Board Setup</span></span><span class="uw-btn" title="чистка трасс и переходов"><img src="../../assets/icons/kicad/cleanup_tracks_and_vias_32.png" width="16" height="16" alt=""><span>Cleanup Tracks and Vias</span></span><span class="uw-btn" title="импорт платы из другого формата"><img src="../../assets/icons/kicad/import_brd_file_32.png" width="16" height="16" alt=""><span>Import Non KiCad Board File</span></span></div><div class="uw-glabel">Tools</div></div></div><template data-uw-set="0"><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="открыть файл платы"><img src="../../assets/icons/kicad/open_project_32.png" width="16" height="16" alt=""><span>Open Board File</span></span><span class="uw-btn" title="сохранить плату под новым именем"><img src="../../assets/icons/kicad/save_as_32.png" width="16" height="16" alt=""><span>Save Board File As</span></span><span class="uw-btn on" aria-current="true" title="выпуск Gerber-файлов для производства"><img src="../../assets/icons/kicad/post_gerber_32.png" width="16" height="16" alt=""><span>Export Gerbers</span></span><span class="uw-btn" title="экспорт платы в STEP или VRML"><img src="../../assets/icons/kicad/export3d_32.png" width="16" height="16" alt=""><span>Export 3D Model</span></span></div><div class="uw-glabel">File</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="отменить последнее действие"><img src="../../assets/icons/kicad/undo_32.png" width="16" height="16" alt=""><span>Undo</span></span><span class="uw-btn" title="повторить отменённое действие"><img src="../../assets/icons/kicad/redo_32.png" width="16" height="16" alt=""><span>Redo</span></span><span class="uw-btn" title="скопировать выбранные объекты"><img src="../../assets/icons/kicad/copy_32.png" width="16" height="16" alt=""><span>Copy</span></span><span class="uw-btn" title="вставить объекты из буфера"><img src="../../assets/icons/kicad/paste_32.png" width="16" height="16" alt=""><span>Paste</span></span></div><div class="uw-glabel">Edit</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="увеличить масштаб области"><img src="../../assets/icons/kicad/zoom_area_32.png" width="16" height="16" alt=""><span>Zoom In</span></span><span class="uw-btn" title="показать плату с обратной стороны"><img src="../../assets/icons/kicad/flip_board_32.png" width="16" height="16" alt=""><span>Flip Board View</span></span><span class="uw-btn" title="открыть трёхмерный просмотр платы"><img src="../../assets/icons/kicad/axis3d_front_32.png" width="16" height="16" alt=""><span>3D Viewer</span></span><span class="uw-btn" title="показать статистику платы"><img src="../../assets/icons/kicad/spreadsheet_32.png" width="16" height="16" alt=""><span>Show Board Statistics</span></span></div><div class="uw-glabel">View</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="поставить корпус из библиотеки"><img src="../../assets/icons/kicad/show_footprint_32.png" width="16" height="16" alt=""><span>Place Footprint</span></span><span class="uw-btn" title="поставить сквозной переход"><img src="../../assets/icons/kicad/add_via_32.png" width="16" height="16" alt=""><span>Place Through Via</span></span><span class="uw-btn" title="нарисовать медную зону"><img src="../../assets/icons/kicad/add_zone_32.png" width="16" height="16" alt=""><span>Draw Zone</span></span><span class="uw-btn" title="залить медные зоны"><img src="../../assets/icons/kicad/fill_zone_32.png" width="16" height="16" alt=""><span>Fill Zone</span></span></div><div class="uw-glabel">Place</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="провести одиночную трассу"><img src="../../assets/icons/kicad/add_tracks_32.png" width="16" height="16" alt=""><span>Route Single Track</span></span><span class="uw-btn" title="провести дифференциальную пару"><img src="../../assets/icons/kicad/ps_diff_pair_tune_length_32.png" width="16" height="16" alt=""><span>Route Differential Pair</span></span><span class="uw-btn" title="подогнать длину трассы"><img src="../../assets/icons/kicad/ps_tune_length_32.png" width="16" height="16" alt=""><span>Tune Length of a Single Track</span></span><span class="uw-btn" title="сменить угол излома трассы"><img src="../../assets/icons/kicad/auto_track_width_32.png" width="16" height="16" alt=""><span>Switch Track Posture</span></span></div><div class="uw-glabel">Route</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="проверка правил проектирования"><img src="../../assets/icons/kicad/drc_32.png" width="16" height="16" alt=""><span>Design Rules Checker</span></span><span class="uw-btn" title="трёхмерный просмотр платы"><img src="../../assets/icons/kicad/axis3d_front_32.png" width="16" height="16" alt=""><span>3D Viewer</span></span><span class="uw-btn" title="сводка по слоям, трассам и переходам"><img src="../../assets/icons/kicad/spreadsheet_32.png" width="16" height="16" alt=""><span>Show Board Statistics</span></span></div><div class="uw-glabel">Inspect</div></div><div class="uw-group"><div class="uw-btns"><span class="uw-btn" title="перенести изменения из схемы"><img src="../../assets/icons/kicad/update_pcb_from_sch_32.png" width="16" height="16" alt=""><span>Update PCB from Schematic</span></span><span class="uw-btn" title="слои, правила и параметры платы"><img src="../../assets/icons/kicad/options_board_32.png" width="16" height="16" alt=""><span>Board Setup</span></span><span class="uw-btn" title="чистка трасс и переходов"><img src="../../assets/icons/kicad/cleanup_tracks_and_vias_32.png" width="16" height="16" alt=""><span>Cleanup Tracks and Vias</span></span><span class="uw-btn" title="импорт платы из другого формата"><img src="../../assets/icons/kicad/import_brd_file_32.png" width="16" height="16" alt=""><span>Import Non KiCad Board File</span></span></div><div class="uw-glabel">Tools</div></div></template></div><div class="uw-loc"><span>Где кнопка модуля:</span> PCB Editor → File → <b>Export Gerbers</b> · выпуск Gerber-файлов для производства</div><div class="uw-body uw-cols-gen"><div class="uw-pane"><div class="uw-pane-h">Outline</div><div class="uw-node" style="padding-left:4px"><i aria-hidden="true">▾</i><span>Plot / Export</span></div><div class="uw-node" style="padding-left:16px"><i aria-hidden="true">·</i><span>Geometry</span></div><div class="uw-node sel" style="padding-left:16px"><i aria-hidden="true">·</i><span>Model</span></div><div class="uw-node" style="padding-left:28px"><i aria-hidden="true">·</i><span>Mesh</span></div><div class="uw-node" style="padding-left:28px"><i aria-hidden="true">·</i><span>Setup</span></div><div class="uw-node" style="padding-left:16px"><i aria-hidden="true">·</i><span>Solution</span></div><div class="uw-node" style="padding-left:16px"><i aria-hidden="true">·</i><span>Results</span></div></div><div class="uw-gen-field"><div class="uw-gen-title">Plot / Export</div><div class="uw-gen-sub">поле модели · макет, числа условные</div><div class="uw-gen-frame"></div></div><div class="uw-pane"><div class="uw-pane-h">Свойства</div><div class="uw-kv"><span>Пакет</span><b>KiCad 9.0.3 — PCB Editor</b></div><div class="uw-kv"><span>Раздел</span><b>PCB Editor</b></div><div class="uw-kv"><span>Группа</span><b>File</b></div><div class="uw-kv"><span>Что делает</span><b>выпуск Gerber-файлов для производства</b></div><div class="uw-kv"><span>Входы</span><b>готовая плата и правила, набор слоёв для экспорта, начало ко</b></div><div class="uw-kv"><span>Выходы</span><b>Gerber X2 по слоям, Excellon drill и карта, job-файл .gbrjob</b></div></div></div><div class="uw-status"><span>PCB Editor · File · Export Gerbers</span><span class="uw-sp">макет</span><span class="uw-sp">готово</span></div></div>
+
+ 
+
+ <h2 id="shots">Скриншоты программы</h2><figure class="shot" style="margin:0" data-title="Pcbnew: разводка платы"><img src="../../assets/shots/KiCad_V6_PCB.png" alt="Pcbnew: разводка платы" width="1919" height="1050" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="small muted" style="margin-top:6px">Окно программы, общий вид: Pcbnew: разводка платы. Не отдельный <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуль</span> — <span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">модуль</span> показан макетом ниже. <a href="https://commons.wikimedia.org/wiki/File:KiCad_V6_PCB.png" target="_blank" rel="noopener">источник</a> · CC BY-SA 4.0</figcaption></figure>
+
+ <section class="guide" id="guide"><h2>Plot / Export — Gerber, сверление, STEP, PDF для фабрики</h2><p class="guide-note"><small>Сценарий: Архив для фабрики по плате STM32: 2 слоя, маска, шелкография, сверление.</small></p><ol class="guide-steps"><li class="guide-step"><div class="guide-num">1</div><div class="guide-body"><div class="guide-action">Plot: F.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, Edge.Cuts <button class="guide-btn" type="button" data-btn="Plot">Plot</button></div><div class="guide-input">вход: <code>готовая плата и правила / набор слоёв для экспорта</code></div></div></li><li class="guide-step"><div class="guide-num">2</div><div class="guide-body"><div class="guide-action">Единицы мм, формат 4.6, начало координат по детали <button class="guide-btn" type="button" data-btn="Plot">Plot</button></div><div class="guide-input">вход: <code>начало координат: абсолютное или по детали</code></div><div class="guide-tip"><small>Gerber: X2, единицы мм, формат 4.6</small></div></div></li><li class="guide-step"><div class="guide-num">3</div><div class="guide-body"><div class="guide-action">Generate drill files: PTH и NPTH отдельно, карта отверстий <span class="guide-key" style="font-weight:600;color:var(--accent)">Drill Files</span></div><div class="guide-input">вход: <code>готовая плата и правила / набор слоёв для экспорта</code></div><div class="guide-result">→ Excellon drill и карта</div></div></li><li class="guide-step"><div class="guide-num">4</div><div class="guide-body"><div class="guide-action">Проверить имена файлов и наличие всех слоёв</div><div class="guide-input">вход: <code>набор слоёв для экспорта</code></div><div class="guide-tip"><small>имена файлов должны совпадать с ожиданиями фабрики</small></div></div></li><li class="guide-step"><div class="guide-num">5</div><div class="guide-body"><div class="guide-action">Упаковать zip вместе с .gbrjob</div><div class="guide-input">вход: <code>готовая плата и правила / набор слоёв для экспорта</code></div><div class="guide-result">→ Комплект из 7 Gerber, двух файлов сверления и job-файла. GerbView показывает совпадение отверстий и площадок, архив уходит фабрике.</div></div></li></ol><div class="guide-foot"><button class="guide-route" type="button">Показать весь маршрут</button></div><div class="guide-io"><div class="guide-io-col"><div class="guide-io-head">На входе</div><ul><li>готовая плата и правила</li><li>набор слоёв для экспорта</li><li>начало координат: абсолютное или по <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">детали</span></li><li>единицы и формат чисел</li></ul></div><div class="guide-io-col"><div class="guide-io-head">На выходе</div><ul><li>Gerber X2 по слоям</li><li>Excellon drill и карта</li><li>job-файл .gbrjob</li><li>файл позиций, STEP, PDF</li></ul></div></div><script>
+(function () {
+  var root = document.getElementById("guide");
+  if (!root || root.getAttribute("data-ready")) return;
+  root.setAttribute("data-ready", "1");
+
+  function norm(s) {
+    s = (s || "").replace(/Шаг\s*\d+\s*:\s*/, "");
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function pick(name) {
+    if (!name) return null;
+    var els = document.querySelectorAll(".rb-btn");
+    for (var i = 0; i < els.length; i++) {
+      // Подпись берём из .rb-cap: у кнопки-шага в textContent ещё номер-бейдж.
+      var capEl = els[i].querySelector(".rb-cap");
+      var cap = norm(capEl ? capEl.textContent : els[i].textContent);
+      var title = norm(els[i].getAttribute("title"));
+      if (cap === name) return els[i];
+      if (title.indexOf(name + " ·") === 0) return els[i];
+      if (title.indexOf(name + " —") === 0) return els[i];
+      if (title.indexOf(name) === 0 && title.charAt(name.length) === " ") return els[i];
+    }
+    return null;
+  }
+
+  function flash(el, ms) {
+    if (!el) return;
+    var had = el.classList.contains("is-step");
+    var outline = el.style.outline;
+    var offset = el.style.outlineOffset;
+    el.classList.add("is-step");
+    el.style.outline = "2px solid var(--accent)";
+    el.style.outlineOffset = "1px";
+    window.setTimeout(function () {
+      if (!had) el.classList.remove("is-step");
+      el.style.outline = outline;
+      el.style.outlineOffset = offset;
+    }, ms);
+  }
+
+  function route() {
+    var names = [];
+    var btns = root.querySelectorAll(".guide-btn");
+    for (var i = 0; i < btns.length; i++) {
+      names.push(btns[i].getAttribute("data-btn"));
+    }
+    var k = 0;
+    function next() {
+      if (k >= names.length) return;
+      var el = pick(names[k]);
+      k += 1;
+      if (el) {
+        el.scrollIntoView({ block: "center", behavior: "smooth" });
+        flash(el, 600);
+      }
+      window.setTimeout(next, 600);
+    }
+    next();
+  }
+
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".guide-btn") : null;
+    if (b) {
+      flash(pick(b.getAttribute("data-btn")), 1500);
+      return;
+    }
+    var r = e.target.closest ? e.target.closest(".guide-route") : null;
+    if (r) route();
+  });
+})();
+</script></section>
+
+ <section class="errbox"><h2 id="errors">Что обычно идёт не так</h2><p class="muted"><span class="fx aw grad-word fx-data" data-fx="data" title="данные" aria-label="данные">Признаки</span> в окне, причина и правка — 3 разборов по <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">шагам</span> этой задачи.</p><details class="err"><summary><span class="err-n">1</span><span class="err-s">В архиве нет файла контура, и фабрика не может вырезать плату по нему.</span></summary><div class="err-b"><p><b>Причина.</b> В наборе слоёв для Plot не отмечен Edge.Cuts, а без контура производственный комплект неполный.</p><p><b>Что сделать.</b> Добавить в набор слоёв Edge.Cuts, F.Mask и B.Mask, выпустить Gerber заново и проверить имена файлов.</p></div></details><details class="err"><summary><span class="err-n">2</span><span class="err-s">Сверление и медь в GerbView не совпадают, отверстия ушли с площадок в сторону.</span></summary><div class="err-b"><p><b>Причина.</b> Начало координат меняли между слоями либо между Plot и генерацией сверления, и файлы собраны от разных точек.</p><p><b>Что сделать.</b> Задать одно начало координат для всех слоёв, выпустить Gerber и сверление PTH и NPTH отдельно с картой отверстий.</p></div></details><details class="err"><summary><span class="err-n">3</span><span class="err-s">Заказчик просит производственный архив, а вместо набора Gerber отправлен PDF слоёв.</span></summary><div class="err-b"><p><b>Причина.</b> PDF годится для чтения и согласования, а фабрика принимает Gerber или ODB++, поэтому архив не принят.</p><p><b>Что сделать.</b> Повторить выпуск в Plot, выбрать слои, единицы мм и формат 4.6, упаковать Gerber с .gbrjob и прогнать DRC до отправки.</p></div></details><div class="err-result"><b>Задача закрыта, когда.</b> Задача закрыта, когда набор Gerber, файлы сверления и .gbrjob упакованы в архив, контур и маска на месте, а отверстия совпали с площадками.</div></section>
+
+ <h2>Что выбрать вместо</h2>
+ <div class="grid cols-3"><a class="card pad-sm" href="../../modules/kicad/kicad-cli.html"><div class="card-title">kicad-cli</div><div class="card-sub">там тот же выпуск без окна, для CI и серий</div></a><a class="card pad-sm" href="../../modules/kicad/board-setup.html"><div class="card-title">Board Setup</div><div class="card-sub">там заданы слои и правила, здесь они превращаются в файлы</div></a></div>
+
+ <h2>Связь с вашим опытом</h2>
+ <blockquote class="assoc">как выпуск DXF и PDF из КОМПАСа, только слои уходят по отдельности</blockquote><blockquote class="assoc">как комплект для лазерной резки: контур отдельным файлом</blockquote>
+
+ 
+
+ <h2>Ограничения</h2>
+ <ul class="clean"><li>Gerber не содержит цепей, только <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">геометрию</span> и атрибуты X2</li><li>текст на шелкографии может обрезаться по краю платы</li><li>имена файлов должны совпадать с ожиданиями фабрики</li><li>позиции для <span class="fx aw grad-word fx-mesh" data-fx="mesh" title="сетка" aria-label="сетка">сборки</span> зависят от выбранной стороны и поворотов</li></ul>
+
+ <p class="small" style="margin-top:18px"><a href="../../compare.html?a=plot-export">Открыть сравнение с соседними модулями</a></p>
+
+ <h2>Где применяется</h2>
+ <ul class="clean"><li><a href="../../cases/board.html">Плата на STM32</a> — Схема, посадочные места, трассировка, выпуск и тепловая проверка.</li></ul>
+
+ <h2>Документация</h2>
+ <ul class="clean"><li><a href="https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#fabrication_outputs_and_plotting" target="_blank" rel="noopener">KiCad Docs: Fabrication outputs</a></li><li><a href="https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#plotting_options" target="_blank" rel="noopener">KiCad Docs: Plotting options</a></li></ul>
+
+ <div class="pager"><a href="../../modules/kicad/board-setup.html"><div class="p-dir">Предыдущий</div><div class="p-name">Board Setup</div></a><a href="../../modules/kicad/library-tables.html" style="text-align:right"><div class="p-dir">Следующий</div><div class="p-name">Library Tables</div></a></div>
+</main>
+</div>
+
+<script src="../../assets/taskmock.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/app.js?v=r11-40ea6cf0" defer></script>
+<footer style="margin:60px auto 24px;max-width:1080px;padding:16px 44px 0;border-top:1px solid var(--line);color:var(--dim);font-size:12px">Атлас собран 15.12.2026 · сборка <b style="color:#c8d0dc;font-weight:600">r11-40ea6cf0</b>. Иконки извлечены из установленных программ, скриншоты — из Викисклада по свободным лицензиям.</footer><script src="../../assets/tracker.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/calc.js?v=r11-40ea6cf0" defer></script>
+<script src="../../assets/units.js?v=r11-40ea6cf0" defer></script>
+</body></html>
